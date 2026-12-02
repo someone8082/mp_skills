@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {composePrompt, models, repairPrompt, subjects} from '../src/prompts.mjs'
+import {composePrompt, models, repairPrompt, subjects, trials} from '../src/prompts.mjs'
 import {prepareContent} from '../src/core.mjs'
 import {compileLesson} from '../vendor/solver-lab/lesson/compile.mjs'
 
@@ -56,6 +56,49 @@ test('DeepSeek answer modes recover original candidates and request exact verifi
     assert.ok(prompt.endsWith(options.problem))
   }
   assert.doesNotMatch(composePrompt({...options, model:'chatgpt', mode:'study'}), /统一四舍五入/)
+})
+
+test('DeepSeek non-conic mathematics uses general checks in both modes', () => {
+  for (const [subject, problem] of [['functions','求分段函数的值域。'], ['probability','从袋中不放回抽球，求概率。']]) {
+    for (const mode of ['study', 'diagram']) {
+      const prompt = composePrompt({subject, problem, mode, model:'deepseek'})
+      assert.match(prompt, /先独立求解.*回代/)
+      assert.doesNotMatch(prompt, /无序直线对|鞋带公式/)
+    }
+  }
+})
+
+test('math prompts include the applicable solution checks and reserve diagram checks for diagrams', () => {
+  const cases = [
+    ['auto', trials.sets[2], /充分条件.*推出方向/, /复平面/],
+    ['functions', '求 |x| 在 [-1,1] 上的最小值。', /不可导点.*可达端点/, /渐近线/],
+    ['geometry', '求指定二面角并画出截面。', /半平面.*公共棱/, /投影/],
+    ['conics', trials.ellipse[2], /判别式.*韦达/, /同尺度/],
+    ['probability', '分析不放回抽样的分布与给定数据的回归。', /S_xx>0.*S_yy>0/, /直方图/],
+  ]
+  for (const [subject, problem, solutionRule, diagramRule] of cases) {
+    for (const model of Object.keys(models)) {
+      const study = composePrompt({subject, problem, model, mode:'study'})
+      const diagram = composePrompt({subject, problem, model, mode:'diagram'})
+      assert.match(study, /数学解题核验/)
+      assert.match(study, solutionRule)
+      assert.match(diagram, solutionRule)
+      assert.doesNotMatch(study, /数学图解核验|LessonSpec/)
+      assert.match(diagram, /数学图解核验/)
+      assert.match(diagram, diagramRule)
+      assert.doesNotMatch(diagram, /物理模型核验/)
+    }
+  }
+})
+
+test('math rules can follow a math card for a figure-only question without changing physics prompts', async () => {
+  const cards = JSON.parse(await readFile(new URL('../vendor/solver-lab/references/study/math.json', import.meta.url), 'utf8'))
+  const methodCards = [cards.find(card => card.id === 'math-44')]
+  const problem = '见附图，求所标的角。'
+  const math = composePrompt({subject:'auto', model:'generic', problem, methodCards, mode:'study'})
+  assert.match(math, /数学解题核验.*半平面/s)
+  const physics = composePrompt({subject:'mechanics', model:'generic', problem, mode:'study'})
+  assert.doesNotMatch(physics, /数学解题核验/)
 })
 
 test('standalone diagram prompts include visual guidance without adding it to text answers or JSON repairs', () => {

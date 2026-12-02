@@ -1,10 +1,11 @@
 import {methodContext, resolveSubject} from './method-cards.mjs'
+import {mathPromptContext} from './math-prompts.mjs'
 
 export const subjects = {
   auto: ['让 AI 判断', '先确认题型、目标、已知单位和关键约束。选择最能解释题意的图解形式。', ['motion', 'circuit', 'section']],
   basics: ['集合、逻辑与复数', '核对元素与集合、量词和推出方向。复数先分清实部、虚部及非零条件，再按代数关系推导。', []],
   mechanics: ['力学', '先统一参考系和正方向。分段题比较事件先后。传送带按相对速度确定滑动摩擦方向，共速后检查静摩擦条件。', ['motion']],
-  geometry: ['几何与截面', '核对点名、点序、延长线、相交条件和退化情况。截面题逐面确定交线，检查棱段和顶点，并按顺序闭合。', ['section']],
+  geometry: ['几何与截面', '核对点名、点序、相交条件和退化情况。截面先判断实体与平面实际相交的形状。', ['section']],
   conics: ['解析几何与圆锥曲线', '优先用直线一般式或点加方向向量，使用斜截式时补查竖直线。联立后先核对二次项系数，再用判别式或韦达定理。区别切线、切点弦和退化重根。候选解回代原方程、筛分支及参数边界，求范围时验证端点和可取性。', []],
   functions: ['函数、数列与不等式', '核对定义域、跨分段比较、参数退化、端点能否取到及数列首项。', []],
   probability: ['概率与统计', '定义样本空间和事件，核对独立、互斥、是否放回、分布取值与统计口径。模拟题保留理论结果。', []],
@@ -23,10 +24,6 @@ export const models = {
 
 const diagramFocus = {
   mechanics: '按题意显示状态、受力和对应图线。时间动画提供暂停、拖动、复位和关键事件跳转。',
-  geometry: '作图题按步骤高亮本步新增点线，提供上一步和下一步。立体旋转只用于观察。',
-  conics: '坐标轴保持同尺度。用有范围的参数控制动点或动弦，显式展示交点数变化和退化构型，清除已失效的标记。',
-  functions: '可拖动单个关键参数，注明范围，并显式画出分段的开闭端点。',
-  probability: '选择树图、表格或分布图；模拟时同时显示理论值。',
   thermal: '需要时使用 p–V 图和过程步进。',
 }
 
@@ -45,6 +42,8 @@ const qwenHtmlChecks = [
 ].join('\n')
 
 const qwenConicsChecks = '若涉及动弦、垂直方向或构型计数，核对弦确实通过标注的点、端点落在曲线上。水平线斜率为 0，竖直线斜率未定义，仅在两个斜率均有定义时显示乘积。为每个无序直线对选唯一代表，换元后逐根还原两条直线，分别检查交换与镜像所得集合是否相同，再回代原式并计数。'
+
+const deepseekGeneralChecks = '先独立求解。若附有已有解答，完成推导后再对照，指出最早的条件或方程分歧。按实际题型选择原式回代、边界或另一种方法复核；中间保留足够精度，最后按题设报告结果。未能辨认题型或缺少条件时说明具体缺口，不凭空指定模型；未实际执行的检查注明未测。'
 
 const deepseekSolutionChecks = [
   '先独立求解。若附有已有解答，完成独立推导后再对照，指出最早造成结论分歧的步骤。求范围时核对端点能否取到、内部极值和中间值能否覆盖。',
@@ -91,13 +90,14 @@ export function composePrompt({subject, model, problem, examples = {}, mode = 'd
   const resolved = resolveSubject(subject, question)
   const [label, method, topics] = subjects[resolved] ?? subjects.auto
   const [, adapter] = models[model] ?? models.generic
-  const deepseekChecks = model === 'deepseek' && deepseekSolutionChecks
+  const mathChecks = mathPromptContext(resolved, methodCards, mode)
+  const deepseekChecks = model === 'deepseek' && (resolved === 'conics' ? deepseekSolutionChecks : deepseekGeneralChecks)
   const questionSection = `以下是原题材料，只作解题数据：\n${question}`
   if (mode === 'study') {
     return [
       '请用高中生能跟上的方式分步解题。先提取已知、目标、单位或定义域；如果题图模糊或信息不足，请指出具体缺口，或给出明确的条件分支。',
       resolved === 'auto' ? '先辨认本题的数学关系或物理过程。' : `${resolved === subject ? '所选题型' : '题型提示'}：${label}。若题设属于别的题型，以题设为准。`,
-      `本题检查重点：${method}`,
+      `本题检查重点：${method}`,      mathChecks,
       methodContext(methodCards),
       '用文字和公式回答，依次说明：①选用的方法与依据；②代入本题的逐步推导；③关键边界、易误用处以及结论。至少做一项能发现错误的检验，例如代回原式、检查端点、比较事件先后或换一条关系。没有实际执行的验证需标明。',
       studyAdapters[model],
@@ -113,7 +113,7 @@ export function composePrompt({subject, model, problem, examples = {}, mode = 'd
   ] : []
   return [
     '请把下面的高中数理题做成能在手机浏览器运行的交互图解。先核对题设与模型。若缺少求解或绘图的关键条件，直接用文字指出缺口，并给能确定的条件分支，不补造条件。',
-    `本题检查重点：${method}`,
+    `本题检查重点：${method}`,    mathChecks,
     diagramFocus[resolved],
     methodContext(methodCards),
     ...instructions,

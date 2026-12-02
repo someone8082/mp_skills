@@ -9,6 +9,18 @@ const groups = await Promise.all(['math', 'physics'].map(async subject =>
 const cards = groups.flat()
 const bishua = JSON.parse(await readFile(new URL('../vendor/solver-lab/references/study/math-bishua-2027.json', import.meta.url), 'utf8'))
 
+test('automatic selection uses mathematics cards for set and planar circumcircle questions', () => {
+  const library = [...cards, ...bishua]
+  const set = '设 A={x∈ℝ | x>2}，B={x∈ℝ | x≥1}。求 A∩B，并判断 x∈A 是 x∈B 的充分条件还是必要条件。'
+  const circle = '已知三角形 ABC 中 AB=3，BC=4，AC=5，求外接圆面积。'
+  for (const [problem, expected] of [[set, 'math-01'], [circle, 'bishua-2027-m05-s01']]) {
+    const methodCards = selectMethodCards(library, {subject:'auto', problem})
+    assert.ok(methodCards.some(card => card.id === expected))
+    const prompt = composePrompt({subject:'auto', model:'generic', mode:'study', problem, methodCards})
+    assert.doesNotMatch(prompt, /圆锥曲线中的存在性问题|表面积与体积|物理模型核验/)
+  }
+})
+
 test('the web card source covers both supplied books, with complete methods and page ranges', () => {
   assert.deepEqual(groups.map(group => group.length), [58, 15])
   assert.equal(new Set(cards.map(card => card.id)).size, 73)

@@ -276,10 +276,13 @@ function solveSpaceAngle(spec) {
     formula = 'cos θ = |d₁·d₂| / (|d₁||d₂|)'
   } else if (kind === 'line-plane') {
     value = linePlaneAngle(spec.givens.direction, toPlane(spec.givens.plane))
-    formula = '线面角 = 90° − 线与法向夹角'
+    formula = 'sin θ = |d·n| / (|d||n|)'
+  } else if (kind === 'dihedral') {
+    const { plane1, plane2, halfPlanePoint1, halfPlanePoint2 } = spec.givens
+    value = dihedralAngle(toPlane(plane1), toPlane(plane2), halfPlanePoint1, halfPlanePoint2)
+    formula = halfPlanePoint1 === undefined ? '两平面垂直，所成二面角为 90°' : '二面角为两个半平面内垂直公共棱且指向各自半平面的射线夹角'
   } else {
-    value = dihedralAngle(toPlane(spec.givens.plane1), toPlane(spec.givens.plane2))
-    formula = '二面角 = 两平面法向夹角'
+    throw new Error('空间角类型须为 directions、line-plane 或 dihedral')
   }
   return {
     ok: true,

@@ -9,10 +9,13 @@ const normalize = value => value.normalize('NFKC').toLowerCase()
 const generalWords = new Set([
   '定义', '概念', '方法', '函数', '图像', '面积', '斜率', '参数', '分类', '分支', '任意', '存在',
   '位移', '速度', '时间', '加速度', '受力', '物块', '斜面', '约束', '最高点', '最低点',
+  '外接', '内切',
   '临界', '极值', '零速', '最值', '能量', '守恒', '综合应用', '支持力', '相切', '圆心', '温度', '轨迹',
 ])
 
 const webAliases = {
+  'math-40':['外接球', '内切球'],
+  'bishua-2027-m05-s01':['外接圆', '内切圆'],
   'math-54':['相邻排列', '排成一排', '排队'],
   'physics-01':['v-t 图', 'x-t 图', 'a-t 图', '速度–时间图'],
   'physics-02':['赶上'],
@@ -36,17 +39,21 @@ function conicFamily(problem) {
   return standard[2] === standard[5] ? null : 'math-50'
 }
 
+const setOperation = /[∩∪⊂⊆⊊⊃⊇⊋]|\\(?:cap|cup|subset(?:eq|neq)?|supset(?:eq|neq)?)(?![a-z])|交集|并集|补集|子集/
+
 export function resolveSubject(subject, problem) {
   if (subject !== 'auto' && subject !== 'geometry') return subject
   if (subject === 'auto') {
+    if (setOperation.test(problem) || /复数|纯虚数|实部与虚部/.test(problem)) return 'basics'
     if (/折射|全反射|透镜|棱镜|双缝干涉|单缝衍射|偏振片/.test(problem)) return 'optics'
     if (/磁场|电场|安培力|电磁|感应电流|电阻|变压器|传感器|交流电|交变电流/.test(problem)) return 'circuits'
     if (/气体|压强|热力学|比热容|布朗运动|油膜法|毛细现象/.test(problem)) return 'thermal'
     if (/传送带|皮带|动摩擦|竖直上抛|平抛|抛物运动/.test(problem)) return 'mechanics'
     // A density or distribution function belongs to probability, despite “函数”.
-    if (/正态分布|概率密度|随机变量|二项分布|超几何分布|分布列|条件概率|全概率|独立性检验|列联表/.test(problem)) return 'probability'
+    if (/正态分布|概率密度|随机变量|二项分布|超几何分布|分布列|条件概率|全概率|独立性检验|列联表|排列组合|二项式定理/.test(problem)) return 'probability'
   }
   if (conicFamily(problem) || /圆锥曲线/.test(problem) || circleContext.test(problem)) return 'conics'
+  if (subject === 'auto' && /(?:三角形|△)/.test(problem) && /外接圆|内切圆|正弦定理|余弦定理/.test(problem)) return 'geometry'
   if (subject === 'auto' && /函数|数列|f\s*[（(]|抛物线.*对称轴/i.test(problem)) return 'functions'
   return subject
 }

@@ -579,7 +579,7 @@ export function conicInfo(type, params) {
 /* 六、空间角与经典精确量                                                */
 /* ================================================================== */
 
-/** 异面直线所成角（方向向量夹角，取锐角）。 */
+/** 无向直线的夹角，范围 0–90°。 */
 export function angleBetweenDirections(d1, d2) {
   const cos = Math.abs(dot(d1, d2)) / (length(d1) * length(d2))
   return (Math.acos(clampAbs(cos)) * 180) / Math.PI
@@ -592,10 +592,32 @@ export function linePlaneAngle(direction, plane) {
   return 90 - (Math.acos(clampAbs(cos)) * 180) / Math.PI
 }
 
-/** 二面角：两平面法向夹角（0–180°）。 */
-export function dihedralAngle(plane1, plane2) {
-  const cos = dot(normalize(plane1.normal), normalize(plane2.normal))
-  return (Math.acos(clampAbs(cos)) * 180) / Math.PI
+/** 用两个半平面上不在公共棱上的点确定二面角。 */
+export function dihedralAngle(plane1, plane2, halfPlanePoint1, halfPlanePoint2) {
+  const n1 = normalize(plane1.normal)
+  const n2 = normalize(plane2.normal)
+  const axis = cross(n1, n2)
+  if (length(axis) === 0) throw new Error('两平面必须相交于一条公共棱')
+  if (halfPlanePoint1 === undefined && halfPlanePoint2 === undefined && Math.abs(dot(n1, n2)) <= 1e-14) return 90
+  const edge = normalize(axis)
+  const ray = (point, plane, normal, otherPlane, otherNormal) => {
+    if (!Array.isArray(point) || point.length !== 3 || !point.every(Number.isFinite)) {
+      throw new Error('请提供两个半平面上不在公共棱上的点 halfPlanePoint1、halfPlanePoint2')
+    }
+    const transverse = normalize(cross(normal, edge))
+    const offset = subtract(point, plane.origin)
+    if (Math.abs(dot(offset, normal)) > 1e-9 * length(offset)) throw new Error('半平面点必须位于对应平面内')
+    // The other plane contains the edge. Its signed distance selects the half-plane.
+    const fromOther = subtract(point, otherPlane.origin)
+    const side = dot(fromOther, otherNormal)
+    const roundingScale = fromOther.reduce((sum, value, i) => sum + Math.abs(value * otherNormal[i]), 0)
+    if (Math.abs(side) <= 8 * Number.EPSILON * roundingScale) throw new Error('半平面点不能在公共棱上')
+    const sign = Math.sign(side) * Math.sign(dot(transverse, otherNormal))
+    return transverse.map(component => component * sign)
+  }
+  const r1 = ray(halfPlanePoint1, plane1, n1, plane2, n2)
+  const r2 = ray(halfPlanePoint2, plane2, n2, plane1, n1)
+  return (Math.acos(clampAbs(dot(r1, r2))) * 180) / Math.PI
 }
 
 /** 正方体体对角线 a√3（精确值）。 */

@@ -32,6 +32,8 @@ node scripts/serve.mjs 8767
 
 切换题型会同步更新试用题和参考专题；输入题目后按实际匹配显示至多两张卡，推荐不合适时可手选。方法卡随页面内嵌，手选目录不依赖另外下载 JSON。参考卡和实际匹配的卡会明确区分，只有实际匹配或手选的卡加入提示词。独立重建与验收要求见 [网站搭建约束](BUILD_CONSTRAINTS.md)。
 
+数学题的两种回答模式共用 `src/math-prompts.mjs` 的专题核验。更新规则后，可在 `mobile-preview` 目录运行 `node scripts/export-math-prompts.mjs ../solver-lab/prompts/subjects` 同步五份补充词。
+
 ## 安全边界
 
 HTML在仅开放allow-scripts的iframe内执行，不开放allow-same-origin。父页不能把任意输入当自身HTML插入；历史标题用textContent显示。父/子CSP限制联网、外部脚本、表单、框架及导航。每次停止、回编辑或新运行都会替换旧iframe，避免旧执行上下文复用；异步模板只接受最近一次请求。
