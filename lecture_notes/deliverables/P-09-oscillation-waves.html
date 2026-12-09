@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-09 机械振动与机械波</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-09 机械振动与机械波</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html" selected>P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-用位移和速度共同确定相位">3.1 用位移和速度共同确定相位</a></li><li><a class="lv3" href="#h4-3-2-波形和振动图像">3.2 波形和振动图像</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-干涉由总相位差决定">4.1 干涉由总相位差决定</a></li><li><a class="lv3" href="#h7-4-2-波在边界-狭缝和相对运动中的判据">4.2 波在边界、狭缝和相对运动中的判据</a></li><li><a class="lv2" href="#h8-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h9-5-1-单摆测重力加速度">5.1 单摆测重力加速度</a></li><li><a class="lv3" href="#h10-5-2-受迫振动-阻尼和共振">5.2 受迫振动、阻尼和共振</a></li><li><a class="lv2" href="#h11-六-自测">六、自测</a></li><li><a class="lv2" href="#h12-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-09 机械振动与机械波</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-09</td></tr><tr><td>学科 / 模块</td><td>物理 · 选择性必修 1</td></tr><tr><td>教材对照</td><td>人教版（2019）选择性必修第一册第二章「机械振动」、第三章「机械波」（印刷页码未核验）</td></tr><tr><td>先修</td><td><a href="P-05-curve-motion.html">P-05 曲线运动</a> 的角速度和相位，<a href="P-07-work-energy.html">P-07 功与能</a> 的弹性势能与能量账，<a href="M-08-trig-triangle.html">M-08 三角函数</a> 的周期和图像</td></tr><tr><td>建议课时</td><td>3 课时，依次处理振动与两图、波的叠加与边界、单摆实验与共振</td></tr><tr><td>版本</td><td>v1.0 · 2026-12-08</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h8-五-选读拓展">五、选读拓展</a></li><li><a href="#h11-六-自测">六、自测</a></li><li><a href="#h12-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>判回复力、辨初相与周期，用波速公式和单摆周期式估算</td><td>D1–D4</td></tr><tr><td>课内基础</td><td>用初态写简谐运动方程，由两图确定波长、周期、波速和传播方向</td><td>例 1、2，S1、S2</td></tr><tr><td>高考综合</td><td>用总相位差判干涉，区分反射、折射、衍射、多普勒效应</td><td>例 3、4，S3</td></tr><tr><td>选读拓展</td><td>用单摆数据测重力加速度，对照有阻尼稳态与无阻尼精确共振</td><td>例 5、6，S4</td></tr></tbody></table></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<p>振动位移从平衡位置量起，振幅为最大位移的大小。振动频率 <math><mi>f</mi><mo>=</mo><mn>1</mn><mo>/</mo><mi>T</mi></math>，角频率 <math><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></math>，相位是决定正弦或余弦取值及其变化方向的角。近似理想单摆的小角周期是 <math><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mo>/</mo><mi>g</mi></mrow></msqrt></math>，<math><mi>L</mi></math> 从悬点量到摆球质心。概念口径见 <code>SRC-STD-PHYS-2017</code>、<code>SRC-TB-PHYS-RJ-2019-SEL1</code>。</p>
+<section class="blk blk-practice" id="blk-0" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 取向右为正，弹簧振子偏离平衡位置 <math><mo>−</mo><mn>0.030</mn><mspace width="0.278em"/><mtext>m</mtext></math>，劲度系数 <math><mn>30</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。求回复力。</li><li><strong>D2</strong> 位移以厘米、时间以秒计，<math><mi>x</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo>+</mo><mi>π</mi><mo>/</mo><mn>2</mn><mo>)</mo></math>。求 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 时的位移和速度方向，并读出周期。</li><li><strong>D3</strong> 均匀介质中简谐波的频率为 <math><mn>5.0</mn><mspace width="0.278em"/><mtext>Hz</mtext></math>，波长为 <math><mn>0.40</mn><mspace width="0.278em"/><mtext>m</mtext></math>。求波速。</li><li><strong>D4</strong> 两理想小角单摆处在同一地点。第一个的摆长是第二个的 4 倍，其周期是第二个的几倍？</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：<math><mi>F</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi><mo>=</mo><mo>+</mo><mn>0.90</mn><mspace width="0.278em"/><mtext>N</mtext></math>，向右指向平衡位置。<strong>缺口信号</strong>：直接把弹簧总长代入回复力公式。应先确定相对于平衡位置的位移。</li><li>D2：<math><mi>x</mi><mo>=</mo><mn>0</mn></math>，速度沿负方向，<math><mi>T</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>s</mtext></math>。过稍晚一点的时刻，余弦值变负。</li><li>D3：<math><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。波在 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内传播 <math><mn>0.40</mn><mspace width="0.278em"/><mtext>m</mtext></math>。</li><li>D4：2 倍。平方周期比等于摆长比 4。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-用位移和速度共同确定相位">3.1 用位移和速度共同确定相位</h3>
+<p>理想水平弹簧振子在平衡位置两侧满足 <math><mi>F</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi></math>。忽略阻力且弹簧处在弹性限度内时，<math><mi>ω</mi><mo>=</mo><msqrt><mrow><mi>k</mi><mo>/</mo><mi>m</mi></mrow></msqrt></math>，<math><mi>x</mi><mo>=</mo><mi>A</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></math>，机械能 <math><mi>E</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>A</mi><mn>2</mn></msup></math>。偏离平衡位置时回复力指向平衡位置，在平衡位置回复力为零。速率在平衡位置最大，回复力和加速度的大小在两端最大。依据 <code>bishua-2027-physics-p08-oscillation</code>。</p>
+<section class="blk blk-concept" id="blk-1" data-kind="concept" data-label="解题步骤：简谐运动的初相与能量">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：简谐运动的初相与能量</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给弹簧振子参数和初始位移、速度，问方程、再到某位置、动能或回复力。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定原点与振幅）</strong>：以平衡位置为原点，由 <math><mi>m</mi><mo>,</mo><mi>k</mi></math> 求 <math><mi>ω</mi></math>，再由初态能量求 <math><mi>A</mi></math>。 2. <strong>第二步（用速度选择相位）</strong>：用 <math><msub><mi>x</mi><mn>0</mn></msub><mo>/</mo><mi>A</mi></math> 确定初相余弦，再用初速度的方向选正弦符号。 3. <strong>第三步（列时刻与状态）</strong>：按相位随时间增加找首次满足条件的时刻，再由回复力或能量读取所需量。</li><li><strong>分岔判据</strong>：振幅为零时，振子静止在平衡位置，初相无需确定。振幅非零时，两端之间的同一位移对应两种速度方向，要求回到同一振动状态则位移与速度须同时一致。</li><li><strong>收尾检验</strong>：检查 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>x</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>≤</mo><mi>A</mi></math> 与初速度方向。在端点应有 <math><mi>v</mi><mo>=</mo><mn>0</mn></math>，加速度一般仍非零。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-2" data-kind="example" data-label="例 1：两次过同一点的速度方向（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-sub">：两次过同一点的速度方向（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>光滑水平面上的理想弹簧振子质量 <math><mn>0.50</mn><mspace width="0.278em"/><mtext>kg</mtext></math>，劲度系数 <math><mn>18</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。向右为正，<math><mi>t</mi><mo>=</mo><mn>0</mn></math> 时位移 <math><mn>0.040</mn><mspace width="0.278em"/><mtext>m</mtext></math>，速度 <math><mo>−</mo><mn>0.24</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>。弹簧可在整个运动中保持弹性。写位移方程，求第一次再到初始位置的时刻和速度方向，并求首次到左端的加速度。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p09-oscillation-phase" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="弹簧振子首周期的位移时间曲线，初态位移4厘米并向负方向运动" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-oscillation-phase{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-oscillation-phase text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-oscillation-phase .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-oscillation-phase .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-oscillation-phase .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-oscillation-phase .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-oscillation-phase .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-oscillation-phase .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-oscillation-phase .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-oscillation-phase .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-oscillation-phase .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-oscillation-phase .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-oscillation-phase .fig-label{font-size:12px}
+#fig-p09-oscillation-phase .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="48" y1="122.12" x2="599" y2="122.12"/>
+<line class="axis-line" x1="48" y1="227" x2="48" y2="12"/>
+<text class="fig-label" x="595" y="114.12" text-anchor="end" fill="#504e49">t (s)</text>
+<text class="fig-label" x="58" y="24" fill="#504e49">x (cm)</text>
+<text x="40" y="138.1219512195122" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="541.1673937686542" x2="541.1673937686542" y1="119.1219512195122" y2="125.1219512195122"/><text x="541.1673937686542" y="141.1219512195122" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">T</text>
+<line class="axis-line" x1="45" x2="51" y1="206.02439024390245" y2="206.02439024390245"/><text x="40" y="210.02439024390245" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">−8</text>
+<line class="axis-line" x1="45" x2="51" y1="80.17073170731706" y2="80.17073170731706"/><text x="40" y="84.17073170731706" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">4</text>
+<line class="axis-line" x1="45" x2="51" y1="38.21951219512195" y2="38.21951219512195"/><text x="40" y="42.21951219512195" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">8</text>
+<line class="aux" x1="48" y1="38.22" x2="541.17" y2="38.22"/>
+<line class="aux" x1="48" y1="206.02" x2="541.17" y2="206.02"/>
+<line class="aux" x1="541.17" y1="122.12" x2="541.17" y2="80.17"/>
+<polyline class="curve" points="48,80.17 50.05,82.09 52.11,84.03 54.16,86 56.22,88 58.27,90.01 60.33,92.05 62.38,94.11 64.44,96.19 66.49,98.29 68.55,100.41 70.6,102.54 72.66,104.68 74.71,106.83 76.77,109 78.82,111.17 80.88,113.35 82.93,115.54 84.99,117.73 87.04,119.93 89.1,122.12 91.15,124.32 93.21,126.51 95.26,128.7 97.32,130.89 99.37,133.07 101.43,135.25 103.48,137.41 105.54,139.57 107.59,141.71 109.65,143.84 111.7,145.95 113.76,148.05 115.81,150.13 117.87,152.19 119.92,154.23 121.98,156.25 124.03,158.24 126.08,160.21 128.14,162.16 130.19,164.07 132.25,165.96 134.3,167.82 136.36,169.64 138.41,171.44 140.47,173.2 142.52,174.92 144.58,176.61 146.63,178.26 148.69,179.88 150.74,181.45 152.8,182.98 154.85,184.47 156.91,185.92 158.96,187.33 161.02,188.69 163.07,190 165.13,191.27 167.18,192.49 169.24,193.66 171.29,194.78 173.35,195.86 175.4,196.88 177.46,197.85 179.51,198.77 181.57,199.64 183.62,200.45 185.68,201.21 187.73,201.92 189.79,202.57 191.84,203.17 193.9,203.71 195.95,204.19 198.01,204.62 200.06,204.99 202.11,205.31 204.17,205.56 206.22,205.77 208.28,205.91 210.33,206 212.39,206.02 214.44,206 216.5,205.91 218.55,205.77 220.61,205.56 222.66,205.31 224.72,204.99 226.77,204.62 228.83,204.19 230.88,203.71 232.94,203.17 234.99,202.57 237.05,201.92 239.1,201.21 241.16,200.45 243.21,199.64 245.27,198.77 247.32,197.85 249.38,196.88 251.43,195.86 253.49,194.78 255.54,193.66 257.6,192.49 259.65,191.27 261.71,190 263.76,188.69 265.82,187.33 267.87,185.92 269.93,184.47 271.98,182.98 274.04,181.45 276.09,179.88 278.14,178.26 280.2,176.61 282.25,174.92 284.31,173.2 286.36,171.44 288.42,169.64 290.47,167.82 292.53,165.96 294.58,164.07 296.64,162.16 298.69,160.21 300.75,158.24 302.8,156.25 304.86,154.23 306.91,152.19 308.97,150.13 311.02,148.05 313.08,145.95 315.13,143.84 317.19,141.71 319.24,139.57 321.3,137.41 323.35,135.25 325.41,133.07 327.46,130.89 329.52,128.7 331.57,126.51 333.63,124.32 335.68,122.12 337.74,119.93 339.79,117.73 341.85,115.54 343.9,113.35 345.96,111.17 348.01,109 350.07,106.83 352.12,104.68 354.17,102.54 356.23,100.41 358.28,98.29 360.34,96.19 362.39,94.11 364.45,92.05 366.5,90.01 368.56,88 370.61,86 372.67,84.03 374.72,82.09 376.78,80.17 378.83,78.28 380.89,76.43 382.94,74.6 385,72.81 387.05,71.05 389.11,69.32 391.16,67.63 393.22,65.98 395.27,64.37 397.33,62.79 399.38,61.26 401.44,59.77 403.49,58.32 405.55,56.92 407.6,55.56 409.66,54.24 411.71,52.98 413.77,51.76 415.82,50.58 417.88,49.46 419.93,48.39 421.99,47.36 424.04,46.39 426.1,45.47 428.15,44.61 430.2,43.79 432.26,43.03 434.31,42.33 436.37,41.67 438.42,41.08 440.48,40.54 442.53,40.05 444.59,39.62 446.64,39.25 448.7,38.94 450.75,38.68 452.81,38.48 454.86,38.33 456.92,38.25 458.97,38.22 461.03,38.25 463.08,38.33 465.14,38.48 467.19,38.68 469.25,38.94 471.3,39.25 473.36,39.62 475.41,40.05 477.47,40.54 479.52,41.08 481.58,41.67 483.63,42.33 485.69,43.03 487.74,43.79 489.8,44.61 491.85,45.47 493.91,46.39 495.96,47.36 498.02,48.39 500.07,49.46 502.12,50.58 504.18,51.76 506.23,52.98 508.29,54.24 510.34,55.56 512.4,56.92 514.45,58.32 516.51,59.77 518.56,61.26 520.62,62.79 522.67,64.37 524.73,65.98 526.78,67.63 528.84,69.32 530.89,71.05 532.95,72.81 535,74.6 537.06,76.43 539.11,78.28 541.17,80.17"/>
+<circle class="dot-closed" cx="48" cy="80.17" r="4"/>
+<circle class="dot-closed" cx="541.17" cy="80.17" r="4"/>
+</svg></div><figcaption>图 1：弹簧振子第一个周期中的位移与时间，初始点位移为正且曲线向下</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定原点与振幅）</strong> 取弹簧平衡处为原点。<math><mi>ω</mi><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>，初态机械能 <math><mn>0.0576</mn><mspace width="0.278em"/><mtext>J</mtext></math>，由 <math><mi>E</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>A</mi><mn>2</mn></msup></math> 得 <math><mi>A</mi><mo>=</mo><mn>0.080</mn><mspace width="0.278em"/><mtext>m</mtext></math>。</p>
+<p><strong>第二步（用速度选择相位）</strong> <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>。初速度向左，故 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>&gt;</mo><mn>0</mn></math>，可取 <math><mi>ϕ</mi><mo>=</mo><mi>π</mi><mo>/</mo><mn>3</mn></math>。以 SI 数值写方程</p>
+<div class="math-display"><math display="block"><mi>x</mi><mo>=</mo><mn>0.080</mn><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mn>6</mn><mi>t</mi><mo>+</mo><mi>π</mi><mo>/</mo><mn>3</mn><mo>)</mo><mo>。</mo></math></div>
+<p><strong>第三步（列时刻与状态）</strong> 第一次再到 <math><mi>x</mi><mo>=</mo><mn>0.040</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时相位增至 <math><mn>5</mn><mi>π</mi><mo>/</mo><mn>3</mn></math>，<math><mi>t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>9</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>，速度向右。首次到左端时相位为 <math><mi>π</mi></math>，<math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>9</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>，此时 <math><mi>a</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi><mo>/</mo><mi>m</mi></math>，即 <math><mn>2.88</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> 向右。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>由牛顿第二定律独立得到 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>36</mn><mi>x</mi></math>（SI 数值），对位移式二次求导得到同一关系。两次过初始位置的速率都为 <math><mn>0.24</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>，速度方向相反。回到全部初态要经过 <math><mi>T</mi><mo>=</mo><mi>π</mi><mo>/</mo><mn>3</mn><mspace width="0.278em"/><mtext>s</mtext></math>。</p></div></div>
+</section>
+<h3 id="h4-3-2-波形和振动图像">3.2 波形和振动图像</h3>
+<p>机械波由振动在介质中传播形成，能量沿波传播，质点在各自平衡位置附近振动。横波的振动方向垂直于传播方向，例如绳上的横波。纵波的振动方向平行于传播方向，例如空气中的声波。</p>
+<p>波形 <math><mi>y</mi></math>–<math><mi>x</mi></math> 固定时刻，振动图 <math><mi>y</mi></math>–<math><mi>t</mi></math> 固定质点。对均匀介质中的单列简谐行波，波速大小 <math><mi>v</mi><mo>=</mo><mi>λ</mi><mo>/</mo><mi>T</mi></math>。右行波可以写成 <math><mi>y</mi><mo>=</mo><mi>G</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo>)</mo></math>，左行波写成 <math><mi>y</mi><mo>=</mo><mi>G</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>v</mi><mi>t</mi><mo>)</mo></math>，所以非水平处的空间斜率和同点时间斜率足以判方向。依据 <code>bishua-2027-physics-p08-waves</code>。</p>
+<section class="blk blk-concept" id="blk-3" data-kind="concept" data-label="解题步骤：联读两图和传播方向">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：联读两图和传播方向</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：出现固定时刻的波形、某质点的振动图、相邻波峰或两幅等时快照。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（先读横轴）</strong>：空间图量同相相邻点距离得 <math><mi>λ</mi></math>，时间图量同状态相邻时刻差得 <math><mi>T</mi></math>。 2. <strong>第二步（比同点斜率）</strong>：在相同时空点比较空间斜率与质点速度，异号右行，同号左行。 3. <strong>第三步（平移并筛分支）</strong>：用 <math><mi>v</mi><mo>=</mo><mi>λ</mi><mo>/</mo><mi>T</mi></math> 求平移量。给两幅快照时，把同形重复的整波长加入，再用已知波速或方向筛选。</li><li><strong>分岔判据</strong>：波峰波谷的两种斜率都为零时，改选其他有斜率的质点，或补用后续可识别的波形演化。单张波形在均匀介质中允许左、右两解。</li><li><strong>收尾检验</strong>：确认读取的是同一时空点，核对波速单位和质点速度方向。质点竖直运动时，图线水平平移仍表示波传播。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-4" data-kind="example" data-label="例 2：用 P 点的过零方向消除别解（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-sub">：用 P 点的过零方向消除别解（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>均匀绳上只有一列沿绳传播的简谐横波。<math><mi>t</mi><mo>=</mo><mn>0</mn></math> 时，<math><mi>x</mi><mo>=</mo><mn>0</mn></math> 的质点 P 位于平衡位置，向右相邻的波峰在 <math><mi>x</mi><mo>=</mo><mn>1.50</mn><mspace width="0.278em"/><mtext>m</mtext></math>，波峰到相邻波峰相隔 <math><mn>6.00</mn><mspace width="0.278em"/><mtext>m</mtext></math>，振幅 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。P 的振动图在 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 向上过零，下一次向上过零为 <math><mi>t</mi><mo>=</mo><mn>0.80</mn><mspace width="0.278em"/><mtext>s</mtext></math>。求波速和传播方向，并判断 <math><mi>x</mi><mo>=</mo><mn>1.00</mn><mspace width="0.278em"/><mtext>m</mtext></math> 在 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 时的振动方向。若删去 P 的全部时间信息，只给 <math><mi>t</mi><mo>=</mo><mn>0.20</mn><mspace width="0.278em"/><mtext>s</mtext></math> 时另一幅快照，形状恰与初始波形向左移 <math><mn>1.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 重合，列出所有可能方向和传播路程。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p09-wave-two-graphs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 221" role="img" aria-label="一列横波的空间波形与P点振动图，横轴分别为米与秒" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-wave-two-graphs{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-wave-two-graphs text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-wave-two-graphs .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-wave-two-graphs .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-wave-two-graphs .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-wave-two-graphs .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-two-graphs .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-two-graphs .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-wave-two-graphs .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-two-graphs .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-two-graphs .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-two-graphs .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-two-graphs .fig-label{font-size:12px}
+#fig-p09-wave-two-graphs .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<g transform="translate(4 0)"><text x="145" y="23" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">t = 0 波形</text>
+<line class="axis-line" x1="34" y1="124.54" x2="284" y2="124.54"/>
+<line class="axis-line" x1="34" y1="203" x2="34" y2="34"/>
+<text class="fig-label" x="280" y="116.54" text-anchor="end" fill="#504e49">x (m)</text>
+<text class="fig-label" x="44" y="46" fill="#504e49">y (cm)</text>
+<line class="axis-line" x1="31" x2="37" y1="64.17857142857144" y2="64.17857142857144"/><text x="26" y="68.17857142857144" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">4</text>
+<line class="axis-line" x1="31" x2="37" y1="184.89285714285714" y2="184.89285714285714"/><text x="26" y="188.89285714285714" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">−4</text>
+<text x="26" y="140.53571428571428" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="247.67521367521368" x2="247.67521367521368" y1="121.53571428571428" y2="127.53571428571428"/><text x="252.67521367521368" y="143.53571428571428" text-anchor="start" style="font-size:13px;fill:#3d3d3a;font-weight:400">6.00</text>
+<line class="axis-line" x1="87.41880341880342" x2="87.41880341880342" y1="121.53571428571428" y2="127.53571428571428"/><text x="87.41880341880342" y="143.53571428571428" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">1.50</text>
+<line class="aux" x1="34" y1="64.18" x2="87.42" y2="64.18"/>
+<polyline class="curve" points="34,124.54 34.89,122.96 35.78,121.38 36.67,119.8 37.56,118.23 38.45,116.66 39.34,115.09 40.23,113.54 41.12,111.99 42.01,110.45 42.9,108.91 43.79,107.39 44.68,105.88 45.57,104.39 46.46,102.91 47.35,101.44 48.25,99.99 49.14,98.55 50.03,97.13 50.92,95.74 51.81,94.36 52.7,93 53.59,91.66 54.48,90.35 55.37,89.06 56.26,87.79 57.15,86.55 58.04,85.34 58.93,84.15 59.82,82.99 60.71,81.86 61.6,80.75 62.49,79.68 63.38,78.64 64.27,77.63 65.16,76.65 66.05,75.71 66.94,74.79 67.83,73.92 68.72,73.07 69.61,72.26 70.5,71.49 71.39,70.76 72.28,70.06 73.17,69.4 74.06,68.77 74.95,68.19 75.84,67.64 76.74,67.13 77.63,66.66 78.52,66.24 79.41,65.85 80.3,65.5 81.19,65.19 82.08,64.92 82.97,64.69 83.86,64.51 84.75,64.36 85.64,64.26 86.53,64.2 87.42,64.18 88.31,64.2 89.2,64.26 90.09,64.36 90.98,64.51 91.87,64.69 92.76,64.92 93.65,65.19 94.54,65.5 95.43,65.85 96.32,66.24 97.21,66.66 98.1,67.13 98.99,67.64 99.88,68.19 100.77,68.77 101.66,69.4 102.55,70.06 103.44,70.76 104.33,71.49 105.23,72.26 106.12,73.07 107.01,73.92 107.9,74.79 108.79,75.71 109.68,76.65 110.57,77.63 111.46,78.64 112.35,79.68 113.24,80.75 114.13,81.86 115.02,82.99 115.91,84.15 116.8,85.34 117.69,86.55 118.58,87.79 119.47,89.06 120.36,90.35 121.25,91.66 122.14,93 123.03,94.36 123.92,95.74 124.81,97.13 125.7,98.55 126.59,99.99 127.48,101.44 128.37,102.91 129.26,104.39 130.15,105.88 131.04,107.39 131.93,108.91 132.82,110.45 133.72,111.99 134.61,113.54 135.5,115.09 136.39,116.66 137.28,118.23 138.17,119.8 139.06,121.38 139.95,122.96 140.84,124.54 141.73,126.12 142.62,127.69 143.51,129.27 144.4,130.84 145.29,132.41 146.18,133.98 147.07,135.53 147.96,137.08 148.85,138.63 149.74,140.16 150.63,141.68 151.52,143.19 152.41,144.68 153.3,146.17 154.19,147.63 155.08,149.09 155.97,150.52 156.86,151.94 157.75,153.34 158.64,154.71 159.53,156.07 160.42,157.41 161.31,158.72 162.21,160.01 163.1,161.28 163.99,162.52 164.88,163.73 165.77,164.92 166.66,166.08 167.55,167.21 168.44,168.32 169.33,169.39 170.22,170.43 171.11,171.44 172,172.42 172.89,173.37 173.78,174.28 174.67,175.16 175.56,176 176.45,176.81 177.34,177.58 178.23,178.31 179.12,179.01 180.01,179.67 180.9,180.3 181.79,180.88 182.68,181.43 183.57,181.94 184.46,182.41 185.35,182.84 186.24,183.23 187.13,183.57 188.02,183.88 188.91,184.15 189.8,184.38 190.7,184.56 191.59,184.71 192.48,184.81 193.37,184.87 194.26,184.89 195.15,184.87 196.04,184.81 196.93,184.71 197.82,184.56 198.71,184.38 199.6,184.15 200.49,183.88 201.38,183.57 202.27,183.23 203.16,182.84 204.05,182.41 204.94,181.94 205.83,181.43 206.72,180.88 207.61,180.3 208.5,179.67 209.39,179.01 210.28,178.31 211.17,177.58 212.06,176.81 212.95,176 213.84,175.16 214.73,174.28 215.62,173.37 216.51,172.42 217.4,171.44 218.29,170.43 219.19,169.39 220.08,168.32 220.97,167.21 221.86,166.08 222.75,164.92 223.64,163.73 224.53,162.52 225.42,161.28 226.31,160.01 227.2,158.72 228.09,157.41 228.98,156.07 229.87,154.71 230.76,153.34 231.65,151.94 232.54,150.52 233.43,149.09 234.32,147.63 235.21,146.17 236.1,144.68 236.99,143.19 237.88,141.68 238.77,140.16 239.66,138.63 240.55,137.08 241.44,135.53 242.33,133.98 243.22,132.41 244.11,130.84 245,129.27 245.89,127.69 246.78,126.12 247.68,124.54"/>
+<circle class="dot-closed" cx="34" cy="124.54" r="4"/></g>
+<line class="aux" x1="308" x2="308" y1="28" y2="214"/>
+<g transform="translate(318 0)"><text x="145" y="23" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">P 点振动图</text>
+<line class="axis-line" x1="34" y1="124.54" x2="284" y2="124.54"/>
+<line class="axis-line" x1="34" y1="203" x2="34" y2="34"/>
+<text class="fig-label" x="280" y="116.54" text-anchor="end" fill="#504e49">t (s)</text>
+<text class="fig-label" x="44" y="46" fill="#504e49">y (cm)</text>
+<line class="axis-line" x1="31" x2="37" y1="64.17857142857144" y2="64.17857142857144"/><text x="26" y="68.17857142857144" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">4</text>
+<line class="axis-line" x1="31" x2="37" y1="184.89285714285714" y2="184.89285714285714"/><text x="26" y="188.89285714285714" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">−4</text>
+<text x="26" y="140.53571428571428" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="247.67521367521368" x2="247.67521367521368" y1="121.53571428571428" y2="127.53571428571428"/><text x="252.67521367521368" y="143.53571428571428" text-anchor="start" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.80</text>
+<line class="aux" x1="34" y1="64.18" x2="87.42" y2="64.18"/>
+<polyline class="curve" points="34,124.54 34.89,122.96 35.78,121.38 36.67,119.8 37.56,118.23 38.45,116.66 39.34,115.09 40.23,113.54 41.12,111.99 42.01,110.45 42.9,108.91 43.79,107.39 44.68,105.88 45.57,104.39 46.46,102.91 47.35,101.44 48.25,99.99 49.14,98.55 50.03,97.13 50.92,95.74 51.81,94.36 52.7,93 53.59,91.66 54.48,90.35 55.37,89.06 56.26,87.79 57.15,86.55 58.04,85.34 58.93,84.15 59.82,82.99 60.71,81.86 61.6,80.75 62.49,79.68 63.38,78.64 64.27,77.63 65.16,76.65 66.05,75.71 66.94,74.79 67.83,73.92 68.72,73.07 69.61,72.26 70.5,71.49 71.39,70.76 72.28,70.06 73.17,69.4 74.06,68.77 74.95,68.19 75.84,67.64 76.74,67.13 77.63,66.66 78.52,66.24 79.41,65.85 80.3,65.5 81.19,65.19 82.08,64.92 82.97,64.69 83.86,64.51 84.75,64.36 85.64,64.26 86.53,64.2 87.42,64.18 88.31,64.2 89.2,64.26 90.09,64.36 90.98,64.51 91.87,64.69 92.76,64.92 93.65,65.19 94.54,65.5 95.43,65.85 96.32,66.24 97.21,66.66 98.1,67.13 98.99,67.64 99.88,68.19 100.77,68.77 101.66,69.4 102.55,70.06 103.44,70.76 104.33,71.49 105.23,72.26 106.12,73.07 107.01,73.92 107.9,74.79 108.79,75.71 109.68,76.65 110.57,77.63 111.46,78.64 112.35,79.68 113.24,80.75 114.13,81.86 115.02,82.99 115.91,84.15 116.8,85.34 117.69,86.55 118.58,87.79 119.47,89.06 120.36,90.35 121.25,91.66 122.14,93 123.03,94.36 123.92,95.74 124.81,97.13 125.7,98.55 126.59,99.99 127.48,101.44 128.37,102.91 129.26,104.39 130.15,105.88 131.04,107.39 131.93,108.91 132.82,110.45 133.72,111.99 134.61,113.54 135.5,115.09 136.39,116.66 137.28,118.23 138.17,119.8 139.06,121.38 139.95,122.96 140.84,124.54 141.73,126.12 142.62,127.69 143.51,129.27 144.4,130.84 145.29,132.41 146.18,133.98 147.07,135.53 147.96,137.08 148.85,138.63 149.74,140.16 150.63,141.68 151.52,143.19 152.41,144.68 153.3,146.17 154.19,147.63 155.08,149.09 155.97,150.52 156.86,151.94 157.75,153.34 158.64,154.71 159.53,156.07 160.42,157.41 161.31,158.72 162.21,160.01 163.1,161.28 163.99,162.52 164.88,163.73 165.77,164.92 166.66,166.08 167.55,167.21 168.44,168.32 169.33,169.39 170.22,170.43 171.11,171.44 172,172.42 172.89,173.37 173.78,174.28 174.67,175.16 175.56,176 176.45,176.81 177.34,177.58 178.23,178.31 179.12,179.01 180.01,179.67 180.9,180.3 181.79,180.88 182.68,181.43 183.57,181.94 184.46,182.41 185.35,182.84 186.24,183.23 187.13,183.57 188.02,183.88 188.91,184.15 189.8,184.38 190.7,184.56 191.59,184.71 192.48,184.81 193.37,184.87 194.26,184.89 195.15,184.87 196.04,184.81 196.93,184.71 197.82,184.56 198.71,184.38 199.6,184.15 200.49,183.88 201.38,183.57 202.27,183.23 203.16,182.84 204.05,182.41 204.94,181.94 205.83,181.43 206.72,180.88 207.61,180.3 208.5,179.67 209.39,179.01 210.28,178.31 211.17,177.58 212.06,176.81 212.95,176 213.84,175.16 214.73,174.28 215.62,173.37 216.51,172.42 217.4,171.44 218.29,170.43 219.19,169.39 220.08,168.32 220.97,167.21 221.86,166.08 222.75,164.92 223.64,163.73 224.53,162.52 225.42,161.28 226.31,160.01 227.2,158.72 228.09,157.41 228.98,156.07 229.87,154.71 230.76,153.34 231.65,151.94 232.54,150.52 233.43,149.09 234.32,147.63 235.21,146.17 236.1,144.68 236.99,143.19 237.88,141.68 238.77,140.16 239.66,138.63 240.55,137.08 241.44,135.53 242.33,133.98 243.22,132.41 244.11,130.84 245,129.27 245.89,127.69 246.78,126.12 247.68,124.54"/>
+<circle class="dot-closed" cx="34" cy="124.54" r="4"/></g>
+</svg></div><figcaption>图 2：左图是 t=0 的 y–x 波形，右图是 P 点 y–t 振动，两图在共同读点均向上过零</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（先读横轴）</strong> <math><mi>λ</mi><mo>=</mo><mn>6.00</mn><mspace width="0.278em"/><mtext>m</mtext></math>，<math><mi>T</mi><mo>=</mo><mn>0.80</mn><mspace width="0.278em"/><mtext>s</mtext></math>，故 <math><mi>v</mi><mo>=</mo><mn>7.50</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p>
+<p><strong>第二步（比同点斜率）</strong> 在 P 的同一时空点，右侧波形升高，P 的速度也向上，两者同号，波向左传播。<math><mi>x</mi><mo>=</mo><mn>1.00</mn><mspace width="0.278em"/><mtext>m</mtext></math> 仍处于上升的空间波段，质点当时向上运动。</p>
+<p><strong>第三步（平移并筛分支）</strong> 有周期信息时，<math><mn>0.20</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内只传播 <math><mn>1.50</mn><mspace width="0.278em"/><mtext>m</mtext></math>。只给两快照且波速未知时，左行可走 <math><mo>(</mo><mn>1.50</mn><mo>+</mo><mn>6.00</mn><mi>n</mi><mo>)</mo><mspace width="0.278em"/><mtext>m</mtext></math>，右行可走 <math><mo>(</mo><mn>4.50</mn><mo>+</mo><mn>6.00</mn><mi>n</mi><mo>)</mo><mspace width="0.278em"/><mtext>m</mtext></math>，其中 <math><mi>n</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>以米、秒计，在初始波形相位中代入 <math><mi>x</mi><mo>+</mo><mn>7.5</mn><mi>t</mi></math>，P 的相位在 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 后立即增大，P 从零向上。右移 <math><mn>4.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 与左移 <math><mn>1.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 相差一整波长，所以两张快照本身无法区别。</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-干涉由总相位差决定">4.1 干涉由总相位差决定</h3>
+<p>在同一点沿同一方向振动的两列相干简谐波，可按位移叠加。相干条件是频率相同且相位差稳定。设两源初相差为 <math><msub><mi>δ</mi><mn>0</mn></msub></math>，路程分别为 <math><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub></math>。若两波在同一介质有相同波长，且传播中没有附加相移，第二列相对于第一列到观察点的相位差为</p>
+<div class="math-display"><math display="block"><mi>δ</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>(</mo><msub><mi>r</mi><mn>2</mn></msub><mo>−</mo><msub><mi>r</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mi>λ</mi></mrow></mfrac><mo>。</mo></math></div>
+<p>同相时合振幅为两振幅之和，反相时合振幅为两振幅之差的绝对值。依据 <code>bishua-2027-physics-p08-waves</code>。</p>
+<section class="blk blk-concept" id="blk-5" data-kind="concept" data-label="解题步骤：路程差与干涉强弱">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：路程差与干涉强弱</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：两个同频波源的波在指定区域重叠，题目给出路程、初相和振幅。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（核查相干与路程）</strong>：确定两波均到达，列 <math><msub><mi>r</mi><mn>2</mn></msub><mo>−</mo><msub><mi>r</mi><mn>1</mn></msub></math>，保留路程差的符号以配合初相差。 2. <strong>第二步（判同相或反相）</strong>：把初相差与传播相移合成，再按模 <math><mn>2</mn><mi>π</mi></math> 比较。沿范围求所有可能点时筛掉区间外的根。 3. <strong>第三步（由相位读振幅）</strong>：同相相加，反相相减取绝对值。其他相位可用振幅矢量合成。</li><li><strong>分岔判据</strong>：反相同振幅时才完全抵消。改变一个波源初相时，应等改变后的波到达观察点再判。</li><li><strong>收尾检验</strong>：路程差与波长单位一致。逐个将边界和候选位置代回总相位差。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-6" data-kind="example" data-label="例 3：两端相向发波（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-sub">：两端相向发波（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>均匀绳上两波源分别位于 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 和 <math><mi>x</mi><mo>=</mo><mn>8</mn><mspace width="0.278em"/><mtext>m</mtext></math>，只向两者之间发波。两波同频同相，波长均为 <math><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math>。已达稳定重叠，忽略反射和衰减。两个波源在开区间内分别产生 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 和 <math><mn>1.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 的同方向分振幅。求开区间内所有加强点、减弱点及其合振幅。若第二个波源的初相增加 <math><mi>π</mi></math>，重新稳定后 <math><mi>x</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的合振幅变为多少？</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p09-wave-interference-paths" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" role="img" aria-label="两波源朝中间发波，观察点到左源和右源分别有路径r1和r2" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-wave-interference-paths{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-wave-interference-paths text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-wave-interference-paths .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-wave-interference-paths .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-wave-interference-paths .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-wave-interference-paths .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-interference-paths .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-interference-paths .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-wave-interference-paths .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-interference-paths .fig-label{font-size:12px}
+#fig-p09-wave-interference-paths .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="40" x2="573" y1="107" y2="107"/>
+<line class="aux" x1="69" x2="69" y1="107" y2="52"/>
+<line class="aux" x1="273.85" x2="273.85" y1="107" y2="52"/>
+<line class="arrow" x1="69" y1="52" x2="273.85" y2="52" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="273.85,52 265.63,48.33 265.63,55.67" fill="#1B365D"/>
+<text x="171.425" y="41" text-anchor="middle" style="font-size:14px;fill:#1B365D;font-weight:400">路径 r₁</text>
+<line class="aux" x1="273.85" x2="273.85" y1="107" y2="72"/>
+<line class="aux" x1="551" x2="551" y1="107" y2="72"/>
+<line class="arrow" x1="551" y1="72" x2="273.85" y2="72" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="273.85,72 282.07,75.67 282.07,68.33" fill="#1B365D"/>
+<text x="412.425" y="61" text-anchor="middle" style="font-size:14px;fill:#1B365D;font-weight:400">路径 r₂</text>
+<circle class="dot-closed" cx="69" cy="107" r="5"/>
+<circle class="dot-closed" cx="273.85" cy="107" r="5"/>
+<circle class="dot-closed" cx="551" cy="107" r="5"/>
+<text x="69" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">波源 1</text>
+<text x="273.85" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">观察点</text>
+<text x="551" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">波源 2</text>
+<text x="69" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">0 m</text>
+<text x="273.85" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">x</text>
+<text x="551" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">8 m</text>
+<text x="310" y="181" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">两列波在两个波源之间重叠</text>
+</svg></div><figcaption>图 3：两波源位于 0 m 和 8 m，对内发波，观察点的两条传播路径分别从两端量起</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（核查相干与路程）</strong> 取横坐标的米数记作 <math><mi>x</mi></math>。两源相干，<math><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi></math>，<math><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>8</mn><mo>−</mo><mi>x</mi></math>，有符号路程差为 <math><mn>8</mn><mo>−</mo><mn>2</mn><mi>x</mi></math>（米）。</p>
+<p><strong>第二步（判同相或反相）</strong> 在 <math><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>8</mn></math> 内，路程差是 <math><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的整数倍时，<math><mi>x</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>，同相加强。路程差为半波长的奇数倍时，<math><mi>x</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mspace width="0.278em"/><mtext>m</mtext></math>，反相减弱。</p>
+<p><strong>第三步（由相位读振幅）</strong> 加强点合振幅 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>，减弱点合振幅 <math><mn>2.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。<math><mi>x</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 原先两路等长，改变初相后两列波反相，合振幅变为 <math><mn>2.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>在 <math><mi>x</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math>，两路相差 <math><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>，恰为 <math><mn>1.5</mn><mi>λ</mi></math>，可直接取一列波达峰时另一列达谷，瞬时位移为 <math><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。若把区间端点计入，方程还能给出 <math><mn>0</mn><mo>,</mo><mn>8</mn><mspace width="0.278em"/><mtext>m</mtext></math>，题设已排除波源位置。</p></div></div>
+</section>
+<h3 id="h7-4-2-波在边界-狭缝和相对运动中的判据">4.2 波在边界、狭缝和相对运动中的判据</h3>
+<p>静止平界面反射时，反射角等于入射角。折射时，在两侧均有传播波的条件下，频率保持源频率，波速与波长可变。均匀各向同性介质内，方向按 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>i</mi><mo>/</mo><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>r</mi><mo>/</mo><msub><mi>v</mi><mn>2</mn></msub></math> 判定，角度都从法线量。波经过狭缝会衍射，缝宽与波长可比时，扩展通常更明显。波源与接收者相对传播介质运动时，单位时间收到的波峰数可变。依据 <code>SRC-TB-PHYS-RJ-2019-SEL1</code> 第三章。</p>
+<section class="blk blk-concept" id="blk-7" data-kind="concept" data-label="解题步骤：由实验几何判断波的变化">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：由实验几何判断波的变化</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：波遇固定介质界面或缝隙，或者波源和接收者相对介质运动。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（划区域并确定参考）</strong>：画界面法线或传播直线，标出各介质波速、源频率及源和接收者相对介质的速度。 2. <strong>第二步（先查跨界与缝宽）</strong>：反射取同角，折射先保频率再求波长和方向。衍射把缝宽与当地波长比较。 3. <strong>第三步（数波峰到达率）</strong>：移动波源先求相邻两次发射形成的波峰间距，再用接收者相对波峰的速度除以该间距。</li><li><strong>分岔判据</strong>：给定折射条件若导出 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>r</mi><mo>&gt;</mo><mn>1</mn></math>，该模型无传播型折射方向。声源朝静止接收者逼近与离开时，要选声源前方或后方的波峰间距。</li><li><strong>收尾检验</strong>：反射、折射角都从法线量。声速取相对介质的速度，测得频率由波峰到达率决定。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-8" data-kind="example" data-label="例 4：传声实验的固定界面与移动声源（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-sub">：传声实验的固定界面与移动声源（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>甲：频率 <math><mn>600</mn><mspace width="0.278em"/><mtext>Hz</mtext></math> 的平面声波从介质 1 入射到静止平界面，两侧均匀且各向同性。两侧波速依次为 <math><mn>300</mn></math>、<math><mn>360</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，入射角为 <math><msup><mn>30</mn><mo>°</mo></msup></math>。求反射角、两侧传播波长，并比较折射角和入射角。在介质 2 内另设两个独立的狭缝实验，缝宽为 <math><mn>0.55</mn></math> 和 <math><mn>5.5</mn><mspace width="0.278em"/><mtext>m</mtext></math>。哪组衍射的扩展更明显？</p>
+<p>乙：在均匀静止的介质 1 中，频率 <math><mn>600</mn><mspace width="0.278em"/><mtext>Hz</mtext></math> 的声源沿直线以 <math><mn>20</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 匀速运动。两位接收者静止，分别在声源运动方向的正前方和正后方。忽略反射，比较声源尚未经过前方接收者时两人测得的频率。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（划区域并确定参考）</strong> 甲的角均从法线量，固定界面两侧频率相同。乙用介质作参考，声速为 <math><mn>300</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，接收者相对介质静止。</p>
+<p><strong>第二步（先查跨界与缝宽）</strong> 反射角为 <math><msup><mn>30</mn><mo>°</mo></msup></math>。介质 1 和 2 中传播波长分别为 <math><mn>0.50</mn></math> 与 <math><mn>0.60</mn><mspace width="0.278em"/><mtext>m</mtext></math>。<math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>r</mi><mo>=</mo><mn>0.60</mn></math>，故折射角大于 <math><msup><mn>30</mn><mo>°</mo></msup></math>。<math><mn>0.55</mn><mspace width="0.278em"/><mtext>m</mtext></math> 与当地波长 <math><mn>0.60</mn><mspace width="0.278em"/><mtext>m</mtext></math> 可比，窄缝组扩展更明显。</p>
+<p><strong>第三步（数波峰到达率）</strong> 相邻发射间隔 <math><mn>1</mn><mo>/</mo><mn>600</mn><mspace width="0.278em"/><mtext>s</mtext></math>。前方波峰间距比静源波长缩短为 <math><mn>280</mn><mo>/</mo><mn>600</mn><mspace width="0.278em"/><mtext>m</mtext></math>，后方拉长为 <math><mn>320</mn><mo>/</mo><mn>600</mn><mspace width="0.278em"/><mtext>m</mtext></math>。用声速除以两种间距，前方频率约 <math><mn>642.86</mn><mspace width="0.278em"/><mtext>Hz</mtext></math>，后方为 <math><mn>562.50</mn><mspace width="0.278em"/><mtext>Hz</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>甲的折射方向使界面上相邻同相点间距保持不变，两侧均为 <math><mi>λ</mi><mo>/</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mn>1.00</mn><mspace width="0.278em"/><mtext>m</mtext></math>。乙可按两个发射波峰各自的到达时刻核对，前方到达间隔小于源周期，后方大于源周期。令源速为零，两人均回到 <math><mn>600</mn><mspace width="0.278em"/><mtext>Hz</mtext></math>。</p></div></div>
+</section>
+<h2 id="h8-五-选读拓展">五、选读拓展</h2>
+<h3 id="h9-5-1-单摆测重力加速度">5.1 单摆测重力加速度</h3>
+<p>取摆线轻且不可伸长，摆球可近似为质点，悬点固定，阻力可忽略。摆角较小时（以弧度计），<math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi><mo>≈</mo><mi>θ</mi></math>，单摆近似简谐。测量时可取约 <math><msup><mn>5</mn><mo>°</mo></msup></math> 的小角作操作设置。角度增大后，小角周期式的适用精度要重新核对。依据 <code>bishua-2027-physics-p08-lab-pendulum</code>。</p>
+<section class="blk blk-concept" id="blk-9" data-kind="concept" data-label="解题步骤：单摆计时与周期平方图">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：单摆计时与周期平方图</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：有摆长、多次摆动计时或 <math><msup><mi>T</mi><mn>2</mn></msup></math>–<math><mi>L</mi></math> 数据，求 <math><mi>g</mi></math> 或判断测量误差。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（测摆长与控摆角）</strong>：从悬点量到球心，用小角释放并保持悬点固定。 2. <strong>第二步（以同向过零计时）</strong>：平衡位置同向通过作为整周期标记，记录 <math><mi>N</mi></math> 个周期的总时长，计算 <math><mi>T</mi><mo>=</mo><msub><mi>t</mi><mi>N</mi></msub><mo>/</mo><mi>N</mi></math>。每个摆长可重复测量。 3. <strong>第三步（算斜率并诊断）</strong>：纵轴取 <math><msup><mi>T</mi><mn>2</mn></msup></math>，横轴取 <math><mi>L</mi></math>，拟合斜率 <math><mi>s</mi></math>，用 <math><mi>g</mi><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo>/</mo><mi>s</mi></math>。结合截距比较有无固定长度偏差。</li><li><strong>分岔判据</strong>：若把相邻两次异向经过当成一个周期，测得周期减半。固定的摆长零点偏差可改变自由截距拟合的截距，逐点代入公式则可能使 <math><mi>g</mi></math> 偏移。</li><li><strong>收尾检验</strong>：换成米和秒，斜率单位为 <math><msup><mtext>s</mtext><mn>2</mn></msup><mo>/</mo><mtext>m</mtext></math>。核对计数起止和拟合是否强制通过原点。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-10" data-kind="example" data-label="例 5：三种摆长的计时方案（原创演算数据）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-sub">：三种摆长的计时方案（原创演算数据）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>同一摆球半径 <math><mn>0.015</mn><mspace width="0.278em"/><mtext>m</mtext></math>。从悬点到球心的摆长取 <math><mn>0.36</mn></math>、<math><mn>0.64</mn></math>、<math><mn>1.00</mn><mspace width="0.278em"/><mtext>m</mtext></math>，每次约从 <math><msup><mn>5</mn><mo>°</mo></msup></math> 静止释放。以同向通过平衡位置的第 0 次至第 20 次计时，构造的演算时间分别为 <math><mn>24.0</mn></math>、<math><mn>32.0</mn></math>、<math><mn>40.0</mn><mspace width="0.278em"/><mtext>s</mtext></math>。根据 <math><msup><mi>T</mi><mn>2</mn></msup></math>–<math><mi>L</mi></math> 图求 <math><mi>g</mi></math>。若各次误用摆线长（比实际摆长均短一个球半径），判断单点结果偏向，以及允许截距自由变化时拟合斜率受何影响。对照值取 <math><mn>9.80</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p09-pendulum-length-period" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 265" role="img" aria-label="原创演算数据的周期平方与摆长图，三个点落在斜率为4的直线上" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-pendulum-length-period{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-pendulum-length-period text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-pendulum-length-period .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-pendulum-length-period .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-pendulum-length-period .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-pendulum-length-period .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-pendulum-length-period .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-pendulum-length-period .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-pendulum-length-period .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-pendulum-length-period .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-pendulum-length-period .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-pendulum-length-period .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-pendulum-length-period .fig-label{font-size:12px}
+#fig-p09-pendulum-length-period .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="53" y1="228" x2="594" y2="228"/>
+<line class="axis-line" x1="53" y1="228" x2="53" y2="21"/>
+<text class="fig-label" x="590" y="220" text-anchor="end" fill="#504e49">L (m)</text>
+<text class="fig-label" x="63" y="33" fill="#504e49">T² (s²)</text>
+<text x="45" y="244" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="aux" x1="222.36" y1="228" x2="222.36" y2="165.9"/>
+<line class="axis-line" x1="222.35652173913044" x2="222.35652173913044" y1="225" y2="231"/><text x="222.35652173913044" y="247" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.36</text>
+<line class="aux" x1="53" y1="165.9" x2="222.36" y2="165.9"/>
+<line class="axis-line" x1="50" x2="56" y1="165.9" y2="165.9"/><text x="45" y="169.9" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">1.44</text>
+<line class="aux" x1="354.08" y1="228" x2="354.08" y2="117.6"/>
+<line class="axis-line" x1="354.0782608695652" x2="354.0782608695652" y1="225" y2="231"/><text x="354.0782608695652" y="247" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.64</text>
+<line class="aux" x1="53" y1="117.6" x2="354.08" y2="117.6"/>
+<line class="axis-line" x1="50" x2="56" y1="117.59999999999998" y2="117.59999999999998"/><text x="45" y="121.59999999999998" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">2.56</text>
+<line class="aux" x1="523.43" y1="228" x2="523.43" y2="55.5"/>
+<line class="axis-line" x1="523.4347826086957" x2="523.4347826086957" y1="225" y2="231"/><text x="523.4347826086957" y="247" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">1.00</text>
+<line class="aux" x1="53" y1="55.5" x2="523.43" y2="55.5"/>
+<line class="axis-line" x1="50" x2="56" y1="55.5" y2="55.5"/><text x="45" y="59.5" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">4.00</text>
+<polyline class="curve" points="53,228 55.06,227.25 57.12,226.49 59.17,225.74 61.23,224.98 63.29,224.23 65.35,223.47 67.41,222.72 69.47,221.96 71.52,221.21 73.58,220.45 75.64,219.7 77.7,218.94 79.76,218.19 81.81,217.43 83.87,216.68 85.93,215.93 87.99,215.17 90.05,214.42 92.1,213.66 94.16,212.91 96.22,212.15 98.28,211.4 100.34,210.64 102.4,209.89 104.45,209.13 106.51,208.38 108.57,207.62 110.63,206.87 112.69,206.11 114.74,205.36 116.8,204.6 118.86,203.85 120.92,203.1 122.98,202.34 125.04,201.59 127.09,200.83 129.15,200.08 131.21,199.32 133.27,198.57 135.33,197.81 137.38,197.06 139.44,196.3 141.5,195.55 143.56,194.79 145.62,194.04 147.68,193.28 149.73,192.53 151.79,191.78 153.85,191.02 155.91,190.27 157.97,189.51 160.02,188.76 162.08,188 164.14,187.25 166.2,186.49 168.26,185.74 170.31,184.98 172.37,184.23 174.43,183.47 176.49,182.72 178.55,181.96 180.61,181.21 182.66,180.45 184.72,179.7 186.78,178.95 188.84,178.19 190.9,177.44 192.95,176.68 195.01,175.93 197.07,175.17 199.13,174.42 201.19,173.66 203.25,172.91 205.3,172.15 207.36,171.4 209.42,170.64 211.48,169.89 213.54,169.13 215.59,168.38 217.65,167.63 219.71,166.87 221.77,166.12 223.83,165.36 225.88,164.61 227.94,163.85 230,163.1 232.06,162.34 234.12,161.59 236.18,160.83 238.23,160.08 240.29,159.32 242.35,158.57 244.41,157.81 246.47,157.06 248.52,156.3 250.58,155.55 252.64,154.8 254.7,154.04 256.76,153.29 258.82,152.53 260.87,151.78 262.93,151.02 264.99,150.27 267.05,149.51 269.11,148.76 271.16,148 273.22,147.25 275.28,146.49 277.34,145.74 279.4,144.98 281.45,144.23 283.51,143.48 285.57,142.72 287.63,141.97 289.69,141.21 291.75,140.46 293.8,139.7 295.86,138.95 297.92,138.19 299.98,137.44 302.04,136.68 304.09,135.93 306.15,135.17 308.21,134.42 310.27,133.66 312.33,132.91 314.39,132.15 316.44,131.4 318.5,130.65 320.56,129.89 322.62,129.14 324.68,128.38 326.73,127.63 328.79,126.87 330.85,126.12 332.91,125.36 334.97,124.61 337.03,123.85 339.08,123.1 341.14,122.34 343.2,121.59 345.26,120.83 347.32,120.08 349.37,119.32 351.43,118.57 353.49,117.82 355.55,117.06 357.61,116.31 359.66,115.55 361.72,114.8 363.78,114.04 365.84,113.29 367.9,112.53 369.96,111.78 372.01,111.02 374.07,110.27 376.13,109.51 378.19,108.76 380.25,108 382.3,107.25 384.36,106.5 386.42,105.74 388.48,104.99 390.54,104.23 392.6,103.48 394.65,102.72 396.71,101.97 398.77,101.21 400.83,100.46 402.89,99.7 404.94,98.95 407,98.19 409.06,97.44 411.12,96.68 413.18,95.93 415.23,95.17 417.29,94.42 419.35,93.67 421.41,92.91 423.47,92.16 425.53,91.4 427.58,90.65 429.64,89.89 431.7,89.14 433.76,88.38 435.82,87.63 437.87,86.87 439.93,86.12 441.99,85.36 444.05,84.61 446.11,83.85 448.17,83.1 450.22,82.35 452.28,81.59 454.34,80.84 456.4,80.08 458.46,79.33 460.51,78.57 462.57,77.82 464.63,77.06 466.69,76.31 468.75,75.55 470.8,74.8 472.86,74.04 474.92,73.29 476.98,72.53 479.04,71.78 481.1,71.02 483.15,70.27 485.21,69.52 487.27,68.76 489.33,68.01 491.39,67.25 493.44,66.5 495.5,65.74 497.56,64.99 499.62,64.23 501.68,63.48 503.74,62.72 505.79,61.97 507.85,61.21 509.91,60.46 511.97,59.7 514.03,58.95 516.08,58.2 518.14,57.44 520.2,56.69 522.26,55.93 524.32,55.18 526.38,54.42 528.43,53.67 530.49,52.91 532.55,52.16 534.61,51.4 536.67,50.65 538.72,49.89 540.78,49.14 542.84,48.38 544.9,47.63 546.96,46.87"/>
+<circle class="dot-closed" cx="222.36" cy="165.9" r="4"/>
+<circle class="dot-closed" cx="354.08" cy="117.6" r="4"/>
+<circle class="dot-closed" cx="523.43" cy="55.5" r="4"/>
+<text x="438.75652173913045" y="180.99374999999998" text-anchor="middle" style="font-size:14px;fill:#504e49;font-weight:400">原创演算数据</text>
+</svg></div><figcaption>图 4：三种摆长的周期平方关系，图中只标构造演算数据</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（测摆长与控摆角）</strong> 用题给的悬点至球心距离作为摆长。小角释放，在本题精度层次采用小角公式。</p>
+<p><strong>第二步（以同向过零计时）</strong> 三次分别跨 20 个周期，<math><mi>T</mi></math> 为 <math><mn>1.20</mn></math>、<math><mn>1.60</mn></math>、<math><mn>2.00</mn><mspace width="0.278em"/><mtext>s</mtext></math>。平方后为 <math><mn>1.44</mn></math>、<math><mn>2.56</mn></math>、<math><mn>4.00</mn><mspace width="0.278em"/><msup><mtext>s</mtext><mn>2</mn></msup></math>。</p>
+<p><strong>第三步（算斜率并诊断）</strong> 两端求得斜率 <math><mi>s</mi><mo>=</mo><mn>4.00</mn><mspace width="0.278em"/><msup><mtext>s</mtext><mn>2</mn></msup><mo>/</mo><mtext>m</mtext></math>，中间点也在直线上。<math><mi>g</mi><mo>=</mo><msup><mi>π</mi><mn>2</mn></msup><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，约为 <math><mn>9.87</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，比对照值高约 <math><mn>0.71</mn><mo>%</mo></math>。若用摆线长逐点算 <math><mi>g</mi><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>L</mi><mo>/</mo><msup><mi>T</mi><mn>2</mn></msup></math>，在同一个 <math><mi>T</mi></math> 下得到的 <math><mi>g</mi></math> 偏小。若令摆线长为 <math><mi>L</mi><mo>′</mo></math>，实际摆长 <math><mi>L</mi><mo>=</mo><mi>L</mi><mo>′</mo><mo>+</mo><mn>0.015</mn><mspace width="0.278em"/><mtext>m</mtext></math>，三点整体向左平移，允许自由截距时斜率仍为 <math><mn>4.00</mn><mspace width="0.278em"/><msup><mtext>s</mtext><mn>2</mn></msup><mo>/</mo><mtext>m</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>三组的 <math><mi>T</mi><mo>/</mo><msqrt><mrow><mi>L</mi></mrow></msqrt></math> 相等，回代均给同一 <math><mi>g</mi></math>。把 <math><mi>L</mi><mo>=</mo><mn>1.00</mn><mspace width="0.278em"/><mtext>m</mtext></math> 改用 <math><mi>L</mi><mo>′</mo><mo>=</mo><mn>0.985</mn><mspace width="0.278em"/><mtext>m</mtext></math>，单点计算给 <math><mn>0.985</mn><msup><mi>π</mi><mn>2</mn></msup><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，印证误差方向。这组数只演示处理步骤与判据，实验精度应由实际重复测量评估。</p></div></div>
+</section>
+<h3 id="h10-5-2-受迫振动-阻尼和共振">5.2 受迫振动、阻尼和共振</h3>
+<p>周期驱动可以持续输入能量。对线性弹簧振子、线性黏性阻尼和正弦驱动模型，高中定性规律可进一步用稳态振幅检查。设 <math><mi>m</mi></math> 为质量，<math><mi>k</mi></math> 为劲度系数，<math><mi>b</mi><mo>&gt;</mo><mn>0</mn></math> 为阻尼系数，驱动力为 <math><msub><mi>F</mi><mn>0</mn></msub><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo></math>。暂态衰减后振动的角频率等于驱动角频率 <math><mi>ω</mi></math>。稳态振幅为</p>
+<div class="math-display"><math display="block"><mi>A</mi><mo>(</mo><mi>ω</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mn>0</mn></msub></mrow><mrow><msqrt><mrow><mo>(</mo><mi>k</mi><mo>−</mo><mi>m</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mi>ω</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>。</mo></math></div>
+<p>系统无阻尼、无驱动时的固有角频率为 <math><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>k</mi><mo>/</mo><mi>m</mi></mrow></msqrt></math>。弱阻尼下振幅峰靠近该频率。教材口径见 <code>SRC-TB-PHYS-RJ-2019-SEL1</code>，方法对照 <code>bishua-2027-physics-p08-oscillation</code>。</p>
+<section class="blk blk-concept" id="blk-11" data-kind="concept" data-label="解题步骤：判断共振峰与能量收支">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：判断共振峰与能量收支</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：外力按周期驱动，题目问强弱、阻尼影响、是否能一直增长，或问平均输入功率。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（区分三个量）</strong>：由 <math><mi>m</mi><mo>,</mo><mi>k</mi></math> 算 <math><msub><mi>ω</mi><mn>0</mn></msub></math>，标出驱动角频率 <math><mi>ω</mi></math> 和阻尼系数 <math><mi>b</mi></math>。 2. <strong>第二步（选稳态或增长模型）</strong>：有阻尼用稳态振幅。需要峰值位置时，令 <math><mi>z</mi><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup></math> 后最小化分母在 <math><mi>z</mi><mo>≥</mo><mn>0</mn></math> 上的二次式。 3. <strong>第三步（用能量核对）</strong>：有阻尼稳态中，每周期机械能回到同值，平均输入功率等于平均耗散功率。无阻尼精确共振应直接看增长解。</li><li><strong>分岔判据</strong>：若二次式顶点落在 <math><mi>z</mi><mo>≤</mo><mn>0</mn></math>，正频率区间无振幅峰。若 <math><mi>b</mi><mo>=</mo><mn>0</mn></math> 且 <math><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></math>，稳态振幅公式失效。</li><li><strong>收尾检验</strong>：角频率与普通频率相差 <math><mn>2</mn><mi>π</mi></math>，分母单位为 <math><mtext>N/m</mtext></math>，振幅用米。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-12" data-kind="example" data-label="例 6：同频驱动下的两种阻尼（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-sub">：同频驱动下的两种阻尼（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>理想线性振子质量 <math><mn>1.0</mn><mspace width="0.278em"/><mtext>kg</mtext></math>、劲度系数 <math><mn>25</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>，受水平驱动力 <math><mn>2.0</mn><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo><mspace width="0.278em"/><mtext>N</mtext></math>。阻尼力 <math><mo>−</mo><mi>b</mi><msub><mi>v</mi><mi>x</mi></msub></math>，比较 <math><mi>b</mi><mo>=</mo><mn>1.0</mn></math> 与 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>kg/s</mtext></math>。求 <math><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></math> 的两种稳态振幅和平均输入功率，并判断两条振幅曲线的峰是否恰在 <math><msub><mi>ω</mi><mn>0</mn></msub></math>。若移除阻尼，同频驱动从静止平衡位置开始，判断振幅随时间的变化。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p09-oscillation-resonance" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 279" role="img" aria-label="线性振子的两条阻尼振幅曲线与无阻尼固有角频率参照线" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-oscillation-resonance{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-oscillation-resonance text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-oscillation-resonance .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-oscillation-resonance .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-oscillation-resonance .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-oscillation-resonance .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-oscillation-resonance .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-oscillation-resonance .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-oscillation-resonance .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-oscillation-resonance .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-oscillation-resonance .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-oscillation-resonance .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-oscillation-resonance .fig-label{font-size:12px}
+#fig-p09-oscillation-resonance .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<path class="curve" d="M 122 19 h 25"/>
+<text x="156" y="24" text-anchor="start" style="font-size:14px;fill:#3d3d3a;font-weight:400">b = 1.0 kg/s</text>
+<path class="curve-warn" stroke-dasharray="6 3" d="M 345 19 h 25"/>
+<text x="380" y="24" text-anchor="start" style="font-size:14px;fill:#3d3d3a;font-weight:400">b = 4.0 kg/s</text>
+<line class="axis-line" x1="52" y1="239" x2="596" y2="239"/>
+<line class="axis-line" x1="52" y1="239" x2="52" y2="42"/>
+<text class="fig-label" x="592" y="231" text-anchor="end" fill="#504e49">ω (rad/s)</text>
+<text class="fig-label" x="62" y="54" fill="#504e49">A (m)</text>
+<text x="44" y="255" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="201.04109589041096" x2="201.04109589041096" y1="236" y2="242"/><text x="201.04109589041096" y="258" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">2</text>
+<line class="axis-line" x1="350.0821917808219" x2="350.0821917808219" y1="236" y2="242"/><text x="350.0821917808219" y="258" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">4</text>
+<line class="axis-line" x1="424.6027397260274" x2="424.6027397260274" y1="236" y2="242"/><text x="424.6027397260274" y="258" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">5</text>
+<line class="axis-line" x1="499.1232876712329" x2="499.1232876712329" y1="236" y2="242"/><text x="499.1232876712329" y="258" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">6</text>
+<line class="axis-line" x1="49" x2="55" y1="197.08510638297872" y2="197.08510638297872"/><text x="44" y="201.08510638297872" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.1</text>
+<line class="axis-line" x1="49" x2="55" y1="155.17021276595744" y2="155.17021276595744"/><text x="44" y="159.17021276595744" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.2</text>
+<line class="axis-line" x1="49" x2="55" y1="113.25531914893617" y2="113.25531914893617"/><text x="44" y="117.25531914893617" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.3</text>
+<line class="axis-line" x1="49" x2="55" y1="71.34042553191486" y2="71.34042553191486"/><text x="44" y="75.34042553191486" text-anchor="end" style="font-size:13px;fill:#3d3d3a;font-weight:400">0.4</text>
+<line class="aux" x1="424.6" y1="239" x2="424.6" y2="54.57"/>
+<text x="438.76164383561644" y="58.7659574468085" text-anchor="start" style="font-size:14px;fill:#504e49;font-weight:400">ω₀</text>
+<polyline class="curve" points="52,205.47 54.17,205.47 56.35,205.46 58.52,205.46 60.69,205.45 62.87,205.44 65.04,205.43 67.21,205.41 69.39,205.4 71.56,205.38 73.74,205.36 75.91,205.33 78.08,205.31 80.26,205.28 82.43,205.25 84.6,205.21 86.78,205.18 88.95,205.14 91.12,205.1 93.3,205.06 95.47,205.01 97.64,204.97 99.82,204.92 101.99,204.87 104.16,204.81 106.34,204.75 108.51,204.7 110.68,204.63 112.86,204.57 115.03,204.5 117.21,204.43 119.38,204.36 121.55,204.28 123.73,204.21 125.9,204.12 128.07,204.04 130.25,203.95 132.42,203.87 134.59,203.77 136.77,203.68 138.94,203.58 141.11,203.48 143.29,203.38 145.46,203.27 147.63,203.16 149.81,203.04 151.98,202.93 154.16,202.81 156.33,202.68 158.5,202.56 160.68,202.42 162.85,202.29 165.02,202.15 167.2,202.01 169.37,201.87 171.54,201.72 173.72,201.56 175.89,201.41 178.06,201.24 180.24,201.08 182.41,200.91 184.58,200.73 186.76,200.55 188.93,200.37 191.11,200.18 193.28,199.99 195.45,199.79 197.63,199.59 199.8,199.38 201.97,199.17 204.15,198.95 206.32,198.73 208.49,198.5 210.67,198.26 212.84,198.02 215.01,197.77 217.19,197.52 219.36,197.26 221.53,196.99 223.71,196.72 225.88,196.43 228.05,196.15 230.23,195.85 232.4,195.55 234.58,195.24 236.75,194.92 238.92,194.59 241.1,194.25 243.27,193.91 245.44,193.55 247.62,193.19 249.79,192.81 251.96,192.43 254.14,192.04 256.31,191.63 258.48,191.21 260.66,190.79 262.83,190.35 265,189.89 267.18,189.43 269.35,188.95 271.53,188.46 273.7,187.95 275.87,187.43 278.05,186.89 280.22,186.34 282.39,185.77 284.57,185.18 286.74,184.58 288.91,183.95 291.09,183.31 293.26,182.64 295.43,181.96 297.61,181.25 299.78,180.52 301.95,179.77 304.13,178.99 306.3,178.18 308.47,177.35 310.65,176.49 312.82,175.6 315,174.67 317.17,173.72 319.34,172.73 321.52,171.7 323.69,170.64 325.86,169.53 328.04,168.39 330.21,167.2 332.38,165.96 334.56,164.68 336.73,163.35 338.9,161.96 341.08,160.52 343.25,159.02 345.42,157.45 347.6,155.83 349.77,154.13 351.95,152.37 354.12,150.52 356.29,148.61 358.47,146.6 360.64,144.52 362.81,142.34 364.99,140.07 367.16,137.71 369.33,135.25 371.51,132.68 373.68,130.01 375.85,127.24 378.03,124.36 380.2,121.38 382.37,118.29 384.55,115.11 386.72,111.83 388.89,108.48 391.07,105.06 393.24,101.59 395.42,98.1 397.59,94.62 399.76,91.18 401.94,87.82 404.11,84.6 406.28,81.56 408.46,78.77 410.63,76.29 412.8,74.18 414.98,72.5 417.15,71.31 419.32,70.64 421.5,70.52 423.67,70.97 425.84,71.99 428.02,73.55 430.19,75.62 432.37,78.15 434.54,81.07 436.71,84.34 438.89,87.87 441.06,91.62 443.23,95.5 445.41,99.49 447.58,103.51 449.75,107.54 451.93,111.53 454.1,115.46 456.27,119.32 458.45,123.07 460.62,126.72 462.79,130.24 464.97,133.65 467.14,136.92 469.32,140.07 471.49,143.1 473.66,146 475.84,148.78 478.01,151.44 480.18,153.99 482.36,156.43 484.53,158.77 486.7,161.01 488.88,163.15 491.05,165.2 493.22,167.17 495.4,169.05 497.57,170.85 499.74,172.58 501.92,174.24 504.09,175.84 506.26,177.37 508.44,178.84 510.61,180.25 512.79,181.61 514.96,182.92 517.13,184.17 519.31,185.39 521.48,186.55 523.65,187.68 525.83,188.76 528,189.81 530.17,190.82 532.35,191.8 534.52,192.74 536.69,193.65 538.87,194.53 541.04,195.39 543.21,196.21 545.39,197.01 547.56,197.79 549.74,198.54 551.91,199.26 554.08,199.97 556.26,200.65 558.43,201.32 560.6,201.96 562.78,202.59 564.95,203.2 567.12,203.79 569.3,204.36 571.47,204.92 573.64,205.47"/>
+<polyline class="curve-warn" stroke-dasharray="6 3" points="52,205.47 54.17,205.47 56.35,205.46 58.52,205.46 60.69,205.46 62.87,205.45 65.04,205.44 67.21,205.43 69.39,205.42 71.56,205.41 73.74,205.39 75.91,205.37 78.08,205.36 80.26,205.34 82.43,205.32 84.6,205.29 86.78,205.27 88.95,205.24 91.12,205.22 93.3,205.19 95.47,205.16 97.64,205.12 99.82,205.09 101.99,205.06 104.16,205.02 106.34,204.98 108.51,204.94 110.68,204.9 112.86,204.86 115.03,204.81 117.21,204.76 119.38,204.72 121.55,204.67 123.73,204.61 125.9,204.56 128.07,204.51 130.25,204.45 132.42,204.39 134.59,204.33 136.77,204.27 138.94,204.21 141.11,204.14 143.29,204.08 145.46,204.01 147.63,203.94 149.81,203.87 151.98,203.8 154.16,203.72 156.33,203.64 158.5,203.57 160.68,203.49 162.85,203.41 165.02,203.32 167.2,203.24 169.37,203.15 171.54,203.06 173.72,202.97 175.89,202.88 178.06,202.79 180.24,202.69 182.41,202.6 184.58,202.5 186.76,202.4 188.93,202.29 191.11,202.19 193.28,202.09 195.45,201.98 197.63,201.87 199.8,201.76 201.97,201.65 204.15,201.53 206.32,201.42 208.49,201.3 210.67,201.18 212.84,201.06 215.01,200.94 217.19,200.82 219.36,200.7 221.53,200.57 223.71,200.44 225.88,200.31 228.05,200.18 230.23,200.05 232.4,199.92 234.58,199.78 236.75,199.65 238.92,199.51 241.1,199.37 243.27,199.23 245.44,199.09 247.62,198.95 249.79,198.81 251.96,198.67 254.14,198.53 256.31,198.38 258.48,198.24 260.66,198.09 262.83,197.94 265,197.8 267.18,197.65 269.35,197.5 271.53,197.36 273.7,197.21 275.87,197.06 278.05,196.92 280.22,196.77 282.39,196.63 284.57,196.48 286.74,196.34 288.91,196.19 291.09,196.05 293.26,195.91 295.43,195.77 297.61,195.63 299.78,195.5 301.95,195.36 304.13,195.23 306.3,195.1 308.47,194.97 310.65,194.85 312.82,194.73 315,194.61 317.17,194.5 319.34,194.39 321.52,194.28 323.69,194.17 325.86,194.08 328.04,193.98 330.21,193.89 332.38,193.81 334.56,193.73 336.73,193.65 338.9,193.59 341.08,193.52 343.25,193.47 345.42,193.42 347.6,193.38 349.77,193.34 351.95,193.31 354.12,193.29 356.29,193.27 358.47,193.27 360.64,193.27 362.81,193.28 364.99,193.29 367.16,193.32 369.33,193.35 371.51,193.4 373.68,193.45 375.85,193.51 378.03,193.58 380.2,193.65 382.37,193.74 384.55,193.83 386.72,193.94 388.89,194.05 391.07,194.17 393.24,194.3 395.42,194.44 397.59,194.59 399.76,194.75 401.94,194.91 404.11,195.08 406.28,195.26 408.46,195.45 410.63,195.65 412.8,195.85 414.98,196.07 417.15,196.28 419.32,196.51 421.5,196.74 423.67,196.98 425.84,197.23 428.02,197.48 430.19,197.73 432.37,197.99 434.54,198.26 436.71,198.53 438.89,198.81 441.06,199.09 443.23,199.37 445.41,199.66 447.58,199.95 449.75,200.25 451.93,200.55 454.1,200.85 456.27,201.15 458.45,201.45 460.62,201.76 462.79,202.07 464.97,202.38 467.14,202.69 469.32,203 471.49,203.31 473.66,203.62 475.84,203.94 478.01,204.25 480.18,204.56 482.36,204.87 484.53,205.18 486.7,205.49 488.88,205.8 491.05,206.11 493.22,206.42 495.4,206.73 497.57,207.03 499.74,207.33 501.92,207.64 504.09,207.94 506.26,208.23 508.44,208.53 510.61,208.82 512.79,209.12 514.96,209.41 517.13,209.69 519.31,209.98 521.48,210.26 523.65,210.54 525.83,210.82 528,211.09 530.17,211.37 532.35,211.64 534.52,211.91 536.69,212.17 538.87,212.43 541.04,212.69 543.21,212.95 545.39,213.2 547.56,213.46 549.74,213.71 551.91,213.95 554.08,214.2 556.26,214.44 558.43,214.68 560.6,214.91 562.78,215.14 564.95,215.37 567.12,215.6 569.3,215.83 571.47,216.05 573.64,216.27"/>
+<circle class="dot-closed" cx="420.86" cy="70.5" r="4"/>
+<circle class="dot-warn-closed" cx="359.26" cy="193.27" r="4"/>
+</svg></div><figcaption>图 5：两种阻尼的稳态振幅曲线。圆点标出各自峰值，竖虚线标出无阻尼时的固有角频率。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（区分三个量）</strong> <math><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>5.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>，题中恒定驱动力幅值为 <math><mn>2.0</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</p>
+<p><strong>第二步（选稳态或增长模型）</strong> 当 <math><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></math> 时，<math><mi>A</mi><mo>=</mo><msub><mi>F</mi><mn>0</mn></msub><mo>/</mo><mo>(</mo><mi>b</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>)</mo></math>，两种阻尼的振幅分别为 <math><mn>0.40</mn></math>、<math><mn>0.10</mn><mspace width="0.278em"/><mtext>m</mtext></math>。振幅公式的分母平方在 <math><mi>z</mi><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup></math> 上是开口向上的二次式，顶点给</p>
+<div class="math-display"><math display="block"><msubsup><mi>ω</mi><mrow><mtext>峰</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></mfrac><mo>。</mo></math></div>
+<p>两值分别为 <math><mn>24.5</mn></math>、<math><mn>17</mn><mspace width="0.278em"/><msup><mtext>s</mtext><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>，均为正且小于 <math><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></math>。故两峰分别约在 <math><mn>4.95</mn></math>、<math><mn>4.12</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。</p>
+<p><strong>第三步（用能量核对）</strong> 稳态的速度平方在一周期内平均为 <math><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>A</mi><mn>2</mn></msup><mo>/</mo><mn>2</mn></math>，故平均输入功率 <math><mi>b</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>A</mi><mn>2</mn></msup><mo>/</mo><mn>2</mn></math>。在 <math><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></math> 时，两组分别为 <math><mn>2.0</mn></math>、<math><mn>0.50</mn><mspace width="0.278em"/><mtext>W</mtext></math>。移除阻尼并保持同频，满足静止平衡初态的位移为</p>
+<div class="math-display"><math display="block"><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><mi>m</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow></mfrac><mspace width="0.167em"/><mi>t</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>)</mo><mo>。</mo></math></div>
+<p>振幅包络在此理想模型中随 <math><mi>t</mi></math> 线性增长。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>在 <math><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></math> 代入稳态 <math><mi>x</mi><mo>=</mo><mi>A</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>)</mo></math>，惯性项与弹簧项抵消，阻尼项恰补上驱动力。移除阻尼后，把上式的 <math><mi>t</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>)</mo></math> 代入运动方程可还原驱动，并满足 <math><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>v</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>。当 <math><msup><mi>b</mi><mn>2</mn></msup><mo>≥</mo><mn>2</mn><mi>m</mi><mi>k</mi></math> 时，振幅公式的分母在 <math><mi>z</mi><mo>≥</mo><mn>0</mn></math> 上最小值取在 <math><mi>z</mi><mo>=</mo><mn>0</mn></math>，也就没有正频率峰。</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-13" data-kind="pitfall" data-label="易错对照">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-warn"><thead><tr><th>易错做法</th><th>可核查的修正</th></tr></thead><tbody><tr><td>一看到同一位移就判整周期</td><td>同时比较速度方向，例如例 1 两次经过 <math><mn>0.040</mn><mspace width="0.278em"/><mtext>m</mtext></math></td></tr><tr><td>一张波形图直接判方向</td><td>找同一点的振动方向或补充波速、下一时刻波形，再筛周期别解</td></tr><tr><td>看到减弱点就写零振幅</td><td>先比两列波的分振幅，反相时取差的绝对值</td></tr><tr><td>单摆每次过平衡位置都计一个整周期</td><td>使用同一方向的过零事件</td></tr><tr><td>把有耗散的振幅峰一律放在固有频率</td><td>看阻尼模型。例 6 两种峰位都低于 <math><msub><mi>ω</mi><mn>0</mn></msub></math></td></tr></tbody></table></div></div>
+</section>
+<h2 id="h11-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-14" data-kind="practice" data-label="自测（S1–S4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">自测（S1–S4）</span></div></header>
+<div class="blk-body"><ul><li><strong>S1</strong> 理想水平弹簧振子质量 <math><mn>1.0</mn><mspace width="0.278em"/><mtext>kg</mtext></math>，劲度系数 <math><mn>16</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>，初态从平衡位置以 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右通过。写位移方程，求周期和机械能。</li><li><strong>S2</strong> 单列简谐横波在 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 的波形为 <math><mi>y</mi><mo>=</mo><mn>2</mn><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mi>π</mi><mi>x</mi><mo>/</mo><mn>2</mn><mo>)</mo></math>，<math><mi>x</mi></math> 用米，<math><mi>y</mi></math> 用厘米。此时 <math><mi>x</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的质点向上，波速 <math><mn>8</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。判传播方向并求周期。</li><li><strong>S3</strong> 两相干同频波源初相相差 <math><mi>π</mi></math>，波长 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>，各自在 P 和 Q 的分振幅均为 <math><mn>2.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。P 两路相差 <math><mn>1.5</mn><mspace width="0.278em"/><mtext>m</mtext></math>，Q 两路等长。两点合振幅各是多少？</li><li><strong>S4</strong> 例 6 的线性模型改取 <math><mi>m</mi><mo>=</mo><mn>1.0</mn><mspace width="0.278em"/><mtext>kg</mtext></math>、<math><mi>k</mi><mo>=</mo><mn>36</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>、<math><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>3.0</mn><mspace width="0.278em"/><mtext>N</mtext></math>。驱动角频率恰等于 <math><msub><mi>ω</mi><mn>0</mn></msub></math>。比较 <math><mi>b</mi><mo>=</mo><mn>1.0</mn></math> 与 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>kg/s</mtext></math> 时的稳态振幅和平均输入功率。</li></ul>
+<details>
+<summary>自测答案与复核提示</summary>
+<ul><li>S1：以 SI 数值写 <math><mi>x</mi><mo>=</mo><mn>0.050</mn><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><mn>4</mn><mi>t</mi><mo>)</mo></math>，<math><mi>T</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>，机械能 <math><mn>0.020</mn><mspace width="0.278em"/><mtext>J</mtext></math>。求导在 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 还原向右的初速度。</li><li>S2：空间斜率在指定点向下，质点速度向上，波向右。<math><mi>λ</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math>，<math><mi>T</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>s</mtext></math>。将右移写成波形自变量 <math><mi>x</mi><mo>−</mo><mn>8</mn><mi>t</mi></math>，可回核该质点开始向上。</li><li>S3：P 的半波长路程差使其相对于初相差再改变 <math><mi>π</mi></math>，合振幅 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。Q 两路等长，维持反相，合振幅为零。</li><li>S4：<math><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>6.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>，稳态振幅分别为 <math><mn>0.50</mn></math> 和 <math><mn>1</mn><mo>/</mo><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>，平均输入功率分别为 <math><mn>4.50</mn></math>、<math><mn>1.50</mn><mspace width="0.278em"/><mtext>W</mtext></math>。用驱动力与稳态速度的时均乘积可以独立复查。</li></ul>
+</details></div>
+</section>
+<h2 id="h12-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>来源</th><th>定位与用途</th></tr></thead><tbody><tr><td><code>SRC-STD-PHYS-2017</code></td><td>机械振动与机械波的课标范围</td></tr><tr><td><code>SRC-TB-PHYS-RJ-2019-SEL1</code></td><td>第二章「机械振动」、第三章「机械波」。<a href="https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/346c3c04-1663-472c-849e-ff876dcf293f.pkg/pdf.pdf#page=4" target="_blank" rel="noopener noreferrer">智慧教育平台教材目录</a>，印刷页码未核验</td></tr><tr><td><code>SRC-CARD-PHYS-BISHUA</code></td><td><code>bishua-2027-physics-p08-oscillation</code>、<code>bishua-2027-physics-p08-waves</code>、<code>bishua-2027-physics-p08-lab-pendulum</code></td></tr><tr><td><code>SRC-CN-TAXONOMY-2026-11-27</code></td><td><code>cnp_h098</code>–<code>cnp_h109</code> 与先修关系</td></tr></tbody></table></div>
+<p>六道例题、八道练习、五幅图和单摆演算数据均为原创。各题复算及资料盘点见 <a href="../checks/physics-P-09.md">P-09 复核记录</a>。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-09-oscillation-waves.md</code> · 2026-12-09</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

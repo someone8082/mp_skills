@@ -1,0 +1,56 @@
+<svg id="fig-p08-collision-order" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 273" role="img" aria-label="例 3 的两种结构。A 初始向右，B 初始向左。同轨车体在接触时维持原先左右次序，平行导向结构具有左、右两个刷套端口。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p08-collision-order{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p08-collision-order text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p08-collision-order .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p08-collision-order .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p08-collision-order .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p08-collision-order .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-collision-order .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-collision-order .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p08-collision-order .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-collision-order .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-collision-order .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-collision-order .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-collision-order .fig-label{font-size:17px;font-weight:600}
+#fig-p08-collision-order .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p08-collision-order .annotation{font-size:18px}
+#fig-p08-collision-order .panel-name{font-size:19px;font-weight:700}
+#fig-p08-collision-order .outline{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p08-collision-order .guide{stroke:#6b6a64;stroke-width:1.1;stroke-dasharray:5 4;fill:none}
+#fig-p08-collision-order .separator{stroke:#d8d4c4;stroke-width:1.2}
+#fig-p08-collision-order .accent{stroke:#1B365D;stroke-width:2.2;fill:none}
+#fig-p08-collision-order .accent-dash{stroke:#1B365D;stroke-width:2;stroke-dasharray:7 4;fill:none}
+#fig-p08-collision-order .warn{stroke:#8b4513;stroke-width:2.1;fill:none}
+#fig-p08-collision-order .positive-area{fill:#EEF2F7;stroke:none}
+#fig-p08-collision-order .negative-area{fill:#f0e0d8;stroke:none}
+</style>
+<text class="panel-name" x="25" y="30" text-anchor="start">同轨车体</text>
+<line class="arrow" x1="414" y1="28" x2="471" y2="28" stroke="#504e49" stroke-width="1.9"/>
+<polygon points="471,28 462.78,24.33 462.78,31.67" fill="#504e49"/>
+<text class="annotation" x="488" y="34" text-anchor="end">+x</text>
+<text class="annotation" x="119" y="65" text-anchor="middle">3.0 m/s</text>
+<text class="annotation" x="398" y="65" text-anchor="middle">3.0 m/s</text>
+<rect x="103" y="85" width="60" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="133" y="104" text-anchor="middle" fill="#3d3d3a">A</text>
+<rect x="354" y="85" width="60" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="384" y="104" text-anchor="middle" fill="#3d3d3a">B</text>
+<line class="arrow" x1="173" y1="101" x2="219" y2="101" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="219,101 210.78,97.33 210.78,104.67" fill="#1B365D"/>
+<line class="arrow" x1="343" y1="101" x2="297" y2="101" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="297,101 305.22,104.67 305.22,97.33" fill="#1B365D"/>
+<line class="outline" x1="35" y1="121" x2="485" y2="121"/>
+<line class="separator" x1="25" y1="140" x2="495" y2="140"/>
+<text class="panel-name" x="25" y="170" text-anchor="start">可通过的平行导向结构</text>
+<line class="guide" x1="41" y1="224" x2="479" y2="224"/>
+<rect x="86.5" y="209" width="49" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="111" y="228" text-anchor="middle" fill="#3d3d3a">A</text>
+<line class="arrow" x1="147" y1="224" x2="193" y2="224" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="193,224 184.78,220.33 184.78,227.67" fill="#1B365D"/>
+<line class="arrow" x1="448" y1="224" x2="402" y2="224" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="402,224 410.22,227.67 410.22,220.33" fill="#1B365D"/>
+<path class="outline" d="M 232 201 H 356 M 232 247 H 356 M 232 201 V 213 M 232 235 V 247 M 356 201 V 213 M 356 235 V 247"/>
+<text class="annotation" x="294" y="192" text-anchor="middle">B 的刷套</text>
+<text class="annotation" x="232" y="267" text-anchor="middle">左口</text>
+<text class="annotation" x="356" y="267" text-anchor="middle">右口</text>
+</svg>

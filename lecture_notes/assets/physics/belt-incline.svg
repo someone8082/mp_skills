@@ -1,0 +1,58 @@
+<svg id="fig-incline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" role="img" aria-labelledby="t5 d5">
+  <title id="t5">倾斜传送带共速后的判断分支</title>
+  <desc id="d5">斜面上物块与带共速时，比较静摩擦上限与重力沿斜面的分量。上限够用时物块随带匀速；否则物块相对带向斜面下方滑动，滑动摩擦力沿斜面向上。</desc>
+  <style>
+    #fig-incline .head { fill: #efece0; stroke: #a9a494; stroke-width: 1.5; }
+    #fig-incline .box { fill: #EEF2F7; stroke: #1B365D; stroke-width: 1.5; }
+    #fig-incline .box2 { fill: #f0e0d8; stroke: #8b4513; stroke-width: 1.5; }
+    #fig-incline .dia { fill: #f5f4ed; stroke: #504e49; stroke-width: 1.5; }
+    #fig-incline .arw { stroke: #504e49; stroke-width: 1.5; fill: none; }
+    #fig-incline .tx { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #141413; }
+    #fig-incline .sm { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #141413; }
+    #fig-incline .cap { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #504e49; }
+  </style>
+  <rect width="640" height="310" fill="#f5f4ed"/>
+
+  <!-- 斜面 -->
+  <polygon points="40,250 240,100 240,250" fill="#efece0" stroke="#cdc8b6" stroke-width="1"/>
+  <line x1="40" y1="250" x2="240" y2="100" stroke="#a9a494" stroke-width="14" stroke-linecap="round"/>
+  <line x1="40" y1="250" x2="240" y2="100" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="8 6"/>
+
+  <!-- 物块：四顶点沿带面方向显式给出，底边贴在带上沿 -->
+  <polygon points="96.6,198.8 135,170 123,154 84.6,182.8" fill="#f5f4ed" stroke="#141413" stroke-width="2"/>
+
+  <!-- 角度标注 -->
+  <path d="M 78 250 A 38 38 0 0 0 70 228" class="arw"/>
+  <text class="tx" x="82" y="240">θ</text>
+
+  <text class="cap" x="40" y="294">沿斜面：重力分量 mg sinθ 向下</text>
+
+  <!-- 流程：共速瞬间 -->
+  <rect class="head" x="345" y="22" width="220" height="36" rx="6"/>
+  <text class="tx" x="455" y="45" text-anchor="middle">共速瞬间（v 相同）</text>
+  <line class="arw" x1="455" y1="58" x2="455" y2="72"/>
+  <polygon points="455,74 450,64 460,64" fill="#504e49"/>
+
+  <!-- 菱形判断 -->
+  <polygon class="dia" points="455,74 560,118 455,162 350,118"/>
+  <text class="sm" x="455" y="109" text-anchor="middle">μ<tspan baseline-shift="sub" font-size="9">s</tspan>cosθ ≥ sinθ</text>
+  <text class="sm" x="455" y="132" text-anchor="middle">（即 μ<tspan baseline-shift="sub" font-size="9">s</tspan> ≥ tanθ）</text>
+
+  <!-- 是 -->
+  <line class="arw" x1="412" y1="152" x2="378" y2="194"/>
+  <polygon points="376,197 381,187 386,194" fill="#504e49"/>
+  <rect class="box" x="286" y="197" width="176" height="70" rx="6"/>
+  <text class="sm" x="374" y="217" text-anchor="middle">随带同速（匀速）</text>
+  <text class="sm" x="374" y="236" text-anchor="middle">静摩擦 f = mg sinθ</text>
+  <text class="sm" x="374" y="254" text-anchor="middle">方向沿斜面向上</text>
+
+  <!-- 否 -->
+  <line class="arw" x1="498" y1="152" x2="532" y2="194"/>
+  <polygon points="534,197 526,194 531,187" fill="#504e49"/>
+  <rect class="box2" x="468" y="197" width="166" height="70" rx="6"/>
+  <text class="sm" x="551" y="217" text-anchor="middle">不能同速</text>
+  <text class="sm" x="551" y="236" text-anchor="middle">相对带向斜面下方滑动</text>
+  <text class="sm" x="551" y="254" text-anchor="middle">滑动摩擦力沿斜面向上</text>
+
+  <text class="cap" x="286" y="294">判据与带速无关；仅给 μ<tspan baseline-shift="sub" font-size="9">k</tspan> 时属题设缺口</text>
+</svg>

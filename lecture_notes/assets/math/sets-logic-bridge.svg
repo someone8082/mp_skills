@@ -1,0 +1,42 @@
+<svg id="fig-m01-logic-bridge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="例 2 充要条件与集合包含对照图：左侧 P 真包含于 Q 且反例 3.5 在 Q 减 P 中；右侧对比两种主语语序对应的集合包含方向" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m01-logic-bridge{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m01-logic-bridge text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m01-logic-bridge .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m01-logic-bridge .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m01-logic-bridge .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m01-logic-bridge .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m01-logic-bridge .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m01-logic-bridge .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m01-logic-bridge .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m01-logic-bridge .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m01-logic-bridge .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m01-logic-bridge .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m01-logic-bridge .fig-label{font-size:12px}
+#fig-m01-logic-bridge .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m01-logic-bridge .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m01-logic-bridge .sub-note{font-size:10.8px;fill:#6b6a64}
+</style>
+<text class="panel-title" x="165" y="24" text-anchor="middle">左：真子集 P ⊊ Q 对应「充分不必要」</text>
+<rect x="24" y="40" width="282" height="184" rx="4" fill="#faf9f5" stroke="#d8d4c4" stroke-width="1.2"/>
+<text class="sub-note" x="296" y="58" text-anchor="end">全集 ℝ</text>
+<ellipse cx="162" cy="136" rx="116" ry="70" fill="undefined" fill-opacity="0.14" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="208" y="92" text-anchor="middle" fill="#1B365D" font-size="11.5" font-weight="600">Q = (−2, 4)</text>
+<ellipse cx="128" cy="142" rx="64" ry="42" fill="#f5f4ed" stroke="#3d3d3a" stroke-width="1.6"/>
+<text class="fig-label" x="128" y="138" text-anchor="middle" fill="#141413" font-size="11.5" font-weight="600">P = (−1, 3)</text>
+<text class="sub-note" x="128" y="156" text-anchor="middle">p ⇒ q 恒成立</text>
+<circle cx="228" cy="152" r="4" fill="#8b4513"/>
+<text class="fig-label" x="228" y="172" text-anchor="middle" fill="#8b4513" font-size="11" font-weight="600">反例 x = 3.5</text>
+<text class="sub-note" x="165" y="244" text-anchor="middle">小范围 ⇒ 大范围（反例必落在 Q − P 内）</text>
+<line x1="330" y1="30" x2="330" y2="246" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="506" y="24" text-anchor="middle">右：两类常见主语语序辨析</text>
+<rect x="352" y="46" width="308" height="78" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1.4"/>
+<text class="fig-label" x="368" y="70" fill="#1B365D" font-size="12" font-weight="600">①「p 是 q 的充分不必要条件」</text>
+<text class="fig-label" x="368" y="92" fill="#141413" font-size="11.5">逻辑：p ⇒ q 且 q ⇏ p   ｜   集合：P ⊊ Q</text>
+<text class="sub-note" x="368" y="112">例 2(1)：(−1, 3) ⊊ (−2, 4)，小推大</text>
+<rect x="352" y="140" width="308" height="84" rx="3" fill="#f7efe9" stroke="#8b4513" stroke-width="1.4"/>
+<text class="fig-label" x="368" y="164" fill="#8b4513" font-size="12" font-weight="600">②「r 的必要不充分条件是 p」</text>
+<text class="fig-label" x="368" y="186" fill="#141413" font-size="11.5">翻译：p 是 r 的必要不充分条件 ⇒ R ⊊ P</text>
+<text class="sub-note" x="368" y="208">例 2(2)：(0, m) ⊊ (−1, 3) ⇒ 0 &lt; m ≤ 3（m = 3 仍真包含）</text>
+<text class="sub-note" x="506" y="244" text-anchor="middle">先找「谁推谁」，绝不按字面从左到右硬套</text>
+</svg>

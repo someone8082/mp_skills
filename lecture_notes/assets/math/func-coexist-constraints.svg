@@ -1,0 +1,77 @@
+<svg id="fig-m03-coexist-constraints" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img" aria-label="例 6 双面板图：左为关于 0 逗号 0 与 1 逗号 2 不等高双中心对称的函数每右移 2 纵向抬升 4 的非周期漂移图；右为双对称共存与失效四类速查卡片" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m03-coexist-constraints{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m03-coexist-constraints text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m03-coexist-constraints .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m03-coexist-constraints .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m03-coexist-constraints .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m03-coexist-constraints .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m03-coexist-constraints .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m03-coexist-constraints .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m03-coexist-constraints .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m03-coexist-constraints .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m03-coexist-constraints .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m03-coexist-constraints .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m03-coexist-constraints .fig-label{font-size:12px}
+#fig-m03-coexist-constraints .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m03-coexist-constraints .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m03-coexist-constraints .sub-note{font-size:10.5px;fill:#6b6a64}
+</style>
+<g><text class="panel-title" x="181" y="18" text-anchor="middle">左：例 6(1) 不等高双中心 ⇒ 纵向漂移</text>
+<line class="grid-line" x1="68.5" y1="242" x2="68.5" y2="36"/>
+<line class="grid-line" x1="124.75" y1="242" x2="124.75" y2="36"/>
+<line class="grid-line" x1="181" y1="242" x2="181" y2="36"/>
+<line class="grid-line" x1="237.25" y1="242" x2="237.25" y2="36"/>
+<line class="grid-line" x1="293.5" y1="242" x2="293.5" y2="36"/>
+<line class="grid-line" x1="46" y1="217.28" x2="316" y2="217.28"/>
+<line class="grid-line" x1="46" y1="176.08" x2="316" y2="176.08"/>
+<line class="grid-line" x1="46" y1="134.88" x2="316" y2="134.88"/>
+<line class="grid-line" x1="46" y1="93.68" x2="316" y2="93.68"/>
+<line class="grid-line" x1="46" y1="52.48" x2="316" y2="52.48"/>
+<line class="axis-line" x1="46" y1="176.08" x2="316" y2="176.08"/>
+<line class="axis-line" x1="124.75" y1="242" x2="124.75" y2="36"/>
+<line class="axis-line" x1="68.5" y1="173.08" x2="68.5" y2="179.08"/>
+<text class="tick-label" x="68.5" y="190.08" text-anchor="middle">−1</text>
+<line class="axis-line" x1="181" y1="173.08" x2="181" y2="179.08"/>
+<text class="tick-label" x="181" y="190.08" text-anchor="middle">1</text>
+<line class="axis-line" x1="237.25" y1="173.08" x2="237.25" y2="179.08"/>
+<text class="tick-label" x="237.25" y="190.08" text-anchor="middle">2</text>
+<line class="axis-line" x1="293.5" y1="173.08" x2="293.5" y2="179.08"/>
+<text class="tick-label" x="293.5" y="190.08" text-anchor="middle">3</text>
+<line class="axis-line" x1="121.75" y1="217.28" x2="127.75" y2="217.28"/>
+<text class="tick-label" x="117.75" y="220.78" text-anchor="end">−2</text>
+<line class="axis-line" x1="121.75" y1="134.88" x2="127.75" y2="134.88"/>
+<text class="tick-label" x="117.75" y="138.38" text-anchor="end">2</text>
+<line class="axis-line" x1="121.75" y1="93.68" x2="127.75" y2="93.68"/>
+<text class="tick-label" x="117.75" y="97.18" text-anchor="end">4</text>
+<line class="axis-line" x1="121.75" y1="52.48" x2="127.75" y2="52.48"/>
+<text class="tick-label" x="117.75" y="55.98" text-anchor="end">6</text>
+<text class="tick-label" x="117.75" y="190.08" text-anchor="end">0</text>
+<text class="fig-label" x="312" y="168.08" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="134.75" y="48" fill="#504e49">f(x)</text>
+<polyline class="curve" points="54.44,220.3 55.47,219.97 56.5,219.67 57.53,219.39 58.56,219.13 59.59,218.89 60.63,218.66 61.66,218.45 62.69,218.25 63.72,218.06 64.75,217.89 65.78,217.71 66.81,217.55 67.84,217.38 68.88,217.22 69.91,217.06 70.94,216.89 71.97,216.72 73,216.55 74.03,216.36 75.06,216.16 76.09,215.96 77.13,215.73 78.16,215.5 79.19,215.24 80.22,214.97 81.25,214.67 82.28,214.35 83.31,214.01 84.34,213.65 85.38,213.25 86.41,212.83 87.44,212.38 88.47,211.9 89.5,211.39 90.53,210.85 91.56,210.28 92.59,209.67 93.63,209.03 94.66,208.36 95.69,207.65 96.72,206.91 97.75,206.14 98.78,205.33 99.81,204.48 100.84,203.61 101.88,202.7 102.91,201.75 103.94,200.78 104.97,199.77 106,198.73 107.03,197.67 108.06,196.57 109.09,195.45 110.13,194.3 111.16,193.13 112.19,191.93 113.22,190.71 114.25,189.47 115.28,188.21 116.31,186.94 117.34,185.64 118.38,184.34 119.41,183.02 120.44,181.7 121.47,180.36 122.5,179.02 123.53,177.67 124.56,176.33 125.59,174.98 126.63,173.63 127.66,172.29 128.69,170.95 129.72,169.62 130.75,168.3 131.78,166.99 132.81,165.69 133.84,164.41 134.88,163.14 135.91,161.9 136.94,160.67 137.97,159.47 139,158.28 140.03,157.13 141.06,155.99 142.09,154.89 143.13,153.81 144.16,152.76 145.19,151.75 146.22,150.76 147.25,149.8 148.28,148.88 149.31,147.99 150.34,147.14 151.38,146.31 152.41,145.53 153.44,144.77 154.47,144.05 155.5,143.37 156.53,142.72 157.56,142.1 158.59,141.51 159.63,140.96 160.66,140.44 161.69,139.95 162.72,139.49 163.75,139.06 164.78,138.65 165.81,138.28 166.84,137.93 167.88,137.6 168.91,137.3 169.94,137.02 170.97,136.75 172,136.51 173.03,136.28 174.06,136.07 175.09,135.87 176.13,135.68 177.16,135.5 178.19,135.33 179.22,135.16 180.25,135 181.28,134.84 182.31,134.67 183.34,134.51 184.38,134.34 185.41,134.16 186.44,133.98 187.47,133.78 188.5,133.58 189.53,133.36 190.56,133.12 191.59,132.87 192.63,132.59 193.66,132.3 194.69,131.98 195.72,131.64 196.75,131.28 197.78,130.89 198.81,130.47 199.84,130.02 200.88,129.55 201.91,129.04 202.94,128.5 203.97,127.93 205,127.33 206.03,126.69 207.06,126.02 208.09,125.32 209.13,124.58 210.16,123.81 211.19,123 212.22,122.16 213.25,121.29 214.28,120.38 215.31,119.44 216.34,118.47 217.38,117.46 218.41,116.43 219.44,115.36 220.47,114.27 221.5,113.15 222.53,112.01 223.56,110.83 224.59,109.64 225.63,108.42 226.66,107.18 227.69,105.93 228.72,104.65 229.75,103.36 230.78,102.06 231.81,100.74 232.84,99.42 233.88,98.08 234.91,96.74 235.94,95.4 236.97,94.05 238,92.7 239.03,91.35 240.06,90.01 241.09,88.67 242.13,87.34 243.16,86.02 244.19,84.71 245.22,83.41 246.25,82.13 247.28,80.86 248.31,79.61 249.34,78.38 250.38,77.17 251.41,75.99 252.44,74.83 253.47,73.7 254.5,72.59 255.53,71.51 256.56,70.46 257.59,69.44 258.63,68.45 259.66,67.49 260.69,66.56 261.72,65.67 262.75,64.81 263.78,63.99 264.81,63.2 265.84,62.44 266.88,61.72 267.91,61.03 268.94,60.37 269.97,59.75 271,59.16 272.03,58.61 273.06,58.08 274.09,57.59 275.13,57.13 276.16,56.69 277.19,56.29 278.22,55.91 279.25,55.56 280.28,55.23 281.31,54.92 282.34,54.64 283.38,54.38 284.41,54.13 285.44,53.9 286.47,53.69 287.5,53.49 288.53,53.3 289.56,53.12 290.59,52.94 291.63,52.78 292.66,52.61 293.69,52.45 294.72,52.29 295.75,52.12 296.78,51.95 297.81,51.78 298.84,51.59 299.88,51.4 300.91,51.2 301.94,50.98"/>
+<line class="aux" x1="124.75" y1="176.08" x2="237.25" y2="176.08"/>
+<line class="aux" x1="237.25" y1="176.08" x2="237.25" y2="93.68"/>
+<circle class="dot-warn-closed" cx="124.75" cy="176.08" r="4"/>
+<text class="fig-label" x="118.75" y="166.08" text-anchor="end">中心 (0, 0)</text>
+<circle class="dot-warn-closed" cx="181" cy="134.88" r="4"/>
+<text class="fig-label" x="191" y="142.88" text-anchor="start">中心 (1, 2)</text>
+<circle class="dot-closed" cx="237.25" cy="93.68" r="4"/>
+<text class="fig-label" x="229.25" y="85.68" text-anchor="end">(2, 4)</text>
+<text class="fig-label" x="268.19" y="132.82" text-anchor="middle" fill="#8b4513" font-size="11" font-weight="600">Δy = +4</text>
+<text class="fig-label" x="181" y="276" text-anchor="middle" fill="#1B365D" font-size="10.6" font-weight="600">f(x+2) = f(x) + 4（非周期）</text></g>
+<g transform="translate(348 0)"><text class="panel-title" x="166" y="18" text-anchor="middle">右：双对称共存结果与失效速查</text>
+<rect x="14" y="42" width="304" height="46" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1.3"/>
+<text class="fig-label" x="26" y="61" fill="#1B365D" font-size="11" font-weight="600">两对称轴 x = a, x = b</text>
+<text class="sub-note" x="26" y="79">正周期 T = 2|b − a|</text>
+<rect x="14" y="98" width="304" height="46" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1.3"/>
+<text class="fig-label" x="26" y="117" fill="#1B365D" font-size="11" font-weight="600">两等高中心 (a, c), (b, c)</text>
+<text class="sub-note" x="26" y="135">正周期 T = 2|b − a|</text>
+<rect x="14" y="154" width="304" height="46" rx="3" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.3"/>
+<text class="fig-label" x="26" y="173" fill="#3d3d3a" font-size="11" font-weight="600">异横一轴 x = a + 一中心 (b, c)</text>
+<text class="sub-note" x="26" y="191">反周期 2|b−a| ⇒ T = 4|b − a|</text>
+<rect x="14" y="210" width="304" height="46" rx="3" fill="#f7efe9" stroke="#8b4513" stroke-width="1.3"/>
+<text class="fig-label" x="26" y="229" fill="#8b4513" font-size="11" font-weight="600">失效：不等高双中心 / 同横轴+中心</text>
+<text class="sub-note" x="26" y="247">纵向漂移（无周期） / 退化常函数</text>
+<text class="sub-note" x="166" y="274" text-anchor="middle">所得 T 仅为一个周期，最小正周期须另行排除</text></g>
+</svg>

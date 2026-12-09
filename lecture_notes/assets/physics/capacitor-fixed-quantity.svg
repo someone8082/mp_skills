@@ -1,0 +1,45 @@
+<svg id="fig-p10-capacitor-fixed-quantity" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 229" role="img" aria-label="甲电容器接理想电源所以电压固定，乙两块极板均断开外电路所以电荷固定。两者板距加倍，正对面积增为1.5倍。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p10-capacitor-fixed-quantity{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p10-capacitor-fixed-quantity text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p10-capacitor-fixed-quantity .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p10-capacitor-fixed-quantity .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p10-capacitor-fixed-quantity .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p10-capacitor-fixed-quantity .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-capacitor-fixed-quantity .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-capacitor-fixed-quantity .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p10-capacitor-fixed-quantity .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-capacitor-fixed-quantity .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-capacitor-fixed-quantity .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-capacitor-fixed-quantity .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-capacitor-fixed-quantity .fig-label{font-size:12px}
+#fig-p10-capacitor-fixed-quantity .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p10-capacitor-fixed-quantity .plate{stroke:#3d3d3a;stroke-width:3}
+#fig-p10-capacitor-fixed-quantity .wire{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p10-capacitor-fixed-quantity .terminal{fill:#f5f4ed;stroke:#504e49;stroke-width:1.5}
+</style>
+<g transform="translate(11 0)"><text x="146" y="27" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">甲 · 直接接电源</text>
+<line class="plate" x1="103" y1="82" x2="234" y2="82"/>
+<line class="plate" x1="103" y1="148" x2="234" y2="148"/>
+<text x="243" y="88" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">+</text>
+<text x="243" y="154" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">−</text>
+<line class="wire" x1="49" y1="82" x2="103" y2="82"/>
+<line class="wire" x1="49" y1="148" x2="103" y2="148"/>
+<line class="wire" x1="49" y1="82" x2="49" y2="107"/>
+<line class="wire" x1="49" y1="123" x2="49" y2="148"/>
+<line class="plate" x1="34" y1="107" x2="64" y2="107"/>
+<line class="plate" x1="40" y1="123" x2="58" y2="123"/>
+<text x="146" y="181" text-anchor="middle" style="font-size:17px;fill:#1B365D;font-weight:600">U 固定</text></g>
+<line class="aux" x1="310" y1="22" x2="310" y2="183"/>
+<g transform="translate(321 0)"><text x="146" y="27" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">乙 · 两板绝缘</text>
+<line class="plate" x1="103" y1="82" x2="234" y2="82"/>
+<line class="plate" x1="103" y1="148" x2="234" y2="148"/>
+<text x="243" y="88" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">+</text>
+<text x="243" y="154" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">−</text>
+<line class="wire" x1="82" y1="82" x2="103" y2="82"/>
+<line class="wire" x1="82" y1="148" x2="103" y2="148"/>
+<circle class="terminal" cx="79" cy="82" r="4"/>
+<circle class="terminal" cx="79" cy="148" r="4"/>
+<text x="146" y="181" text-anchor="middle" style="font-size:17px;fill:#1B365D;font-weight:600">Q 固定</text></g>
+<text x="310" y="214" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:400">两套均将板距加倍，正对面积增为 1.5 倍</text>
+</svg>

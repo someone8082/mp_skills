@@ -1,0 +1,44 @@
+<svg id="fig-p11-bridge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 249" role="img" aria-label="图 2：五个电阻的平衡电桥，正端 A 接 12 V，D 为参考节点" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p11-bridge{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p11-bridge text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p11-bridge .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p11-bridge .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p11-bridge .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p11-bridge .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p11-bridge .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p11-bridge .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p11-bridge .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p11-bridge .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p11-bridge .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p11-bridge .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p11-bridge .fig-label{font-size:12px}
+#fig-p11-bridge .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p11-bridge .wire{fill:none;stroke:#3d3d3a;stroke-width:2.2;stroke-linejoin:round}
+#fig-p11-bridge .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2.2}
+#fig-p11-bridge .electrode{fill:none;stroke:#1B365D;stroke-width:3}
+#fig-p11-bridge .junction{fill:#3d3d3a}
+</style>
+<path class="wire" d="M 280 36 H 157 V 59 M 280 36 H 403 V 59 M 280 213 H 157 V 190 M 280 213 H 403 V 190"/>
+<path class="wire" d="M 157 95 V 154 M 403 95 V 154"/>
+<rect class="part" x="149" y="59" width="16" height="36"/>
+<rect class="part" x="149" y="154" width="16" height="36"/>
+<rect class="part" x="395" y="59" width="16" height="36"/>
+<rect class="part" x="395" y="154" width="16" height="36"/>
+<circle class="junction" cx="280" cy="36" r="3.4"/>
+<circle class="junction" cx="280" cy="213" r="3.4"/>
+<circle class="junction" cx="157" cy="124" r="3.4"/>
+<circle class="junction" cx="403" cy="124" r="3.4"/>
+<text x="280" y="23" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">A</text>
+<text x="280" y="237" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">D</text>
+<text x="143" y="128" text-anchor="end" style="font-size:17px;fill:#3d3d3a;font-weight:600">B</text>
+<text x="417" y="128" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:600">C</text>
+<text x="136" y="82" text-anchor="end" style="font-size:17px;fill:#3d3d3a;font-weight:400">2 Ω</text>
+<text x="136" y="177" text-anchor="end" style="font-size:17px;fill:#3d3d3a;font-weight:400">4 Ω</text>
+<text x="424" y="82" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">3 Ω</text>
+<text x="424" y="177" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">6 Ω</text>
+<path class="wire" d="M 157 124 H 257 M 303 124 H 403"/>
+<rect class="part" x="257" y="116" width="46" height="16"/>
+<text x="280" y="158" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:400">5 Ω</text>
+<text x="296" y="24" text-anchor="start" style="font-size:15px;fill:#3d3d3a;font-weight:400">UAD = 12 V</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg id="fig-conic-ellipse-chord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="例 3，直线 y＝x＋2 截椭圆所得弦 AB；粗实线为弦，虚线为直线延长和三角形辅助边。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-ellipse-chord{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-ellipse-chord text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-ellipse-chord .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-ellipse-chord .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-ellipse-chord .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-ellipse-chord .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-chord .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-chord .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-ellipse-chord .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-chord .fig-label{font-size:15px}
+#fig-conic-ellipse-chord .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-ellipse-chord .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-ellipse-chord .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-ellipse-chord .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="356" x2="32" y2="20"/>
+<line class="grid-line" x1="80" y1="356" x2="80" y2="20"/>
+<line class="grid-line" x1="128" y1="356" x2="128" y2="20"/>
+<line class="grid-line" x1="176" y1="356" x2="176" y2="20"/>
+<line class="grid-line" x1="224" y1="356" x2="224" y2="20"/>
+<line class="grid-line" x1="272" y1="356" x2="272" y2="20"/>
+<line class="grid-line" x1="320" y1="356" x2="320" y2="20"/>
+<line class="grid-line" x1="368" y1="356" x2="368" y2="20"/>
+<line class="grid-line" x1="416" y1="356" x2="416" y2="20"/>
+<line class="grid-line" x1="464" y1="356" x2="464" y2="20"/>
+<line class="grid-line" x1="512" y1="356" x2="512" y2="20"/>
+<line class="grid-line" x1="560" y1="356" x2="560" y2="20"/>
+<line class="grid-line" x1="608" y1="356" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="356" x2="608" y2="356"/>
+<line class="grid-line" x1="32" y1="308" x2="608" y2="308"/>
+<line class="grid-line" x1="32" y1="260" x2="608" y2="260"/>
+<line class="grid-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="grid-line" x1="32" y1="164" x2="608" y2="164"/>
+<line class="grid-line" x1="32" y1="116" x2="608" y2="116"/>
+<line class="grid-line" x1="32" y1="68" x2="608" y2="68"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="axis-line" x1="320" y1="356" x2="320" y2="20"/>
+<text class="fig-label" x="604" y="204" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="464.00,212.00 463.95,209.49 463.80,206.98 463.56,204.47 463.21,201.97 462.77,199.47 462.23,196.98 461.59,194.51 460.85,192.04 460.02,189.59 459.09,187.15 458.07,184.73 456.95,182.33 455.74,179.95 454.44,177.60 453.04,175.26 451.55,172.95 449.97,170.67 448.30,168.42 446.55,166.19 444.71,164.00 442.78,161.84 440.77,159.71 438.67,157.63 436.50,155.57 434.24,153.56 431.91,151.59 429.50,149.65 427.01,147.76 424.45,145.92 421.82,144.12 419.12,142.36 416.35,140.66 413.52,139.00 410.62,137.39 407.66,135.84 404.64,134.33 401.56,132.88 398.43,131.49 395.24,130.15 392.00,128.86 388.71,127.63 385.37,126.46 381.99,125.35 378.57,124.30 375.11,123.31 371.60,122.38 368.07,121.51 364.50,120.70 360.90,119.95 357.27,119.27 353.62,118.65 349.94,118.10 346.24,117.61 342.53,117.18 338.80,116.82 335.05,116.53 331.30,116.30 327.54,116.13 323.77,116.03 320.00,116.00 316.23,116.03 312.46,116.13 308.70,116.30 304.95,116.53 301.20,116.82 297.47,117.18 293.76,117.61 290.06,118.10 286.38,118.65 282.73,119.27 279.10,119.95 275.50,120.70 271.93,121.51 268.40,122.38 264.89,123.31 261.43,124.30 258.01,125.35 254.63,126.46 251.29,127.63 248.00,128.86 244.76,130.15 241.57,131.49 238.44,132.88 235.36,134.33 232.34,135.84 229.38,137.39 226.48,139.00 223.65,140.66 220.88,142.36 218.18,144.12 215.55,145.92 212.99,147.76 210.50,149.65 208.09,151.59 205.76,153.56 203.50,155.57 201.33,157.63 199.23,159.71 197.22,161.84 195.29,164.00 193.45,166.19 191.70,168.42 190.03,170.67 188.45,172.95 186.96,175.26 185.56,177.60 184.26,179.95 183.05,182.33 181.93,184.73 180.91,187.15 179.98,189.59 179.15,192.04 178.41,194.51 177.77,196.98 177.23,199.47 176.79,201.97 176.44,204.47 176.20,206.98 176.05,209.49 176.00,212.00 176.05,214.51 176.20,217.02 176.44,219.53 176.79,222.03 177.23,224.53 177.77,227.02 178.41,229.49 179.15,231.96 179.98,234.41 180.91,236.85 181.93,239.27 183.05,241.67 184.26,244.05 185.56,246.40 186.96,248.74 188.45,251.05 190.03,253.33 191.70,255.58 193.45,257.81 195.29,260.00 197.22,262.16 199.23,264.29 201.33,266.37 203.50,268.43 205.76,270.44 208.09,272.41 210.50,274.35 212.99,276.24 215.55,278.08 218.18,279.88 220.88,281.64 223.65,283.34 226.48,285.00 229.38,286.61 232.34,288.16 235.36,289.67 238.44,291.12 241.57,292.51 244.76,293.85 248.00,295.14 251.29,296.37 254.63,297.54 258.01,298.65 261.43,299.70 264.89,300.69 268.40,301.62 271.93,302.49 275.50,303.30 279.10,304.05 282.73,304.73 286.38,305.35 290.06,305.90 293.76,306.39 297.47,306.82 301.20,307.18 304.95,307.47 308.70,307.70 312.46,307.87 316.23,307.97 320.00,308.00 323.77,307.97 327.54,307.87 331.30,307.70 335.05,307.47 338.80,307.18 342.53,306.82 346.24,306.39 349.94,305.90 353.62,305.35 357.27,304.73 360.90,304.05 364.50,303.30 368.07,302.49 371.60,301.62 375.11,300.69 378.57,299.70 381.99,298.65 385.37,297.54 388.71,296.37 392.00,295.14 395.24,293.85 398.43,292.51 401.56,291.12 404.64,289.67 407.66,288.16 410.62,286.61 413.52,285.00 416.35,283.34 419.12,281.64 421.82,279.88 424.45,278.08 427.01,276.24 429.50,274.35 431.91,272.41 434.24,270.44 436.50,268.43 438.67,266.37 440.77,264.29 442.78,262.16 444.71,260.00 446.55,257.81 448.30,255.58 449.97,253.33 451.55,251.05 453.04,248.74 454.44,246.40 455.74,244.05 456.95,241.67 458.07,239.27 459.09,236.85 460.02,234.41 460.85,231.96 461.59,229.49 462.23,227.02 462.77,224.53 463.21,222.03 463.56,219.53 463.80,217.02 463.95,214.51 464.00,212.00"/>
+<polyline class="guide" points="80.00,356.00 416.00,20.00"/>
+<polyline class="guide" points="187.08,248.92 320.00,212.00 320.00,116.00"/>
+<polyline class="chord" points="187.08,248.92 320.00,116.00"/>
+<circle class="dot-closed" cx="187.08" cy="248.92" r="4"/>
+<text class="fig-label" x="169.08" y="242.92" text-anchor="end">A</text>
+<circle class="dot-closed" cx="320" cy="116" r="4"/>
+<text class="fig-label" x="302" y="99" text-anchor="end">B</text>
+<circle class="dot-closed" cx="253.54" cy="182.46" r="4"/>
+<text class="fig-label" x="240.54" y="174.46" text-anchor="end">M</text>
+<circle class="dot-closed" cx="320" cy="212" r="4"/>
+<text class="fig-label" x="306" y="236" text-anchor="end">O</text>
+<text class="fig-label" x="416.8" y="54.56" text-anchor="start" fill="#3d3d3a" font-size="12">y = x + 2</text>
+</svg>

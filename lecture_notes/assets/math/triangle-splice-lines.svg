@@ -1,0 +1,60 @@
+<svg id="fig-m08-tri" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img" aria-label="图 2 解三角形双面板图：左图展示例 2 边长 4 与 6 夹角 60 度三角形的角平分线与中线；右图展示已知两边一对角时圆弧与底边相交形成钝角与锐角两个三角形解" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m08-tri{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m08-tri text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m08-tri .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m08-tri .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m08-tri .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m08-tri .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m08-tri .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m08-tri .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m08-tri .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m08-tri .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m08-tri .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m08-tri .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m08-tri .fig-label{font-size:12px}
+#fig-m08-tri .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m08-tri .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m08-tri .sub-note{font-size:10.5px;fill:#6b6a64}
+</style>
+<g><text class="panel-title" x="166" y="18" text-anchor="middle">左：例 2 角平分线 AD₁ 与中线 AD₂ 拼接</text>
+<polygon points="44,232 284,232 124,93.44" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.8"/>
+<line x1="44" y1="232" x2="188" y2="148.86" stroke="#1B365D" stroke-width="2"/>
+<line x1="44" y1="232" x2="204" y2="162.72" stroke="#8b4513" stroke-width="1.8" stroke-dasharray="5 3"/>
+<circle cx="44" cy="232" r="3.2" fill="#141413"/>
+<circle cx="284" cy="232" r="3.2" fill="#141413"/>
+<circle cx="124" cy="93.44" r="3.2" fill="#141413"/>
+<circle cx="188" cy="148.86" r="3.6" fill="#1B365D"/>
+<circle cx="204" cy="162.72" r="3.6" fill="#8b4513"/>
+<text x="32" y="246" fill="#141413" font-size="11" font-weight="600">A(60°)</text>
+<text x="290" y="246" fill="#141413" font-size="11" font-weight="600">B</text>
+<text x="118" y="83.44" fill="#141413" font-size="11" font-weight="600">C</text>
+<text x="164" y="250" text-anchor="middle" fill="#3d3d3a" font-size="10.2">c = 6</text>
+<text x="76" y="160.72" text-anchor="end" fill="#3d3d3a" font-size="10.2">b = 4</text>
+<text x="196" y="138.86" fill="#1B365D" font-size="10" font-weight="600">D₁（角平分线）</text>
+<text x="213" y="166.72" fill="#8b4513" font-size="10" font-weight="600">D₂（中点）</text>
+<text x="122" y="168" text-anchor="middle" fill="#1B365D" font-size="9.6">12√3/5</text>
+<text x="166" y="206" fill="#8b4513" font-size="9.6">√19</text>
+<text class="sub-note" x="166" y="296" text-anchor="middle">角平分线用面积拆和；中线用互补角余弦抵消</text></g>
+<g transform="translate(344 0)"><text class="panel-title" x="168" y="18" text-anchor="middle">右：SSA 两解几何机制（b sin A &lt; a &lt; b）</text>
+<line x1="28" y1="228" x2="318.7" y2="228" stroke="#504e49" stroke-width="1.4"/>
+<polygon points="322.7,228 315.7,224.5 315.7,231.5" fill="#504e49"/>
+<line x1="28" y1="228" x2="204.67" y2="126" stroke="#3d3d3a" stroke-width="1.8"/>
+<line x1="204.67" y1="126" x2="204.67" y2="228" stroke="#6b6a64" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M 316.07 204.01 A 136 136 0 0 1 290.26 231.69" fill="none" stroke="#6b6a64" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M 119.08 231.69 A 136 136 0 0 1 93.27 204.01" fill="none" stroke="#6b6a64" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="204.67" y1="126" x2="114.71" y2="228" stroke="#8b4513" stroke-width="2"/>
+<line x1="204.67" y1="126" x2="294.62" y2="228" stroke="#1B365D" stroke-width="2"/>
+<circle cx="28" cy="228" r="3.2" fill="#141413"/>
+<circle cx="204.67" cy="126" r="3.2" fill="#141413"/>
+<circle cx="114.71" cy="228" r="3.8" fill="#8b4513"/>
+<circle cx="294.62" cy="228" r="3.8" fill="#1B365D"/>
+<text x="28" y="244" text-anchor="middle" fill="#141413" font-size="10.5" font-weight="600">A(30°)</text>
+<text x="204.67" y="116" text-anchor="middle" fill="#141413" font-size="10.5" font-weight="600">C</text>
+<text x="114.71" y="244" text-anchor="middle" fill="#8b4513" font-size="10.2" font-weight="600">B₁(钝角)</text>
+<text x="294.62" y="244" text-anchor="middle" fill="#1B365D" font-size="10.2" font-weight="600">B₂(锐角)</text>
+<text x="102.34" y="169" fill="#3d3d3a" font-size="10">b = 6</text>
+<text x="209.67" y="183" fill="#6b6a64" font-size="9.6">h = 3</text>
+<text x="261.65" y="173" fill="#1B365D" font-size="10" font-weight="600">a = 4</text>
+<text class="sub-note" x="168" y="296" text-anchor="middle">正弦反求角须同时核验 B 与 π − B 两支</text></g>
+</svg>

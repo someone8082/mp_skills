@@ -1,0 +1,66 @@
+<svg id="fig-p08-stage-models" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 387" role="img" aria-label="例 6 的分段图。A、B 先接合，随后分别接入固定曲轨、可水平滑动的曲轨或 C 车附带的轻弹簧。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p08-stage-models{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p08-stage-models text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p08-stage-models .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p08-stage-models .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p08-stage-models .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p08-stage-models .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-stage-models .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-stage-models .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p08-stage-models .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-stage-models .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-stage-models .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-stage-models .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-stage-models .fig-label{font-size:17px;font-weight:600}
+#fig-p08-stage-models .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p08-stage-models .annotation{font-size:18px}
+#fig-p08-stage-models .panel-name{font-size:19px;font-weight:700}
+#fig-p08-stage-models .outline{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p08-stage-models .guide{stroke:#6b6a64;stroke-width:1.1;stroke-dasharray:5 4;fill:none}
+#fig-p08-stage-models .separator{stroke:#d8d4c4;stroke-width:1.2}
+#fig-p08-stage-models .accent{stroke:#1B365D;stroke-width:2.2;fill:none}
+#fig-p08-stage-models .accent-dash{stroke:#1B365D;stroke-width:2;stroke-dasharray:7 4;fill:none}
+#fig-p08-stage-models .warn{stroke:#8b4513;stroke-width:2.1;fill:none}
+#fig-p08-stage-models .positive-area{fill:#EEF2F7;stroke:none}
+#fig-p08-stage-models .negative-area{fill:#f0e0d8;stroke:none}
+</style>
+<text class="panel-name" x="23" y="30" text-anchor="start">短时接合</text>
+<rect x="181.5" y="23" width="49" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="206" y="42" text-anchor="middle" fill="#3d3d3a">A</text>
+<rect x="255.5" y="23" width="49" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="280" y="42" text-anchor="middle" fill="#3d3d3a">B</text>
+<line class="arrow" x1="114" y1="38" x2="172" y2="38" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="172,38 163.78,34.33 163.78,41.67" fill="#1B365D"/>
+<line class="arrow" x1="320" y1="38" x2="377" y2="38" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="377,38 368.78,34.33 368.78,41.67" fill="#1B365D"/>
+<rect x="390" y="23" width="88" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="434" y="42" text-anchor="middle" fill="#3d3d3a">A 与 B</text>
+<line class="separator" x1="23" y1="67" x2="497" y2="67"/>
+<text class="panel-name" x="23" y="104" text-anchor="start">（1）固定曲轨</text>
+<rect x="236" y="108" width="74" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="273" y="127" text-anchor="middle" fill="#3d3d3a">A 与 B</text>
+<path class="accent" d="M 235 140 H 293 Q 373 140, 456 92"/>
+<path class="outline" d="M 300 147 l -9 12 M 340 142 l -9 12 M 380 129 l -9 12 M 420 111 l -9 12"/>
+<line class="separator" x1="23" y1="169" x2="497" y2="169"/>
+<text class="panel-name" x="23" y="204" text-anchor="start">（2）可动曲轨</text>
+<text class="annotation" x="45" y="234" text-anchor="start">底座 6.0 kg</text>
+<rect x="236" y="217" width="74" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="273" y="236" text-anchor="middle" fill="#3d3d3a">A 与 B</text>
+<path class="accent" d="M 235 249 H 293 Q 373 249, 456 201"/>
+<path class="outline" d="M 329 249 V 259 H 456 V 201"/>
+<line class="arrow" x1="360" y1="267" x2="333" y2="267" stroke="#504e49" stroke-width="1.9"/>
+<polygon points="333,267 341.22,270.67 341.22,263.33" fill="#504e49"/>
+<line class="arrow" x1="426" y1="267" x2="453" y2="267" stroke="#504e49" stroke-width="1.9"/>
+<polygon points="453,267 444.78,263.33 444.78,270.67" fill="#504e49"/>
+<line class="separator" x1="23" y1="281" x2="497" y2="281"/>
+<text class="panel-name" x="23" y="315" text-anchor="start">（3）自由压簧</text>
+<text class="annotation" x="45" y="345" text-anchor="start">C 车 6.0 kg</text>
+<line class="outline" x1="232" y1="352" x2="477" y2="352"/>
+<rect x="232.5" y="318" width="75" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="270" y="337" text-anchor="middle" fill="#3d3d3a">A 与 B</text>
+<rect x="409" y="318" width="60" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="439" y="337" text-anchor="middle" fill="#3d3d3a">C</text>
+<path class="accent" d="M 322 333 H 330 l 5 -8 l 10 16 l 10 -16 l 10 16 l 10 -16 l 10 16 l 5 -8 H 410"/>
+<text class="annotation" x="370" y="377" text-anchor="middle">轻弹簧 300 N/m</text>
+</svg>

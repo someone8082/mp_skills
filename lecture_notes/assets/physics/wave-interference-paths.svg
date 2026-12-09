@@ -1,0 +1,39 @@
+<svg id="fig-p09-wave-interference-paths" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" role="img" aria-label="两波源朝中间发波，观察点到左源和右源分别有路径r1和r2" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p09-wave-interference-paths{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p09-wave-interference-paths text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p09-wave-interference-paths .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p09-wave-interference-paths .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p09-wave-interference-paths .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p09-wave-interference-paths .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-interference-paths .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p09-wave-interference-paths .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p09-wave-interference-paths .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-interference-paths .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p09-wave-interference-paths .fig-label{font-size:12px}
+#fig-p09-wave-interference-paths .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="40" x2="573" y1="107" y2="107"/>
+<line class="aux" x1="69" x2="69" y1="107" y2="52"/>
+<line class="aux" x1="273.85" x2="273.85" y1="107" y2="52"/>
+<line class="arrow" x1="69" y1="52" x2="273.85" y2="52" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="273.85,52 265.63,48.33 265.63,55.67" fill="#1B365D"/>
+<text x="171.425" y="41" text-anchor="middle" style="font-size:14px;fill:#1B365D;font-weight:400">路径 r₁</text>
+<line class="aux" x1="273.85" x2="273.85" y1="107" y2="72"/>
+<line class="aux" x1="551" x2="551" y1="107" y2="72"/>
+<line class="arrow" x1="551" y1="72" x2="273.85" y2="72" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="273.85,72 282.07,75.67 282.07,68.33" fill="#1B365D"/>
+<text x="412.425" y="61" text-anchor="middle" style="font-size:14px;fill:#1B365D;font-weight:400">路径 r₂</text>
+<circle class="dot-closed" cx="69" cy="107" r="5"/>
+<circle class="dot-closed" cx="273.85" cy="107" r="5"/>
+<circle class="dot-closed" cx="551" cy="107" r="5"/>
+<text x="69" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">波源 1</text>
+<text x="273.85" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">观察点</text>
+<text x="551" y="131" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">波源 2</text>
+<text x="69" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">0 m</text>
+<text x="273.85" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">x</text>
+<text x="551" y="154" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">8 m</text>
+<text x="310" y="181" text-anchor="middle" style="font-size:13px;fill:#3d3d3a;font-weight:400">两列波在两个波源之间重叠</text>
+</svg>

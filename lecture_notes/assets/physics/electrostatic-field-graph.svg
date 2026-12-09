@@ -1,0 +1,44 @@
+<svg id="fig-p10-electrostatic-field-graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 262" role="img" aria-label="Eₓ从横坐标0处的负40伏每米线性升至0.20米处的正40伏每米，0.10米处通过零，此后至0.30米保持正40伏每米。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p10-electrostatic-field-graph{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p10-electrostatic-field-graph text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p10-electrostatic-field-graph .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p10-electrostatic-field-graph .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p10-electrostatic-field-graph .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p10-electrostatic-field-graph .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-electrostatic-field-graph .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-electrostatic-field-graph .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p10-electrostatic-field-graph .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-electrostatic-field-graph .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-electrostatic-field-graph .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-electrostatic-field-graph .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-electrostatic-field-graph .fig-label{font-size:12px}
+#fig-p10-electrostatic-field-graph .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p10-electrostatic-field-graph .plate{stroke:#3d3d3a;stroke-width:3}
+#fig-p10-electrostatic-field-graph .wire{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p10-electrostatic-field-graph .terminal{fill:#f5f4ed;stroke:#504e49;stroke-width:1.5}
+#fig-p10-electrostatic-field-graph .positive-area{fill:#EEF2F7}
+#fig-p10-electrostatic-field-graph .negative-area{fill:#f7efe9}
+</style>
+<polygon class="negative-area" points="67,133.58490566037736 67,216.9811320754717 221.2274052478134,133.58490566037736"/>
+<polygon class="positive-area" points="221.2274052478134,133.58490566037736 375.4548104956268,50.188679245283026 375.4548104956268,133.58490566037736"/>
+<polygon class="positive-area" points="375.4548104956268,133.58490566037736 375.4548104956268,50.188679245283026 529.6822157434401,50.188679245283026 529.6822157434401,133.58490566037736"/>
+<line class="axis-line" x1="67" y1="133.58" x2="596" y2="133.58"/>
+<line class="axis-line" x1="67" y1="242" x2="67" y2="21"/>
+<text class="fig-label" x="592" y="125.58000000000001" text-anchor="end" fill="#504e49"> </text>
+<text class="fig-label" x="77" y="33" fill="#504e49"> </text>
+<text x="75" y="24" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">Eₓ (V/m)</text>
+<text x="594" y="123.58490566037736" text-anchor="end" style="font-size:17px;fill:#3d3d3a;font-weight:400">x (m)</text>
+<text x="59" y="138.58490566037736" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="63" y1="216.9811320754717" x2="71" y2="216.9811320754717"/><text x="59" y="221.9811320754717" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">−40</text>
+<line class="axis-line" x1="63" y1="50.188679245283026" x2="71" y2="50.188679245283026"/><text x="59" y="55.188679245283026" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">40</text>
+<line class="axis-line" x1="221.2274052478134" y1="129.58490566037736" x2="221.2274052478134" y2="137.58490566037736"/><text x="221.2274052478134" y="154.58490566037736" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">0.10</text>
+<line class="axis-line" x1="375.4548104956268" y1="129.58490566037736" x2="375.4548104956268" y2="137.58490566037736"/><text x="375.4548104956268" y="154.58490566037736" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">0.20</text>
+<line class="axis-line" x1="529.6822157434401" y1="129.58490566037736" x2="529.6822157434401" y2="137.58490566037736"/><text x="529.6822157434401" y="154.58490566037736" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">0.30</text>
+<line class="aux" x1="67" y1="50.19" x2="375.45" y2="50.19"/>
+<line class="aux" x1="375.45" y1="133.58" x2="375.45" y2="50.19"/>
+<line class="aux" x1="529.68" y1="133.58" x2="529.68" y2="50.19"/>
+<polyline class="curve" points="67,216.98 375.45,50.19"/>
+<polyline class="curve" points="375.45,50.19 529.68,50.19"/>
+<circle class="dot-closed" cx="221.23" cy="133.58" r="4"/>
+</svg>

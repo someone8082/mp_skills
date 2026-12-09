@@ -1,0 +1,71 @@
+<svg id="fig-p03-instant-cut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="例 2 绳与弹簧剪断瞬间对比：构型甲剪顶部绳得 aA 向下 30、aB 为 0；构型乙剪中间绳得 aA 向上 20、aB 向下 10" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-instant-cut{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-instant-cut text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-instant-cut .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-instant-cut .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-instant-cut .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-instant-cut .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-instant-cut .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-instant-cut .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-instant-cut .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-instant-cut .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-instant-cut .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-instant-cut .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-instant-cut .fig-label{font-size:12px}
+#fig-p03-instant-cut .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-instant-cut .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-p03-instant-cut .sub-note{font-size:11px;fill:#6b6a64}
+</style>
+<text class="panel-title" x="160" y="22" text-anchor="middle">构型甲：剪断顶部细绳（T → 0）</text>
+<line x1="90" y1="52" x2="230" y2="52" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="97.78" y1="52" x2="97.78" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="113.33" y1="52" x2="113.33" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="128.89" y1="52" x2="128.89" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="144.44" y1="52" x2="144.44" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="160" y1="52" x2="160" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="175.56" y1="52" x2="175.56" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="191.11" y1="52" x2="191.11" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="206.67" y1="52" x2="206.67" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="222.22" y1="52" x2="222.22" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="160" y1="52" x2="160" y2="112" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="fig-label" x="174" y="78" fill="#8b4513" font-size="11">✕ 剪断细绳</text>
+<path d="M 160 144 L 160 152 L 167 154.1 L 153 158.3 L 167 162.5 L 153 166.7 L 167 170.9 L 153 175.1 L 167 179.3 L 153 183.5 L 167 187.7 L 153 191.9 L 160 194 L 160 202" fill="none" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="144" y="179" text-anchor="end" fill="#1B365D" font-size="11">F弹 = 20 N 不变</text>
+<circle cx="160" cy="128" r="16" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="160" y="132" text-anchor="middle" fill="#141413" font-weight="600">A</text>
+<circle cx="160" cy="222" r="20" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="160" y="226" text-anchor="middle" fill="#141413" font-weight="600">B</text>
+<line class="arrow" x1="196" y1="118" x2="196" y2="172" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="196,172 199.67,163.78 192.33,163.78" fill="#8b4513"/>
+<text class="fig-label" x="204" y="166" fill="#8b4513" font-size="11" text-anchor="start">aA = 30 m/s² ↓</text>
+<text class="fig-label" x="196" y="226" fill="#1B365D" font-size="11" font-weight="600">aB = 0（暂平衡）</text>
+<text class="sub-note" x="160" y="280" text-anchor="middle">mA = 1 kg，mB = 2 kg</text>
+<line x1="336" y1="30" x2="336" y2="275" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="500" y="22" text-anchor="middle">构型乙：剪断中间细绳（T → 0）</text>
+<line x1="430" y1="52" x2="570" y2="52" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="437.78" y1="52" x2="437.78" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="453.33" y1="52" x2="453.33" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="468.89" y1="52" x2="468.89" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="484.44" y1="52" x2="484.44" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="500" y1="52" x2="500" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="515.56" y1="52" x2="515.56" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="531.11" y1="52" x2="531.11" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="546.67" y1="52" x2="546.67" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="562.22" y1="52" x2="562.22" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<path d="M 500 52 L 500 60 L 507 62.2 L 493 66.6 L 507 71 L 493 75.4 L 507 79.8 L 493 84.2 L 507 88.6 L 493 93 L 507 97.4 L 493 101.8 L 500 104 L 500 112" fill="none" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="484" y="86" text-anchor="end" fill="#1B365D" font-size="11">F弹 = 30 N 不变</text>
+<line x1="500" y1="144" x2="500" y2="202" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="fig-label" x="484" y="179" text-anchor="end" fill="#8b4513" font-size="11">✕ 剪断细绳</text>
+<circle cx="500" cy="128" r="16" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="500" y="132" text-anchor="middle" fill="#141413" font-weight="600">A</text>
+<circle cx="500" cy="222" r="20" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="500" y="226" text-anchor="middle" fill="#141413" font-weight="600">B</text>
+<line class="arrow" x1="536" y1="142" x2="536" y2="96" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="536,96 532.33,104.22 539.67,104.22" fill="#1B365D"/>
+<text class="fig-label" x="544" y="102" fill="#1B365D" font-size="11" text-anchor="start">aA = 20 m/s² ↑</text>
+<line class="arrow" x1="536" y1="210" x2="536" y2="248" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="536,248 539.67,239.78 532.33,239.78" fill="#8b4513"/>
+<text class="fig-label" x="544" y="246" fill="#8b4513" font-size="11" text-anchor="start">aB = 10 m/s² ↓</text>
+<text class="sub-note" x="500" y="280" text-anchor="middle">细绳力可突变，完好弹簧弹力不突变</text>
+</svg>

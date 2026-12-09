@@ -1,0 +1,47 @@
+<svg id="fig-vt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="t4 d4">
+  <title id="t4">物块与传送带的 v-t 图及相对位移</title>
+  <desc id="d4">传送带速度恒为 2 m/s 的水平线；物块从静止匀加速到 1 s 时达到 2 m/s，之后与带同速。两线围成的三角形面积等于相对位移 1 m。</desc>
+  <style>
+    #fig-vt .ax { stroke: #a9a494; stroke-width: 1.5; }
+    #fig-vt .belt { stroke: #1B365D; stroke-width: 2.5; }
+    #fig-vt .blk { stroke: #141413; stroke-width: 2.5; }
+    #fig-vt .shade { fill: #E4ECF5; opacity: 0.9; }
+    #fig-vt .tx { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #141413; }
+    #fig-vt .tick { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #504e49; }
+  </style>
+  <rect width="640" height="300" fill="#f5f4ed"/>
+
+  <!-- 相对位移区域：带线下方与物块线之间 -->
+  <polygon class="shade" points="70,108 200,108 70,240"/>
+
+  <!-- 坐标轴 -->
+  <line class="ax" x1="70" y1="240" x2="600" y2="240"/>
+  <line class="ax" x1="70" y1="240" x2="70" y2="40"/>
+  <polygon points="600,240 592,236 592,244" fill="#a9a494"/>
+  <polygon points="70,40 66,48 74,48" fill="#a9a494"/>
+  <text class="tx" x="590" y="260">t/s</text>
+  <text class="tx" x="78" y="30">v/(m·s<tspan baseline-shift="super" font-size="9">−1</tspan>)</text>
+  <text class="tx" x="56" y="256">O</text>
+
+  <!-- 刻度 -->
+  <line class="ax" x1="200" y1="240" x2="200" y2="244"/>
+  <text class="tick" x="194" y="258">1</text>
+  <line class="ax" x1="525" y1="240" x2="525" y2="244"/>
+  <text class="tick" x="519" y="258">3.5</text>
+  <line class="ax" x1="66" y1="108" x2="70" y2="108"/>
+  <text class="tick" x="42" y="112">2</text>
+  <line x1="70" y1="108" x2="590" y2="108" stroke="#cdc8b6" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- 带速线 -->
+  <line class="belt" x1="70" y1="108" x2="590" y2="108"/>
+  <text class="tx" x="470" y="100" fill="#1B365D">传送带 v = 2 m/s</text>
+
+  <!-- 物块：0→1 s 加速，之后同速 -->
+  <path class="blk" d="M 70 240 L 200 108 L 525 108" fill="none"/>
+  <text class="tx" x="132" y="196" fill="#141413">物块</text>
+  <circle cx="200" cy="108" r="4" fill="#141413"/>
+  <text class="tx" x="212" y="100">共速</text>
+
+  <!-- 面积标注 -->
+  <text class="tx" x="74" y="282" fill="#141413">Δs = 1 m（阴影面积）</text>
+</svg>

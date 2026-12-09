@@ -1,0 +1,38 @@
+<svg id="fig-p06-radius" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 158" role="img" aria-label="星心 O、星球表面和卫星 S 同处一条径向，R 为星球半径，h 为高度，r 为中心距。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p06-radius{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p06-radius text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p06-radius .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p06-radius .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p06-radius .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p06-radius .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-radius .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-radius .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p06-radius .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-radius .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-radius .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-radius .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-radius .fig-label{font-size:17px}
+#fig-p06-radius .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p06-radius .guide{stroke:#6b6a64;stroke-width:1.2}
+#fig-p06-radius .dimension{stroke:#1B365D;stroke-width:1.4}
+#fig-p06-radius .orbit{fill:none;stroke:#504e49;stroke-width:1.5;stroke-dasharray:5 4}
+#fig-p06-radius .body{fill:#e5e3d8;stroke:#504e49;stroke-width:1.2}
+#fig-p06-radius .point{fill:#1B365D;stroke:#f5f4ed;stroke-width:1}
+#fig-p06-radius .arc-transfer{fill:none;stroke:#1B365D;stroke-width:3.1;stroke-linecap:round}
+</style>
+<text class="fig-label" x="154" y="49" text-anchor="middle">R = 8000 km</text>
+<text class="fig-label" x="305" y="31" text-anchor="middle">h = 2000 km</text>
+<line class="dimension" x1="44" y1="72" x2="276" y2="72"/>
+<line class="guide" x1="276" y1="72" x2="334" y2="72"/>
+<line class="guide" x1="44" y1="62" x2="44" y2="80"/>
+<line class="guide" x1="276" y1="62" x2="276" y2="80"/>
+<line class="guide" x1="334" y1="62" x2="334" y2="80"/>
+<text class="fig-label" x="44" y="104" text-anchor="middle">O</text>
+<text class="fig-label" x="276" y="104" text-anchor="middle">表面</text>
+<text class="fig-label" x="334" y="104" text-anchor="middle">S</text>
+<line class="dimension" x1="44" y1="122" x2="334" y2="122"/>
+<line class="dimension" x1="44" y1="117" x2="44" y2="127"/>
+<line class="dimension" x1="334" y1="117" x2="334" y2="127"/>
+<text class="fig-label" x="189" y="148" text-anchor="middle">r = 10000 km</text>
+</svg>

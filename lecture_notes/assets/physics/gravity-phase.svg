@@ -1,0 +1,36 @@
+<svg id="fig-p06-phase" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 218" role="img" aria-label="飞船位于内轨最右侧，外轨目标位于上方，逆时针领先四分之一周。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p06-phase{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p06-phase text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p06-phase .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p06-phase .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p06-phase .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p06-phase .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-phase .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-phase .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p06-phase .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-phase .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-phase .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-phase .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-phase .fig-label{font-size:17px}
+#fig-p06-phase .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p06-phase .guide{stroke:#6b6a64;stroke-width:1.2}
+#fig-p06-phase .dimension{stroke:#1B365D;stroke-width:1.4}
+#fig-p06-phase .orbit{fill:none;stroke:#504e49;stroke-width:1.5;stroke-dasharray:5 4}
+#fig-p06-phase .body{fill:#e5e3d8;stroke:#504e49;stroke-width:1.2}
+#fig-p06-phase .point{fill:#1B365D;stroke:#f5f4ed;stroke-width:1}
+#fig-p06-phase .arc-transfer{fill:none;stroke:#1B365D;stroke-width:3.1;stroke-linecap:round}
+</style>
+<circle class="orbit" cx="190" cy="119" r="85"/>
+<circle class="orbit" cx="190" cy="119" r="21.25"/>
+<line class="guide" x1="190" y1="119" x2="190" y2="34"/>
+<line class="guide" x1="190" y1="119" x2="275" y2="119"/>
+<path class="aux" d="M 232 119 A 42 42 0 0 0 190 77" stroke="#1B365D"/>
+<circle class="point" cx="211.25" cy="119" r="4"/>
+<circle class="point" cx="190" cy="34" r="4"/>
+<circle class="point" cx="190" cy="119" r="3"/>
+<text class="fig-label" x="204" y="28" text-anchor="start">外轨目标</text>
+<text class="fig-label" x="214" y="166" text-anchor="middle">内轨飞船</text>
+<text class="fig-label" x="237" y="81" text-anchor="middle">π/2</text>
+<text class="fig-label" x="169" y="154" text-anchor="middle">O</text>
+</svg>

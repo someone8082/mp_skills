@@ -1,0 +1,56 @@
+<svg id="fig-m01-venn-inclusion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 285" role="img" aria-label="例 5 与例 6 双面板图：左为三集合 Venn 图 8 个原子区人数之和为 50；右为差集与对称差的反例区域定位及充要条件" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m01-venn-inclusion{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m01-venn-inclusion text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m01-venn-inclusion .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m01-venn-inclusion .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m01-venn-inclusion .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m01-venn-inclusion .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m01-venn-inclusion .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m01-venn-inclusion .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m01-venn-inclusion .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m01-venn-inclusion .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m01-venn-inclusion .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m01-venn-inclusion .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m01-venn-inclusion .fig-label{font-size:12px}
+#fig-m01-venn-inclusion .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m01-venn-inclusion .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m01-venn-inclusion .sub-note{font-size:10.6px;fill:#6b6a64}
+#fig-m01-venn-inclusion .num{font-size:12px;font-weight:600;fill:#141413}
+#fig-m01-venn-inclusion .num-core{font-size:12.5px;font-weight:700;fill:#8b4513}
+</style>
+<text class="panel-title" x="172" y="22" text-anchor="middle">左：例 5 三集合 Venn 8 原子区（合计 50 人）</text>
+<rect x="24" y="36" width="296" height="214" rx="4" fill="#faf9f5" stroke="#d8d4c4" stroke-width="1.2"/>
+<text class="sub-note" x="310" y="54" text-anchor="end">全集 U（50）</text>
+<circle cx="141.4" cy="129.3" r="64" fill="undefined" fill-opacity="0.14" stroke="#1B365D" stroke-width="1.5"/>
+<circle cx="202.6" cy="129.3" r="64" fill="#f7efe9" fill-opacity="0.30" stroke="#8b4513" stroke-width="1.5"/>
+<circle cx="172" cy="183.7" r="64" fill="#e8e6dc" fill-opacity="0.30" stroke="#504e49" stroke-width="1.5"/>
+<text class="fig-label" x="62" y="78" fill="#1B365D" font-size="11.5" font-weight="600">A(24)</text>
+<text class="fig-label" x="256" y="78" fill="#8b4513" font-size="11.5" font-weight="600">B(22)</text>
+<text class="fig-label" x="252" y="230" fill="#3d3d3a" font-size="11.5" font-weight="600">C(18)</text>
+<text class="num" x="116" y="122" text-anchor="middle">12</text>
+<text class="num" x="228" y="122" text-anchor="middle">9</text>
+<text class="num" x="172" y="216" text-anchor="middle">8</text>
+<text class="num" x="172" y="114" text-anchor="middle">6</text>
+<text class="num" x="142" y="166" text-anchor="middle">3</text>
+<text class="num" x="202" y="166" text-anchor="middle">4</text>
+<text class="num-core" x="172" y="148" text-anchor="middle">3</text>
+<text class="sub-note" x="40" y="236">均未参加：5</text>
+<text class="sub-note" x="172" y="270" text-anchor="middle">8 块全部非负，总和 12+9+8+6+4+3+3+5 = 50</text>
+<line x1="338" y1="30" x2="338" y2="270" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="506" y="22" text-anchor="middle">右：例 6 差集与对称差的反例定位</text>
+<rect x="356" y="40" width="300" height="94" rx="3" fill="#faf9f5" stroke="#d8d4c4" stroke-width="1.2"/>
+<circle cx="446" cy="87" r="32" fill="undefined" fill-opacity="0.16" stroke="#1B365D" stroke-width="1.4"/>
+<circle cx="484" cy="87" r="32" fill="#f7efe9" fill-opacity="0.40" stroke="#8b4513" stroke-width="1.4"/>
+<text class="fig-label" x="430" y="91" text-anchor="middle" fill="#1B365D" font-size="10.5" font-weight="600">A−B</text>
+<text class="fig-label" x="500" y="91" text-anchor="middle" fill="#8b4513" font-size="10.5" font-weight="600">B−A</text>
+<text class="fig-label" x="530" y="72" fill="#141413" font-size="11" font-weight="600">(A−B)∪B = A∪B</text>
+<text class="sub-note" x="530" y="92">多出区域：B − A</text>
+<text class="sub-note" x="530" y="110">等号 ⇔ B ⊆ A</text>
+<rect x="356" y="148" width="300" height="102" rx="3" fill="#f7efe9" stroke="#8b4513" stroke-width="1.3"/>
+<text class="fig-label" x="370" y="170" fill="#8b4513" font-size="11.5" font-weight="600">差集结合律失效：(A−B)−C ≠ A−(B−C)</text>
+<text class="fig-label" x="370" y="192" fill="#141413" font-size="10.8">右侧多出 A ∩ C；极小反例 A={1}, B=∅, C={1}</text>
+<text class="sub-note" x="370" y="212">成立充要条件：A ∩ C = ∅</text>
+<text class="fig-label" x="370" y="236" fill="#1B365D" font-size="11" font-weight="600">对称差 A△B = (A−B)∪(B−A)：交换、结合皆成立</text>
+<text class="sub-note" x="506" y="270" text-anchor="middle">找反例套路：标出左右不等的原子区，放入 1 个元素</text>
+</svg>

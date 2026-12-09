@@ -1,0 +1,30 @@
+<svg id="fig-p05-rope-projection" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 216" role="img" aria-label="绳的水平投影 4 米，轮到滑块的高差 3 米，滑块沿桌面向轮下方移动" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p05-rope-projection{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p05-rope-projection text{font-size:15px;fill:#3d3d3a}
+#fig-p05-rope-projection .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p05-rope-projection .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p05-rope-projection .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p05-rope-projection .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-rope-projection .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-rope-projection .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p05-rope-projection .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-rope-projection .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-rope-projection .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-rope-projection .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-rope-projection .fig-label{font-size:12px}
+#fig-p05-rope-projection .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="42" y1="177" x2="466" y2="177" stroke="#6b6a64" stroke-width="1.6"/>
+<line x1="142" y1="177" x2="318" y2="45" stroke="#1B365D" stroke-width="1.6"/>
+<line x1="318" y1="177" x2="318" y2="45" stroke="#6b6a64" stroke-width="1.6" stroke-dasharray="5 5"/>
+<circle cx="318" cy="45" r="7" fill="#8b4513"/>
+<rect x="127" y="157" width="29" height="20" rx="2" fill="#faf9f5" stroke="#3d3d3a"/>
+<line class="arrow" x1="180" y1="155" x2="252" y2="155" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="252,155 244.7,151.74 244.7,158.26" fill="#1B365D"/>
+<text x="142" y="149" text-anchor="middle">滑块</text>
+<text x="352" y="49" text-anchor="start">滑轮</text>
+<text x="218" y="94" text-anchor="middle">斜绳</text>
+<text x="358" y="113" text-anchor="middle">3 m</text>
+<text x="232" y="201" text-anchor="middle">4 m</text>
+</svg>

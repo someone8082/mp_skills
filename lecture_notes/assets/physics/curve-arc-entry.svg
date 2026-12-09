@@ -1,0 +1,31 @@
+<svg id="fig-p05-arc-entry" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 257" role="img" aria-label="抛体沿圆弧 P 处切线进入，支持力朝圆心 C，弧只从 P 起向右下延伸" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p05-arc-entry{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p05-arc-entry text{font-size:15px;fill:#3d3d3a}
+#fig-p05-arc-entry .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p05-arc-entry .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p05-arc-entry .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p05-arc-entry .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-arc-entry .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-arc-entry .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p05-arc-entry .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-arc-entry .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-arc-entry .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-arc-entry .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-arc-entry .fig-label{font-size:12px}
+#fig-p05-arc-entry .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="arrow" x1="54" y1="131" x2="428.4" y2="131" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="428.4,131 421.1,127.74 421.1,134.26" fill="#504e49"/>
+<polyline points="54,131 63.36,131.18 72.72,131.7 82.08,132.58 91.44,133.81 100.8,135.39 110.16,137.32 119.52,139.6 128.88,142.23 138.24,145.22 147.6,148.55 156.96,152.24 166.32,156.27 175.68,160.66 185.04,165.4 194.4,170.49 203.76,175.93 213.12,181.72 222.48,187.86 231.84,194.36 241.2,201.2" fill="none" stroke="#1B365D" stroke-width="2.5"/>
+<polyline points="241.2,201.2 245.42,204.28 249.73,207.25 254.11,210.1 258.57,212.83 263.1,215.44 267.7,217.93 272.36,220.29 277.09,222.53 281.87,224.64 286.71,226.62 291.6,228.47 296.54,230.19 301.52,231.78 306.54,233.23 311.6,234.55 316.69,235.73 321.82,236.78 326.96,237.68 332.14,238.45 337.33,239.08 342.53,239.57 347.75,239.92 352.97,240.13 358.2,240.2" fill="none" stroke="#8b4513" stroke-width="2.5"/>
+<line x1="241.2" y1="201.2" x2="358.2" y2="45.2" stroke="#6b6a64" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line class="arrow" x1="241.2" y1="201.2" x2="295.2" y2="241.7" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="295.2,241.7 291.31,234.71 287.4,239.93" fill="#1B365D"/>
+<circle cx="241.2" cy="201.2" r="4" fill="#8b4513"/>
+<circle cx="358.2" cy="45.2" r="4" fill="#1B365D"/>
+<text x="224.2" y="210.2" text-anchor="middle">P</text>
+<text x="376.2" y="48.2" text-anchor="middle">C</text>
+<text x="300" y="209" text-anchor="start">入轨速度</text>
+<text x="446" y="132" text-anchor="middle">x</text>
+</svg>

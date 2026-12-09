@@ -1,0 +1,47 @@
+<svg id="fig-p08-recoil-skater" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 235" role="img" aria-label="例 5 滑板反冲。分离前滑袋同学生一同向右；分离结束时滑袋相对学生向左。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p08-recoil-skater{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p08-recoil-skater text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p08-recoil-skater .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p08-recoil-skater .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p08-recoil-skater .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p08-recoil-skater .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-recoil-skater .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-recoil-skater .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p08-recoil-skater .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-recoil-skater .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-recoil-skater .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-recoil-skater .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-recoil-skater .fig-label{font-size:17px;font-weight:600}
+#fig-p08-recoil-skater .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p08-recoil-skater .annotation{font-size:18px}
+#fig-p08-recoil-skater .panel-name{font-size:19px;font-weight:700}
+#fig-p08-recoil-skater .outline{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p08-recoil-skater .guide{stroke:#6b6a64;stroke-width:1.1;stroke-dasharray:5 4;fill:none}
+#fig-p08-recoil-skater .separator{stroke:#d8d4c4;stroke-width:1.2}
+#fig-p08-recoil-skater .accent{stroke:#1B365D;stroke-width:2.2;fill:none}
+#fig-p08-recoil-skater .accent-dash{stroke:#1B365D;stroke-width:2;stroke-dasharray:7 4;fill:none}
+#fig-p08-recoil-skater .warn{stroke:#8b4513;stroke-width:2.1;fill:none}
+#fig-p08-recoil-skater .positive-area{fill:#EEF2F7;stroke:none}
+#fig-p08-recoil-skater .negative-area{fill:#f0e0d8;stroke:none}
+</style>
+<text class="panel-name" x="22" y="32" text-anchor="start">分离前</text>
+<rect x="163.5" y="45" width="73" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="200" y="64" text-anchor="middle" fill="#3d3d3a">滑袋</text>
+<rect x="238" y="45" width="106" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="291" y="64" text-anchor="middle" fill="#3d3d3a">学生与板</text>
+<line class="outline" x1="50" y1="83" x2="483" y2="83"/>
+<line class="arrow" x1="357" y1="60" x2="459" y2="60" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="459,60 450.78,56.33 450.78,63.67" fill="#1B365D"/>
+<text class="annotation" x="407" y="43" text-anchor="middle">0.40 m/s</text>
+<line class="separator" x1="23" y1="109" x2="497" y2="109"/>
+<text class="panel-name" x="22" y="139" text-anchor="start">分离结束</text>
+<rect x="109.5" y="158" width="73" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="146" y="177" text-anchor="middle" fill="#3d3d3a">滑袋</text>
+<rect x="309" y="158" width="106" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="362" y="177" text-anchor="middle" fill="#3d3d3a">学生与板</text>
+<line class="outline" x1="50" y1="195" x2="483" y2="195"/>
+<line class="arrow" x1="285" y1="169" x2="201" y2="169" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="201,169 209.22,172.67 209.22,165.33" fill="#1B365D"/>
+<text class="annotation" x="245" y="222" text-anchor="middle">滑袋相对学生 −5.2 m/s</text>
+</svg>

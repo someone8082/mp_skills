@@ -1,0 +1,39 @@
+<svg id="fig-m09-circles" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 246" role="img" aria-label="固定圆的最近与最远点，移动圆的闭圆环" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m09-circles{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m09-circles text{font-size:13px;fill:#3d3d3a}
+#fig-m09-circles .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m09-circles .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m09-circles .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m09-circles .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m09-circles .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m09-circles .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m09-circles .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m09-circles .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m09-circles .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m09-circles .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m09-circles .fig-label{font-size:12px}
+#fig-m09-circles .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="260" y1="22" x2="260" y2="232" stroke="#6b6a64" stroke-width="1.6" stroke-dasharray="3 5"/>
+<text x="130" y="18" text-anchor="middle">固定圆心</text>
+<text x="386" y="18" text-anchor="middle">移动圆心</text>
+<circle cx="138" cy="129" r="48" fill="none" stroke="#3d3d3a" stroke-width="1.55"/>
+<line x1="114" y1="177" x2="159.466" y2="86.067" stroke="#1B365D" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="114" cy="177" r="3.15" fill="#3d3d3a"/>
+<circle cx="138" cy="129" r="3.15" fill="#3d3d3a"/>
+<circle cx="116.534" cy="171.933" r="3.15" fill="#8b4513"/>
+<circle cx="159.466" cy="86.067" r="3.15" fill="#8b4513"/>
+<text x="105" y="193" text-anchor="end">原点</text>
+<text x="125.534" y="193.933" text-anchor="start">最近点</text>
+<text x="169.466" y="80.067" text-anchor="start">最远点</text>
+<text x="148" y="137" text-anchor="start">w</text>
+<circle cx="389" cy="134" r="85" fill="#faf9f5" stroke="#1B365D" stroke-width="1.55"/>
+<circle cx="389" cy="134" r="17" fill="#f5f4ed" stroke="#1B365D" stroke-width="1.55"/>
+<circle cx="440" cy="134" r="34" fill="none" stroke="#8b4513" stroke-width="1.55" stroke-dasharray="4 4"/>
+<circle cx="389" cy="134" r="3.15" fill="#3d3d3a"/>
+<circle cx="440" cy="134" r="3.15" fill="#8b4513"/>
+<text x="384" y="146" text-anchor="start">O</text>
+<text x="444" y="149" text-anchor="start">w</text>
+<text x="389" y="238" text-anchor="middle">从半径 1 到半径 5 的圆环</text>
+</svg>

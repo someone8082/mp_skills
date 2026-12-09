@@ -1,0 +1,57 @@
+{
+  "title": "高中数学与物理分层讲义资料索引",
+  "scope": "以中国普通高中为主，覆盖前置补习、课内基础、高考综合和选读拓展。人教教材作为首轮章节参照，正式编写时按实际教材版本和考试区域对齐。",
+  "projectSources": [
+    {"id":"local-math-legacy","path":"solver-lab/references/study/math.json","cards":58,"use":"基础解法、常见错误与边界反例"},
+    {"id":"local-math-book","path":"solver-lab/references/study/math-bishua-2027.json","cards":132,"chapters":12,"use":"题型覆盖、综合变式和所附纸书页码"},
+    {"id":"local-mechanics","path":"solver-lab/references/study/physics.json","cards":15,"use":"追及、传送带、板块和碰撞等分段模型"},
+    {"id":"local-physics-book","path":"docs/handout/physics-bishua-2027.json","cards":59,"chapters":16,"use":"力学、电磁、振动与波、热学、光学、近代物理、实验方法"},
+    {"id":"local-physics-decks","path":"mobile-preview/study/physics-courseware.json","cards":18,"use":"磁场至热学课件讲解与幻灯片定位"},
+    {"id":"local-prompts","path":"solver-lab/prompts/README.md","use":"分题型查公式前提、退化情况、分阶段核验与图解边界"}
+  ],
+  "publicSources": [
+    {"id":"curriculum-math","title":"普通高中数学课程标准（2017年版2020年修订）","publisher":"教育部制定，人民教育出版社提供阅读件","url":"https://www.pep.com.cn/xw/zt/rjwy/gzkb2020/202205/P020220517519489596282.pdf#page=17","level":"课程依据","use":"必修、选择性必修与选修分层，确定内容要求和学业质量"},
+    {"id":"curriculum-physics","title":"普通高中物理课程标准（2017年版2020年修订）","publisher":"教育部制定，人民教育出版社提供阅读件","url":"https://www.pep.com.cn/xw/zt/rjwy/gzkb2020/202205/P020220517520664858048.pdf#page=18","level":"课程依据","use":"物理课程模块、科学探究及学生实验"},
+    {"id":"pep-math","title":"高中数学 A 版教材培训","publisher":"人民教育出版社","url":"https://www.pep.com.cn/xw/zt/px/2019/shuxue/","level":"课内基础","use":"必修章节次序、概念引入与教材术语"},
+    {"id":"pep-physics","title":"人教版高中物理教材编写与习题配置研究索引","publisher":"人民教育出版社","url":"https://www.pep.com.cn/kcs/yjcg/lw/2021/","level":"课内基础","use":"必修第一册的习题配置、选择性必修电磁波、传感器及原子核等编写说明"},
+    {"id":"smartedu","title":"国家中小学智慧教育平台","publisher":"教育部","url":"https://basic.smartedu.cn/","evidence":"https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/2022/2022_zl12/202204/t20220401_612692.html","level":"前置补习与课内基础","use":"人工按初中或高中、学科和版本寻找教材、课程和配套资源","accessNote":"平台资源由教育部说明确认，本次未逐册核验具体入口和登录要求。"},
+    {"id":"exam-math","title":"2024年高考综合改革适应性测试数学试题","publisher":"教育部教育考试院","url":"https://www.neea.edu.cn/html1/report/2401/426-1.htm","level":"高考综合","use":"官方公布试题，可定位原题与题号。适应性测试与实际高考真题分别标注。"},
+    {"id":"exam-review","title":"2026年高考全国卷试题评析","publisher":"教育部门户转载《中国教育报》对考试院专家的采访","url":"https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2026/2026_zt08/mtbd/202606/t20260610_1440059.html","level":"高考综合","use":"参考数列、函数、闭合电路与电磁感应的考查方式和难度梯度。该页是评析，完整题干另找原始发布。"},
+    {"id":"experiment-directory","title":"2023年版中小学实验教学基本目录发布说明","publisher":"教育部","url":"https://hudong.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202311/t20231123_1091833.html","level":"课内实验与探究","use":"选取测量、探究、模拟和实践活动。物理装备要求补看 https://www.moe.gov.cn/srcsite/A06/s3732/202507/W020250701322477386053.pdf"},
+    {"id":"openstax-math","title":"Precalculus 2e","publisher":"Rice University / OpenStax","url":"https://openstax.org/books/precalculus-2e/pages/preface","level":"前置补习与课内基础","use":"第1章函数、第4章指数对数、第5–8章三角、第10章解析几何、第11章数列计数概率。定义域与分段函数入口为 https://openstax.org/books/precalculus-2e/pages/1-2-domain-and-range","reuse":"网页版本前言说明 CC BY-NC-SA 4.0 及生成式 AI 使用限制。作为人工阅读链接，正文和题图不批量导入。"},
+    {"id":"cemc-math","title":"CEMC Courseware 与每周题档案","publisher":"University of Waterloo / CEMC","url":"https://cemc.uwaterloo.ca/resources/courseware","extra":"https://cemc.uwaterloo.ca/resources/potw-archive","level":"前置补习至拔高","use":"从 7–8 年级和 9–11 年级课程补先修知识，12 年级课程参考函数、微积分与向量。每周题档案检索题目及解答来设计原创变式。"},
+    {"id":"openintro-ahss","title":"Advanced High School Statistics","publisher":"OpenIntro","url":"https://www.openintro.org/book/ahss/","source":"https://github.com/OpenIntroOrg/advanced-high-school-statistics","license":"https://github.com/OpenIntroOrg/advanced-high-school-statistics/blob/master/LICENSE","level":"课内补充至选读","use":"数据收集、抽样偏差、分布和回归。与国内高中统计口径分别标明。仓库所列 CC BY-SA 3.0 按实际版本和具体素材核对。"},
+    {"id":"mit-calculus","title":"18.01SC Single Variable Calculus","publisher":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/","level":"选读拓展","use":"导数定义、优化和多解法，按需要参考讲义和习题解析。积分等超出所编章节要求的部分设为选读。"},
+    {"id":"3b1b","title":"The Paradox of the Derivative 与动画源码","publisher":"Grant Sanderson / 3Blue1Brown","url":"https://www.3blue1brown.com/lessons/derivatives/","source":"https://github.com/3b1b/videos","level":"直观导入与选读","use":"用割线趋近切线和位置变化率设计自己的图解，公式和证明独立完成。动画源码仓库标 CC BY-NC-SA 4.0，与 Manim 引擎许可证分别核对。"},
+    {"id":"geogebra","title":"GeoGebra 3D Calculator","publisher":"GeoGebra","url":"https://www.geogebra.org/3d","level":"课内图解工具","use":"自制立体截面、投影和空间角图，保留精确构造条件并以证明检验图形。"},
+    {"id":"openstax-hs-physics","title":"Physics（高中版）","publisher":"Rice University / OpenStax","url":"https://openstax.org/books/physics/pages/preface","level":"前置补习与课内基础","use":"运动、力、能量、热、振动、波与光的概念导入、实验和例题组织。按所读网页版本核验许可。"},
+    {"id":"openstax-college-physics","title":"College Physics 2e","publisher":"Rice University / OpenStax","url":"https://openstax.org/books/college-physics-2e/pages/preface","level":"课内补充与综合","use":"使用代数和三角，帮助核对物理概念、单位、公式与题目先决条件。摩擦见 https://openstax.org/books/college-physics-2e/pages/5-1-friction ，直流电路见 https://openstax.org/books/college-physics-2e/pages/21-introduction-to-circuits-and-dc-instruments ，光电效应见 https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect 。","reuse":"网页版本前言说明 CC BY-NC-SA 4.0 及生成式 AI 使用限制。作为人工阅读链接。"},
+    {"id":"mit-mechanics","title":"8.01SC Classical Mechanics","publisher":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/","level":"选读拓展","use":"运动、力与约束、守恒、碰撞和振动。涉及微积分或刚体转动时标为额外阅读。"},
+    {"id":"mit-em","title":"8.02 Physics II: Electricity and Magnetism","publisher":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/","level":"选读拓展","use":"静电场、磁力和电磁学模型的进一步解释。课内内容仍按国内课标取舍。"},
+    {"id":"feynman","title":"The Feynman Lectures on Physics","publisher":"Caltech","url":"https://www.feynmanlectures.caltech.edu/","extra":"https://www.feynmanlectures.caltech.edu/II_17.html#Ch17-S2","level":"选读拓展","use":"第一卷力学与热，第二卷电磁学，第三卷量子。感应专题可查第 II 卷 17–2 法拉第圆盘的磁通法边界。","reuse":"官网明确仅供在线阅读、观看和收听。保留链接。"},
+    {"id":"phet","title":"PhET 互动仿真","publisher":"University of Colorado Boulder","url":"https://phet.colorado.edu/zh_CN/simulations/projectile-motion","source":"https://github.com/phetsims/projectile-motion/blob/main/doc/model.md","license":"https://phet.colorado.edu/en/licensing","level":"课内图解与探究","use":"作预测、控制变量、读图、解释差异。按下列专题链接打开官方作品。若嵌入或修改，核对具体仿真及素材的许可。"},
+    {"id":"aapt-fma","title":"F=ma / USAPhO 历年试题与解答","publisher":"American Association of Physics Teachers","url":"https://www.aapt.org/physicsteam/PT-exams.cfm","level":"选读拔高","use":"F=ma 主要提供力学推理挑战，USAPhO 只挑适合的拓展题。保留年份、题号和官方解析入口。"}
+  ],
+  "topicMapping": [
+    {"topic":"数学：集合逻辑、复数","main":["curriculum-math","pep-math"],"project":["local-math-legacy","local-math-book"],"focus":"归属及推出方向，复数表达、模与轨迹。"},
+    {"topic":"数学：函数、三角、不等式、数列、导数","main":["pep-math","cemc-math"],"extra":["openstax-math","mit-calculus","3b1b"],"focus":"从读图与单一计算到定义域、跨段比较、参数退化、可达性和多解。"},
+    {"topic":"数学：几何、向量、圆锥曲线","main":["curriculum-math","local-math-book"],"extra":["openstax-math","cemc-math","geogebra"],"focus":"从基础构造到方向、截面退化和曲线分支。用图验证关系后给出数学证明。"},
+    {"topic":"数学：计数、概率与统计","main":["pep-math","local-math-book"],"extra":["openintro-ahss","cemc-math"],"focus":"从列举和树图到条件概率、抽样设计、分布和回归。"},
+    {"topic":"物理：运动、力、能量、动量","main":["curriculum-physics","local-mechanics","local-physics-book"],"extra":["openstax-hs-physics","openstax-college-physics","mit-mechanics","aapt-fma","phet"],"focus":"从图像和受力到分阶段模型、临界条件和守恒选择。"},
+    {"topic":"物理：电场、电路、磁场、电磁感应","main":["curriculum-physics","local-physics-book","local-physics-decks"],"extra":["openstax-college-physics","mit-em","feynman","phet"],"focus":"从节点和测量到场区切换、能量核对和电动势模型。"},
+    {"topic":"物理：振动与波、热学、光学、近代物理","main":["curriculum-physics","local-physics-book","local-physics-decks"],"extra":["openstax-hs-physics","openstax-college-physics","phet","feynman"],"focus":"从现象、曲线和参数到实验、适用条件及模型边界。"}
+  ],
+  "simulationLinks": {
+    "抛体运动":"https://phet.colorado.edu/zh_CN/simulations/projectile-motion",
+    "直流电路":"https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-dc",
+    "电磁感应":"https://phet.colorado.edu/zh_CN/simulations/faradays-electromagnetic-lab",
+    "气体性质":"https://phet.colorado.edu/zh_CN/simulations/gas-properties",
+    "几何光学":"https://phet.colorado.edu/zh_CN/simulations/geometric-optics",
+    "函数与导数图像":"https://phet.colorado.edu/en/simulations/calculus-grapher"
+  },
+  "writingNotes": [
+    "基础薄弱层补先修技能，课内层讲定义与单模型，综合层做方法选择和变式，拔高层探究推广条件。每层独立设可检验的小目标。",
+    "每讲记录课标模块、项目卡号、外部小节或题号、实验链接与实际用到的素材许可。项目卡是方法依据和定位索引，关键公式、例题答案和图示仍独立核对。",
+    "课标和教材决定主线。公开题目、第三方图题与仿真按各自许可使用，正文优先原创表述、原创图和独立变式。MIT OCW 使用条款见 https://ocw.mit.edu/pages/privacy-and-terms-of-use/ 。"
+  ]
+}

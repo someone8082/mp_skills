@@ -1,0 +1,3872 @@
+[
+  {
+    "id": "bishua-2027-physics-p01-describe",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "描述运动：参考系、位移和平均速率",
+    "keywords": [
+      "参考系",
+      "质点模型",
+      "位移与路程",
+      "平均速度",
+      "平均速率",
+      "速度变化量"
+    ],
+    "conditions": [
+      "先给出参考系和所选起止时刻；需要忽略物体形状时才采用质点近似。"
+    ],
+    "method": [
+      "位移由初位置指向末位置，路程累计轨迹长度。",
+      "平均速度用有向位移除总时间，平均速率用总路程除总时间；加速度由速度的矢量变化与时间关联。"
+    ],
+    "pitfalls": [
+      "平均速率通常不等于平均速度的大小；运动速度的大小不变不能推出速度向量不变。"
+    ],
+    "transferChecks": [
+      "沿直线去程 30 m 再回 30 m 共用 20 s，平均速度为 0，平均速率为 3 m/s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        6,
+        7
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        1,
+        2
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          1,
+          1
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 239）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p01-segments",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "匀变速分段与刹车终点",
+    "keywords": [
+      "匀变速直线运动",
+      "刹车距离",
+      "制动时间",
+      "逐差法",
+      "等时间位移差",
+      "中点时刻速度"
+    ],
+    "conditions": [
+      "每段自身加速度恒定，共用一个正方向；碰撞等瞬时事件另列衔接关系。"
+    ],
+    "method": [
+      "同一段按未知量选择 v=v₀+at、Δx=v₀t+at²/2 或 v²−v₀²=2aΔx。",
+      "把停止、启动、加速度改变列为事件；刹车停下后按题设静止，后段坐标从上一段末值接续。",
+      "相邻等时段的有向位移差为 aT²；中点时刻的速度等于该段平均速度。"
+    ],
+    "pitfalls": [
+      "不能把减速度公式外推到车辆倒退，也不能把路程当成有向位移求逐差。"
+    ],
+    "transferChecks": [
+      "v₀=12 m/s、a=−3 m/s²，问 6 s 内位移。4 s 停止，结果是 24 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        7,
+        9
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        3,
+        6
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          1,
+          3
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 240）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          4,
+          4
+        ],
+        "section": "第1章 直线运动",
+        "printed": [
+          400,
+          400
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p01-vertical",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "自由落体、竖直上抛与落地约束",
+    "keywords": [
+      "自由落体",
+      "竖直上抛",
+      "抛出最高点",
+      "同一高度两时刻"
+    ],
+    "conditions": [
+      "忽略空气阻力、g 近似恒定；竖直正方向先固定。"
+    ],
+    "method": [
+      "取向上为正，y=y₀+v₀t−gt²/2，v=v₀−gt；v=0 求最高点。",
+      "比较同高事件的两个根并筛掉起抛前、落地后或题设未覆盖的时刻。"
+    ],
+    "pitfalls": [
+      "最高点速度为零但加速度仍向下；上抛回到同高时间对称须在同一自由运动阶段。"
+    ],
+    "transferChecks": [
+      "从高 15 m 处以 10 m/s 上抛，g=10 m/s²，落地 t=3 s 而不是 −1 s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        9,
+        10
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        7,
+        8
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          3,
+          3
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 243）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p01-graphs",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "运动图像：读斜率、面积和交点",
+    "keywords": [
+      "运动图像",
+      "v-t图",
+      "x-t图",
+      "a-t图",
+      "速度时间图",
+      "位移时间图",
+      "速度平方位移图"
+    ],
+    "conditions": [
+      "先认横纵轴、单位和位置原点；判断面积时要用有向面积。"
+    ],
+    "method": [
+      "x–t 斜率给 v，v–t 斜率给 a，v–t 面积给 Δx，a–t 面积给 Δv。",
+      "v–t 跨零时分段求路程，x–t 两条曲线交点才直接表示同位置。",
+      "非标准坐标先按量纲写关系，如恒加速度下 v²–x 的斜率为 2a。"
+    ],
+    "pitfalls": [
+      "x=0 只是经过位置原点，并不代表反向；v=0 也要查左右符号才知道是否反向。"
+    ],
+    "transferChecks": [
+      "若 v 从 2 m/s 在 4 s 内线性降到 −2 m/s，位移是 0，路程是 4 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        10,
+        11
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        9,
+        10
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          3,
+          4
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 244）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          3,
+          3
+        ],
+        "section": "第1章 直线运动",
+        "printed": [
+          399,
+          399
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p01-meeting",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "追及与相遇：按有效时段找根",
+    "keywords": [
+      "追及相遇",
+      "追尾",
+      "两次相遇",
+      "间距最小",
+      "刹停前追上"
+    ],
+    "conditions": [
+      "双方的位置必须用同一空间原点、同一计时零点；应计入发车延时。"
+    ],
+    "method": [
+      "先分别写 x₁(t)、x₂(t)，按双方事件时刻切区间。",
+      "令位置差 D(t)=0 求相遇，逐根查时段与是否重复；求间距极值还要检查区间端点及 D′=0。"
+    ],
+    "pitfalls": [
+      "速度相同只表示相对速度为零，不足以证明相遇；用 D 的符号分清在前者。"
+    ],
+    "transferChecks": [
+      "A 从 0 以 6 m/s 匀速，B 从 14 m 以 2 m/s 同向，3.5 s 相遇，位置 21 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        11,
+        12
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        11,
+        12
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          4,
+          5
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 245）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          5,
+          6
+        ],
+        "section": "第1章 直线运动",
+        "printed": [
+          401,
+          402
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p01-lab-tape",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 1,
+    "category": "mechanics",
+    "title": "纸带实验：中点速度和加速度",
+    "keywords": [
+      "打点计时器",
+      "纸带实验",
+      "瞬时速度测量",
+      "计数点",
+      "逐差法"
+    ],
+    "conditions": [
+      "已知相邻计数点的实际时间间隔 T，区分原始点与选出的计数点。"
+    ],
+    "method": [
+      "取目标计数点 i 两侧的相邻计数点 i−1 和 i+1，用 v_i≈(x_{i+1}−x_{i−1})/(2T)；两侧点之间的时间间隔为 2T。",
+      "均匀加速时靠多组等时段位移差求 a，再与 v–t 斜率相互检查。"
+    ],
+    "pitfalls": [
+      "50 Hz 时相邻原始点间隔 0.02 s；相邻计数点间若夹 4 个原始点，间隔是 0.10 s。"
+    ],
+    "transferChecks": [
+      "相邻两段等时位移差 0.020 m、T=0.10 s，对应 a=2.0 m/s²。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        12,
+        12
+      ],
+      "section": "第1章 直线运动",
+      "printed": [
+        13,
+        13
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          5,
+          5
+        ],
+        "section": "第1章 直线运动，按题型标题定位（主书目录答案起页 247）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p02-friction",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 2,
+    "category": "mechanics",
+    "title": "接触面弹力、静摩擦与滑动摩擦",
+    "keywords": [
+      "静摩擦力",
+      "滑动摩擦力",
+      "最大静摩擦",
+      "相对滑动",
+      "胡克定律"
+    ],
+    "conditions": [
+      "先辨接触是否维持，再区分接触面相对滑动、相对滑动趋势与参考系中的运动。"
+    ],
+    "method": [
+      "先受力分解求支持力 N。无相对滑动时从加速度约束反求静摩擦，并比较 ∣f∣ 与 fₛ,max；滑动时才用 fₖ=μₖN。",
+      "弹簧在弹性限度内用 F=kΔℓ，记录原长及伸压方向。"
+    ],
+    "pitfalls": [
+      "不能用 μₖN 代替实际静摩擦；摩擦阻碍相对滑动，不一定与物体对地速度反向。"
+    ],
+    "transferChecks": [
+      "水平地面上 N=40 N，μₛ=.5、μₖ=.3，水平拉力 10 N 时静摩擦大小是 10 N。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        13,
+        14
+      ],
+      "section": "第2章 相互作用",
+      "printed": [
+        15,
+        16
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          6,
+          6
+        ],
+        "section": "第2章 相互作用，按题型标题定位（主书目录答案起页 249）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p02-forces",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 2,
+    "category": "mechanics",
+    "title": "作用反作用与力的合成分解",
+    "keywords": [
+      "牛顿第三定律",
+      "作用力和反作用力",
+      "合力分力",
+      "两个力合成",
+      "力的分解"
+    ],
+    "conditions": [
+      "画图前固定研究对象；只有作用在同一对象的力才求合力。"
+    ],
+    "method": [
+      "先按相互作用找成对的力，检查同种、同时、等大反向但作用在不同物体。",
+      "同一对象的力按矢量合成；两力大小已知而夹角可变时，合力大小介于两力大小之差的绝对值与其和之间。"
+    ],
+    "pitfalls": [
+      "一对平衡力在同一物体上，和作用反作用的对象关系不同。"
+    ],
+    "transferChecks": [
+      "一个物体同时受 3 N、4 N 垂直力，合力为 5 N。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        14,
+        15
+      ],
+      "section": "第2章 相互作用",
+      "printed": [
+        17,
+        18
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          6,
+          7
+        ],
+        "section": "第2章 相互作用，按题型标题定位（主书目录答案起页 250）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p02-equilibrium",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 2,
+    "category": "mechanics",
+    "title": "共点力平衡与动态平衡",
+    "keywords": [
+      "共点力平衡",
+      "动态平衡",
+      "三力平衡",
+      "力三角形",
+      "摩擦角",
+      "正交分解"
+    ],
+    "conditions": [
+      "对象处于静止或匀速直线运动；动态平衡需有可视作逐态平衡的前提。"
+    ],
+    "method": [
+      "先画力与约束。三力可用闭合力三角形跟踪角度，其他情形沿两独立轴令合力为零。",
+      "连续调整时把未知力写成角度的函数，端点和驻点一起检查；接触问题还要查 N≥0 与摩擦上限。"
+    ],
+    "pitfalls": [
+      "作用力和反作用力作用在不同对象，不能放在同一受力图中彼此抵消。"
+    ],
+    "transferChecks": [
+      "重物 G 由两条对称轻绳悬吊，每条与竖直夹 θ，则 T=G/(2cosθ)，增大 θ 会增大张力。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        15,
+        18
+      ],
+      "section": "第2章 相互作用",
+      "printed": [
+        19,
+        24
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          7,
+          10
+        ],
+        "section": "第2章 相互作用，按题型标题定位（主书目录答案起页 252）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          7,
+          11
+        ],
+        "section": "第2章 相互作用",
+        "printed": [
+          403,
+          407
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p02-lab-force",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 2,
+    "category": "mechanics",
+    "title": "探究弹簧弹力与力的合成",
+    "keywords": [
+      "弹簧弹力实验",
+      "力的合成实验",
+      "橡皮条",
+      "弹簧测力计",
+      "弹簧劲度系数"
+    ],
+    "conditions": [
+      "在弹性限度内测量；力合成的两次拉伸须让节点到同一位置。"
+    ],
+    "method": [
+      "先测原长并作 F–Δℓ 图，用线性段斜率估计 k。",
+      "分别记录两个分力的大小及方向，再用一个力拉到相同位置，以等效力比较平行四边形对角线。"
+    ],
+    "pitfalls": [
+      "两次只拉到相同长度但方向不同，不能说明效果相同；记录方向需和记录力值同时进行。"
+    ],
+    "transferChecks": [
+      "原长 10 cm、受 2 N 拉力变为 14 cm，线性模型下 k=50 N/m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        18,
+        19
+      ],
+      "section": "第2章 相互作用",
+      "printed": [
+        25,
+        26
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          10,
+          10
+        ],
+        "section": "第2章 相互作用，按题型标题定位（主书目录答案起页 257）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p03-systems",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 3,
+    "category": "mechanics",
+    "title": "整体与隔离、超重失重及瞬时加速度",
+    "keywords": [
+      "整体法隔离法",
+      "连接体",
+      "超重失重",
+      "视重",
+      "瞬时加速度"
+    ],
+    "conditions": [
+      "理想绳约束只在绷紧时成立；分别判断弹簧、绳或接触力在事件前后能否突变。"
+    ],
+    "method": [
+      "共同加速度可先对整体求外力与加速度，再隔离单件求张力或接触力。",
+      "电梯沿竖直取向上，N−mg=ma；物体失去支持后改用新模型。",
+      "细绳或接触约束解除时重画受力；完好弹簧长度在瞬间连续，其弹力不会无故跳变。"
+    ],
+    "pitfalls": [
+      "超重失重看加速度方向，不看速度方向；两物不一定始终同加速度。"
+    ],
+    "transferChecks": [
+      "60 kg 人在向下运动且向上加速度 2 m/s² 的电梯中，g=10 m/s²，视重为 720 N。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        20,
+        22
+      ],
+      "section": "第3章 运动和力的关系",
+      "printed": [
+        29,
+        33
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          11,
+          13
+        ],
+        "section": "第3章 运动和力的关系，按题型标题定位（主书目录答案起页 259）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          12,
+          12
+        ],
+        "section": "第3章 运动和力的关系",
+        "printed": [
+          408,
+          408
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p03-belt",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 3,
+    "category": "mechanics",
+    "title": "传送带：共速前后换摩擦模型",
+    "keywords": [
+      "传送带模型",
+      "传送带共速",
+      "相对滑动方向",
+      "斜传送带",
+      "传送带摩擦生热"
+    ],
+    "conditions": [
+      "明确带速、带的方向、物块初速、接触长度；需要静摩擦上限时检查题设是否给出。"
+    ],
+    "method": [
+      "比较物块与带的切向速度确定相对滑动方向；用受力求该段加速度。",
+      "比较共速、离带、速度过零等事件的最早有效时刻；共速时反求维持同速的静摩擦并核对上限。",
+      "摩擦热按 fₖ 乘累计相对路程；若相对速度换号，累计绝对位移分段相加。"
+    ],
+    "pitfalls": [
+      "共速不是“从此无摩擦”或“必保持共速”，斜带需由沿斜面重力分量判断。"
+    ],
+    "transferChecks": [
+      "带水平恒速 4 m/s，物块从静止以 2 m/s² 加速且未离带，共速前滑动 4 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        23,
+        24
+      ],
+      "section": "第3章 运动和力的关系",
+      "printed": [
+        34,
+        37
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          13,
+          14
+        ],
+        "section": "第3章 运动和力的关系，按题型标题定位（主书目录答案起页 263）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          13,
+          14
+        ],
+        "section": "第3章 运动和力的关系",
+        "printed": [
+          409,
+          410
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p03-board",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 3,
+    "category": "mechanics",
+    "title": "滑块木板：相对位移和先发生事件",
+    "keywords": [
+      "滑块木板",
+      "板块模型",
+      "木板长度",
+      "滑离木板",
+      "相对位移",
+      "共速"
+    ],
+    "conditions": [
+      "明确块在板上的初始位置、板两端及地面是否有摩擦。"
+    ],
+    "method": [
+      "分物体列牛顿第二定律；用相对速度确定界面摩擦方向，给地面摩擦另定模型。",
+      "设 r=x块−x板，比较碰端与共速时刻；共速后用整体与隔离检验能否一起运动。"
+    ],
+    "pitfalls": [
+      "不能用滑块对地位移代替相对位移；板的两端要分别核对正负方向。"
+    ],
+    "transferChecks": [
+      "相对初速 3 m/s，相对加速度 −1 m/s²，共速前最大相对前移 4.5 m；若前端只剩 4 m，先滑离。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        23,
+        25
+      ],
+      "section": "第3章 运动和力的关系",
+      "printed": [
+        34,
+        39
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          13,
+          15
+        ],
+        "section": "第3章 运动和力的关系，按题型标题定位（主书目录答案起页 263）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          15,
+          17
+        ],
+        "section": "第3章 运动和力的关系",
+        "printed": [
+          411,
+          413
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p03-lab-newton",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 3,
+    "category": "mechanics",
+    "title": "牛顿第二定律实验：控制变量与拟合",
+    "keywords": [
+      "探究加速度与力关系",
+      "探究加速度与质量关系",
+      "平衡摩擦力",
+      "斜轨实验",
+      "小车悬挂砝码"
+    ],
+    "conditions": [
+      "同一轮实验只改变受控变量，明确小车单体与小车加悬挂物系统的边界。"
+    ],
+    "method": [
+      "质量固定做 a–F，合力固定做 a–(1/m)，用拟合斜率和截距检查关系。",
+      "若用钩码重力近似绳拉力，检查钩码质量远小于车质量；否则对系统列方程或直接测张力。"
+    ],
+    "pitfalls": [
+      "未补偿阻力时外加拉力不等于合力；图线有截距时应先检查受力模型。"
+    ],
+    "transferChecks": [
+      "忽略摩擦，M=0.4 kg 小车连 m=0.1 kg 悬挂物，g=10 m/s²，系统 a=2 m/s²。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        26,
+        26
+      ],
+      "section": "第3章 运动和力的关系",
+      "printed": [
+        40,
+        40
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          15,
+          15
+        ],
+        "section": "第3章 运动和力的关系，按题型标题定位（主书目录答案起页 267）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p04-relative",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 4,
+    "category": "mechanics",
+    "title": "运动合成、约束速度与牵绳模型",
+    "keywords": [
+      "运动合成与分解",
+      "关联速度",
+      "绳杆模型",
+      "牵引约束",
+      "渡河模型",
+      "相对速度"
+    ],
+    "conditions": [
+      "先画参考系与约束，绳长关系只适用于绷紧的不可伸长绳。"
+    ],
+    "method": [
+      "相对运动用 v物/地=v物/介质+v介质/地；选分量后统一符号。",
+      "关联速度先写几何长度约束，再对时间求变化率；单一直绳段变化率是两端相对速度在绳向的投影。"
+    ],
+    "pitfalls": [
+      "绳向速度分量可能相同，整个速度向量不必相同；有动滑轮时需数变化绳段。"
+    ],
+    "transferChecks": [
+      "宽 60 m 的河中，船相对水的横渡分量 3 m/s 且流速 2 m/s，渡河 20 s、漂移 40 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        28,
+        28
+      ],
+      "section": "第4章 曲线运动",
+      "printed": [
+        44,
+        45
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          16,
+          17
+        ],
+        "section": "第4章 曲线运动，按题型标题定位（主书目录答案起页 269）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p04-projectile",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 4,
+    "category": "mechanics",
+    "title": "抛体与斜面、圆弧边界相交",
+    "keywords": [
+      "平抛与斜面",
+      "斜抛运动",
+      "圆弧落点",
+      "类平抛",
+      "抛物线轨迹",
+      "抛体临界"
+    ],
+    "conditions": [
+      "先确认在所研究阶段只有恒定重力或等效恒加速度；边界给的是有限段还是完整曲线。"
+    ],
+    "method": [
+      "按水平竖直或沿边界和法线分解，根由位置方程与几何边界联立。",
+      "用 t>0、有效边段和首次接触筛选根；若问入射角，用接触时速度向量与切线或法线比对。"
+    ],
+    "pitfalls": [
+      "位置矢量方向与瞬时速度方向不同；从斜面本身抛出时 t=0 是已知起点。"
+    ],
+    "transferChecks": [
+      "从斜面顶端水平抛入 y=−x tanθ 的一侧时，忽略阻力的非零交点时间为 2v₀tanθ/g。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        29,
+        30
+      ],
+      "section": "第4章 曲线运动",
+      "printed": [
+        46,
+        49
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          17,
+          18
+        ],
+        "section": "第4章 曲线运动，按题型标题定位（主书目录答案起页 271）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          18,
+          20
+        ],
+        "section": "第4章 曲线运动",
+        "printed": [
+          414,
+          416
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p04-circular",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 4,
+    "category": "mechanics",
+    "title": "圆周运动：径向合力与脱离条件",
+    "keywords": [
+      "竖直圆周运动",
+      "轻绳临界",
+      "轻杆模型",
+      "圆锥摆",
+      "圆周临界",
+      "过最高点"
+    ],
+    "conditions": [
+      "圆心和瞬时半径已知；判断约束能拉、能推还是只能单方向施力。"
+    ],
+    "method": [
+      "按向心方向列合力 mv²/r，速率若变化再用能量或切向方程。",
+      "张力或支持力达到零可能是脱离临界，需查其允许符号；轻杆能拉也能推。",
+      "静摩擦提供部分向心力时用上限检验，并检查实际约束还能维持到该位置。"
+    ],
+    "pitfalls": [
+      "向心力是径向合力，不是额外一种力；轻绳过最高点的条件不可照搬给轻杆。"
+    ],
+    "transferChecks": [
+      "竖直圆周顶端若只有重力与绳张力指向圆心，T=0 对应 v=√(gr)。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        31,
+        32
+      ],
+      "section": "第4章 曲线运动",
+      "printed": [
+        50,
+        53
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          18,
+          20
+        ],
+        "section": "第4章 曲线运动，按题型标题定位（主书目录答案起页 274）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          21,
+          22
+        ],
+        "section": "第4章 曲线运动",
+        "printed": [
+          417,
+          418
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p04-lab-projectile",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 4,
+    "category": "mechanics",
+    "title": "平抛轨迹与向心力实验",
+    "keywords": [
+      "平抛实验",
+      "向心力实验",
+      "平抛轨迹描点",
+      "斜槽",
+      "控制变量"
+    ],
+    "conditions": [
+      "平抛出射方向需水平且每次初速可重复；向心力实验一轮只改变一个物理量。"
+    ],
+    "method": [
+      "取抛出点为原点，从等时间样点或轨迹坐标检验 x=v₀t、y=gt²/2（向下为正）。",
+      "比较 F、m、r、ω 时按 F=mω²r 选择变量和线性化坐标。"
+    ],
+    "pitfalls": [
+      "平抛轨迹描点不能把任意按 x 均分的点用于变初速试次；比较半径影响时固定 ω 与固定 v 的结论不同。"
+    ],
+    "transferChecks": [
+      "固定 m 与 r，角速度增至 2 倍时，向心力应增至 4 倍。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        33,
+        33
+      ],
+      "section": "第4章 曲线运动",
+      "printed": [
+        54,
+        55
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          20,
+          20
+        ],
+        "section": "第4章 曲线运动，按题型标题定位（主书目录答案起页 277）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p05-orbits",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 5,
+    "category": "mechanics",
+    "title": "万有引力、圆轨道与天体质量",
+    "keywords": [
+      "天体质量",
+      "卫星线速度",
+      "同步卫星",
+      "开普勒第三定律",
+      "宇宙速度",
+      "地球密度",
+      "椭圆轨道",
+      "半长轴"
+    ],
+    "conditions": [
+      "圆轨道运算用到中心天体质心距离 r，默认卫星质量远小于中心天体。"
+    ],
+    "method": [
+      "由 GM/r²=v²/r=4π²r/T² 互求量；若给离地高度 h，先算 r=R+h。",
+      "同中心天体的椭圆轨道比较周期用半长轴；地球静止轨道还需圆形、赤道、同向。"
+    ],
+    "pitfalls": [
+      "同一中心天体上较高的圆轨道周期更长，但线速度更小；第一宇宙速度是近地圆轨道量。"
+    ],
+    "transferChecks": [
+      "两个圆轨道半径比 1:4，周期比 1:8，线速度比 2:1。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        35,
+        38
+      ],
+      "section": "第5章 万有引力与航天",
+      "printed": [
+        59,
+        64
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          21,
+          23
+        ],
+        "section": "第5章 万有引力与航天，按题型标题定位（主书目录答案起页 280）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          23,
+          23
+        ],
+        "section": "第5章 万有引力与航天",
+        "printed": [
+          419,
+          419
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p05-transfer",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 5,
+    "category": "mechanics",
+    "title": "卫星变轨、追及与双星",
+    "keywords": [
+      "卫星变轨",
+      "变轨点",
+      "轨道追及",
+      "双星系统",
+      "双星",
+      "会合周期"
+    ],
+    "conditions": [
+      "两个圆轨道的角速度须相对于同一参考系，转移轨道不能按圆轨道处理。双星结论限于忽略外界作用的匀速圆周运动模型，椭圆双星不能直接套用圆轨道关系。"
+    ],
+    "method": [
+      "瞬时切向变速时位置连续，从同一点比较新旧轨道切向速度；分清转移弧和入轨时的第二次变速。",
+      "匀速圆周运动的相位追及用 Δφ=Δωt 和所需整圈数；圆轨道双星以质心为共同圆心，周期相同、两半径之和等于间距。"
+    ],
+    "pitfalls": [
+      "在同一点引力加速度由位置决定，速度突变不使该处引力加速度突变。"
+    ],
+    "transferChecks": [
+      "近圆轨道升到远圆轨道的切向转移，在近点启动时加速；到远点圆化时再次加速。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        38,
+        39
+      ],
+      "section": "第5章 万有引力与航天",
+      "printed": [
+        65,
+        67
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          24,
+          24
+        ],
+        "section": "第5章 万有引力与航天，按题型标题定位（主书目录答案起页 284）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          23,
+          24
+        ],
+        "section": "第5章 万有引力与航天",
+        "printed": [
+          419,
+          420
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p06-work",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 6,
+    "category": "mechanics",
+    "title": "功率、机车启动与动能定理",
+    "keywords": [
+      "机车启动",
+      "恒功率",
+      "功率与速度",
+      "动能定理",
+      "变力做功",
+      "牵引力"
+    ],
+    "conditions": [
+      "动能定理选定研究对象；计算功时明确作用力和位移方向。"
+    ],
+    "method": [
+      "瞬时功率 P=F·v；恒功率直线牵引且 v>0 时 F=P/v。",
+      "按阶段用 ΣW=ΔK，沿位移方向的分力—位移图面积可求功；恒阻力下匀速极限 v=P/f。"
+    ],
+    "pitfalls": [
+      "平均功率不能无条件代入末速度；直接把恒功率式用到 v=0 会出现奇异。"
+    ],
+    "transferChecks": [
+      "P=18 kW，阻力 600 N，则维持匀速的速度为 30 m/s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        41,
+        43
+      ],
+      "section": "第6章 机械能守恒定律",
+      "printed": [
+        70,
+        75
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          25,
+          28
+        ],
+        "section": "第6章 机械能守恒定律，按题型标题定位（主书目录答案起页 288）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          25,
+          26
+        ],
+        "section": "第6章 机械能守恒定律",
+        "printed": [
+          421,
+          422
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p06-energy",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 6,
+    "category": "mechanics",
+    "title": "机械能守恒、弹簧和功热关系",
+    "keywords": [
+      "机械能守恒",
+      "弹簧势能",
+      "摩擦生热",
+      "滑动摩擦热",
+      "功热关系",
+      "功能关系"
+    ],
+    "conditions": [
+      "先固定系统边界，明确势能、摩擦和外界做功归到哪里。"
+    ],
+    "method": [
+      "比较选定初末态，机械能守恒需非保守作用对该系统不造成机械能净改变。",
+      "用重力势能 mgy、弹性势能 kx²/2、动能 mv²/2 记账；有热和外功时写完整能量平衡。",
+      "一对滑动摩擦的热量用接触面的累计相对路程，不直接等于某一物体损失的机械能。"
+    ],
+    "pitfalls": [
+      "弹力能否列为系统内力由系统边界决定；弹性势能在原长处为零不代表速度为零。"
+    ],
+    "transferChecks": [
+      "无摩擦水平面上，2 kg 物体以 3 m/s 压缩 k=200 N/m 弹簧，最大压缩量为 0.30 m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        44,
+        46
+      ],
+      "section": "第6章 机械能守恒定律",
+      "printed": [
+        76,
+        81
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          28,
+          30
+        ],
+        "section": "第6章 机械能守恒定律，按题型标题定位（主书目录答案起页 292）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          27,
+          30
+        ],
+        "section": "第6章 机械能守恒定律",
+        "printed": [
+          423,
+          426
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p06-lab-energy",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 6,
+    "category": "mechanics",
+    "title": "落体实验验证机械能守恒",
+    "keywords": [
+      "验证机械能守恒",
+      "重锤纸带",
+      "重力势能减少量",
+      "机械能守恒实验"
+    ],
+    "conditions": [
+      "以重锤和地球的机械能为研究对象，阻力应足够小，位置与瞬时速度取同一计数点。"
+    ],
+    "method": [
+      "任选两个清晰计数点，算 mg(h₁−h₂) 与 m(v₂²−v₁²)/2 并比较相对差；速度从纸带独立求得。",
+      "用多个点检查趋势，并估计纸带阻力及测距误差。"
+    ],
+    "pitfalls": [
+      "不能用 v=√(2gh) 推速度后再用同一个关系验证机械能守恒；未证实从静止起算时保留 v₁。"
+    ],
+    "transferChecks": [
+      "重锤下落 0.20 m、由近似静止开始且 g=10 m/s²，理想模型给 v≈2.0 m/s，可供独立测量对照。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        47,
+        47
+      ],
+      "section": "第6章 机械能守恒定律",
+      "printed": [
+        82,
+        82
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          30,
+          30
+        ],
+        "section": "第6章 机械能守恒定律，按题型标题定位（主书目录答案起页 297）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p07-impulse",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 7,
+    "category": "mechanics",
+    "title": "动量定理、冲量图像与连续流",
+    "keywords": [
+      "动量定理",
+      "合力冲量",
+      "冲力时间图",
+      "喷流",
+      "流体动量",
+      "单方向动量守恒"
+    ],
+    "conditions": [
+      "先定正方向和时间窗口，流体题明确穿过控制面的质量流率及进出速度。"
+    ],
+    "method": [
+      "对单物体用 I合=Δp，F–t 有向面积是力的冲量；用系统守恒时先检查所取分方向的外冲量。",
+      "稳态流体同一进出口质量流率下，可用 F合=ṁ(v出−v入)；求对器壁作用力时用反作用关系，并清点其他外力。"
+    ],
+    "pitfalls": [
+      "碰撞时间短不自动等于重力冲量可忽略；有外冲量的方向不能套动量守恒。"
+    ],
+    "transferChecks": [
+      "0.3 kg 球从 +8 m/s 反弹为 −2 m/s，合冲量为 −3 N·s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        49,
+        50
+      ],
+      "section": "第7章 动量守恒定律",
+      "printed": [
+        86,
+        89
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          31,
+          32
+        ],
+        "section": "第7章 动量守恒定律，按题型标题定位（主书目录答案起页 299）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          31,
+          31
+        ],
+        "section": "第7章 动量守恒定律",
+        "printed": [
+          427,
+          427
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p07-collision",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 7,
+    "category": "mechanics",
+    "title": "碰撞和反冲：守恒与分离校核",
+    "keywords": [
+      "弹性碰撞",
+      "完全非弹性碰撞",
+      "碰后分离",
+      "爆炸反冲",
+      "恢复系数",
+      "动量能量综合"
+    ],
+    "conditions": [
+      "对短暂相互作用明确系统与可忽略外冲量的方向。"
+    ],
+    "method": [
+      "先列有向动量方程；弹性碰撞再加总动能守恒，粘连用共同末速度。",
+      "检查碰前接近、碰后分离或粘连，并用动能变化判断模型是否自洽；后续滑动或飞行另开阶段。"
+    ],
+    "pitfalls": [
+      "动量守恒不等于动能守恒；爆炸可由内能转为动能，不能套普通非弹性碰撞的动能不增结论。"
+    ],
+    "transferChecks": [
+      "等质量小球正碰，若一球静止且完全弹性，一维模型下两球交换速度。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        51,
+        54
+      ],
+      "section": "第7章 动量守恒定律",
+      "printed": [
+        90,
+        97
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          32,
+          35
+        ],
+        "section": "第7章 动量守恒定律，按题型标题定位（主书目录答案起页 302）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          31,
+          34
+        ],
+        "section": "第7章 动量守恒定律",
+        "printed": [
+          427,
+          430
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p07-lab-momentum",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 7,
+    "category": "mechanics",
+    "title": "碰撞实验验证动量守恒",
+    "keywords": [
+      "验证动量守恒实验",
+      "斜槽碰撞",
+      "水平槽",
+      "平抛落点替代速度",
+      "碰撞实验落点"
+    ],
+    "conditions": [
+      "先保证碰撞沿研究方向，约束该方向上外冲量可忽略；平抛测横速需抛出高度相同。"
+    ],
+    "method": [
+      "分别测无碰撞入射落点与碰后两球落点，多次测取代表位置。",
+      "同飞行时间时用有向水平位移替代速度，校核 m₁x₀=m₁x₁+m₂x₂。"
+    ],
+    "pitfalls": [
+      "若两球发射高度不同，不能抵消飞行时间；落点须用同一原点的有向距离。"
+    ],
+    "transferChecks": [
+      "m₁=2m₂，碰前入射位移 30 cm，碰后分别 20 cm、20 cm，代入同时间模型两边一致。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        55,
+        55
+      ],
+      "section": "第7章 动量守恒定律",
+      "printed": [
+        98,
+        98
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          35,
+          35
+        ],
+        "section": "第7章 动量守恒定律，按题型标题定位（主书目录答案起页 307）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p08-oscillation",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 8,
+    "category": "mechanics",
+    "title": "简谐运动、单摆与共振",
+    "keywords": [
+      "简谐运动",
+      "回复力",
+      "单摆周期",
+      "单摆",
+      "共振",
+      "受迫振动",
+      "相位"
+    ],
+    "conditions": [
+      "x 从平衡位置量起；单摆周期公式要求小振幅、摆线长度近似恒定。"
+    ],
+    "method": [
+      "用 a=−ω²x 判方向，平衡位置速率最大，转折点速度为零。",
+      "自由振动周期由系统决定，稳态受迫振动频率由驱动力决定。",
+      "用 x(t) 的初始位置和速度方向共同定初相。"
+    ],
+    "pitfalls": [
+      "位移返回同一值不等于状态重复；两个点的速度方向还需一致才可能相隔整周期。"
+    ],
+    "transferChecks": [
+      "小角度下把单摆摆长增至 4 倍，周期增至 2 倍。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        58,
+        58
+      ],
+      "section": "第8章 机械振动与机械波",
+      "printed": [
+        104,
+        105
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          37,
+          38
+        ],
+        "section": "第8章 机械振动与机械波，按题型标题定位（主书目录答案起页 311）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p08-waves",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 8,
+    "category": "mechanics",
+    "title": "波形、振动图像与干涉",
+    "keywords": [
+      "机械波",
+      "波形图",
+      "振动图像",
+      "波的多解",
+      "相位差",
+      "波的叠加",
+      "波干涉",
+      "多普勒效应"
+    ],
+    "conditions": [
+      "先辨图是固定时刻随位置变化，还是固定质点随时间变化；干涉需相干波源。"
+    ],
+    "method": [
+      "波形读 λ，振动图读 T，v=λ/T；用波形平移或 v质点=−v波·∂y/∂x 判断质点方向，其中 v波 沿 x 轴带符号。",
+      "多解题枚举相位差加整周期的候选，再用距离、时刻、传播方向筛选。",
+      "同频同相波源的路程差为 kλ 时加强，为 (k+1/2)λ 时减弱。"
+    ],
+    "pitfalls": [
+      "质点并不随波向前平移；干涉减弱处只有两列波振幅相等时才可恰好抵消。"
+    ],
+    "transferChecks": [
+      "λ=4 m，T=2 s，波速 2 m/s；若同相波源的程差 2 m，为减弱条件。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        59,
+        61
+      ],
+      "section": "第8章 机械振动与机械波",
+      "printed": [
+        106,
+        110
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          38,
+          39
+        ],
+        "section": "第8章 机械振动与机械波，按题型标题定位（主书目录答案起页 312）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          35,
+          36
+        ],
+        "section": "第8章 机械振动与机械波",
+        "printed": [
+          431,
+          432
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p08-lab-pendulum",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 8,
+    "category": "mechanics",
+    "title": "单摆测重力加速度",
+    "keywords": [
+      "单摆测重力加速度",
+      "全振动计时",
+      "摆长测量",
+      "T平方摆长图"
+    ],
+    "conditions": [
+      "小摆角、轻且不可伸长的细线，摆长由悬点量到球心。"
+    ],
+    "method": [
+      "从同方向经过平衡位置开始计时，测多次完整周期再求 T。",
+      "用 g=4π²ℓ/T² 反推，或以 T² 对 ℓ 拟合斜率求 g。"
+    ],
+    "pitfalls": [
+      "过平衡位置两次相邻经过只隔半周期；摆线长度不是摆长。"
+    ],
+    "transferChecks": [
+      "ℓ=1.00 m、T=2.00 s 时，g≈9.87 m/s²。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        61,
+        61
+      ],
+      "section": "第8章 机械振动与机械波",
+      "printed": [
+        111,
+        111
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          40,
+          40
+        ],
+        "section": "第8章 机械振动与机械波，按题型标题定位（主书目录答案起页 316）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p09-field",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 9,
+    "category": "circuits",
+    "title": "静电场：电场强度、库仑力和叠加",
+    "keywords": [
+      "库仑力",
+      "电场强度叠加",
+      "点电荷",
+      "电场线",
+      "对称电荷"
+    ],
+    "conditions": [
+      "库仑点电荷模型要求物体尺寸相对距离可忽略；场强由场源确定，与试探电荷正负无关。"
+    ],
+    "method": [
+      "分别求各场源在同一点的 E，用矢量叠加，方向先由正负场源判定。",
+      "有对称性时先列能相消的分量，再求剩余分量；电荷受力用 F=qE。"
+    ],
+    "pitfalls": [
+      "不能将各场强大小直接相加；电场线稀密只能定性反映同幅图的场强大小。"
+    ],
+    "transferChecks": [
+      "两个等量同号点电荷连线中点的 E=0；以无穷远为零时该点电势通常不为零。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        66,
+        68
+      ],
+      "section": "第9章 静电场",
+      "printed": [
+        121,
+        124
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          43,
+          44
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 322）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          37,
+          38
+        ],
+        "section": "第9章 静电场",
+        "printed": [
+          433,
+          434
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p09-potential",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 9,
+    "category": "circuits",
+    "title": "电势、电场力做功与图像",
+    "keywords": [
+      "电势差",
+      "电势能",
+      "电场力做功",
+      "φ-x图像",
+      "电势图像",
+      "E-x图像",
+      "电势梯度"
+    ],
+    "conditions": [
+      "各点采用同一电势零点，正负电荷均保留 q 的符号；一维图按指定 x 轴解释。"
+    ],
+    "method": [
+      "U_AB=φ_A−φ_B，W_AB=qU_AB，ΔE_p=−W_AB。",
+      "沿 x 轴 Eₓ=−dφ/dx，据 Eₓ–x 的有向面积求从 A 到 B 的电势降；再按题意使用能量关系。"
+    ],
+    "pitfalls": [
+      "电势低不表示场强弱；负电荷的电势能随电势降低而升高。"
+    ],
+    "transferChecks": [
+      "q=−2 μC，从 10 V 到 4 V，电场力功为 −12 μJ。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        68,
+        69
+      ],
+      "section": "第9章 静电场",
+      "printed": [
+        125,
+        126
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          44,
+          45
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 325）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          47,
+          47
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 325）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          39,
+          40
+        ],
+        "section": "第9章 静电场",
+        "printed": [
+          435,
+          436
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p09-capacitor",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 9,
+    "category": "circuits",
+    "title": "平行板电容器：固定 U 或固定 Q",
+    "keywords": [
+      "平行板电容器",
+      "接通电源",
+      "断开电源",
+      "板距变化",
+      "介质插入",
+      "电容器动态"
+    ],
+    "conditions": [
+      "平行板近似忽略边缘；先判断两板是否经导线保持电压，或是否绝缘且无漏电。"
+    ],
+    "method": [
+      "用 C=εS/d、Q=CU，逐个标出改变与保持的物理量。",
+      "板间匀强场 E=U/d；对孤立且 S、ε 不变的电容器，也可由 E=Q/(εS) 比较。"
+    ],
+    "pitfalls": [
+      "“有电池”不必然固定电容两端电压，须看接线、开关或二极管；未到稳态不能套稳态结论。"
+    ],
+    "transferChecks": [
+      "S、ε 不变且板距加倍，接理想电源时 E 减半；绝缘后 Q 固定时 E 不变。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        69,
+        70
+      ],
+      "section": "第9章 静电场",
+      "printed": [
+        127,
+        128
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          45,
+          46
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 326）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p09-particle",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 9,
+    "category": "circuits",
+    "title": "带电粒子在电场中分段运动",
+    "keywords": [
+      "带电粒子",
+      "电场偏转",
+      "偏转电场",
+      "交变电场",
+      "带电粒子过边界",
+      "等效重力"
+    ],
+    "conditions": [
+      "区分微观粒子与重力不能忽略的带电体；各场区和切换时刻明确。先列出全部外力，只有合力仅为电场力时才用 a=qE/m。"
+    ],
+    "method": [
+      "加速段用合外力做功求动能变化；只有电场力做功时才令 ΔK=qU。匀强偏转段若仅受电场力，沿 E 和垂直 E 分解，用 a=qE/m；重力或其他力不可忽略时，按矢量式 ma=qE+mg+F其他 分量求解。",
+      "比较达到板面、离开场区和电场变号的时刻，位置与速度按事件接续。",
+      "不均匀场优先用电势差求功或按题意分区。"
+    ],
+    "pitfalls": [
+      "不能假定所有带电体都可忽略重力；负电荷所受电场力与 E 反向，加速度方向由合力决定。"
+    ],
+    "transferChecks": [
+      "忽略重力时，从静止跨越使电场做正功的电势差，动能增量等于 ∣q∣ 乘电势差大小。",
+      "质量 2 g、电荷量 −1 μC 的小球仅受重力与电场力，E=1×10⁴ V/m 竖直向下、g=10 m/s²；电场力向上 0.01 N，重力向下 0.02 N，故加速度为 5 m/s²、方向与 E 相同。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        70,
+        74
+      ],
+      "section": "第9章 静电场",
+      "printed": [
+        129,
+        136
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          46,
+          48
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 327）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          41,
+          43
+        ],
+        "section": "第9章 静电场",
+        "printed": [
+          437,
+          439
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p09-lab-capacitor",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 9,
+    "category": "circuits",
+    "title": "观察电容器充放电：从 I–t 图求电荷",
+    "keywords": [
+      "电容器充放电实验",
+      "I-t图求电荷",
+      "充电时间常数",
+      "电容测量"
+    ],
+    "conditions": [
+      "明确电流探头的符号，以及充放电初态、终态和回路结构。"
+    ],
+    "method": [
+      "积分或估算 I–t 图的有向面积得到电荷变化；需要电容时用 C=ΔQ/ΔU。",
+      "理想 RC 中固定 R、增大 C 会增大时间常数 τ=RC；比较不同曲线应从相同初态出发。"
+    ],
+    "pitfalls": [
+      "峰值电流不等于电荷量；同一传感器上充电与放电符号通常相反。"
+    ],
+    "transferChecks": [
+      "平均充电电流 2 mA、持续 0.5 s，流过截面的电荷为 1 mC。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        74,
+        74
+      ],
+      "section": "第9章 静电场",
+      "printed": [
+        137,
+        137
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          48,
+          48
+        ],
+        "section": "第9章 静电场，按题型标题定位（主书目录答案起页 333）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p10-dc",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 10,
+    "category": "circuits",
+    "title": "闭合电路、端电压和输出功率",
+    "keywords": [
+      "闭合电路欧姆定律",
+      "电源内阻",
+      "路端电压",
+      "电源输出功率",
+      "U-I图像",
+      "电表改装"
+    ],
+    "conditions": [
+      "单电源等效为电动势 ℰ 和串联内阻 r，外电路为纯电阻负载 R；下式取电源向外供电方向。"
+    ],
+    "method": [
+      "先据节点化简负载，I=ℰ/(R+r)，端电压 U=ℰ−Ir。",
+      "U–I 图纵截距为 ℰ、斜率为 −r；输出功率 P=I²R=ℰ²R/(R+r)²。r>0 且外电阻可取 R=r 时，P_max=ℰ²/(4r)；若 R 的取值受限，还要检查可取范围和端点。",
+      "电流表扩量程用并联分流，电压表扩量程用串联分压，按满偏电流求配阻。"
+    ],
+    "pitfalls": [
+      "最大输出功率与最高效率是不同目标；短路时路端电压为零，电流通常不为零。"
+    ],
+    "transferChecks": [
+      "ℰ=6 V、r=2 Ω、R=4 Ω，I=1 A、U=4 V、输出功率 4 W。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        77,
+        78
+      ],
+      "section": "第10章 电路和电能",
+      "printed": [
+        142,
+        144
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          50,
+          52
+        ],
+        "section": "第10章 电路和电能，按题型标题定位（主书目录答案起页 336）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p10-network",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 10,
+    "category": "circuits",
+    "title": "电路拓扑、故障与含容电路",
+    "keywords": [
+      "电路动态变化",
+      "电路故障",
+      "断路短路",
+      "含容电路",
+      "理想电表",
+      "非线性电阻"
+    ],
+    "conditions": [
+      "按节点和元件重画电路，明确理想表及电容的工作阶段。"
+    ],
+    "method": [
+      "理想电流表视作低阻连接，理想电压表视作开路；沿测量端点反推断路、短路候选并回代全部表读数。",
+      "动态分析先更新总电阻和干路电流，再求对应两节点电压；电容达到直流稳态后支路电流为零。",
+      "灯泡等非线性元件需与其伏安曲线联立求工作点。"
+    ],
+    "pitfalls": [
+      "电容支路稳态无电流并不表示其两端无电压；有内阻电源的端电压不是常数。"
+    ],
+    "transferChecks": [
+      "理想 6 V 电源串联电阻给电容充电，稳态电容端压是 6 V，电阻压降是 0。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        78,
+        79
+      ],
+      "section": "第10章 电路和电能",
+      "printed": [
+        145,
+        146
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          52,
+          52
+        ],
+        "section": "第10章 电路和电能，按题型标题定位（主书目录答案起页 339）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          44,
+          45
+        ],
+        "section": "第10章 电路和电能",
+        "printed": [
+          440,
+          441
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p10-meters",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 10,
+    "category": "circuits",
+    "title": "伏安法测阻与电源内阻测量",
+    "keywords": [
+      "伏安法测电阻",
+      "电流表内接",
+      "电流表外接",
+      "内阻测量",
+      "电源电动势测量",
+      "电阻率",
+      "多用电表"
+    ],
+    "conditions": [
+      "测量前明确量程、接线节点以及电压表内阻 R_V、电流表内阻 R_A 的影响。"
+    ],
+    "method": [
+      "内接法电压含电流表压降，测值约 Rₓ+R_A；外接法电流含电压表分流，测值约 Rₓ∥R_V。",
+      "测电源时按实际接线写端电压方程，用多组 U、I 线性拟合，并说明表的接入如何影响截距与斜率。",
+      "测电阻率用 ρ=RS/ℓ，细丝直径多点测量；欧姆表换挡后重新欧姆调零。"
+    ],
+    "pitfalls": [
+      "不能只凭“大电阻/小电阻”记接法，须依据等效电路判断偏差方向。"
+    ],
+    "transferChecks": [
+      "Rₓ=100 Ω、R_A=2 Ω、R_V=1000 Ω，内接读 102 Ω，外接约 90.9 Ω；本例内接偏差较小。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        79,
+        82
+      ],
+      "section": "第10章 电路和电能",
+      "printed": [
+        147,
+        152
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          52,
+          53
+        ],
+        "section": "第10章 电路和电能，按题型标题定位（主书目录答案起页 340）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          46,
+          48
+        ],
+        "section": "第10章 电路和电能",
+        "printed": [
+          442,
+          444
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p11-ampere",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 11,
+    "category": "circuits",
+    "title": "磁通量、磁场叠加与安培力",
+    "keywords": [
+      "磁感应强度",
+      "磁通量",
+      "安培力",
+      "有效长度",
+      "平行导线",
+      "磁场叠加"
+    ],
+    "conditions": [
+      "磁通量按选定面法向定义；F=BILsinα 适用于匀强磁场中的直导体段，α 是电流方向与 B 的夹角。"
+    ],
+    "method": [
+      "均匀场穿平面时用 Φ=BAcosβ，β 是 B 与所选面法向的夹角；β 与安培力公式中的 α 不是同一角。",
+      "逐段用电流方向和 B 判安培力；形状弯曲的导线在匀强场中可按端到端方向矢量求合力。",
+      "再按受力和约束求平衡或加速度。"
+    ],
+    "pitfalls": [
+      "磁通量可为零但局部磁感应强度不为零；力公式中的长度不是任意取导线总长。"
+    ],
+    "transferChecks": [
+      "0.2 T 匀强场内 0.5 m 的直导线通 3 A，电流与 B 垂直时安培力为 0.30 N。",
+      "若 B 沿线圈平面的正法向，则 β=0、Φ=BA；平面内的一段直导线与 B 垂直，α=90°，该段仍受 F=BIL，不能把 β 代入安培力公式。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        84,
+        85
+      ],
+      "section": "第11章 磁场",
+      "printed": [
+        156,
+        159
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          54,
+          56
+        ],
+        "section": "第11章 磁场，按题型标题定位（主书目录答案起页 344）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p11-magnetic-arc",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 11,
+    "category": "circuits",
+    "title": "有界磁场：圆轨迹、边界与最早出射",
+    "keywords": [
+      "带电粒子有界磁场",
+      "匀强磁场圆轨迹",
+      "洛伦兹力",
+      "磁场出射",
+      "弧长",
+      "旋转圆",
+      "临界相切"
+    ],
+    "conditions": [
+      "粒子在单一匀强磁场中仅受洛伦兹力，重力及其他力可忽略，且 v⊥B 时轨迹为圆；在该段洛伦兹力不做功。下述半径和周期公式采用非相对论近似，要求 v 远小于光速 c。"
+    ],
+    "method": [
+      "r=mv/(∣q∣B)，T=2πm/(∣q∣B)；用电性和速度方向判定圆心在哪侧。",
+      "联立轨迹圆与有限场区边界，沿转动方向筛选第一个有效交点；以相切或经过端点建立临界候选。",
+      "按实际有向扫角 θ 求 t=θT/(2π)。"
+    ],
+    "pitfalls": [
+      "几何两点对应的短弧未必是实际轨迹；相切不必然意味着越界，需核对切点两侧。"
+    ],
+    "transferChecks": [
+      "相同 m、∣q∣、B 的粒子速度增至两倍，圆半径加倍，但同样转过 90° 的用时不变。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        86,
+        89
+      ],
+      "section": "第11章 磁场",
+      "printed": [
+        160,
+        166
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          56,
+          59
+        ],
+        "section": "第11章 磁场，按题型标题定位（主书目录答案起页 346）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          49,
+          52
+        ],
+        "section": "第11章 磁场",
+        "printed": [
+          445,
+          448
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p11-mixed-fields",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 11,
+    "category": "circuits",
+    "title": "组合场、复合场与粒子仪器",
+    "keywords": [
+      "复合场",
+      "组合磁场",
+      "速度选择器",
+      "质谱仪",
+      "回旋加速器",
+      "霍尔元件",
+      "磁流体发电"
+    ],
+    "conditions": [
+      "先确认场是分区还是同区叠加，判清正负电荷和受力方向。"
+    ],
+    "method": [
+      "分区场逐段列方程，跨界连位置与速度；同区叠加先算 q(E+v×B) 与其他外力。",
+      "速度选择器只有电力与磁力相反且 E、B、v 互相垂直时取 v=E/B；后续磁偏转用半径推质量或比荷。"
+    ],
+    "pitfalls": [
+      "复合场中磁力仍不做功，电力和重力可能改变速率；不可随意加减两个标量力。"
+    ],
+    "transferChecks": [
+      "E=3×10⁴ V/m、B=0.2 T 且几何方向符合速度选择条件时，直行速度为 1.5×10⁵ m/s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        87,
+        90
+      ],
+      "section": "第11章 磁场",
+      "printed": [
+        163,
+        168
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          57,
+          59
+        ],
+        "section": "第11章 磁场，按题型标题定位（主书目录答案起页 349）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          53,
+          56
+        ],
+        "section": "第11章 磁场",
+        "printed": [
+          449,
+          452
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p12-induction",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 12,
+    "category": "circuits",
+    "title": "楞次定律、法拉第定律与感应电荷量",
+    "keywords": [
+      "楞次定律",
+      "法拉第电磁感应定律",
+      "磁通量变化",
+      "动生电动势",
+      "感生电动势",
+      "感应电荷量",
+      "磁通图像"
+    ],
+    "conditions": [
+      "先选回路正向与面法向；同一方向约定贯穿磁通量、电动势和电流。"
+    ],
+    "method": [
+      "固定回路先由 ℰ=−N dΦ/dt 或有限间隔平均式求量；楞次定律判阻碍的是磁通量的变化。",
+      "垂直匀强场、导体与 v 正交的典型切割用 ∣ℰ∣=Bℓv；阻值固定且可忽略自感时，有向电荷 =−NΔΦ/R。",
+      "运动回路按实际通量变化计总电动势，沿电路检查各段贡献。"
+    ],
+    "pitfalls": [
+      "有磁通量不必有感应电流；开路可有电动势而无持续回路电流。"
+    ],
+    "transferChecks": [
+      "50 匝线圈单匝磁通量在 0.2 s 内增加 0.04 Wb，平均电动势大小 10 V。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        93,
+        96
+      ],
+      "section": "第12章 电磁感应",
+      "printed": [
+        174,
+        180
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          62,
+          64
+        ],
+        "section": "第12章 电磁感应，按题型标题定位（主书目录答案起页 359）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          57,
+          58
+        ],
+        "section": "第12章 电磁感应",
+        "printed": [
+          453,
+          454
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p12-applications",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 12,
+    "category": "circuits",
+    "title": "自感、互感与电磁阻尼",
+    "keywords": [
+      "自感",
+      "互感",
+      "涡流",
+      "电磁阻尼",
+      "电磁驱动",
+      "线圈断电"
+    ],
+    "conditions": [
+      "电感存在时，有限电压下线圈电流不能在理想开关瞬间任意跳变；判断是否有可导通回路。"
+    ],
+    "method": [
+      "自感电动势阻碍原支路电流变化；互感先判断原线圈变化造成的副线圈磁通变化。",
+      "涡流产生的力阻碍导致磁通变化的相对运动；结合能量去向判断制动与驱动。"
+    ],
+    "pitfalls": [
+      "楞次定律的“阻碍”是反对变化，不是宣称原磁场或运动立即消失。"
+    ],
+    "transferChecks": [
+      "理想 RL 串联直流通电足够久，自感电动势变为零，支路电流由电阻决定。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        95,
+        95
+      ],
+      "section": "第12章 电磁感应",
+      "printed": [
+        178,
+        178
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          63,
+          63
+        ],
+        "section": "第12章 电磁感应，按题型标题定位（主书目录答案起页 360）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p12-loop",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 12,
+    "category": "circuits",
+    "title": "线框进出磁场：分阶段算功热",
+    "keywords": [
+      "线圈进出磁场",
+      "线框进出磁场",
+      "穿越磁场边界",
+      "感应电流反向",
+      "有效切割边"
+    ],
+    "conditions": [
+      "采用闭合纯电阻回路并忽略自感；明确匀强磁场的边界、线框外形和取向，用场内有效面积而非总面积算磁通量。"
+    ],
+    "method": [
+      "按实际几何确定开始进入、完全进入（若能发生）、开始离开、完全离开等事件；顶点越界或有效切割长度的表达式改变时另分段，逐段由 Φ(t) 求电流和安培力方向。",
+      "焦耳热一般用 Q=∫I(t)²R(t)dt；只有该段 I、R 恒定时才简化为 Q=I²RΔt。匀速并不保证电流恒定，先检查有效切割长度和磁通量变化率，再用能量关系核对。"
+    ],
+    "pitfalls": [
+      "线框全在匀强场中且面积、取向不变时，整体平移并无总感应电动势；三角形或圆形线框匀速进出时，有效切割长度仍可能变化，不能把瞬时电流当成整段恒定电流。"
+    ],
+    "transferChecks": [
+      "矩形框以同一速率进出同一条对称边界，进出电流大小相同、方向相反，两个阶段热量相同。",
+      "三角形线框顶点先进入足够宽的垂直匀强磁场，底边平行边界，底和沿运动方向的高均为 1 m；B=1 T、v=1 m/s、R=1 Ω。忽略自感，从顶点进入起计时，0<t<1 s 时 I=(t/1 s) A，首秒焦耳热为 1/3 J。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        96,
+        98
+      ],
+      "section": "第12章 电磁感应",
+      "printed": [
+        181,
+        185
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          64,
+          66
+        ],
+        "section": "第12章 电磁感应，按题型标题定位（主书目录答案起页 362）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          65,
+          66
+        ],
+        "section": "第12章 电磁感应",
+        "printed": [
+          461,
+          462
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p12-rails",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 12,
+    "category": "circuits",
+    "title": "导轨滑杆：电磁力、临界与能量闭合",
+    "keywords": [
+      "导轨滑杆",
+      "单杆模型",
+      "双杆模型",
+      "安培力与速度",
+      "终端速度",
+      "电磁阻尼",
+      "电容导轨"
+    ],
+    "conditions": [
+      "典型简化需 B 均匀、有效长度恒定、电阻已知且可忽略回路自感；含电容时重新列关系。"
+    ],
+    "method": [
+      "逐阶段写 ℰ=Bℓv、回路方程和 F_A=BℓI，按各杆受力列动力学；双杆按相对扫掠面积定电动势。",
+      "若恒力驱动且 R 恒定，由 m·dv/dt=F−(B²ℓ²/R)v 求终端速度和趋近过程。若初速与终端值不同，理想模型在有限时刻只趋近而不等于终端值。",
+      "用机械能、焦耳热与外功核对；定长杆匀强场中也可用冲量关系联系传输电荷。"
+    ],
+    "pitfalls": [
+      "阻力方向由实际回路确定；不能把无电阻变化的单杆公式直接套进电容或双电源题。"
+    ],
+    "transferChecks": [
+      "B=1 T，ℓ=0.5 m，R=2 Ω，水平恒力 1 N 且无其他阻力，终端速率为 8 m/s。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        96,
+        98
+      ],
+      "section": "第12章 电磁感应",
+      "printed": [
+        181,
+        185
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          64,
+          66
+        ],
+        "section": "第12章 电磁感应，按题型标题定位（主书目录答案起页 362）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          59,
+          64
+        ],
+        "section": "第12章 电磁感应",
+        "printed": [
+          455,
+          460
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p13-ac",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 13,
+    "category": "circuits",
+    "title": "交变电流：瞬时量、有效值与图像",
+    "keywords": [
+      "交变电流",
+      "正弦交流电",
+      "交流电有效值",
+      "电热等效",
+      "线圈转动",
+      "中性面"
+    ],
+    "conditions": [
+      "先辨峰值、有效值、平均值和时间区间；默认的除以 √2 只适用于所说的正弦量。"
+    ],
+    "method": [
+      "线圈转动先写磁通量与时间，再由变化率求电动势、判相位。",
+      "有效值按相同电阻在等时长产生相同热量定义；分段波形先平方取时间平均，再开方。"
+    ],
+    "pitfalls": [
+      "正弦电流整周期平均可以为零，但有效值不为零；中性面上磁通量极值与电动势零值同时发生。"
+    ],
+    "transferChecks": [
+      "周期内等时长取 0 与 4 A，电流有效值是 2√2 A。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        101,
+        102
+      ],
+      "section": "第13章 交变电流",
+      "printed": [
+        191,
+        192
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          67,
+          68
+        ],
+        "section": "第13章 交变电流，按题型标题定位（主书目录答案起页 369）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p13-transformer",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 13,
+    "category": "circuits",
+    "title": "理想变压器与远距离输电",
+    "keywords": [
+      "理想变压器",
+      "变压器匝数比",
+      "远距离输电",
+      "输电损耗",
+      "升压输电",
+      "交流电路动态"
+    ],
+    "conditions": [
+      "变压器的匝比公式用交流有效值；理想关系忽略损耗和漏磁，明确是单副线圈还是多个负载。"
+    ],
+    "method": [
+      "用 U₁/U₂=n₁/n₂ 和输入功率等于总输出功率；只含单副线圈时可直接用反匝比求电流。",
+      "在输电线用 P损=I线²R线；先通过该位置的电压和功率确定 I线，再列一路的电压关系。"
+    ],
+    "pitfalls": [
+      "多副线圈不能把某一路电流直接代入单副线圈反匝比；用户获得的功率与送端功率可能不同。"
+    ],
+    "transferChecks": [
+      "输送功率与线路电阻固定，送端电压加倍且取功率因数 1 时，线损变为四分之一。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        102,
+        104
+      ],
+      "section": "第13章 交变电流",
+      "printed": [
+        193,
+        196
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          68,
+          69
+        ],
+        "section": "第13章 交变电流，按题型标题定位（主书目录答案起页 370）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          67,
+          68
+        ],
+        "section": "第13章 交变电流",
+        "printed": [
+          463,
+          464
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p13-sensors",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 13,
+    "category": "circuits",
+    "title": "传感器与电磁振荡读图",
+    "keywords": [
+      "传感器",
+      "热敏电阻",
+      "光敏电阻",
+      "自动控制电路",
+      "LC振荡",
+      "电磁振荡"
+    ],
+    "conditions": [
+      "先确认被测量如何改变元件参数、检测量取自哪两个节点；理想 LC 模型忽略损耗。"
+    ],
+    "method": [
+      "用题给曲线确定增减趋势，再用分压或回路关系判断输出，最后核对继电器/阈值逻辑。",
+      "LC 中可按电容电场能和线圈磁场能交换跟踪状态，电流最大和电容电压最大出现在不同时刻。"
+    ],
+    "pitfalls": [
+      "热敏电阻也有正温度系数类型，不能脱离题给特性；电磁波传播不需要机械介质。"
+    ],
+    "transferChecks": [
+      "恒压源串联定值电阻和随温度升高而阻值下降的热敏电阻，则热敏电阻两端电压随温度上升而降低。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        104,
+        105
+      ],
+      "section": "第13章 交变电流",
+      "printed": [
+        197,
+        198
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          69,
+          69
+        ],
+        "section": "第13章 交变电流，按题型标题定位（主书目录答案起页 373）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p13-lab-transformer",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 13,
+    "category": "circuits",
+    "title": "测变压器电压比与匝数比",
+    "keywords": [
+      "探究变压器实验",
+      "原副线圈匝数",
+      "电压比实验",
+      "交流电压表",
+      "线圈实验"
+    ],
+    "conditions": [
+      "使用低压交流，控制原线圈输入有效电压，记录原副线圈匝数。"
+    ],
+    "method": [
+      "改变副线圈匝数并测量 U₂，比较 U₂/U₁ 与 n₂/n₁。",
+      "多组测量，用比例或拟合检查；讨论带载、漏磁及电表读值等偏离。"
+    ],
+    "pitfalls": [
+      "稳态直流不会持续在副线圈产生感应电压；不要把峰值与交流表有效值混用。"
+    ],
+    "transferChecks": [
+      "理想空载变压器 n₁=600、n₂=200，U₁=6 V，则 U₂=2 V。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        105,
+        105
+      ],
+      "section": "第13章 交变电流",
+      "printed": [
+        198,
+        198
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          69,
+          69
+        ],
+        "section": "第13章 交变电流，按题型标题定位（主书目录答案起页 374）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p14-molecules",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 14,
+    "category": "thermal",
+    "title": "分子动理论、内能与压强",
+    "keywords": [
+      "布朗运动",
+      "分子平均动能",
+      "分子势能",
+      "晶体非晶体",
+      "气体压强",
+      "表面张力"
+    ],
+    "conditions": [
+      "区分微观分子与宏观颗粒，区分温度、内能和气体压强。"
+    ],
+    "method": [
+      "温度反映分子热运动平均动能；内能还取决于分子数、状态及分子相互作用。",
+      "布朗运动是悬浮微粒受分子不平衡碰撞的表现；气体压强源于分子碰撞器壁。",
+      "判晶体与非晶体可结合熔点和有序结构，表面张力沿液面切向作用。"
+    ],
+    "pitfalls": [
+      "不能把布朗微粒当成单个分子，也不能仅凭温度比较任意两个物体的总内能。"
+    ],
+    "transferChecks": [
+      "固定量的单原子理想气体温度加倍时，平均分子平动动能和内能都加倍。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        109,
+        110
+      ],
+      "section": "第14章 热学",
+      "printed": [
+        207,
+        208
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          72,
+          73
+        ],
+        "section": "第14章 热学，按题型标题定位（主书目录答案起页 379）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p14-ideal-gas",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 14,
+    "category": "thermal",
+    "title": "理想气体状态方程与活塞液柱约束",
+    "keywords": [
+      "理想气体状态方程",
+      "气体实验定律",
+      "活塞模型",
+      "液柱封闭气体",
+      "变质量气体",
+      "等温变化"
+    ],
+    "conditions": [
+      "状态方程使用绝对压强与热力学温度；用三状态量之比前先确定气体质量是否固定。"
+    ],
+    "method": [
+      "逐状态建 p、V、T 表，通过活塞受力或静液压差确定 p，再用 pV=nRT。",
+      "若气体进出，跟踪物质的量；能选共同恒质量部分时再改写成比值。"
+    ],
+    "pitfalls": [
+      "不能把摄氏温度直接代入比例；封闭气体压强未必等于外部大气压。"
+    ],
+    "transferChecks": [
+      "封闭理想气体等温，体积从 4 L 减到 2 L，绝对压强加倍。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        110,
+        113
+      ],
+      "section": "第14章 热学",
+      "printed": [
+        209,
+        215
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          73,
+          75
+        ],
+        "section": "第14章 热学，按题型标题定位（主书目录答案起页 380）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          69,
+          70
+        ],
+        "section": "第14章 热学",
+        "printed": [
+          465,
+          466
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p14-first-law",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 14,
+    "category": "thermal",
+    "title": "热力学第一定律与 p–V 图",
+    "keywords": [
+      "热力学第一定律",
+      "p-V图",
+      "气体对外做功",
+      "等容过程",
+      "绝热过程",
+      "气体循环"
+    ],
+    "conditions": [
+      "先定气体系统、热功符号和过程条件；准静态 p–V 图的面积可用于算边界功。"
+    ],
+    "method": [
+      "取气体对外做功 W_out 为正，用 ΔU=Q−W_out。若沿用书中 ΔU=Q+W，W 代表外界对气体做功，两套写法等价。理想气体内能由温度决定。",
+      "等容过程 W_out=0，等温理想气体 ΔU=0，绝热过程 Q=0。",
+      "沿过程计算有向面积，闭合循环净功为有向围成面积，检查 ΔU=0。"
+    ],
+    "pitfalls": [
+      "绝热不等于等温；状态图上两端相同不代表各路径热量和功相同。"
+    ],
+    "transferChecks": [
+      "气体吸热 150 J 并对外做功 90 J，内能增加 60 J。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        111,
+        113
+      ],
+      "section": "第14章 热学",
+      "printed": [
+        211,
+        215
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          73,
+          75
+        ],
+        "section": "第14章 热学，按题型标题定位（主书目录答案起页 381）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          69,
+          70
+        ],
+        "section": "第14章 热学",
+        "printed": [
+          465,
+          466
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p14-lab-thermal",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 14,
+    "category": "thermal",
+    "title": "油膜法估分子尺度与等温气体实验",
+    "keywords": [
+      "油膜法",
+      "油酸分子直径",
+      "单分子油膜",
+      "注射器等温",
+      "玻意耳定律实验"
+    ],
+    "conditions": [
+      "油膜法假设纯油酸铺成大致单分子层；气体实验要求同一气体样品、近似等温。"
+    ],
+    "method": [
+      "油膜法先用混合液浓度与单滴体积求纯油酸体积，再以 V/S 估分子尺度；数网格估面积。",
+      "等温压缩时缓慢推拉并待稳定，记录绝对压强与体积，用 p 对 1/V 拟合，必要时修正死体积。"
+    ],
+    "pitfalls": [
+      "不能用一滴溶液的总体积当纯油酸体积；气体快速压缩不宜直接视为等温。"
+    ],
+    "transferChecks": [
+      "纯油酸体积 1×10⁻¹¹ m³、油膜面积 0.02 m²，估算尺度为 5×10⁻¹⁰ m。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        114,
+        114
+      ],
+      "section": "第14章 热学",
+      "printed": [
+        216,
+        216
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          75,
+          75
+        ],
+        "section": "第14章 热学，按题型标题定位（主书目录答案起页 385）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p15-refraction",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 15,
+    "category": "optics",
+    "title": "折射、全反射与多界面光路",
+    "keywords": [
+      "折射定律",
+      "全反射",
+      "临界角",
+      "折射率",
+      "玻璃砖",
+      "棱镜光路",
+      "多界面"
+    ],
+    "conditions": [
+      "每个入射角都从当地法线量起；正折射率透明介质按界面次序处理。"
+    ],
+    "method": [
+      "逐界面用 n₁sin i=n₂sin r，平行界面尤其要保持法线和方向一致。",
+      "只有 n₁>n₂ 才存在临界角 C=arcsin(n₂/n₁)；i>C 全反射，i=C 的临界光沿界面方向。",
+      "按几何关系排查有效界面及首次交点，光程或用时按各段长度及介质速率分开。"
+    ],
+    "pitfalls": [
+      "全反射条件不能只比较角度，介质顺序不可倒置；观察偏折方向时先确定法线。"
+    ],
+    "transferChecks": [
+      "玻璃 n=1.5 射向空气，临界角约 41.8°；入射角 45° 时全反射。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        116,
+        117
+      ],
+      "section": "第15章 光学",
+      "printed": [
+        220,
+        223
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          76,
+          77
+        ],
+        "section": "第15章 光学，按题型标题定位（主书目录答案起页 387）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          71,
+          71
+        ],
+        "section": "第15章 光学",
+        "printed": [
+          467,
+          467
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p15-wave-light",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 15,
+    "category": "optics",
+    "title": "光的干涉、衍射、偏振与波长",
+    "keywords": [
+      "双缝干涉",
+      "条纹间距",
+      "单缝衍射",
+      "薄膜干涉",
+      "偏振",
+      "测光的波长"
+    ],
+    "conditions": [
+      "双缝间距公式用单色光、窄缝且屏距远大于缝距的近轴近似。"
+    ],
+    "method": [
+      "先辨干涉、衍射与偏振的实验特征；双缝相邻亮纹距 Δx=Lλ/d。",
+      "薄膜题比较光程差并检查反射的相位跃变；单缝变窄时衍射角范围通常变大。",
+      "多测若干相邻条纹的累计距离再除间隔数，偏振题按光的振动方向与透振轴判断。"
+    ],
+    "pitfalls": [
+      "从第 1 条数到第 6 条是 5 个间隔；不能把任意两束光都当作相干光。"
+    ],
+    "transferChecks": [
+      "L=1.5 m、缝距 d=0.30 mm、相邻亮纹距 3.0 mm，波长为 600 nm。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        118,
+        118
+      ],
+      "section": "第15章 光学",
+      "printed": [
+        224,
+        225
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          78,
+          78
+        ],
+        "section": "第15章 光学，按题型标题定位（主书目录答案起页 390）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          72,
+          73
+        ],
+        "section": "第15章 光学",
+        "printed": [
+          468,
+          469
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p15-lab-optics",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 15,
+    "category": "optics",
+    "title": "测玻璃折射率和双缝波长",
+    "keywords": [
+      "插针法测折射率",
+      "玻璃砖实验",
+      "双缝干涉实验",
+      "测量波长",
+      "累积测条纹"
+    ],
+    "conditions": [
+      "插针法要保留两界面定位和针迹；双缝法要知道屏距和两缝间距。"
+    ],
+    "method": [
+      "插针时通过遮挡对准重建入射、出射光线，连接各自交界点求砖内折射线。",
+      "相对同一法线测 i、r，空气作入射介质时 n≈sin i/sin r。",
+      "双缝法测多条间距的总长度，再除间隔数并用 λ=dΔx/L。"
+    ],
+    "pitfalls": [
+      "玻璃砖平行两面使出射光与原入射光平行，不能拿出射角当内部折射角；量条纹应数间隔。"
+    ],
+    "transferChecks": [
+      "若 6 条亮纹首尾距离 12 mm，相邻条纹距是 2.4 mm。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        118,
+        118
+      ],
+      "section": "第15章 光学",
+      "printed": [
+        225,
+        225
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          78,
+          78
+        ],
+        "section": "第15章 光学，按题型标题定位（主书目录答案起页 390）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p16-matter-wave",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 16,
+    "category": "modern",
+    "title": "物质波：由动量求德布罗意波长",
+    "keywords": [
+      "德布罗意波长",
+      "物质波",
+      "电子衍射",
+      "波粒二象性",
+      "加速电压与波长"
+    ],
+    "conditions": [
+      "λ=h/p；若再使用 p=√(2mK)，需满足非相对论近似。"
+    ],
+    "method": [
+      "先找粒子动量大小；电子从近似静止经电势差获得动能 K=e∣U∣ 时，代入非相对论式。",
+      "比较波长与装置特征尺度，解释衍射是否明显；用单位和极限复核趋势。"
+    ],
+    "pitfalls": [
+      "光子能量 hν 与有质量粒子的动能公式不能混用；不能把非相对论近似无条件外推到高能。"
+    ],
+    "transferChecks": [
+      "在适用近似下，电子的加速电压提高到 4 倍，德布罗意波长减为一半。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        120,
+        122
+      ],
+      "section": "第16章 近代物理",
+      "printed": [
+        229,
+        232
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          79,
+          80
+        ],
+        "section": "第16章 近代物理，按题型标题定位（主书目录答案起页 392）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p16-photoelectric",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 16,
+    "category": "modern",
+    "title": "光电效应与遏止电压图像",
+    "keywords": [
+      "光电效应",
+      "遏止电压",
+      "截止频率",
+      "逸出功",
+      "最大初动能",
+      "饱和光电流",
+      "波粒二象性"
+    ],
+    "conditions": [
+      "先确认单光子光电效应，高于截止频率且使用同种材料才比较光强影响。"
+    ],
+    "method": [
+      "用 E_k,max=hν−W₀；遏止电压取大小时 eU_c=E_k,max。",
+      "U_c–ν 图斜率为 h/e，E_k,max–ν 图斜率为 h，两图的横截距均为 ν₀=W₀/h。",
+      "I–U 图从反向截止处取遏止电压大小，从正向平台读饱和光电流；同频率下改变光强主要改变平台高度。"
+    ],
+    "pitfalls": [
+      "同频率下增大光强不会提高最大初动能；频率低于阈值时增大光强不能使普通单光子效应发生。"
+    ],
+    "transferChecks": [
+      "金属逸出功 2 eV，光子能量 3 eV，最大初动能 1 eV，遏止电压 1 V。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        120,
+        120
+      ],
+      "section": "第16章 近代物理",
+      "printed": [
+        229,
+        229
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          79,
+          79
+        ],
+        "section": "第16章 近代物理，按题型标题定位（主书目录答案起页 392）"
+      },
+      {
+        "title": "2027版高考必刷题物理合订本·狂K重难点",
+        "file": "物理-高考必刷题合订本27版-狂K重难点.pdf",
+        "volume": "k",
+        "sha256": "e9e7fb75f425acd7e950ce18ff1c55f7b4c78eaf9bc41a3dc173892a383338fd",
+        "pages": [
+          75,
+          75
+        ],
+        "section": "第16章 近代物理",
+        "printed": [
+          470,
+          470
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p16-atom",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 16,
+    "category": "modern",
+    "title": "氢原子能级跃迁与光谱",
+    "keywords": [
+      "氢原子能级",
+      "玻尔模型",
+      "能级跃迁",
+      "吸收光子",
+      "发射光谱",
+      "原子电离"
+    ],
+    "conditions": [
+      "先确定初能级与允许终态；能级能量常以无穷远为零，束缚态能量为负。"
+    ],
+    "method": [
+      "向低能级跃迁发射 hν=E高−E低；束缚态吸收光子需能量差匹配，达到电离阈值可有剩余动能。",
+      "能级计数先辨单个原子的一条跃迁链与大量同样制备原子的可能谱线集合。"
+    ],
+    "pitfalls": [
+      "跃迁频率由能级差决定；不能把初态能级的能量本身当成光子能量。"
+    ],
+    "transferChecks": [
+      "用 E_n=−13.6/n² eV，氢原子从 n=2 跃到 n=1 发射 10.2 eV 光子。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        121,
+        121
+      ],
+      "section": "第16章 近代物理",
+      "printed": [
+        230,
+        230
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          80,
+          80
+        ],
+        "section": "第16章 近代物理，按题型标题定位（主书目录答案起页 393）"
+      }
+    ]
+  },
+  {
+    "id": "bishua-2027-physics-p16-nuclear",
+    "subject": "physics",
+    "collection": "bishua-2027-physics",
+    "chapter": 16,
+    "category": "modern",
+    "title": "核反应、结合能与半衰期",
+    "keywords": [
+      "核反应方程",
+      "质量亏损",
+      "结合能",
+      "比结合能",
+      "半衰期",
+      "α衰变",
+      "β衰变"
+    ],
+    "conditions": [
+      "核反应前后分别清点电荷数、质量数；用质量差算能量时单位与电子计入约定需一致。"
+    ],
+    "method": [
+      "由守恒补未知粒子，再由 ΔE=(反应前质量和−反应后质量和)c² 判释放或吸收。",
+      "用结合能除以核子数比较平均结合程度；半衰期按样品统计量 N=N₀·2^(−t/T₁/₂)。"
+    ],
+    "pitfalls": [
+      "质量数守恒不等于静质量守恒；半衰期不能预测单个原子核的具体衰变时刻。"
+    ],
+    "transferChecks": [
+      "经过 3 个半衰期，大量同种放射性核的期望剩余比例为 1/8。"
+    ],
+    "source": {
+      "title": "2027版高考必刷题物理合订本·主书",
+      "file": "物理-高考必刷题合订本27版- 主书.pdf",
+      "volume": "main",
+      "sha256": "69c5bf4ffbbad45a005b03100d051176cd006d03177c99af08438630934b9d33",
+      "pages": [
+        121,
+        123
+      ],
+      "section": "第16章 近代物理",
+      "printed": [
+        231,
+        234
+      ]
+    },
+    "relatedSources": [
+      {
+        "title": "2027版高考必刷题物理合订本·答案解析",
+        "file": "物理-高考必刷题合订本27版-答案解析.pdf",
+        "volume": "answers",
+        "sha256": "f028c79beebbb39b0cfae104be54d9d463fc107b5e9d7f6a7fba53ecaf9ed972",
+        "pages": [
+          80,
+          81
+        ],
+        "section": "第16章 近代物理，按题型标题定位（主书目录答案起页 394）"
+      }
+    ]
+  }
+]

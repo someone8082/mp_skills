@@ -1,0 +1,57 @@
+<svg id="fig-p08-lab-methods" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 332" role="img" aria-label="例 4 的气垫光电门与等高平抛。碰后 A、无碰撞 A 与碰后 B 的平均水平位移分别为 20.0、60.0、78.0 cm。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p08-lab-methods{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p08-lab-methods text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p08-lab-methods .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p08-lab-methods .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p08-lab-methods .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p08-lab-methods .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-lab-methods .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p08-lab-methods .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p08-lab-methods .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-lab-methods .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p08-lab-methods .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-lab-methods .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p08-lab-methods .fig-label{font-size:17px;font-weight:600}
+#fig-p08-lab-methods .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p08-lab-methods .annotation{font-size:18px}
+#fig-p08-lab-methods .panel-name{font-size:19px;font-weight:700}
+#fig-p08-lab-methods .outline{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p08-lab-methods .guide{stroke:#6b6a64;stroke-width:1.1;stroke-dasharray:5 4;fill:none}
+#fig-p08-lab-methods .separator{stroke:#d8d4c4;stroke-width:1.2}
+#fig-p08-lab-methods .accent{stroke:#1B365D;stroke-width:2.2;fill:none}
+#fig-p08-lab-methods .accent-dash{stroke:#1B365D;stroke-width:2;stroke-dasharray:7 4;fill:none}
+#fig-p08-lab-methods .warn{stroke:#8b4513;stroke-width:2.1;fill:none}
+#fig-p08-lab-methods .positive-area{fill:#EEF2F7;stroke:none}
+#fig-p08-lab-methods .negative-area{fill:#f0e0d8;stroke:none}
+</style>
+<text class="panel-name" x="23" y="29" text-anchor="start">气垫导轨与光电门</text>
+<line class="outline" x1="42" y1="99" x2="477" y2="99"/>
+<rect x="148" y="66" width="66" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="181" y="85" text-anchor="middle" fill="#3d3d3a">A</text>
+<rect x="363" y="66" width="68" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="397" y="85" text-anchor="middle" fill="#3d3d3a">B</text>
+<rect x="170" y="46" width="20" height="19" class="outline"/>
+<line class="guide" x1="192" y1="51" x2="242" y2="51"/>
+<text class="annotation" x="250" y="57" text-anchor="start">挡光片</text>
+<path class="outline" d="M 310 92 V 65 Q 310 51 325 51 H 348 V 92"/>
+<line class="guide" x1="318" y1="68" x2="340" y2="68"/>
+<text class="annotation" x="329" y="124" text-anchor="middle">光电门</text>
+<line class="separator" x1="23" y1="139" x2="497" y2="139"/>
+<text class="panel-name" x="23" y="166" text-anchor="start">等高平抛落点</text>
+<line class="outline" x1="30" y1="190" x2="81" y2="190"/>
+<line class="guide" x1="81" y1="197" x2="81" y2="279"/>
+<path class="accent" d="M 81 190 Q 124.5 190, 168 279"/>
+<path class="accent-dash" d="M 81 190 Q 211.5 190, 342 279"/>
+<path class="warn" d="M 81 190 Q 250.64999999999998 190, 420.29999999999995 279"/>
+<line class="outline" x1="70" y1="279" x2="491" y2="279"/>
+<line class="outline" x1="168" y1="276" x2="168" y2="283"/>
+<text class="annotation" x="168" y="304" text-anchor="middle">碰后 A</text>
+<text class="annotation" x="168" y="326" text-anchor="middle">20.0 cm</text>
+<line class="outline" x1="342" y1="276" x2="342" y2="283"/>
+<text class="annotation" x="342" y="304" text-anchor="middle">无碰撞 A</text>
+<text class="annotation" x="342" y="326" text-anchor="middle">60.0 cm</text>
+<line class="outline" x1="420.29999999999995" y1="276" x2="420.29999999999995" y2="283"/>
+<text class="annotation" x="420.29999999999995" y="304" text-anchor="middle">碰后 B</text>
+<text class="annotation" x="420.29999999999995" y="326" text-anchor="middle">78.0 cm</text>
+</svg>

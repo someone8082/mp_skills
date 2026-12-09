@@ -1,0 +1,40 @@
+<svg id="fig-p03-three-views" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" role="img" aria-label="例 6 力学三大观点选用与数值互校示意图：动力学求瞬时加速度负 8，能量观点免求时间直接得位移 4 米，动量观点免求位移直接得时间 1 秒" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-three-views{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-three-views text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-three-views .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-three-views .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-three-views .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-three-views .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-three-views .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-three-views .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-three-views .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-three-views .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-three-views .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-three-views .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-three-views .fig-label{font-size:12px}
+#fig-p03-three-views .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-three-views .mono-f{font-family:"JetBrains Mono",Consolas,monospace;font-weight:600}
+</style>
+<rect x="20" y="22" width="192" height="136" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1.5"/>
+<text x="116" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#1B365D">动力学观点（瞬时）</text>
+<line x1="34" y1="56" x2="198" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="116" y="82" text-anchor="middle" font-size="13" fill="#141413">F合 = ma</text>
+<text x="116" y="108" text-anchor="middle" font-size="11" fill="#504e49">求瞬时加速度、内力与临界</text>
+<text x="116" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#1B365D">例 6：a = −8 m/s²</text>
+<rect x="234" y="22" width="192" height="136" rx="3" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/>
+<text x="330" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#504e49">能量观点（空间积累）</text>
+<line x1="248" y1="56" x2="412" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="330" y="82" text-anchor="middle" font-size="13" fill="#141413">W合 = ΔEk</text>
+<text x="330" y="108" text-anchor="middle" font-size="11" fill="#504e49">求位移与速度、含曲线/变力</text>
+<text x="330" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#504e49">例 6：s = 4 m（免求 t）</text>
+<rect x="448" y="22" width="192" height="136" rx="3" fill="#f7efe9" stroke="#8b4513" stroke-width="1.5"/>
+<text x="544" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#8b4513">动量观点（时间积累）</text>
+<line x1="462" y1="56" x2="626" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="544" y="82" text-anchor="middle" font-size="13" fill="#141413">I合 = Δp</text>
+<text x="544" y="108" text-anchor="middle" font-size="11" fill="#504e49">求时间与速度、含短时碰撞</text>
+<text x="544" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#8b4513">例 6：t = 1 s（免求 s）</text>
+<rect x="20" y="182" width="620" height="58" rx="3" fill="#f5f4ed" stroke="#d8d4c4" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="330" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#1B365D">三路互校（例 6 粗糙斜面：m = 2 kg，v₀ = 8 m/s，F合 = −16 N）</text>
+<text x="330" y="227" text-anchor="middle" font-size="11" fill="#3d3d3a">动力学 v₀² = 2|a|s ⇒ s = 4 m，t = 1 s  ｜  动能定理 −16s = −64 ⇒ s = 4 m  ｜  动量定理 −16t = −16 ⇒ t = 1 s</text>
+</svg>

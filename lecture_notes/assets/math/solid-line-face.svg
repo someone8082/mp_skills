@@ -1,0 +1,62 @@
+<svg id="fig-solid-line-face" xmlns="http://www.w3.org/2000/svg" data-spatial-view="" viewBox="0 0 430 256" role="img" aria-label="正方体八个顶点。底面 ABCD 浅填充，侧面 DCC₁D₁ 用虚边框，AA₁、A₁B 和 D₁C 加粗或用虚线标出。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-solid-line-face{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-solid-line-face text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-solid-line-face .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-solid-line-face .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-solid-line-face .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-solid-line-face .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-line-face .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-line-face .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-solid-line-face .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-line-face .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-line-face .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-line-face .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-line-face .fig-label{font-size:12px}
+#fig-solid-line-face .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-solid-line-face .space-edge{fill:none;stroke:#3d3d3a;stroke-width:1.6}
+#fig-solid-line-face .space-hidden{fill:none;stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-solid-line-face .space-face{fill:#1B365D;fill-opacity:.09;stroke:#1B365D;stroke-width:1.6}
+#fig-solid-line-face .space-face-contrast{fill:#8b4513;fill-opacity:.09;stroke:#8b4513;stroke-width:1.8;stroke-dasharray:8 4}
+#fig-solid-line-face .space-key{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round}
+#fig-solid-line-face .space-aux{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-dasharray:7 4}
+#fig-solid-line-face .space-axis{fill:none;stroke:#8b4513;stroke-width:2.7;stroke-dasharray:2 4}
+#fig-solid-line-face .space-label{font-size:20px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#f5f4ed;stroke-width:5px;stroke-linejoin:round}
+#fig-solid-line-face .space-dot{fill:#3d3d3a}
+</style>
+<metadata>{"points":{"A":[0,0,0],"B":[2,0,0],"C":[2,2,0],"D":[0,2,0],"A₁":[0,0,2],"B₁":[2,0,2],"C₁":[2,2,2],"D₁":[0,2,2]},"paths":[{"points":["A","B","C","D"],"style":"face","closed":true},{"points":["D","C","C₁","D₁"],"style":"face-contrast","closed":true},{"points":["A","B"],"style":"edge","faces":[[1,-1],[2,-1]]},{"points":["A","D"],"style":"edge","faces":[[0,-1],[2,-1]]},{"points":["A","A₁"],"style":"edge","faces":[[0,-1],[1,-1]]},{"points":["B","C"],"style":"edge","faces":[[0,1],[2,-1]]},{"points":["B","B₁"],"style":"edge","faces":[[0,1],[1,-1]]},{"points":["C","D"],"style":"edge","faces":[[1,1],[2,-1]]},{"points":["C","C₁"],"style":"edge","faces":[[0,1],[1,1]]},{"points":["D","D₁"],"style":"edge","faces":[[0,-1],[1,1]]},{"points":["A₁","B₁"],"style":"edge","faces":[[1,-1],[2,1]]},{"points":["A₁","D₁"],"style":"edge","faces":[[0,-1],[2,1]]},{"points":["B₁","C₁"],"style":"edge","faces":[[0,1],[2,1]]},{"points":["C₁","D₁"],"style":"edge","faces":[[1,1],[2,1]]},{"points":["A","A₁"],"style":"key"},{"points":["A₁","B"],"style":"key"},{"points":["D₁","C"],"style":"aux"}],"labels":["A","B","C","D","A₁","B₁","C₁","D₁"],"center":[1,1,1],"origin":[215,128],"bounds":[430,256],"scale":57,"view":[-35,23]}</metadata>
+<polygon data-space-path="0" class="space-face" points="135.61,175.00 229.00,149.45 294.39,185.94 201.00,211.49"/>
+<polygon data-space-path="1" class="space-face-contrast" points="201.00,211.49 294.39,185.94 294.39,81.00 201.00,106.55"/>
+<polyline data-space-path="2" class="space-hidden" points="135.61,175.00 229.00,149.45"/>
+<polyline data-space-path="3" class="space-edge" points="135.61,175.00 201.00,211.49"/>
+<polyline data-space-path="4" class="space-edge" points="135.61,175.00 135.61,70.06"/>
+<polyline data-space-path="5" class="space-hidden" points="229.00,149.45 294.39,185.94"/>
+<polyline data-space-path="6" class="space-hidden" points="229.00,149.45 229.00,44.51"/>
+<polyline data-space-path="7" class="space-edge" points="294.39,185.94 201.00,211.49"/>
+<polyline data-space-path="8" class="space-edge" points="294.39,185.94 294.39,81.00"/>
+<polyline data-space-path="9" class="space-edge" points="201.00,211.49 201.00,106.55"/>
+<polyline data-space-path="10" class="space-edge" points="135.61,70.06 229.00,44.51"/>
+<polyline data-space-path="11" class="space-edge" points="135.61,70.06 201.00,106.55"/>
+<polyline data-space-path="12" class="space-edge" points="229.00,44.51 294.39,81.00"/>
+<polyline data-space-path="13" class="space-edge" points="294.39,81.00 201.00,106.55"/>
+<polyline data-space-path="14" class="space-key" points="135.61,175.00 135.61,70.06"/>
+<polyline data-space-path="15" class="space-key" points="135.61,70.06 229.00,149.45"/>
+<polyline data-space-path="16" class="space-aux" points="201.00,106.55 294.39,185.94"/>
+<circle class="space-dot" data-space-dot="A" cx="135.61" cy="175.00" r="3"/>
+<text class="space-label" data-space-label="A" x="118.40" y="185.19">A</text>
+<circle class="space-dot" data-space-dot="B" cx="229.00" cy="149.45" r="3"/>
+<text class="space-label" data-space-label="B" x="224.88" y="169.02">B</text>
+<circle class="space-dot" data-space-dot="C" cx="294.39" cy="185.94" r="3"/>
+<text class="space-label" data-space-label="C" x="310.54" y="197.73">C</text>
+<circle class="space-dot" data-space-dot="D" cx="201.00" cy="211.49" r="3"/>
+<text class="space-label" data-space-label="D" x="197.70" y="231.21">D</text>
+<circle class="space-dot" data-space-dot="A₁" cx="135.61" cy="70.06" r="3"/>
+<text class="space-label" data-space-label="A₁" x="132.53" y="50.30">A₁</text>
+<circle class="space-dot" data-space-dot="B₁" cx="229.00" cy="44.51" r="3"/>
+<text class="space-label" data-space-label="B₁" x="232.30" y="24.79">B₁</text>
+<circle class="space-dot" data-space-dot="C₁" cx="294.39" cy="81.00" r="3"/>
+<text class="space-label" data-space-label="C₁" x="313.76" y="85.97">C₁</text>
+<circle class="space-dot" data-space-dot="D₁" cx="201.00" cy="106.55" r="3"/>
+<text class="space-label" data-space-label="D₁" x="190.07" y="89.80">D₁</text>
+
+</svg>

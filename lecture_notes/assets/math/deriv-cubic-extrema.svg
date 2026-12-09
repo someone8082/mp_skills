@@ -1,0 +1,79 @@
+<svg id="fig-deriv-cubic-extrema" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-label="三次函数图像：在 x=−1 取极大值 10，在 x=3 取极小值 −22" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-deriv-cubic-extrema{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-deriv-cubic-extrema text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-deriv-cubic-extrema .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-deriv-cubic-extrema .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-deriv-cubic-extrema .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-deriv-cubic-extrema .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-deriv-cubic-extrema .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-deriv-cubic-extrema .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-deriv-cubic-extrema .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-deriv-cubic-extrema .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-deriv-cubic-extrema .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-deriv-cubic-extrema .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-deriv-cubic-extrema .fig-label{font-size:12px}
+#fig-deriv-cubic-extrema .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="grid-line" x1="59.76" y1="436" x2="59.76" y2="16"/>
+<line class="grid-line" x1="128.57" y1="436" x2="128.57" y2="16"/>
+<line class="grid-line" x1="197.38" y1="436" x2="197.38" y2="16"/>
+<line class="grid-line" x1="266.19" y1="436" x2="266.19" y2="16"/>
+<line class="grid-line" x1="335" y1="436" x2="335" y2="16"/>
+<line class="grid-line" x1="403.81" y1="436" x2="403.81" y2="16"/>
+<line class="grid-line" x1="472.62" y1="436" x2="472.62" y2="16"/>
+<line class="grid-line" x1="541.43" y1="436" x2="541.43" y2="16"/>
+<line class="grid-line" x1="610.24" y1="436" x2="610.24" y2="16"/>
+<line class="grid-line" x1="46" y1="425.5" x2="624" y2="425.5"/>
+<line class="grid-line" x1="46" y1="373" x2="624" y2="373"/>
+<line class="grid-line" x1="46" y1="320.5" x2="624" y2="320.5"/>
+<line class="grid-line" x1="46" y1="268" x2="624" y2="268"/>
+<line class="grid-line" x1="46" y1="215.5" x2="624" y2="215.5"/>
+<line class="grid-line" x1="46" y1="163" x2="624" y2="163"/>
+<line class="grid-line" x1="46" y1="110.5" x2="624" y2="110.5"/>
+<line class="grid-line" x1="46" y1="58" x2="624" y2="58"/>
+<line class="axis-line" x1="46" y1="163" x2="624" y2="163"/>
+<line class="axis-line" x1="266.19" y1="436" x2="266.19" y2="16"/>
+<line class="axis-line" x1="59.76" y1="160" x2="59.76" y2="166"/>
+<text class="tick-label" x="59.76" y="177" text-anchor="middle">−3</text>
+<line class="axis-line" x1="128.57" y1="160" x2="128.57" y2="166"/>
+<text class="tick-label" x="128.57" y="177" text-anchor="middle">−2</text>
+<line class="axis-line" x1="197.38" y1="160" x2="197.38" y2="166"/>
+<text class="tick-label" x="197.38" y="177" text-anchor="middle">−1</text>
+<line class="axis-line" x1="335" y1="160" x2="335" y2="166"/>
+<text class="tick-label" x="335" y="177" text-anchor="middle">1</text>
+<line class="axis-line" x1="403.81" y1="160" x2="403.81" y2="166"/>
+<text class="tick-label" x="403.81" y="177" text-anchor="middle">2</text>
+<line class="axis-line" x1="472.62" y1="160" x2="472.62" y2="166"/>
+<text class="tick-label" x="472.62" y="177" text-anchor="middle">3</text>
+<line class="axis-line" x1="541.43" y1="160" x2="541.43" y2="166"/>
+<text class="tick-label" x="541.43" y="177" text-anchor="middle">4</text>
+<line class="axis-line" x1="610.24" y1="160" x2="610.24" y2="166"/>
+<text class="tick-label" x="610.24" y="177" text-anchor="middle">5</text>
+<line class="axis-line" x1="263.19" y1="425.5" x2="269.19" y2="425.5"/>
+<text class="tick-label" x="259.19" y="429" text-anchor="end">−25</text>
+<line class="axis-line" x1="263.19" y1="373" x2="269.19" y2="373"/>
+<text class="tick-label" x="259.19" y="376.5" text-anchor="end">−20</text>
+<line class="axis-line" x1="263.19" y1="320.5" x2="269.19" y2="320.5"/>
+<text class="tick-label" x="259.19" y="324" text-anchor="end">−15</text>
+<line class="axis-line" x1="263.19" y1="268" x2="269.19" y2="268"/>
+<text class="tick-label" x="259.19" y="271.5" text-anchor="end">−10</text>
+<line class="axis-line" x1="263.19" y1="215.5" x2="269.19" y2="215.5"/>
+<text class="tick-label" x="259.19" y="219" text-anchor="end">−5</text>
+<line class="axis-line" x1="263.19" y1="110.5" x2="269.19" y2="110.5"/>
+<text class="tick-label" x="259.19" y="114" text-anchor="end">5</text>
+<line class="axis-line" x1="263.19" y1="58" x2="269.19" y2="58"/>
+<text class="tick-label" x="259.19" y="61.5" text-anchor="end">10</text>
+<text class="tick-label" x="259.19" y="177" text-anchor="end">0</text>
+<text class="fig-label" x="620" y="155" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="276.19" y="28" fill="#504e49">y</text>
+<polyline class="curve" points="59.76,394 62.06,381.54 64.35,369.36 66.64,357.45 68.94,345.82 71.23,334.45 73.52,323.36 75.82,312.53 78.11,301.96 80.4,291.66 82.7,281.61 84.99,271.82 87.29,262.29 89.58,253.01 91.87,243.97 94.17,235.19 96.46,226.65 98.75,218.35 101.05,210.29 103.34,202.47 105.63,194.89 107.93,187.54 110.22,180.42 112.52,173.53 114.81,166.86 117.1,160.42 119.4,154.2 121.69,148.21 123.98,142.42 126.28,136.86 128.57,131.5 130.87,126.35 133.16,121.42 135.45,116.68 137.75,112.16 140.04,107.83 142.33,103.7 144.63,99.76 146.92,96.02 149.21,92.47 151.51,89.11 153.8,85.94 156.1,82.95 158.39,80.14 160.68,77.51 162.98,75.06 165.27,72.79 167.56,70.68 169.86,68.75 172.15,66.99 174.44,65.39 176.74,63.95 179.03,62.68 181.33,61.56 183.62,60.6 185.91,59.8 188.21,59.14 190.5,58.64 192.79,58.28 195.09,58.07 197.38,58 199.67,58.07 201.97,58.28 204.26,58.62 206.56,59.1 208.85,59.7 211.14,60.44 213.44,61.3 215.73,62.28 218.02,63.39 220.32,64.61 222.61,65.95 224.9,67.41 227.2,68.98 229.49,70.65 231.79,72.44 234.08,74.33 236.37,76.32 238.67,78.41 240.96,80.6 243.25,82.89 245.55,85.27 247.84,87.74 250.13,90.3 252.43,92.94 254.72,95.67 257.02,98.48 259.31,101.38 261.6,104.34 263.9,107.39 266.19,110.5 268.48,113.68 270.78,116.94 273.07,120.25 275.37,123.64 277.66,127.08 279.95,130.58 282.25,134.13 284.54,137.74 286.83,141.4 289.13,145.11 291.42,148.87 293.71,152.67 296.01,156.51 298.3,160.39 300.6,164.31 302.89,168.27 305.18,172.25 307.48,176.27 309.77,180.32 312.06,184.39 314.36,188.48 316.65,192.6 318.94,196.73 321.24,200.88 323.53,205.05 325.83,209.22 328.12,213.41 330.41,217.6 332.71,221.8 335,226 337.29,230.2 339.59,234.4 341.88,238.59 344.17,242.78 346.47,246.95 348.76,251.12 351.06,255.27 353.35,259.4 355.64,263.52 357.94,267.61 360.23,271.68 362.52,275.73 364.82,279.75 367.11,283.73 369.4,287.69 371.7,291.61 373.99,295.49 376.29,299.33 378.58,303.13 380.87,306.89 383.17,310.6 385.46,314.26 387.75,317.87 390.05,321.42 392.34,324.92 394.63,328.36 396.93,331.75 399.22,335.06 401.52,338.32 403.81,341.5 406.1,344.61 408.4,347.66 410.69,350.62 412.98,353.52 415.28,356.33 417.57,359.06 419.87,361.7 422.16,364.26 424.45,366.73 426.75,369.11 429.04,371.4 431.33,373.59 433.63,375.68 435.92,377.67 438.21,379.56 440.51,381.35 442.8,383.02 445.1,384.59 447.39,386.05 449.68,387.39 451.98,388.61 454.27,389.72 456.56,390.7 458.86,391.56 461.15,392.3 463.44,392.9 465.74,393.38 468.03,393.72 470.33,393.93 472.62,394 474.91,393.93 477.21,393.72 479.5,393.36 481.79,392.86 484.09,392.2 486.38,391.4 488.67,390.44 490.97,389.32 493.26,388.05 495.56,386.61 497.85,385.01 500.14,383.25 502.44,381.32 504.73,379.21 507.02,376.94 509.32,374.49 511.61,371.86 513.9,369.05 516.2,366.06 518.49,362.89 520.79,359.53 523.08,355.98 525.37,352.24 527.67,348.3 529.96,344.17 532.25,339.84 534.55,335.32 536.84,330.58 539.13,325.65 541.43,320.5 543.72,315.14 546.02,309.58 548.31,303.79 550.6,297.8 552.9,291.58 555.19,285.14 557.48,278.47 559.78,271.58 562.07,264.46 564.37,257.11 566.66,249.53 568.95,241.71 571.25,233.65 573.54,225.35 575.83,216.81 578.13,208.03 580.42,198.99 582.71,189.71 585.01,180.18 587.3,170.39 589.6,160.34 591.89,150.04 594.18,139.47 596.48,128.64 598.77,117.55 601.06,106.18 603.36,94.55 605.65,82.64 607.94,70.46 610.24,58"/>
+<circle class="dot-closed" cx="197.38" cy="58" r="4"/>
+<text class="fig-label" x="187.38" y="50" text-anchor="end">极大 f(−1) = 10</text>
+<circle class="dot-closed" cx="472.62" cy="394" r="4"/>
+<text class="fig-label" x="482.62" y="408" text-anchor="start">极小 f(3) = −22</text>
+<text class="fig-label" x="66.64" y="31.75" text-anchor="start" fill="#6b6a64" font-size="12">增 (−∞, −1]</text>
+<text class="fig-label" x="304.04" y="283.75" text-anchor="start" fill="#6b6a64" font-size="12">减 [−1, 3]</text>
+<text class="fig-label" x="548.31" y="194.5" text-anchor="start" fill="#6b6a64" font-size="12">增 [3, +∞)</text>
+<text class="fig-label" x="46" y="458" text-anchor="start" fill="#504e49" font-size="12">f(x) = x³ − 3x² − 9x + 5，f′(x) = 3(x + 1)(x − 3)</text>
+</svg>

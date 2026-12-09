@@ -1,0 +1,30 @@
+<svg id="fig-m10-seq-bounds" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-label="以 k=3 为例，三个分母 k(k−1)、k²、k(k+1) 由小到大为 6、9、12" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m10-seq-bounds{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m10-seq-bounds text{font-size:16px}
+#fig-m10-seq-bounds .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m10-seq-bounds .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m10-seq-bounds .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m10-seq-bounds .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m10-seq-bounds .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m10-seq-bounds .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m10-seq-bounds .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m10-seq-bounds .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m10-seq-bounds .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m10-seq-bounds .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m10-seq-bounds .fig-label{font-size:12px}
+#fig-m10-seq-bounds .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<text x="260" y="24" fill="#3d3d3a" text-anchor="middle">取 k = 3，比较三个分母</text>
+<line class="arrow" x1="36" y1="88" x2="487" y2="88" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="487,88 480.61,85.15 480.61,90.85" fill="#504e49"/>
+<text x="101.5" y="70" fill="#3d3d3a" text-anchor="middle">k(k−1)</text>
+<line x1="101.5" y1="83" x2="101.5" y2="93" stroke="#1B365D" stroke-width="1.6"/>
+<text x="101.5" y="117" fill="#1B365D" text-anchor="middle">6</text>
+<text x="274" y="70" fill="#3d3d3a" text-anchor="middle">k²</text>
+<line x1="274" y1="83" x2="274" y2="93" stroke="#1B365D" stroke-width="1.6"/>
+<text x="274" y="117" fill="#1B365D" text-anchor="middle">9</text>
+<text x="446.5" y="70" fill="#3d3d3a" text-anchor="middle">k(k+1)</text>
+<line x1="446.5" y1="83" x2="446.5" y2="93" stroke="#1B365D" stroke-width="1.6"/>
+<text x="446.5" y="117" fill="#1B365D" text-anchor="middle">12</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg id="fig-p11-meters" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-label="图 3：外接伏安表测量接点和有效长度，及内接法电压表的两端" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p11-meters{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p11-meters text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p11-meters .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p11-meters .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p11-meters .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p11-meters .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p11-meters .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p11-meters .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p11-meters .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p11-meters .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p11-meters .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p11-meters .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p11-meters .fig-label{font-size:12px}
+#fig-p11-meters .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p11-meters .wire{fill:none;stroke:#3d3d3a;stroke-width:2.2;stroke-linejoin:round}
+#fig-p11-meters .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2.2}
+#fig-p11-meters .electrode{fill:none;stroke:#1B365D;stroke-width:3}
+#fig-p11-meters .junction{fill:#3d3d3a}
+</style>
+<g transform="translate(18 0)"><text x="124" y="22" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">外接：V 只跨待测丝</text>
+<path class="wire" d="M 21 78 H 48 M 74 78 H 124 M 170 78 H 226"/>
+<path class="wire" d="M 103 78 V 134 H 137 M 163 134 H 203 V 78"/>
+<circle class="part" cx="61" cy="78" r="13"/><text x="61" y="83" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">A</text>
+<circle class="part" cx="150" cy="134" r="13"/><text x="150" y="139" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">V</text>
+<rect class="part" x="124" y="70" width="46" height="16"/>
+<circle class="junction" cx="103" cy="78" r="3.4"/>
+<circle class="junction" cx="203" cy="78" r="3.4"/>
+<text x="147" y="59" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:400">Rₓ</text>
+<path class="axis-line" d="M 103 154 V 179 M 203 154 V 179 M 105 173 H 201"/>
+<text x="153" y="199" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">L = 0.50 或 0.75 m</text></g>
+<path class="aux" d="M 280 15 V 196"/>
+<g transform="translate(291 0)"><text x="124" y="22" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:600">内接：V 跨 A 和待测丝</text>
+<path class="wire" d="M 21 78 H 48 M 74 78 H 124 M 170 78 H 226"/>
+<path class="wire" d="M 33 78 V 134 H 137 M 163 134 H 203 V 78"/>
+<circle class="part" cx="61" cy="78" r="13"/><text x="61" y="83" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">A</text>
+<circle class="part" cx="150" cy="134" r="13"/><text x="150" y="139" text-anchor="middle" style="font-size:16px;fill:#3d3d3a;font-weight:600">V</text>
+<rect class="part" x="124" y="70" width="46" height="16"/>
+<circle class="junction" cx="33" cy="78" r="3.4"/>
+<circle class="junction" cx="203" cy="78" r="3.4"/>
+<text x="147" y="59" text-anchor="middle" style="font-size:17px;fill:#3d3d3a;font-weight:400">Rₓ</text>
+<text x="124" y="174" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">A：Rₐ = 1.0 Ω</text>
+<text x="124" y="197" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">V：Rᵥ = 80 Ω</text></g>
+</svg>

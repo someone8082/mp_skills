@@ -1,0 +1,84 @@
+<svg id="fig-board-vt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="板块模型的 v–t 图：左为无外力型共速，右为有外力型滑离；两线所夹面积为相对位移" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-board-vt{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-board-vt text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-board-vt .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-board-vt .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-board-vt .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-board-vt .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-board-vt .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-board-vt .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-board-vt .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-board-vt .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-board-vt .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-board-vt .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-board-vt .fig-label{font-size:12px}
+#fig-board-vt .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<rect x="0" y="0" width="640" height="360" fill="#faf9f5"/>
+<g>
+<polygon points="52.00,81.71 54.60,84.36 57.21,87.01 59.81,89.66 62.42,92.30 65.02,94.95 67.63,97.60 70.23,100.25 72.83,102.90 75.44,105.54 78.04,108.19 80.65,110.84 83.25,113.49 85.85,116.13 88.46,118.78 91.06,121.43 93.67,124.08 96.27,126.72 98.88,129.37 101.48,132.02 104.08,134.67 106.69,137.31 109.29,139.96 111.90,142.61 114.50,145.26 117.10,147.90 119.71,150.55 122.31,153.20 124.92,155.85 127.52,158.50 130.13,161.14 132.73,163.79 135.33,166.44 137.94,169.09 140.54,171.73 143.15,174.38 145.75,177.03 148.35,179.68 150.96,182.32 153.56,184.97 156.17,187.62 158.77,190.27 161.38,192.91 163.98,195.56 166.58,198.21 169.19,200.86 171.79,203.50 174.40,206.15 177.00,208.80 179.60,211.45 182.21,214.10 184.81,216.74 187.42,219.39 190.02,222.04 192.63,224.69 195.23,227.33 197.83,229.98 200.44,232.63 203.04,235.28 205.65,237.92 208.25,240.57 208.25,240.57 205.65,241.90 203.04,243.22 200.44,244.54 197.83,245.87 195.23,247.19 192.63,248.51 190.02,249.84 187.42,251.16 184.81,252.49 182.21,253.81 179.60,255.13 177.00,256.46 174.40,257.78 171.79,259.10 169.19,260.43 166.58,261.75 163.98,263.08 161.38,264.40 158.77,265.72 156.17,267.05 153.56,268.37 150.96,269.70 148.35,271.02 145.75,272.34 143.15,273.67 140.54,274.99 137.94,276.31 135.33,277.64 132.73,278.96 130.13,280.29 127.52,281.61 124.92,282.93 122.31,284.26 119.71,285.58 117.10,286.90 114.50,288.23 111.90,289.55 109.29,290.88 106.69,292.20 104.08,293.52 101.48,294.85 98.88,296.17 96.27,297.50 93.67,298.82 91.06,300.14 88.46,301.47 85.85,302.79 83.25,304.11 80.65,305.44 78.04,306.76 75.44,308.09 72.83,309.41 70.23,310.73 67.63,312.06 65.02,313.38 62.42,314.70 59.81,316.03 57.21,317.35 54.60,318.68 52.00,320.00" fill="#f0e0d8" stroke="none" opacity="0.85"/>
+<line class="axis-line" x1="52" y1="320" x2="302" y2="320"/>
+<line class="axis-line" x1="52" y1="320" x2="52" y2="42"/>
+<line class="axis-line" x1="130.13" y1="317" x2="130.13" y2="323"/>
+<text class="tick-label" x="130.13" y="334" text-anchor="middle">0.5</text>
+<line class="axis-line" x1="208.25" y1="317" x2="208.25" y2="323"/>
+<text class="tick-label" x="208.25" y="334" text-anchor="middle">1</text>
+<line class="axis-line" x1="286.38" y1="317" x2="286.38" y2="323"/>
+<text class="tick-label" x="286.38" y="334" text-anchor="middle">1.5</text>
+<line class="axis-line" x1="49" y1="240.57" x2="55" y2="240.57"/>
+<text class="tick-label" x="45" y="244.07" text-anchor="end">2</text>
+<line class="axis-line" x1="49" y1="161.14" x2="55" y2="161.14"/>
+<text class="tick-label" x="45" y="164.64" text-anchor="end">4</text>
+<line class="axis-line" x1="49" y1="81.71" x2="55" y2="81.71"/>
+<text class="tick-label" x="45" y="85.21" text-anchor="end">6</text>
+<text class="tick-label" x="45" y="334" text-anchor="end">0</text>
+<text class="fig-label" x="298" y="312" text-anchor="end" fill="#504e49">t / s</text>
+<text class="fig-label" x="62" y="54" fill="#504e49">v / (m·s⁻¹)</text>
+<polyline class="curve" points="52.00,81.71 91.06,121.43 130.13,161.14 169.19,200.86 208.25,240.57"/>
+<polyline class="curve" points="52.00,320.00 130.13,280.29 208.25,240.57"/>
+<polyline class="curve-warn" points="208.25,240.57 255.13,240.57 302.00,240.57" stroke-dasharray="5 3"/>
+<circle class="dot-closed" cx="208.25" cy="240.57" r="4"/>
+<text class="fig-label" x="122.31" y="99.59" text-anchor="start" fill="#3d3d3a" font-size="12">滑块：6 → 2 m/s</text>
+<text class="fig-label" x="123.88" y="300.14" text-anchor="start" fill="#3d3d3a" font-size="12">木板：0 → 2 m/s</text>
+<text class="fig-label" x="217.25" y="231.57" text-anchor="start" fill="#1B365D" font-size="12">共速</text>
+<text class="fig-label" x="77" y="200.86" text-anchor="start" fill="#8b4513" font-size="12.5">Δx = 3 m</text>
+</g>
+<g transform="translate(320,0)">
+<polygon points="52.00,320.00 55.47,315.95 58.94,311.89 62.42,307.84 65.89,303.78 69.36,299.73 72.83,295.68 76.31,291.62 79.78,287.57 83.25,283.51 86.72,279.46 90.19,275.40 93.67,271.35 97.14,267.30 100.61,263.24 104.08,259.19 107.56,255.13 111.03,251.08 114.50,247.02 117.97,242.97 121.44,238.92 124.92,234.86 128.39,230.81 131.86,226.75 135.33,222.70 138.81,218.65 142.28,214.59 145.75,210.54 149.22,206.48 152.69,202.43 156.17,198.38 159.64,194.32 163.11,190.27 166.58,186.21 170.06,182.16 173.53,178.10 177.00,174.05 180.47,170.00 183.94,165.94 187.42,161.89 190.89,157.83 194.36,153.78 197.83,149.73 201.31,145.67 204.78,141.62 208.25,137.56 211.72,133.51 215.19,129.45 218.67,125.40 222.14,121.35 225.61,117.29 229.08,113.24 232.56,109.18 236.03,105.13 239.50,101.08 242.97,97.02 246.44,92.97 249.92,88.91 253.39,84.86 256.86,80.80 260.33,76.75 260.33,181.00 256.86,183.32 253.39,185.63 249.92,187.95 246.44,190.27 242.97,192.58 239.50,194.90 236.03,197.22 232.56,199.53 229.08,201.85 225.61,204.17 222.14,206.48 218.67,208.80 215.19,211.12 211.72,213.43 208.25,215.75 204.78,218.07 201.31,220.38 197.83,222.70 194.36,225.02 190.89,227.33 187.42,229.65 183.94,231.97 180.47,234.28 177.00,236.60 173.53,238.92 170.06,241.23 166.58,243.55 163.11,245.87 159.64,248.18 156.17,250.50 152.69,252.82 149.22,255.13 145.75,257.45 142.28,259.77 138.81,262.08 135.33,264.40 131.86,266.72 128.39,269.03 124.92,271.35 121.44,273.67 117.97,275.98 114.50,278.30 111.03,280.62 107.56,282.93 104.08,285.25 100.61,287.57 97.14,289.88 93.67,292.20 90.19,294.52 86.72,296.83 83.25,299.15 79.78,301.47 76.31,303.78 72.83,306.10 69.36,308.42 65.89,310.73 62.42,313.05 58.94,315.37 55.47,317.68 52.00,320.00" fill="#f0e0d8" stroke="none" opacity="0.85"/>
+<line class="axis-line" x1="52" y1="320" x2="302" y2="320"/>
+<line class="axis-line" x1="52" y1="320" x2="52" y2="42"/>
+<line class="axis-line" x1="114.5" y1="317" x2="114.5" y2="323"/>
+<text class="tick-label" x="114.5" y="334" text-anchor="middle">0.3</text>
+<line class="axis-line" x1="177" y1="317" x2="177" y2="323"/>
+<text class="tick-label" x="177" y="334" text-anchor="middle">0.6</text>
+<line class="axis-line" x1="239.5" y1="317" x2="239.5" y2="323"/>
+<text class="tick-label" x="239.5" y="334" text-anchor="middle">0.9</text>
+<line class="axis-line" x1="302" y1="317" x2="302" y2="323"/>
+<text class="tick-label" x="302" y="334" text-anchor="middle">1.2</text>
+<line class="axis-line" x1="49" y1="250.5" x2="55" y2="250.5"/>
+<text class="tick-label" x="45" y="254" text-anchor="end">2</text>
+<line class="axis-line" x1="49" y1="181" x2="55" y2="181"/>
+<text class="tick-label" x="45" y="184.5" text-anchor="end">4</text>
+<line class="axis-line" x1="49" y1="111.5" x2="55" y2="111.5"/>
+<text class="tick-label" x="45" y="115" text-anchor="end">6</text>
+<line class="axis-line" x1="49" y1="42" x2="55" y2="42"/>
+<text class="tick-label" x="45" y="45.5" text-anchor="end">8</text>
+<text class="tick-label" x="45" y="334" text-anchor="end">0</text>
+<text class="fig-label" x="298" y="312" text-anchor="end" fill="#504e49">t / s</text>
+<text class="fig-label" x="62" y="54" fill="#504e49">v / (m·s⁻¹)</text>
+<polyline class="curve" points="52.00,320.00 156.17,198.38 260.33,76.75"/>
+<polyline class="curve-warn" points="52.00,320.00 156.17,250.50 260.33,181.00"/>
+<line class="aux" x1="260.33" y1="320.00" x2="260.33" y2="42.00"/>
+<circle class="dot-closed" cx="260.33" cy="76.75" r="4"/>
+<circle class="dot-warn-closed" cx="260.33" cy="181" r="4"/>
+<text class="fig-label" x="104.08" y="80.22" text-anchor="start" fill="#1B365D" font-size="12">木板：a = 7 m/s²</text>
+<text class="fig-label" x="181.17" y="280.04" text-anchor="start" fill="#8b4513" font-size="12">滑块：a = 4 m/s²</text>
+<text class="fig-label" x="62.42" y="194.9" text-anchor="start" fill="#3d3d3a" font-size="12.5">Δx = L = 1.5 m</text>
+<text class="fig-label" x="245.75" y="302.63" text-anchor="end" fill="#504e49" font-size="12">t = 1 s 滑离</text>
+</g>
+<line x1="320" y1="18" x2="320" y2="346" stroke="#d8d4c4" stroke-width="1"/>
+<text class="fig-label" x="16" y="28" fill="#141413" font-size="13.5" font-weight="600">（左）例 5：无外力型（共速后一起走）</text>
+<text class="fig-label" x="336" y="28" fill="#141413" font-size="13.5" font-weight="600">（右）例 6：有外力型（滑离前一直错动）</text>
+<text class="fig-label" x="16" y="352" fill="#6b6a64" font-size="11.5">阴影面积 = 两速度线之差 = 相对位移 Δx（左 3 m 恰为最小板长，右 1.5 m 即板长用尽）</text>
+</svg>

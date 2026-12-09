@@ -1,0 +1,41 @@
+<svg id="fig-p05-loop-constraints" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 178" role="img" aria-label="四种约束在顶点允许施加的力方向：绳和内轨向下，轻杆双向，外轨向上。径向正向向下" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p05-loop-constraints{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p05-loop-constraints text{font-size:15px;fill:#3d3d3a}
+#fig-p05-loop-constraints .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p05-loop-constraints .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p05-loop-constraints .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p05-loop-constraints .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-loop-constraints .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-loop-constraints .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p05-loop-constraints .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-loop-constraints .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-loop-constraints .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-loop-constraints .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-loop-constraints .fig-label{font-size:12px}
+#fig-p05-loop-constraints .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<text x="262" y="21" text-anchor="middle">顶点处约束力可取的方向</text>
+<polyline points="57,100 68,88 88,81 108,88 119,100" fill="none" stroke="#6b6a64" stroke-width="2.5"/>
+<circle cx="88" cy="80" r="4" fill="#3d3d3a"/>
+<line class="arrow" x1="88" y1="87" x2="88" y2="131" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="88,131 91.26,123.7 84.74,123.7" fill="#1B365D"/>
+<text x="88" y="155" text-anchor="middle">轻绳</text>
+<polyline points="173,100 184,88 204,81 224,88 235,100" fill="none" stroke="#6b6a64" stroke-width="2.5"/>
+<circle cx="204" cy="80" r="4" fill="#3d3d3a"/>
+<line class="arrow" x1="204" y1="73" x2="204" y2="44" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="204,44 200.74,51.3 207.26,51.3" fill="#8b4513"/>
+<line class="arrow" x1="204" y1="87" x2="204" y2="131" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="204,131 207.26,123.7 200.74,123.7" fill="#1B365D"/>
+<text x="204" y="155" text-anchor="middle">轻杆</text>
+<polyline points="289,100 300,88 320,81 340,88 351,100" fill="none" stroke="#6b6a64" stroke-width="2.5"/>
+<circle cx="320" cy="80" r="4" fill="#3d3d3a"/>
+<line class="arrow" x1="320" y1="87" x2="320" y2="131" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="320,131 323.26,123.7 316.74,123.7" fill="#1B365D"/>
+<text x="320" y="155" text-anchor="middle">圆环内侧</text>
+<polyline points="405,100 416,88 436,81 456,88 467,100" fill="none" stroke="#6b6a64" stroke-width="2.5"/>
+<circle cx="436" cy="80" r="4" fill="#3d3d3a"/>
+<line class="arrow" x1="436" y1="73" x2="436" y2="44" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="436,44 432.74,51.3 439.26,51.3" fill="#8b4513"/>
+<text x="436" y="155" text-anchor="middle">凸圆外侧</text>
+</svg>

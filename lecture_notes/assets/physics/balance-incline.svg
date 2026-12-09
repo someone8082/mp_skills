@@ -1,0 +1,62 @@
+<svg id="fig-balance-incline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="斜面上静止物块的受力图：物块底面贴合斜面，重力 20 牛竖直向下，支持力 16 牛垂直斜面，静摩擦 12 牛沿斜面向上，倾角 37 度" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-balance-incline{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-balance-incline text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-balance-incline .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-balance-incline .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-balance-incline .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-balance-incline .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-incline .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-incline .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-balance-incline .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-incline .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-incline .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-incline .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-incline .fig-label{font-size:12px}
+#fig-balance-incline .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="90" y1="330" x2="570" y2="330" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="99.23" y1="330" x2="99.23" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="117.69" y1="330" x2="117.69" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="136.15" y1="330" x2="136.15" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="154.62" y1="330" x2="154.62" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="173.08" y1="330" x2="173.08" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="191.54" y1="330" x2="191.54" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="210" y1="330" x2="210" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="228.46" y1="330" x2="228.46" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="246.92" y1="330" x2="246.92" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="265.38" y1="330" x2="265.38" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="283.85" y1="330" x2="283.85" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="302.31" y1="330" x2="302.31" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="320.77" y1="330" x2="320.77" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="339.23" y1="330" x2="339.23" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="357.69" y1="330" x2="357.69" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="376.15" y1="330" x2="376.15" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="394.62" y1="330" x2="394.62" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="413.08" y1="330" x2="413.08" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="431.54" y1="330" x2="431.54" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="450" y1="330" x2="450" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="468.46" y1="330" x2="468.46" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="486.92" y1="330" x2="486.92" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="505.38" y1="330" x2="505.38" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="523.85" y1="330" x2="523.85" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="542.31" y1="330" x2="542.31" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<line x1="560.77" y1="330" x2="560.77" y2="337" stroke="#6b6a64" stroke-width="1"/>
+<polygon points="168,126 440,330 168,330" fill="#faf9f5" stroke="#504e49" stroke-width="1.4"/>
+<line x1="168" y1="126" x2="440" y2="330" stroke="#504e49" stroke-width="1.8"/>
+<g transform="rotate(36.87 301.8 202.6)">
+<rect x="271.8" y="183.6" width="60" height="38" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+</g>
+<line class="arrow" x1="290.4" y1="217.8" x2="301.8" y2="286.6" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="301.8,286.6 304.08,277.89 296.84,279.09" fill="#504e49"/>
+<line class="arrow" x1="313.2" y1="187.4" x2="353.52" y2="133.64" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="353.52,133.64 345.65,138.01 351.53,142.42" fill="#1B365D"/>
+<line class="arrow" x1="277.8" y1="184.6" x2="237.48" y2="154.36" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="237.48,154.36 241.85,162.23 246.26,156.35" fill="#8b4513"/>
+<text class="fig-label" x="289.8" y="302.6" text-anchor="end" fill="#504e49" font-size="13">G = 20 N</text>
+<text class="fig-label" x="363.52" y="131.64" text-anchor="start" fill="#1B365D" font-size="13">N = 16 N</text>
+<text class="fig-label" x="246.48" y="142.36" text-anchor="start" fill="#8b4513" font-size="12.5">f = 12 N</text>
+<path class="aux" d="M 374 330 A 66 66 0 0 1 387.2 290.4" stroke="#504e49"/>
+<text class="fig-label" x="320" y="310" text-anchor="start" fill="#3d3d3a" font-size="12.5">θ = 37°</text>
+<text class="fig-label" x="20" y="384" text-anchor="start" fill="#3d3d3a" font-size="12">G = 20 N 竖直向下、N = 16 N 垂直斜面、f = 12 N 沿斜面向上：三力闭合，12 N 未超上限 12.8 N</text>
+</svg>

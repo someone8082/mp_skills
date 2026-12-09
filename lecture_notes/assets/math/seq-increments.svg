@@ -1,0 +1,55 @@
+<svg id="fig-m10-seq-increments" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 212" role="img" aria-label="数列项值从 10 按公差 −2 下降，第 6 项位于零线上，之后的项为负" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m10-seq-increments{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m10-seq-increments text{font-size:16px}
+#fig-m10-seq-increments .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m10-seq-increments .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m10-seq-increments .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m10-seq-increments .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m10-seq-increments .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m10-seq-increments .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m10-seq-increments .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m10-seq-increments .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m10-seq-increments .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m10-seq-increments .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m10-seq-increments .fig-label{font-size:12px}
+#fig-m10-seq-increments .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="62" y1="125" x2="484" y2="125"/>
+<line class="axis-line" x1="62" y1="181" x2="62" y2="13"/>
+<text class="fig-label" x="480" y="117" text-anchor="end" fill="#504e49">n</text>
+<text class="fig-label" x="72" y="25" fill="#504e49">aₙ</text>
+<text class="fig-label" x="47" y="130" text-anchor="end" fill="#3d3d3a" font-size="15">0</text>
+<line x1="110.22857142857143" y1="125" x2="110.22857142857143" y2="31.666666666666686" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="110.23" cy="31.67" r="4"/>
+<text class="fig-label" x="110.23" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">1</text>
+<text class="fig-label" x="110.23" y="22.67" text-anchor="middle" fill="#1B365D" font-size="15">10</text>
+<line x1="158.45714285714286" y1="125" x2="158.45714285714286" y2="50.33333333333334" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="158.46" cy="50.33" r="4"/>
+<text class="fig-label" x="158.46" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">2</text>
+<text class="fig-label" x="158.46" y="41.33" text-anchor="middle" fill="#1B365D" font-size="15">8</text>
+<line x1="206.68571428571428" y1="125" x2="206.68571428571428" y2="69" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="206.69" cy="69" r="4"/>
+<text class="fig-label" x="206.69" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">3</text>
+<text class="fig-label" x="206.69" y="60" text-anchor="middle" fill="#1B365D" font-size="15">6</text>
+<line x1="254.9142857142857" y1="125" x2="254.9142857142857" y2="87.66666666666666" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="254.91" cy="87.67" r="4"/>
+<text class="fig-label" x="254.91" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">4</text>
+<text class="fig-label" x="254.91" y="78.67" text-anchor="middle" fill="#1B365D" font-size="15">4</text>
+<line x1="303.1428571428571" y1="125" x2="303.1428571428571" y2="106.33333333333334" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="303.14" cy="106.33" r="4"/>
+<text class="fig-label" x="303.14" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">5</text>
+<text class="fig-label" x="303.14" y="97.33" text-anchor="middle" fill="#1B365D" font-size="15">2</text>
+<line x1="351.37142857142857" y1="125" x2="351.37142857142857" y2="125" stroke="#1B365D" stroke-width="1.6"/>
+<circle class="dot-closed" cx="351.37" cy="125" r="4"/>
+<text class="fig-label" x="351.37" y="143" text-anchor="middle" fill="#3d3d3a" font-size="15">6</text>
+<text class="fig-label" x="351.37" y="116" text-anchor="middle" fill="#1B365D" font-size="15">0</text>
+<line x1="399.6" y1="125" x2="399.6" y2="143.66666666666669" stroke="#8b4513" stroke-width="1.6"/>
+<circle class="dot-warn-closed" cx="399.6" cy="143.67" r="4"/>
+<text class="fig-label" x="399.6" y="116" text-anchor="middle" fill="#3d3d3a" font-size="15">7</text>
+<text class="fig-label" x="399.6" y="160.67" text-anchor="middle" fill="#8b4513" font-size="15">−2</text>
+<line x1="447.8285714285714" y1="125" x2="447.8285714285714" y2="162.33333333333334" stroke="#8b4513" stroke-width="1.6"/>
+<circle class="dot-warn-closed" cx="447.83" cy="162.33" r="4"/>
+<text class="fig-label" x="447.83" y="116" text-anchor="middle" fill="#3d3d3a" font-size="15">8</text>
+<text class="fig-label" x="447.83" y="179.33" text-anchor="middle" fill="#8b4513" font-size="15">−4</text>
+</svg>

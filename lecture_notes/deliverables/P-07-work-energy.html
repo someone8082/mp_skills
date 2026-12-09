@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-07 功与能：机车启动到机械能守恒</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-07 功与能</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html" selected>P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-有向功与瞬时功率">3.1 有向功与瞬时功率</a></li><li><a class="lv3" href="#h4-3-2-跨路段的动能定理">3.2 跨路段的动能定理</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-恒最大牵引力转恒功率">4.1 恒最大牵引力转恒功率</a></li><li><a class="lv3" href="#h7-4-2-固定系统做功能账">4.2 固定系统做功能账</a></li><li><a class="lv2" href="#h8-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h9-5-1-给能量图像的纵轴命名">5.1 给能量图像的纵轴命名</a></li><li><a class="lv3" href="#h10-5-2-同一纸带的机械能检验">5.2 同一纸带的机械能检验</a></li><li><a class="lv2" href="#h11-六-自测">六、自测</a></li><li><a class="lv2" href="#h12-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-07 功与能：机车启动到机械能守恒</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-07</td></tr><tr><td>学科 / 模块</td><td>物理 · 必修 2 机械能及其守恒定律</td></tr><tr><td>教材对照</td><td>人教版（2019）必修第二册第八章「机械能守恒定律」（印刷页码未核验）</td></tr><tr><td>先修</td><td><a href="P-03-newton-systems.html">P-03 牛顿定律与连接体</a> 的受力与阶段衔接，<a href="P-04-friction-belt.html">P-04 摩擦力与传送带</a> 的相对运动判定</td></tr><tr><td>建议课时</td><td>3 课时，依次学习功与动能定理、机车与机械能、图像与实验数据</td></tr><tr><td>版本</td><td>v1.0 · 2026-12-08</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h8-五-选读拓展">五、选读拓展</a></li><li><a href="#h11-六-自测">六、自测</a></li><li><a href="#h12-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>把力投影到位移方向，辨别地面位移和接触面的相对滑动，能从原长读弹簧形变量</td><td>D1–D4</td></tr><tr><td>课内基础</td><td>由力—位移图算有向功，按阶段汇总各力做功并求初末速率</td><td>例 1、2，S1</td></tr><tr><td>高考综合</td><td>判机车启动切换及极限速度，选择系统计算滑动生热、弹簧形变与机械能变化</td><td>例 3、4，S2、S3</td></tr><tr><td>选读拓展</td><td>解读指定能量图像，用动力学与能量互校，并用纸带独立速度检验机械能</td><td>例 5、6，S4</td></tr></tbody></table></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<p>本讲以地面为惯性参考系。质点式模型中，功与功率要标清是哪一个力对哪个对象。沿力的作用点位移算功，沿接触面的相对路程算滑动生热。重力势能在近地匀强重力场中取 <math><msub><mi>E</mi><mi>g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi>h</mi></math>，<math><mi>h</mi></math> 为向上的高度，任取统一零位。理想轻弹簧在弹性限度内取 <math><msub><mi>E</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>q</mi><mn>2</mn></msup></math>，<math><mi>q</mi></math> 是相对原长的形变量，原长处势能为零。动能 <math><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math> 与参考系有关，课内统一用地面速率。公式和术语对照 <code>SRC-STD-PHYS-2017</code>、<code>SRC-TB-PHYS-RJ-2019-VOL2</code>。</p>
+<section class="blk blk-practice" id="blk-0" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 物块向右移动 <math><mn>3</mn><mspace width="0.278em"/><mtext>m</mtext></math>。恒拉力 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math> 斜向右上，与水平成 <math><msup><mn>60</mn><mo>°</mo></msup></math>。拉力做多少功？当速率为 <math><mn>2</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 时，拉力瞬时功率是多少？取 <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mn>0.5</mn></math>。</li><li><strong>D2</strong> 水平带面相对地面向右运动。物块也向右滑，地面速率小于带速。带面对物块的滑动摩擦力向哪边？做功取什么符号？</li><li><strong>D3</strong> 原长 <math><mn>0.18</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的轻弹簧，在弹性限度内被拉至 <math><mn>0.24</mn><mspace width="0.278em"/><mtext>m</mtext></math>，弹力大小为 <math><mn>18</mn><mspace width="0.278em"/><mtext>N</mtext></math>。求劲度系数。</li><li><strong>D4</strong> 光滑水平面上，物块由静止释放，释放时受恒定非零水平拉力。释放瞬间拉力的功率和物块加速度是否都为零？</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li><strong>D1</strong> 水平分量为 <math><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math>，拉力做 <math><mn>30</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的正功，瞬时功率为 <math><mn>20</mn><mspace width="0.278em"/><mtext>W</mtext></math>。<strong>缺口信号</strong>：把竖直分量也计入水平位移的功。</li><li>D2：物块相对带面向左滑，物块受摩擦向右。物块对地也向右运动，所受摩擦力做正功。若两者对地速度调换大小，物块的摩擦功变为负值。</li><li>D3：形变量是 <math><mn>0.06</mn><mspace width="0.278em"/><mtext>m</mtext></math>，故 <math><mi>k</mi><mo>=</mo><mn>18</mn><mo>/</mo><mn>0.06</mn><mo>=</mo><mn>300</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。用该 <math><mi>k</mi></math> 乘伸长量可还原 <math><mn>18</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</li><li>D4：瞬间速度为零，拉力功率为零。拉力是水平合力，加速度大小为 <math><mi>F</mi><mo>/</mo><mi>m</mi><mo>&gt;</mo><mn>0</mn></math>。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-有向功与瞬时功率">3.1 有向功与瞬时功率</h3>
+<p>恒力对质点做功 <math><mi>W</mi><mo>=</mo><mover accent="true"><mrow><mi>F</mi></mrow><mo stretchy="false">→</mo></mover><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mover accent="true"><mrow><mi>r</mi></mrow><mo stretchy="false">→</mo></mover></math>。沿正方向运动时，纵轴为有符号分量 <math><msub><mi>F</mi><mi>x</mi></msub></math> 的力—位移图，上方面积记正，下方面积记负。若改为沿坐标反向移动，应按实际运动方向取有向积分。平均功率 <math><mover accent="true"><mrow><mi>P</mi></mrow><mo stretchy="false">¯</mo></mover><mo>=</mo><mfrac><mrow><mi>W</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></math>，单个力的瞬时功率 <math><mi>P</mi><mo>=</mo><mover accent="true"><mrow><mi>F</mi></mrow><mo stretchy="false">→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>v</mi></mrow><mo stretchy="false">→</mo></mover></math>。两者按所问时段或时刻选用。依据 <code>SRC-CARD-PHYS-BISHUA</code> 的 <code>bishua-2027-physics-p06-work</code> 和 <code>SRC-CARD-PHYS-MECH</code> 的 <code>physics-11</code>。</p>
+<section class="blk blk-concept" id="blk-1" data-kind="concept" data-label="解题步骤：由力—位移图读功和功率">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：由力—位移图读功和功率</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给了恒力夹角、变力图或某点的瞬时功率。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定轴与对象）</strong>：标出运动方向，确认图上是某力分量还是合力分量。 2. <strong>第二步（求有向功）</strong>：按过零点和折点分段，给每块面积附符号。 3. <strong>第三步（求速率与时刻量）</strong>：在目标位置用合力功更新动能，再取该点的力和速度点乘求瞬时功率。</li><li><strong>分岔判据</strong>：分量在横轴下时沿正轴走做负功。若累计动能有零点，先找最早的零点，核查能否在有限时间到达。到达后用受力判断是静止、反向还是继续前进。</li><li><strong>收尾检验</strong>：<math><mtext>N</mtext><mo>⋅</mo><mtext>m</mtext><mo>=</mo><mtext>J</mtext></math>，<math><mtext>N</mtext><mo>⋅</mo><mtext>m/s</mtext><mo>=</mo><mtext>W</mtext></math>。功为零只说明指定时段的净转移为零。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-2" data-kind="example" data-label="例 1：过零的变力图（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-sub">：过零的变力图（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的滑块从 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 以 <math><mn>3</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右进入光滑水平直轨。唯一水平力的分量 <math><msub><mi>F</mi><mi>x</mi></msub></math> 如图，折线依次经过 <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo>)</mo></math>、<math><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>、<math><mo>(</mo><mn>4</mn><mo>,</mo><mo>−</mo><mn>4</mn><mo>)</mo></math>、<math><mo>(</mo><mn>5</mn><mo>,</mo><mo>−</mo><mn>4</mn><mo>)</mo></math>，横纵轴单位分别为 <math><mtext>m</mtext></math>、<math><mtext>N</mtext></math>。求到 <math><mi>x</mi><mo>=</mo><mn>5</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的合力功与末速率、这段路程的最大动能，以及 <math><mi>x</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时的瞬时合力功率。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p07-force-displacement" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" role="img" aria-label="力位移折线及其与横轴之间的三块有向面积" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-force-displacement{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-force-displacement text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-force-displacement .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-force-displacement .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-force-displacement .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-force-displacement .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-force-displacement .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-force-displacement .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-force-displacement .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-force-displacement .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-force-displacement .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-force-displacement .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-force-displacement .fig-label{font-size:12px}
+#fig-p07-force-displacement .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-force-displacement .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-force-displacement .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<polygon fill="#EEF2F7" points="49.00,156.61 49.00,44.92 250.47,156.61"/>
+<polygon fill="#f7efe9" points="250.47,156.61 451.94,212.45 451.94,156.61"/>
+<polygon fill="#f7efe9" points="451.94,156.61 451.94,212.45 552.67,212.45 552.67,156.61"/>
+<line class="axis-line" x1="49" x2="49" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="49" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<line class="axis-line" x1="250.46788990825686" x2="250.46788990825686" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="250.46788990825686" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">2</text>
+<line class="axis-line" x1="451.93577981651373" x2="451.93577981651373" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="451.93577981651373" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">4</text>
+<line class="axis-line" x1="552.6697247706422" x2="552.6697247706422" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="552.6697247706422" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">5</text>
+<line class="axis-line" x1="49" y1="156.61" x2="598" y2="156.61"/>
+<line class="axis-line" x1="49" y1="232" x2="49" y2="17"/>
+<text class="fig-label" x="594" y="148.61" text-anchor="end" fill="#504e49">x (m)</text>
+<text class="fig-label" x="59" y="29" fill="#504e49">Fₓ (N)</text>
+<text class="p07-label" x="41" y="48.92207792207793" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">8</text>
+<text class="p07-label" x="41" y="216.45454545454544" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">−4</text>
+<line class="aux" x1="451.94" y1="156.61" x2="451.94" y2="212.45"/>
+<line class="aux" x1="552.67" y1="156.61" x2="552.67" y2="212.45"/>
+<polyline class="curve" points="49.00,44.92 250.47,156.61 451.94,212.45 552.67,212.45"/>
+<circle class="dot-closed" cx="49" cy="44.92" r="4"/>
+<circle class="dot-closed" cx="250.47" cy="156.61" r="4"/>
+<circle class="dot-closed" cx="451.94" cy="212.45" r="4"/>
+<circle class="dot-closed" cx="552.67" cy="212.45" r="4"/>
+<text class="p07-label" x="97.35229357798164" y="118.91558441558439" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#1B365D">正功</text>
+<text class="p07-label" x="419.7009174311927" y="177.55194805194805" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#8b4513">负功</text>
+<text class="p07-label" x="502.30275229357795" y="188.7207792207792" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#8b4513">负功</text>
+</svg></div><figcaption>图 1：力—位移折线：横轴上方一个三角形，下方一个三角形和一个矩形</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定轴与对象）</strong> 取滑块为对象，向右为正。重力和支持力始终垂直于位移，合力功等于图示水平力做的功。</p>
+<p><strong>第二步（求有向功）</strong> 三段依次做 <math><mn>8</mn><mspace width="0.278em"/><mtext>J</mtext></math>、<math><mo>−</mo><mn>4</mn><mspace width="0.278em"/><mtext>J</mtext></math>、<math><mo>−</mo><mn>4</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的功，累计为 <math><mn>0</mn><mspace width="0.278em"/><mtext>J</mtext></math>。动能先增后减，<math><mi>x</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>m</mtext></math> 处最大，等于 <math><mn>9</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>17</mn><mspace width="0.278em"/><mtext>J</mtext></math>。</p>
+<p><strong>第三步（求速率与时刻量）</strong> 末动能回到 <math><mn>9</mn><mspace width="0.278em"/><mtext>J</mtext></math>，末速率为 <math><mn>3</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。<math><mi>x</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时动能为 <math><mn>13</mn><mspace width="0.278em"/><mtext>J</mtext></math>，速率为 <math><msqrt><mrow><mn>13</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>，所以功率为 <math><mo>−</mo><mn>4</mn><msqrt><mrow><mn>13</mn></mrow></msqrt><mspace width="0.278em"/><mtext>W</mtext></math>。全程动能至少为 <math><mn>9</mn><mspace width="0.278em"/><mtext>J</mtext></math>，向右运动始终成立。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>末段合力恒为 <math><mo>−</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math>，故 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。以末速率反推一米之前的速度平方，得 <math><msubsup><mi>v</mi><mn>4</mn><mn>2</mn></msubsup><mo>=</mo><mn>9</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>13</mn><mspace width="0.278em"/><msup><mtext>m</mtext><mn>2</mn></msup><mo>/</mo><msup><mtext>s</mtext><mn>2</mn></msup></math>。此处速度向右、力向左，功率为负。</p></div></div>
+</section>
+<h3 id="h4-3-2-跨路段的动能定理">3.2 跨路段的动能定理</h3>
+<p>质量恒定的质点在惯性系中满足 <math><msub><mi>W</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mtext>末</mtext></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mtext>初</mtext></mrow></msub></math>，各力可分别算功。近地重力做功 <math><msub><mi>W</mi><mi>g</mi></msub><mo>=</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>g</mi></msub></math>，只需高差。沿轨迹始终垂直于速度的支持力做零功。按 <code>SRC-TB-PHYS-RJ-2019-VOL2</code>、<code>bishua-2027-physics-p06-work</code>。</p>
+<section class="blk blk-concept" id="blk-3" data-kind="concept" data-label="解题步骤：多路段动能账">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：多路段动能账</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：物体依次经过斜坡、平面或不同粗糙程度的区域，要求过点速率、停点或可达性。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（画节点）</strong>：定研究对象和正向，写起点、交界和终点的高度、是否到达与速度衔接条件。 2. <strong>第二步（逐段列功）</strong>：重力用高差，恒摩擦用带符号的本段路程，支持力按方向判功。 3. <strong>第三步（更新并汇总）</strong>：题问交界速率先更新中间动能，再用下一段功求末态。全程逐力加总可直接得末态。</li><li><strong>分岔判据</strong>：沿假定路径从起点检查动能。节点动能为负时，这条路径到不了该节点。若先遇到动能为零的位置，先核查能否在有限时间到达，再用实际受力判断后续。</li><li><strong>收尾检验</strong>：坡长用于沿坡摩擦功，高度差用于重力功。每段的受力和位移要在同一阶段内。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-4" data-kind="example" data-label="例 2：越过斜坡与水平粗糙段（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-sub">：越过斜坡与水平粗糙段（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的雪橇从直坡顶 A 静止释放，沿 <math><mn>3</mn><mspace width="0.278em"/><mtext>m</mtext></math> 长、倾角 <math><msup><mn>37</mn><mo>°</mo></msup></math> 的斜坡滑到坡脚 B。在 B 经光滑圆弧过渡进入水平直段，过渡长度及高度变化按可忽略处理。坡面静摩擦因数为 <math><mn>0.30</mn></math>、滑动摩擦力大小为 <math><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math>。水平段滑动摩擦力大小为 <math><mn>3</mn><mspace width="0.278em"/><mtext>N</mtext></math>，B 到 C 长 <math><mn>2</mn><mspace width="0.278em"/><mtext>m</mtext></math>。取 <math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>、<math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>0.6</mn></math>、<math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>0.8</mn></math>。判雪橇能否到达 C，求 B、C 两点的速率。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（画节点）</strong> 对雪橇，沿轨道往下、往前为正。下滑分力 <math><mn>12</mn><mspace width="0.278em"/><mtext>N</mtext></math> 大于最大静摩擦力 <math><mn>4.8</mn><mspace width="0.278em"/><mtext>N</mtext></math>，释放即下滑。B 两侧速率按理想过渡连续，A 比 B 高 <math><mn>1.8</mn><mspace width="0.278em"/><mtext>m</mtext></math>。</p>
+<p><strong>第二步（逐段列功）</strong> A 到 B，重力做 <math><mn>36</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的功，摩擦做 <math><mo>−</mo><mn>12</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的功。B 到 C 高度不变，摩擦做 <math><mo>−</mo><mn>6</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的功。支持力均不做功。</p>
+<p><strong>第三步（更新并汇总）</strong> 两段结束时动能分别为 <math><mn>24</mn><mspace width="0.278em"/><mtext>J</mtext></math>、<math><mn>18</mn><mspace width="0.278em"/><mtext>J</mtext></math>。第一段恒加速，第二段的动能单调下降且末端仍为正，雪橇可到 C。速率分别为 <math><mn>2</mn><msqrt><mrow><mn>6</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math> 和 <math><mn>3</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>牛顿第二定律给沿坡加速度 <math><mn>4</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，水平段为 <math><mo>−</mo><mn>1.5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。分别代入 <math><msubsup><mi>v</mi><mrow><mtext>末</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>v</mi><mrow><mtext>初</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>a</mi><mi>s</mi></math>，得到速度平方 <math><mn>24</mn></math> 和 <math><mn>18</mn></math>，单位均为 <math><msup><mtext>m</mtext><mn>2</mn></msup><mo>/</mo><msup><mtext>s</mtext><mn>2</mn></msup></math>。</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-恒最大牵引力转恒功率">4.1 恒最大牵引力转恒功率</h3>
+<p>水平直线模型中，前进时牵引功率为 <math><mi>P</mi><mo>=</mo><mi>F</mi><mi>v</mi></math>。若控制目标是尽可能快地加速，同时有牵引力上限 <math><msub><mi>F</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub></math> 和功率上限 <math><msub><mi>P</mi><mn>0</mn></msub></math>，车能起步且运动阻力 <math><mn>0</mn><mo>&lt;</mo><mi>f</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub></math>，则从最大牵引力开始，达到 <math><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mrow><msub><mi>F</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub></mrow></mfrac></math> 时切至恒功率。恒功率段 <math><mi>F</mi><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mrow><mi>v</mi></mrow></mfrac></math>，且持续加速时 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>f</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math> 随速度增大而减小。<code>bishua-2027-physics-p06-work</code>。</p>
+<section class="blk blk-concept" id="blk-5" data-kind="concept" data-label="解题步骤：机车分段、切换与功率账">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：机车分段、切换与功率账</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：题目同时给最大牵引力、额定功率和运动阻力。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定对象与切换）</strong>：取车为对象，向前为正。从 <math><msub><mi>F</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub><mi>v</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub></math> 求切换速率，核对起动条件。 2. <strong>第二步（解恒力段）</strong>：用合力确定恒加速度，再由运动学求切换时间与位移。 3. <strong>第三步（解恒功率段）</strong>：用 <math><mi>F</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>/</mo><mi>v</mi></math> 求瞬时合力，用 <math><msub><mi>P</mi><mn>0</mn></msub><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>−</mo><mi>f</mi><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>k</mi></msub></math> 联系该段时长与位移。</li><li><strong>分岔判据</strong>：额定功率匀速条件给 <math><msub><mi>v</mi><mrow><mi mathvariant="normal">lim</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>/</mo><mi>f</mi></math>。若 <math><mi>f</mi><mo>&gt;</mo><mn>0</mn></math> 且切换时低于该速率，持续加速并逼近该值。若 <math><mi>f</mi><mo>=</mo><mn>0</mn></math>，恒功率模型给动能随时间线性增长，有限的平衡速度不存在。</li><li><strong>收尾检验</strong>：切换点的牵引力与牵引功率连续。在恒功率段用两点加速度作差，决定匀变速公式是否适用。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-6" data-kind="example" data-label="例 3：储运机车的最快启动（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-sub">：储运机车的最快启动（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>2000</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的试验机车由静止沿水平轨道向右起步。起步阻力可忽略，运动后恒受 <math><mn>1000</mn><mspace width="0.278em"/><mtext>N</mtext></math> 的反向阻力。牵引力上限 <math><mn>4000</mn><mspace width="0.278em"/><mtext>N</mtext></math>，牵引功率上限 <math><mn>20</mn><mspace width="0.278em"/><mtext>kW</mtext></math>，忽略转动能，机车在约束内始终取最大可用牵引力。求切换速率、时间、位移。恒功率段牵引力降至 <math><mn>2000</mn><mspace width="0.278em"/><mtext>N</mtext></math> 时，求速率和加速度，并写出从切换点到此时的时长与位移关系。求极限车速。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p07-engine-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 254" role="img" aria-label="机车牵引力随速率变化，先为4千牛，随后按恒功率降低并趋近阻力" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-engine-start{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-engine-start text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-engine-start .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-engine-start .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-engine-start .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-engine-start .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-engine-start .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-engine-start .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-engine-start .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-engine-start .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-engine-start .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-engine-start .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-engine-start .fig-label{font-size:12px}
+#fig-p07-engine-start .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-engine-start .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-engine-start .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<line class="axis-line" x1="50" y1="223" x2="595" y2="223"/>
+<line class="axis-line" x1="50" y1="223" x2="50" y2="13"/>
+<text class="fig-label" x="591" y="215" text-anchor="end" fill="#504e49">v (m/s)</text>
+<text class="fig-label" x="60" y="25" fill="#504e49">F (kN)</text>
+<line class="axis-line" x1="50" x2="50" y1="220" y2="226"/><text class="p07-label" x="50" y="241" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<line class="axis-line" x1="165.95744680851064" x2="165.95744680851064" y1="220" y2="226"/><text class="p07-label" x="165.95744680851064" y="241" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">5</text>
+<line class="axis-line" x1="281.9148936170213" x2="281.9148936170213" y1="220" y2="226"/><text class="p07-label" x="281.9148936170213" y="241" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">10</text>
+<line class="axis-line" x1="513.8297872340426" x2="513.8297872340426" y1="220" y2="226"/><text class="p07-label" x="513.8297872340426" y="241" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">20</text>
+<text class="p07-label" x="41" y="61.29411764705881" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">4</text>
+<text class="p07-label" x="41" y="184.8235294117647" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">1</text>
+<line class="aux" x1="50" x2="560.2127659574469" y1="181.8235294117647" y2="181.8235294117647"/>
+<line class="aux" x1="165.96" y1="223" x2="165.96" y2="58.29"/>
+<line class="aux" x1="513.83" y1="223" x2="513.83" y2="181.82"/>
+<line class="curve" x1="50" x2="165.95744680851064" y1="58.29411764705881" y2="58.29411764705881"/>
+<polyline class="curve" points="165.96,58.29 167.41,60.33 168.86,62.31 170.31,64.25 171.76,66.14 173.2,67.98 174.65,69.79 176.1,71.55 177.55,73.27 179,74.95 180.45,76.59 181.9,78.2 183.35,79.78 184.8,81.32 186.25,82.82 187.7,84.3 189.15,85.75 190.6,87.16 192.05,88.55 193.5,89.9 194.95,91.24 196.4,92.54 197.85,93.82 199.3,95.07 200.74,96.3 202.19,97.51 203.64,98.69 205.09,99.86 206.54,101 207.99,102.11 209.44,103.21 210.89,104.29 212.34,105.35 213.79,106.39 215.24,107.42 216.69,108.42 218.14,109.41 219.59,110.38 221.04,111.33 222.49,112.27 223.94,113.2 225.39,114.1 226.84,115 228.28,115.87 229.73,116.74 231.18,117.59 232.63,118.42 234.08,119.25 235.53,120.06 236.98,120.86 238.43,121.64 239.88,122.42 241.33,123.18 242.78,123.93 244.23,124.67 245.68,125.4 247.13,126.11 248.58,126.82 250.03,127.52 251.48,128.21 252.93,128.88 254.38,129.55 255.82,130.21 257.27,130.86 258.72,131.5 260.17,132.13 261.62,132.75 263.07,133.36 264.52,133.97 265.97,134.57 267.42,135.16 268.87,135.74 270.32,136.31 271.77,136.88 273.22,137.44 274.67,137.99 276.12,138.54 277.57,139.07 279.02,139.6 280.47,140.13 281.91,140.65 283.36,141.16 284.81,141.66 286.26,142.16 287.71,142.66 289.16,143.14 290.61,143.62 292.06,144.1 293.51,144.57 294.96,145.03 296.41,145.49 297.86,145.94 299.31,146.39 300.76,146.84 302.21,147.27 303.66,147.71 305.11,148.13 306.56,148.56 308.01,148.97 309.45,149.39 310.9,149.8 312.35,150.2 313.8,150.6 315.25,151 316.7,151.39 318.15,151.78 319.6,152.16 321.05,152.54 322.5,152.91 323.95,153.28 325.4,153.65 326.85,154.01 328.3,154.37 329.75,154.73 331.2,155.08 332.65,155.43 334.1,155.77 335.55,156.11 336.99,156.45 338.44,156.79 339.89,157.12 341.34,157.45 342.79,157.77 344.24,158.09 345.69,158.41 347.14,158.72 348.59,159.04 350.04,159.35 351.49,159.65 352.94,159.95 354.39,160.25 355.84,160.55 357.29,160.85 358.74,161.14 360.19,161.43 361.64,161.71 363.09,162 364.53,162.28 365.98,162.56 367.43,162.83 368.88,163.11 370.33,163.38 371.78,163.65 373.23,163.91 374.68,164.18 376.13,164.44 377.58,164.7 379.03,164.95 380.48,165.21 381.93,165.46 383.38,165.71 384.83,165.96 386.28,166.2 387.73,166.45 389.18,166.69 390.63,166.93 392.07,167.17 393.52,167.4 394.97,167.64 396.42,167.87 397.87,168.1 399.32,168.33 400.77,168.55 402.22,168.78 403.67,169 405.12,169.22 406.57,169.44 408.02,169.65 409.47,169.87 410.92,170.08 412.37,170.29 413.82,170.5 415.27,170.71 416.72,170.92 418.16,171.12 419.61,171.33 421.06,171.53 422.51,171.73 423.96,171.93 425.41,172.13 426.86,172.32 428.31,172.52 429.76,172.71 431.21,172.9 432.66,173.09 434.11,173.28 435.56,173.46 437.01,173.65 438.46,173.83 439.91,174.02 441.36,174.2 442.81,174.38 444.26,174.56 445.7,174.73 447.15,174.91 448.6,175.09 450.05,175.26 451.5,175.43 452.95,175.6 454.4,175.77 455.85,175.94 457.3,176.11 458.75,176.27 460.2,176.44 461.65,176.6 463.1,176.77 464.55,176.93 466,177.09 467.45,177.25 468.9,177.41 470.35,177.56 471.8,177.72 473.24,177.88 474.69,178.03 476.14,178.18 477.59,178.33 479.04,178.48 480.49,178.63 481.94,178.78 483.39,178.93 484.84,179.08 486.29,179.22 487.74,179.37 489.19,179.51 490.64,179.66 492.09,179.8 493.54,179.94 494.99,180.08 496.44,180.22 497.89,180.36 499.34,180.5 500.78,180.63 502.23,180.77 503.68,180.9 505.13,181.04 506.58,181.17 508.03,181.3 509.48,181.43 510.93,181.56 512.38,181.69 513.83,181.82"/>
+<circle class="dot-closed" cx="165.96" cy="58.29" r="4"/>
+<circle class="dot-closed" cx="281.91" cy="140.65" r="4"/>
+<circle class="dot-open" cx="513.83" cy="181.82" r="4"/>
+<text class="p07-label" x="107.97872340425532" y="42.235294117647044" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#1B365D">恒牵引力</text>
+<text class="p07-label" x="293.51063829787233" y="101.94117647058822" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#1B365D">恒功率</text>
+<text class="p07-label" x="107.97872340425532" y="200.76470588235293" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">恒阻力</text>
+<text class="p07-label" x="497.5957446808511" y="155.88235294117646" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">极限车速</text>
+</svg></div><figcaption>图 2：牵引力随速率变化：恒力平台在 5 m/s 接恒功率曲线，20 m/s 为阻力平衡的极限</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定对象与切换）</strong> 机车向右为正，切换速率为 <math><mn>20000</mn><mo>/</mo><mn>4000</mn><mo>=</mo><mn>5</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p>
+<p><strong>第二步（解恒力段）</strong> 合力为 <math><mn>3000</mn><mspace width="0.278em"/><mtext>N</mtext></math>，加速度为 <math><mn>1.5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。切换时间为 <math><mfrac><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>，位移为 <math><mfrac><mrow><mn>25</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="0.278em"/><mtext>m</mtext></math>。</p>
+<p><strong>第三步（解恒功率段）</strong> 牵引力为 <math><mn>2000</mn><mspace width="0.278em"/><mtext>N</mtext></math> 时，速率为 <math><mn>10</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，加速度为 <math><mn>0.50</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。加速度从 <math><mn>1.5</mn></math> 降到 <math><mn>0.50</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，本段是变加速。动能增加 <math><mn>75</mn><mspace width="0.278em"/><mtext>kJ</mtext></math>，用牵引功和阻力功列式</p>
+<div class="math-display"><math display="block"><msub><mi>P</mi><mn>0</mn></msub><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>75</mn><mspace width="0.278em"/><mtext>kJ</mtext><mo>+</mo><mi>f</mi><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>。</mo></math></div>
+<p>牵引力降到阻力值所对应的速率为 <math><mn>20</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。在这个上限以下，速度越大，加速度越小。若最终速度低于该值，加速度就会保持正的下界，与速度收敛矛盾。故 <math><mn>20</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 是极限，运动按此理想模型渐近逼近它。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>恒力段的合力功是 <math><mn>3000</mn><mo>×</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>25000</mn><mspace width="0.278em"/><mtext>J</mtext></math>，等于切换动能。检查切换功率 <math><mn>4000</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>20000</mn><mspace width="0.278em"/><mtext>W</mtext></math>。若把恒功率段合力当成常量，初末牵引力 <math><mn>4000</mn></math> 与 <math><mn>2000</mn><mspace width="0.278em"/><mtext>N</mtext></math> 已给出反例。选读检验可令 <math><mi>u</mi><mo>=</mo><msub><mi>v</mi><mrow><mi mathvariant="normal">lim</mi></mrow></msub><mo>−</mo><mi>v</mi></math>。恒功率段满足</p>
+<div class="math-display"><math display="block"><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>m</mi><mi>v</mi></mrow></mfrac><mi>u</mi><mo>。</mo></math></div>
+<p>由于 <math><mi>v</mi><mo>≥</mo><msub><mi>v</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></math>，速度差的相对衰减率 <math><mi>f</mi><mo>/</mo><mo>(</mo><mi>m</mi><mi>v</mi><mo>)</mo></math> 有上界，故正的速度差在有限时间内保持为正。</p></div></div>
+</section>
+<h3 id="h7-4-2-固定系统做功能账">4.2 固定系统做功能账</h3>
+<p>把纳入的重力势能、弹性势能与动能相加得机械能 <math><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub></math>。在本讲的质点式模型中，若只有已计入势能的重力或理想弹簧弹力做功，所选系统的机械能守恒。对本节的理想模型，若跨越系统边界的能量传递只有外界做功，且新增内能仅来自滑动生热，则 <math><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub><mo>+</mo><mi>Q</mi><mo>=</mo><msub><mi>W</mi><mrow><mtext>外</mtext></mrow></msub></math>。即便一段的初末机械能相等，仍需检查中间时刻。</p>
+<p>两接触面都纳入系统时，恒定滑动摩擦力大小为 <math><msub><mi>f</mi><mi>k</mi></msub></math>，产生的内能 <math><mi>Q</mi><mo>=</mo><msub><mi>f</mi><mi>k</mi></msub><msub><mi>s</mi><mrow><mtext>相对</mtext></mrow></msub></math>。相对滑动反向时分段累计相对路程。依据 <code>bishua-2027-physics-p06-energy</code>、<code>physics-12</code>。</p>
+<p>固定光滑轨道上的速率可由动能账求出，接触能否继续还要用径向方程检查。可对照 <a href="P-05-curve-motion.html">P-05 曲线运动</a> 的切入圆弧例。跨轨道滑行按变引力势能入账，切向点火要单独计能量变化。可对照 <a href="P-06-gravity-orbits.html">P-06 万有引力与航天</a> 的变轨例。</p>
+<section class="blk blk-concept" id="blk-7" data-kind="concept" data-label="解题步骤：滑动生热与弹簧储能">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：滑动生热与弹簧储能</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：经过带面或木板后接弹簧，题目同时问摩擦功、生热、最大形变或守恒条件。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定系统与阶段）</strong>：为物块画摩擦方向，再划带上段与接簧段。列清控制器和两接触面是否入账。 2. <strong>第二步（算摩擦功与相对路程）</strong>：物块摩擦功用物块对地位移。累计相对路程求内能。先判共速点在出口前还是后。 3. <strong>第三步（取机械能守恒段）</strong>：确认耗散与外功后再列式。固定锚点的轻弹簧被首次压到最短时，物块相对锚点的速率为零。</li><li><strong>分岔判据</strong>：若带上先共速，需重画受力并判是否能保持共速。最大压缩时速度为零，若净力仍向原长方向，物块立即回程。</li><li><strong>收尾检验</strong>：核对单物体摩擦功、两接触面总摩擦功和电机做功各自的对象及正负号。压缩量须在弹性限度内。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-8" data-kind="example" data-label="例 4：快件滑出传送带再压簧（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-sub">：快件滑出传送带再压簧（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块以 <math><mn>4</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右进入一段长 <math><mn>3</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的水平传送带，带面始终以 <math><mn>2</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右匀速。相对滑动时的摩擦力大小为 <math><mn>2</mn><mspace width="0.278em"/><mtext>N</mtext></math>。出口水平光滑轨道与带面无缝衔接，接缝无额外功。出口处即接触原长的理想轻弹簧，弹簧右端固定，<math><mi>k</mi><mo>=</mo><mn>80</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>，可压缩至少 <math><mn>0.60</mn><mspace width="0.278em"/><mtext>m</mtext></math> 而保持弹性。忽略设备的其他耗散和散热。求物块在带上所受摩擦力的功、两接触面生热、弹簧最大压缩量与此时物块的加速度。恒速装置在滑动期间对带做正功还是负功？</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p07-belt-spring" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 238" role="img" aria-label="水平传送带后接固定弹簧，物块先减速滑出，再由原长压至最大形变" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-belt-spring{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-belt-spring text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-belt-spring .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-belt-spring .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-belt-spring .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-belt-spring .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-belt-spring .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-belt-spring .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-belt-spring .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-belt-spring .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-belt-spring .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-belt-spring .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-belt-spring .fig-label{font-size:12px}
+#fig-p07-belt-spring .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-belt-spring .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-belt-spring .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<line class="aux" x1="310" x2="310" y1="25" y2="216"/>
+<text class="p07-label" x="151" y="26" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">甲　传送带段</text>
+<text class="p07-label" x="465" y="26" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">乙　光滑压簧段</text>
+<rect x="34" y="127" width="243" height="43" rx="21.5" fill="#e9e6dc" stroke="#504e49" stroke-width="1.4"/>
+<rect x="80" y="97" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="103" y="116" text-anchor="middle" fill="#3d3d3a">物块</text>
+<line class="arrow" x1="80" y1="76" x2="159" y2="76" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="159,76 150.78,72.33 150.78,79.67" fill="#1B365D"/>
+<text class="p07-label" x="119" y="64" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">起始 4 m/s</text>
+<line class="arrow" x1="80" y1="112" x2="43" y2="112" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="43,112 51.22,115.67 51.22,108.33" fill="#8b4513"/>
+<text class="p07-label" x="62" y="99" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#8b4513">fₖ</text>
+<line class="arrow" x1="123" y1="148" x2="204" y2="148" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="204,148 195.78,144.33 195.78,151.67" fill="#1B365D"/>
+<text class="p07-label" x="164" y="190" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">带速 2 m/s</text>
+<text class="p07-label" x="52" y="217" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#3d3d3a">入口</text>
+<text class="p07-label" x="254" y="217" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#3d3d3a">出口</text>
+<path class="track" d="M 348 107 H 577"/>
+<line x1="577" y1="69" x2="577" y2="107" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="577" y1="72.8" x2="570" y2="72.8" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="80.4" x2="570" y2="80.4" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="88" x2="570" y2="88" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="95.6" x2="570" y2="95.6" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="103.2" x2="570" y2="103.2" stroke="#6b6a64" stroke-width="1"/>
+<path class="track" d="M 348 193 H 577"/>
+<line x1="577" y1="155" x2="577" y2="193" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="577" y1="158.8" x2="570" y2="158.8" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="166.4" x2="570" y2="166.4" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="174" x2="570" y2="174" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="181.6" x2="570" y2="181.6" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="189.2" x2="570" y2="189.2" stroke="#6b6a64" stroke-width="1"/>
+<rect x="416" y="77" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<polyline class="curve" points="462,92 470,92 476.60,85 483.20,99 489.80,85 496.40,99 503.00,85 509.60,99 516.20,85 522.80,99 529.40,85 536.00,99 542.60,85 549.20,99 555.80,85 562.40,99 569,92 577,92"/>
+<line class="arrow" x1="361" y1="92" x2="404" y2="92" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="404,92 395.78,88.33 395.78,95.67" fill="#1B365D"/>
+<text class="p07-label" x="509" y="60" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">接触原长</text>
+<rect x="446" y="163" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<polyline class="curve" points="492,178 500,178 504.60,171 509.20,185 513.80,171 518.40,185 523.00,171 527.60,185 532.20,171 536.80,185 541.40,171 546.00,185 550.60,171 555.20,185 559.80,171 564.40,185 569,178 577,178"/>
+<line class="arrow" x1="446" y1="178" x2="399" y2="178" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="399,178 407.22,181.67 407.22,174.33" fill="#8b4513"/>
+<text class="p07-label" x="425" y="162" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#8b4513">a 向左</text>
+<text class="p07-label" x="505" y="219" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">最短，压缩 0.50 m</text>
+</svg></div><figcaption>图 3：两个连续过程：物块在恒速带上相对带面向右滑动，出带后在光滑面上压缩固定弹簧</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定系统与阶段）</strong> 初始物块比带面快，物块所受摩擦向左，地面系加速度为 <math><mo>−</mo><mn>1</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。取物块、带、轻弹簧和地球为系统。恒速装置在系统外，锚点固定。离带后接触弹簧时速率连续。</p>
+<p><strong>第二步（算摩擦功与相对路程）</strong> 若带足够长，物块减至带速需 <math><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>，故 <math><mn>3</mn><mspace width="0.278em"/><mtext>m</mtext></math> 出口前持续相对滑动。摩擦做功 <math><mo>−</mo><mn>6</mn><mspace width="0.278em"/><mtext>J</mtext></math>，物块离带动能为 <math><mn>10</mn><mspace width="0.278em"/><mtext>J</mtext></math>、速率为 <math><msqrt><mrow><mn>10</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>。带上用时 <math><mn>4</mn><mo>−</mo><msqrt><mrow><mn>10</mn></mrow></msqrt></math> 秒，带面走过 <math><mn>2</mn><mo>(</mo><mn>4</mn><mo>−</mo><msqrt><mrow><mn>10</mn></mrow></msqrt><mo>)</mo></math> 米，接触面生热为</p>
+<div class="math-display"><math display="block"><mi>Q</mi><mo>=</mo><mo>(</mo><mn>4</mn><msqrt><mrow><mn>10</mn></mrow></msqrt><mo>−</mo><mn>10</mn><mo>)</mo><mspace width="0.278em"/><mtext>J</mtext><mo>≈</mo><mn>2.65</mn><mspace width="0.278em"/><mtext>J</mtext><mo>。</mo></math></div>
+<p>物块给带的摩擦向右，随带运动做正功。为维持带速，恒速装置在滑动期间额外做等量负功。</p>
+<p><strong>第三步（取机械能守恒段）</strong> 物块离带后，这个系统的外部约束不做功，压簧过程无滑动耗散。物块动能全部转为弹性势能时 <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><mn>10</mn><mspace width="0.278em"/><mtext>J</mtext></math>，最大压缩量 <math><mi>q</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>m</mtext></math>。此时弹力向左，<math><mi>a</mi><mo>=</mo><mo>−</mo><mn>20</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，物块随后向左回弹。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>滑动阶段系统的机械能变了 <math><mo>−</mo><mn>6</mn><mspace width="0.278em"/><mtext>J</mtext></math>，恒速装置做功为 <math><mo>−</mo><mn>4</mn><mo>(</mo><mn>4</mn><mo>−</mo><msqrt><mrow><mn>10</mn></mrow></msqrt><mo>)</mo><mspace width="0.278em"/><mtext>J</mtext></math>，两者之差恰为 <math><mi>Q</mi></math>。可见物块损失的 <math><mn>6</mn><mspace width="0.278em"/><mtext>J</mtext></math> 由滑动生热和装置取走的机械能共同解释。出带速率还可用 <math><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msup><mn>4</mn><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>3</mn></math> 独立求得。</p></div></div>
+</section>
+<h2 id="h8-五-选读拓展">五、选读拓展</h2>
+<h3 id="h9-5-1-给能量图像的纵轴命名">5.1 给能量图像的纵轴命名</h3>
+<p>能量式给出速率随位置的关系，判断到达时刻还要看运动方程。例设 <math><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>，以秒和米计，向右速率满足 <math><mi>v</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></math>。解为 <math><mi>x</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></math>。形式上 <math><mi>x</mi><mo>=</mo><mn>1</mn></math> 的动能为零，但任何有限时刻都有 <math><mi>x</mi><mo>&lt;</mo><mn>1</mn></math>。</p>
+<p>对质量恒定、一维运动的质点，若所画区间中能量可用位置单值描述，在可导点有 <math><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mi>k</mi></msub></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mi>F</mi><mrow><mtext>合</mtext><mo>,</mo><mi>x</mi></mrow></msub></math>。按同一坐标定义的保守势能满足 <math><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi>F</mi><mrow><mtext>保守</mtext><mo>,</mo><mi>x</mi></mrow></msub></math>。先确认 <math><msub><mi>E</mi><mi>p</mi></msub></math> 计入了哪些相互作用。以同一固定系统计入相关势能时，<math><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math> 是未用势能入账的作用的净机械功率，在本节一维质点模型中，<math><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></math> 对应这些作用的合力分量。</p>
+<p>总能量包含系统内能等项目。总能量对时间的斜率是穿过系统边界的净能量传递率，可以含热传递。总能量若能用同一运动支的位置表示，且该点 <math><msub><mi>v</mi><mi>x</mi></msub><mo>≠</mo><mn>0</mn></math>，其位置斜率等于这个传递率除以 <math><msub><mi>v</mi><mi>x</mi></msub></math>。例如包含两接触面的隔离系统可在滑动中保持总能量恒定，同时机械能下降。依据 <code>physics-11</code>、<code>physics-12</code>。</p>
+<section class="blk blk-concept" id="blk-9" data-kind="concept" data-label="解题步骤：能量图像与弹簧动力学互校">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：能量图像与弹簧动力学互校</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给能量随位置或时间的关系，要求读力、功率、功或图线面积。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定能量及自变量）</strong>：标 <math><msub><mi>E</mi><mi>k</mi></msub></math>、<math><msub><mi>E</mi><mi>p</mi></msub></math>、<math><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub></math> 或总能量，并区分横轴 <math><mi>x</mi></math> 和 <math><mi>t</mi></math>。 2. <strong>第二步（读切线与改画积分量）</strong>：<math><msub><mi>E</mi><mi>k</mi></msub></math>–<math><mi>x</mi></math> 的切线斜率是合力分量，<math><msub><mi>E</mi><mi>k</mi></msub></math>–<math><mi>t</mi></math> 的是合力功率。需要合力功时，可积 <math><msub><mi>F</mi><mrow><mtext>合</mtext><mo>,</mo><mi>x</mi></mrow></msub></math> 对 <math><mi>x</mi></math>，或积 <math><msub><mi>P</mi><mrow><mtext>合</mtext></mrow></msub></math> 对 <math><mi>t</mi></math>。 3. <strong>第三步（写动力学对照）</strong>：用牛顿第二定律求 <math><mi>a</mi></math>，在运动单调区间由 <math><mi>d</mi><mo>(</mo><msup><mi>v</mi><mn>2</mn></msup><mo>)</mo><mo>/</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>a</mi></math> 检查速度。也可对已知运动方程求导还原受力。</li><li><strong>分岔判据</strong>：同一 <math><mi>x</mi></math> 在不同方向通过且有方向相关力时，先拆成不同运动支。转折点 <math><mi>v</mi><mo>=</mo><mn>0</mn></math> 时用 <math><mi>P</mi><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><mi>v</mi></math> 和动力学分析，取适当单侧极限，避免除以零。</li><li><strong>收尾检验</strong>：斜率单位分别为 <math><mtext>J/m</mtext><mo>=</mo><mtext>N</mtext></math> 和 <math><mtext>J/s</mtext><mo>=</mo><mtext>W</mtext></math>。直接对能量曲线取面积得到 <math><mtext>J</mtext><mo>⋅</mo><mtext>m</mtext></math> 或 <math><mtext>J</mtext><mo>⋅</mo><mtext>s</mtext></math>，没有通用的功解释。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-10" data-kind="example" data-label="例 5：同一弹簧的两张能量图（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-sub">：同一弹簧的两张能量图（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的滑块以 <math><mn>4</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右接触原长的轻弹簧，另一端固定。轨道水平光滑，弹簧在压缩至 <math><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math> 期间保持胡克定律，<math><mi>k</mi><mo>=</mo><mn>32</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。压缩量 <math><mi>x</mi></math> 向右为正，接触时计 <math><mi>t</mi><mo>=</mo><mn>0</mn></math>。第一次压缩中位移随时间为 <math><mi>x</mi><mo>=</mo><mo>(</mo><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext><mo>)</mo><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo></math>，<math><mi>ω</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。求 <math><mi>x</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时两图的动能斜率、从开始到这一位置合力所做的功，以及第一次压到最短时的功率和加速度。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p07-energy-slopes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 244" role="img" aria-label="弹簧首压缩期间的能量位移图与能量时间图，机械能均保持16焦耳" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-energy-slopes{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-energy-slopes text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-energy-slopes .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-energy-slopes .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-energy-slopes .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-energy-slopes .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-energy-slopes .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-energy-slopes .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-energy-slopes .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-energy-slopes .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-energy-slopes .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-energy-slopes .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-energy-slopes .fig-label{font-size:12px}
+#fig-p07-energy-slopes .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-energy-slopes .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-energy-slopes .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<path class="curve" d="M 69 16 h 22"/>
+<text class="p07-label" x="98" y="21" text-anchor="start" style="font-size:15px;font-weight:400;fill:#3d3d3a">动能</text>
+<path class="curve-warn" stroke-dasharray="6 3" d="M 224 16 h 22"/>
+<text class="p07-label" x="253" y="21" text-anchor="start" style="font-size:15px;font-weight:400;fill:#3d3d3a">弹性势能</text>
+<path class="energy-conserved" d="M 409 16 h 22"/>
+<text class="p07-label" x="438" y="21" text-anchor="start" style="font-size:15px;font-weight:400;fill:#3d3d3a">机械能</text>
+<line class="aux" x1="309" x2="309" y1="50" y2="230"/>
+<g transform="translate(0 0)"><text class="p07-label" x="145" y="49" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">随压缩量</text>
+<line class="axis-line" x1="43" y1="202" x2="282" y2="202"/>
+<line class="axis-line" x1="43" y1="202" x2="43" y2="49"/>
+<text class="fig-label" x="278" y="194" text-anchor="end" fill="#504e49">x (m)</text>
+<text class="fig-label" x="53" y="61" fill="#504e49">E (J)</text>
+<line class="axis-line" x1="43" x2="43" y1="199" y2="205"/><text class="p07-label" x="43" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<line class="axis-line" x1="147.82456140350877" x2="147.82456140350877" y1="199" y2="205"/><text class="p07-label" x="147.82456140350877" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0.50</text>
+<line class="axis-line" x1="252.64912280701756" x2="252.64912280701756" y1="199" y2="205"/><text class="p07-label" x="252.64912280701756" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">1.00</text>
+<text class="p07-label" x="36" y="175.4" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">4</text>
+<text class="p07-label" x="36" y="114.2" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">12</text>
+<text class="p07-label" x="36" y="83.6" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">16</text>
+<line class="aux" x1="147.82" y1="202" x2="147.82" y2="110.2"/>
+<line class="energy-conserved" x1="43" x2="252.64912280701756" y1="79.6" y2="79.6"/>
+<polyline class="curve" points="43,79.6 43.87,79.6 44.75,79.61 45.62,79.62 46.49,79.63 47.37,79.65 48.24,79.68 49.11,79.7 49.99,79.74 50.86,79.77 51.74,79.81 52.61,79.86 53.48,79.91 54.36,79.96 55.23,80.02 56.1,80.08 56.98,80.14 57.85,80.21 58.72,80.29 59.6,80.37 60.47,80.45 61.34,80.54 62.22,80.63 63.09,80.72 63.96,80.82 64.84,80.93 65.71,81.04 66.59,81.15 67.46,81.27 68.33,81.39 69.21,81.51 70.08,81.64 70.95,81.78 71.83,81.91 72.7,82.06 73.57,82.2 74.45,82.35 75.32,82.51 76.19,82.67 77.07,82.83 77.94,83 78.82,83.17 79.69,83.35 80.56,83.53 81.44,83.71 82.31,83.9 83.18,84.1 84.06,84.29 84.93,84.5 85.8,84.7 86.68,84.91 87.55,85.13 88.42,85.35 89.3,85.57 90.17,85.8 91.04,86.03 91.92,86.26 92.79,86.5 93.67,86.75 94.54,87 95.41,87.25 96.29,87.51 97.16,87.77 98.03,88.03 98.91,88.3 99.78,88.58 100.65,88.86 101.53,89.14 102.4,89.43 103.27,89.72 104.15,90.01 105.02,90.31 105.89,90.62 106.77,90.92 107.64,91.24 108.52,91.55 109.39,91.87 110.26,92.2 111.14,92.53 112.01,92.86 112.88,93.2 113.76,93.54 114.63,93.89 115.5,94.24 116.38,94.59 117.25,94.95 118.12,95.32 119,95.68 119.87,96.06 120.74,96.43 121.62,96.81 122.49,97.2 123.37,97.59 124.24,97.98 125.11,98.38 125.99,98.78 126.86,99.18 127.73,99.59 128.61,100.01 129.48,100.43 130.35,100.85 131.23,101.28 132.1,101.71 132.97,102.14 133.85,102.58 134.72,103.03 135.6,103.48 136.47,103.93 137.34,104.39 138.22,104.85 139.09,105.31 139.96,105.78 140.84,106.26 141.71,106.73 142.58,107.22 143.46,107.7 144.33,108.19 145.2,108.69 146.08,109.19 146.95,109.69 147.82,110.2 148.7,110.71 149.57,111.23 150.45,111.75 151.32,112.27 152.19,112.8 153.07,113.34 153.94,113.87 154.81,114.42 155.69,114.96 156.56,115.51 157.43,116.07 158.31,116.63 159.18,117.19 160.05,117.76 160.93,118.33 161.8,118.9 162.67,119.48 163.55,120.07 164.42,120.66 165.3,121.25 166.17,121.85 167.04,122.45 167.92,123.05 168.79,123.66 169.66,124.28 170.54,124.9 171.41,125.52 172.28,126.15 173.16,126.78 174.03,127.41 174.9,128.05 175.78,128.7 176.65,129.34 177.52,130 178.4,130.65 179.27,131.31 180.15,131.98 181.02,132.65 181.89,133.32 182.77,134 183.64,134.68 184.51,135.37 185.39,136.06 186.26,136.75 187.13,137.45 188.01,138.16 188.88,138.86 189.75,139.58 190.63,140.29 191.5,141.01 192.38,141.74 193.25,142.47 194.12,143.2 195,143.94 195.87,144.68 196.74,145.42 197.62,146.17 198.49,146.93 199.36,147.69 200.24,148.45 201.11,149.22 201.98,149.99 202.86,150.76 203.73,151.54 204.6,152.33 205.48,153.12 206.35,153.91 207.23,154.71 208.1,155.51 208.97,156.31 209.85,157.12 210.72,157.94 211.59,158.75 212.47,159.58 213.34,160.4 214.21,161.23 215.09,162.07 215.96,162.91 216.83,163.75 217.71,164.6 218.58,165.45 219.45,166.31 220.33,167.17 221.2,168.03 222.08,168.9 222.95,169.78 223.82,170.65 224.7,171.54 225.57,172.42 226.44,173.31 227.32,174.21 228.19,175.11 229.06,176.01 229.94,176.92 230.81,177.83 231.68,178.74 232.56,179.66 233.43,180.59 234.3,181.52 235.18,182.45 236.05,183.39 236.93,184.33 237.8,185.27 238.67,186.22 239.55,187.18 240.42,188.14 241.29,189.1 242.17,190.07 243.04,191.04 243.91,192.01 244.79,192.99 245.66,193.98 246.53,194.96 247.41,195.96 248.28,196.95 249.15,197.95 250.03,198.96 250.9,199.97 251.78,200.98 252.65,202"/>
+<polyline class="curve-warn" stroke-dasharray="6 3" points="43,202 43.87,202 44.75,201.99 45.62,201.98 46.49,201.97 47.37,201.95 48.24,201.92 49.11,201.9 49.99,201.86 50.86,201.83 51.74,201.79 52.61,201.74 53.48,201.69 54.36,201.64 55.23,201.58 56.1,201.52 56.98,201.46 57.85,201.39 58.72,201.31 59.6,201.23 60.47,201.15 61.34,201.06 62.22,200.97 63.09,200.88 63.96,200.78 64.84,200.67 65.71,200.56 66.59,200.45 67.46,200.33 68.33,200.21 69.21,200.09 70.08,199.96 70.95,199.82 71.83,199.69 72.7,199.54 73.57,199.4 74.45,199.25 75.32,199.09 76.19,198.93 77.07,198.77 77.94,198.6 78.82,198.43 79.69,198.25 80.56,198.07 81.44,197.89 82.31,197.7 83.18,197.5 84.06,197.31 84.93,197.1 85.8,196.9 86.68,196.69 87.55,196.47 88.42,196.25 89.3,196.03 90.17,195.8 91.04,195.57 91.92,195.34 92.79,195.1 93.67,194.85 94.54,194.6 95.41,194.35 96.29,194.09 97.16,193.83 98.03,193.57 98.91,193.3 99.78,193.02 100.65,192.74 101.53,192.46 102.4,192.17 103.27,191.88 104.15,191.59 105.02,191.29 105.89,190.98 106.77,190.68 107.64,190.36 108.52,190.05 109.39,189.73 110.26,189.4 111.14,189.07 112.01,188.74 112.88,188.4 113.76,188.06 114.63,187.71 115.5,187.36 116.38,187.01 117.25,186.65 118.12,186.28 119,185.92 119.87,185.54 120.74,185.17 121.62,184.79 122.49,184.4 123.37,184.01 124.24,183.62 125.11,183.22 125.99,182.82 126.86,182.42 127.73,182.01 128.61,181.59 129.48,181.17 130.35,180.75 131.23,180.32 132.1,179.89 132.97,179.46 133.85,179.02 134.72,178.57 135.6,178.12 136.47,177.67 137.34,177.21 138.22,176.75 139.09,176.29 139.96,175.82 140.84,175.34 141.71,174.87 142.58,174.38 143.46,173.9 144.33,173.41 145.2,172.91 146.08,172.41 146.95,171.91 147.82,171.4 148.7,170.89 149.57,170.37 150.45,169.85 151.32,169.33 152.19,168.8 153.07,168.26 153.94,167.73 154.81,167.18 155.69,166.64 156.56,166.09 157.43,165.53 158.31,164.97 159.18,164.41 160.05,163.84 160.93,163.27 161.8,162.7 162.67,162.12 163.55,161.53 164.42,160.94 165.3,160.35 166.17,159.75 167.04,159.15 167.92,158.55 168.79,157.94 169.66,157.32 170.54,156.7 171.41,156.08 172.28,155.45 173.16,154.82 174.03,154.19 174.9,153.55 175.78,152.9 176.65,152.26 177.52,151.6 178.4,150.95 179.27,150.29 180.15,149.62 181.02,148.95 181.89,148.28 182.77,147.6 183.64,146.92 184.51,146.23 185.39,145.54 186.26,144.85 187.13,144.15 188.01,143.44 188.88,142.74 189.75,142.02 190.63,141.31 191.5,140.59 192.38,139.86 193.25,139.13 194.12,138.4 195,137.66 195.87,136.92 196.74,136.18 197.62,135.43 198.49,134.67 199.36,133.91 200.24,133.15 201.11,132.38 201.98,131.61 202.86,130.84 203.73,130.06 204.6,129.27 205.48,128.48 206.35,127.69 207.23,126.89 208.1,126.09 208.97,125.29 209.85,124.48 210.72,123.66 211.59,122.85 212.47,122.02 213.34,121.2 214.21,120.37 215.09,119.53 215.96,118.69 216.83,117.85 217.71,117 218.58,116.15 219.45,115.29 220.33,114.43 221.2,113.57 222.08,112.7 222.95,111.82 223.82,110.95 224.7,110.06 225.57,109.18 226.44,108.29 227.32,107.39 228.19,106.49 229.06,105.59 229.94,104.68 230.81,103.77 231.68,102.86 232.56,101.94 233.43,101.01 234.3,100.08 235.18,99.15 236.05,98.21 236.93,97.27 237.8,96.33 238.67,95.38 239.55,94.42 240.42,93.46 241.29,92.5 242.17,91.53 243.04,90.56 243.91,89.59 244.79,88.61 245.66,87.62 246.53,86.64 247.41,85.64 248.28,84.65 249.15,83.65 250.03,82.64 250.9,81.63 251.78,80.62 252.65,79.6"/>
+<circle class="dot-closed" cx="147.82" cy="110.2" r="4"/>
+<circle class="dot-warn-closed" cx="147.82" cy="171.4" r="4"/></g>
+<g transform="translate(313 0)"><text class="p07-label" x="145" y="49" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">随时间</text>
+<line class="axis-line" x1="43" y1="202" x2="282" y2="202"/>
+<line class="axis-line" x1="43" y1="202" x2="43" y2="49"/>
+<text class="fig-label" x="278" y="194" text-anchor="end" fill="#504e49">t (s)</text>
+<text class="fig-label" x="53" y="61" fill="#504e49">E (J)</text>
+<line class="axis-line" x1="43" x2="43" y1="199" y2="205"/><text class="p07-label" x="43" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<line class="axis-line" x1="112.88304093567251" x2="112.88304093567251" y1="199" y2="205"/><text class="p07-label" x="112.88304093567251" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">π/24</text>
+<line class="axis-line" x1="252.64912280701756" x2="252.64912280701756" y1="199" y2="205"/><text class="p07-label" x="252.64912280701756" y="220" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">π/8</text>
+<text class="p07-label" x="36" y="175.4" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">4</text>
+<text class="p07-label" x="36" y="114.2" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">12</text>
+<text class="p07-label" x="36" y="83.6" text-anchor="end" style="font-size:12px;font-weight:400;fill:#3d3d3a">16</text>
+<line class="aux" x1="112.88" y1="202" x2="112.88" y2="110.2"/>
+<line class="energy-conserved" x1="43" x2="252.64912280701756" y1="79.6" y2="79.6"/>
+<polyline class="curve" points="43,79.6 43.87,79.61 44.75,79.62 45.62,79.65 46.49,79.68 47.37,79.73 48.24,79.79 49.11,79.86 49.99,79.94 50.86,80.02 51.74,80.12 52.61,80.23 53.48,80.35 54.36,80.48 55.23,80.62 56.1,80.78 56.98,80.94 57.85,81.11 58.72,81.29 59.6,81.48 60.47,81.69 61.34,81.9 62.22,82.12 63.09,82.35 63.96,82.6 64.84,82.85 65.71,83.11 66.59,83.38 67.46,83.66 68.33,83.96 69.21,84.26 70.08,84.57 70.95,84.89 71.83,85.22 72.7,85.56 73.57,85.91 74.45,86.27 75.32,86.64 76.19,87.02 77.07,87.4 77.94,87.8 78.82,88.2 79.69,88.62 80.56,89.04 81.44,89.47 82.31,89.91 83.18,90.36 84.06,90.82 84.93,91.29 85.8,91.76 86.68,92.25 87.55,92.74 88.42,93.24 89.3,93.75 90.17,94.26 91.04,94.79 91.92,95.32 92.79,95.86 93.67,96.41 94.54,96.96 95.41,97.53 96.29,98.1 97.16,98.67 98.03,99.26 98.91,99.85 99.78,100.45 100.65,101.05 101.53,101.67 102.4,102.29 103.27,102.91 104.15,103.54 105.02,104.18 105.89,104.83 106.77,105.48 107.64,106.14 108.52,106.8 109.39,107.47 110.26,108.14 111.14,108.82 112.01,109.51 112.88,110.2 113.76,110.9 114.63,111.6 115.5,112.3 116.38,113.02 117.25,113.73 118.12,114.45 119,115.18 119.87,115.91 120.74,116.64 121.62,117.38 122.49,118.12 123.37,118.87 124.24,119.62 125.11,120.37 125.99,121.13 126.86,121.89 127.73,122.65 128.61,123.42 129.48,124.19 130.35,124.96 131.23,125.74 132.1,126.51 132.97,127.29 133.85,128.08 134.72,128.86 135.6,129.65 136.47,130.44 137.34,131.23 138.22,132.02 139.09,132.81 139.96,133.61 140.84,134.4 141.71,135.2 142.58,136 143.46,136.8 144.33,137.6 145.2,138.4 146.08,139.2 146.95,140 147.82,140.8 148.7,141.6 149.57,142.4 150.45,143.2 151.32,144 152.19,144.8 153.07,145.6 153.94,146.4 154.81,147.2 155.69,147.99 156.56,148.79 157.43,149.58 158.31,150.37 159.18,151.16 160.05,151.95 160.93,152.74 161.8,153.52 162.67,154.31 163.55,155.09 164.42,155.86 165.3,156.64 166.17,157.41 167.04,158.18 167.92,158.95 168.79,159.71 169.66,160.47 170.54,161.23 171.41,161.98 172.28,162.73 173.16,163.48 174.03,164.22 174.9,164.96 175.78,165.69 176.65,166.42 177.52,167.15 178.4,167.87 179.27,168.58 180.15,169.3 181.02,170 181.89,170.7 182.77,171.4 183.64,172.09 184.51,172.78 185.39,173.46 186.26,174.13 187.13,174.8 188.01,175.46 188.88,176.12 189.75,176.77 190.63,177.42 191.5,178.06 192.38,178.69 193.25,179.31 194.12,179.93 195,180.55 195.87,181.15 196.74,181.75 197.62,182.34 198.49,182.93 199.36,183.5 200.24,184.07 201.11,184.64 201.98,185.19 202.86,185.74 203.73,186.28 204.6,186.81 205.48,187.34 206.35,187.85 207.23,188.36 208.1,188.86 208.97,189.35 209.85,189.84 210.72,190.31 211.59,190.78 212.47,191.24 213.34,191.69 214.21,192.13 215.09,192.56 215.96,192.98 216.83,193.4 217.71,193.8 218.58,194.2 219.45,194.58 220.33,194.96 221.2,195.33 222.08,195.69 222.95,196.04 223.82,196.38 224.7,196.71 225.57,197.03 226.44,197.34 227.32,197.64 228.19,197.94 229.06,198.22 229.94,198.49 230.81,198.75 231.68,199 232.56,199.25 233.43,199.48 234.3,199.7 235.18,199.91 236.05,200.12 236.93,200.31 237.8,200.49 238.67,200.66 239.55,200.82 240.42,200.98 241.29,201.12 242.17,201.25 243.04,201.37 243.91,201.48 244.79,201.58 245.66,201.66 246.53,201.74 247.41,201.81 248.28,201.87 249.15,201.92 250.03,201.95 250.9,201.98 251.78,201.99 252.65,202"/>
+<polyline class="curve-warn" stroke-dasharray="6 3" points="43,202 43.87,201.99 44.75,201.98 45.62,201.95 46.49,201.92 47.37,201.87 48.24,201.81 49.11,201.74 49.99,201.66 50.86,201.58 51.74,201.48 52.61,201.37 53.48,201.25 54.36,201.12 55.23,200.98 56.1,200.82 56.98,200.66 57.85,200.49 58.72,200.31 59.6,200.12 60.47,199.91 61.34,199.7 62.22,199.48 63.09,199.25 63.96,199 64.84,198.75 65.71,198.49 66.59,198.22 67.46,197.94 68.33,197.64 69.21,197.34 70.08,197.03 70.95,196.71 71.83,196.38 72.7,196.04 73.57,195.69 74.45,195.33 75.32,194.96 76.19,194.58 77.07,194.2 77.94,193.8 78.82,193.4 79.69,192.98 80.56,192.56 81.44,192.13 82.31,191.69 83.18,191.24 84.06,190.78 84.93,190.31 85.8,189.84 86.68,189.35 87.55,188.86 88.42,188.36 89.3,187.85 90.17,187.34 91.04,186.81 91.92,186.28 92.79,185.74 93.67,185.19 94.54,184.64 95.41,184.07 96.29,183.5 97.16,182.93 98.03,182.34 98.91,181.75 99.78,181.15 100.65,180.55 101.53,179.93 102.4,179.31 103.27,178.69 104.15,178.06 105.02,177.42 105.89,176.77 106.77,176.12 107.64,175.46 108.52,174.8 109.39,174.13 110.26,173.46 111.14,172.78 112.01,172.09 112.88,171.4 113.76,170.7 114.63,170 115.5,169.3 116.38,168.58 117.25,167.87 118.12,167.15 119,166.42 119.87,165.69 120.74,164.96 121.62,164.22 122.49,163.48 123.37,162.73 124.24,161.98 125.11,161.23 125.99,160.47 126.86,159.71 127.73,158.95 128.61,158.18 129.48,157.41 130.35,156.64 131.23,155.86 132.1,155.09 132.97,154.31 133.85,153.52 134.72,152.74 135.6,151.95 136.47,151.16 137.34,150.37 138.22,149.58 139.09,148.79 139.96,147.99 140.84,147.2 141.71,146.4 142.58,145.6 143.46,144.8 144.33,144 145.2,143.2 146.08,142.4 146.95,141.6 147.82,140.8 148.7,140 149.57,139.2 150.45,138.4 151.32,137.6 152.19,136.8 153.07,136 153.94,135.2 154.81,134.4 155.69,133.61 156.56,132.81 157.43,132.02 158.31,131.23 159.18,130.44 160.05,129.65 160.93,128.86 161.8,128.08 162.67,127.29 163.55,126.51 164.42,125.74 165.3,124.96 166.17,124.19 167.04,123.42 167.92,122.65 168.79,121.89 169.66,121.13 170.54,120.37 171.41,119.62 172.28,118.87 173.16,118.12 174.03,117.38 174.9,116.64 175.78,115.91 176.65,115.18 177.52,114.45 178.4,113.73 179.27,113.02 180.15,112.3 181.02,111.6 181.89,110.9 182.77,110.2 183.64,109.51 184.51,108.82 185.39,108.14 186.26,107.47 187.13,106.8 188.01,106.14 188.88,105.48 189.75,104.83 190.63,104.18 191.5,103.54 192.38,102.91 193.25,102.29 194.12,101.67 195,101.05 195.87,100.45 196.74,99.85 197.62,99.26 198.49,98.67 199.36,98.1 200.24,97.53 201.11,96.96 201.98,96.41 202.86,95.86 203.73,95.32 204.6,94.79 205.48,94.26 206.35,93.75 207.23,93.24 208.1,92.74 208.97,92.25 209.85,91.76 210.72,91.29 211.59,90.82 212.47,90.36 213.34,89.91 214.21,89.47 215.09,89.04 215.96,88.62 216.83,88.2 217.71,87.8 218.58,87.4 219.45,87.02 220.33,86.64 221.2,86.27 222.08,85.91 222.95,85.56 223.82,85.22 224.7,84.89 225.57,84.57 226.44,84.26 227.32,83.96 228.19,83.66 229.06,83.38 229.94,83.11 230.81,82.85 231.68,82.6 232.56,82.35 233.43,82.12 234.3,81.9 235.18,81.69 236.05,81.48 236.93,81.29 237.8,81.11 238.67,80.94 239.55,80.78 240.42,80.62 241.29,80.48 242.17,80.35 243.04,80.23 243.91,80.12 244.79,80.02 245.66,79.94 246.53,79.86 247.41,79.79 248.28,79.73 249.15,79.68 250.03,79.65 250.9,79.62 251.78,79.61 252.65,79.6"/>
+<circle class="dot-closed" cx="112.88" cy="110.2" r="4"/>
+<circle class="dot-warn-closed" cx="112.88" cy="171.4" r="4"/></g>
+</svg></div><figcaption>图 4：同一压簧过程的两张图：动能下降、弹性势能上升、机械能恒为 16 J</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定能量及自变量）</strong> 取滑块和弹簧的机械能，重力势能零点取在轨道。初始动能为 <math><mn>16</mn><mspace width="0.278em"/><mtext>J</mtext></math>，水平无耗散且锚点无位移。两图中 <math><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub></math> 恒为 <math><mn>16</mn><mspace width="0.278em"/><mtext>J</mtext></math>，<math><msub><mi>E</mi><mi>s</mi></msub></math> 取 <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup></math>，<math><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mtext>机</mtext></mrow></msub><mo>−</mo><msub><mi>E</mi><mi>s</mi></msub></math>。在 <math><mi>x</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时，<math><msub><mi>E</mi><mi>s</mi></msub><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>J</mtext></math>、<math><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>J</mtext></math>，向右速率 <math><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>。第一次到达该点时 <math><mi>ω</mi><mi>t</mi><mo>=</mo><mi>π</mi><mo>/</mo><mn>6</mn></math>，<math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>24</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>。</p>
+<p><strong>第二步（读切线与改画积分量）</strong> 动能对位置的斜率为 <math><mo>−</mo><mi>k</mi><mi>x</mi><mo>=</mo><mo>−</mo><mn>16</mn><mspace width="0.278em"/><mtext>N</mtext></math>。对时间的斜率为 <math><msub><mi>F</mi><mi>x</mi></msub><mi>v</mi><mo>=</mo><mo>−</mo><mn>32</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.278em"/><mtext>W</mtext></math>。从原长到该位置，力—位移图在横轴下围成三角形，合力做 <math><mo>−</mo><mn>4</mn><mspace width="0.278em"/><mtext>J</mtext></math>。在同一首压缩段，对合力功率按时间积分也给 <math><mn>12</mn><mo>−</mo><mn>16</mn><mo>=</mo><mo>−</mo><mn>4</mn><mspace width="0.278em"/><mtext>J</mtext></math>。</p>
+<p><strong>第三步（写动力学对照）</strong> <math><mi>m</mi><mi>a</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi></math>，故 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>16</mn><mi>x</mi></math>（按 SI 数值）。将 <math><mi>d</mi><mo>(</mo><msup><mi>v</mi><mn>2</mn></msup><mo>)</mo><mo>/</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>a</mi></math> 从 <math><mn>0</mn></math> 积到 <math><mi>x</mi></math>，得到 <math><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn><mo>−</mo><mn>16</mn><msup><mi>x</mi><mn>2</mn></msup></math>（按 SI 数值）。在 <math><mi>x</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>m</mtext></math> 与能量解一致。第一次压到最短时 <math><mi>x</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math>、<math><mi>v</mi><mo>=</mo><mn>0</mn></math>，功率为 <math><mn>0</mn><mspace width="0.278em"/><mtext>W</mtext></math>，向左加速度大小为 <math><mn>16</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>由给定 <math><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> 直接求导，在 <math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>24</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math> 得 <math><mi>v</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mo>(</mo><mi>π</mi><mo>/</mo><mn>6</mn><mo>)</mo><mo>=</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>，二阶导数给 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>8</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。在 <math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>8</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>，<math><mi>v</mi><mo>=</mo><mn>0</mn></math> 而加速度非零，具体说明功率为零时仍可有合力。</p></div></div>
+</section>
+<h3 id="h10-5-2-同一纸带的机械能检验">5.2 同一纸带的机械能检验</h3>
+<p>重锤纸带实验要用独立的位置记录估算速度。先固定计时器，使纸带与下落方向平行。打点稳定后释放重锤，记录打点周期。从同一原点量到各个清晰点。若点 <math><mi>i</mi></math> 的相邻两段间隔均为 <math><mi>T</mi></math>，用 <math><msub><mi>v</mi><mi>i</mi></msub><mo>≈</mo><mfrac><mrow><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn><mi>T</mi></mrow></mfrac></math>。纸带与空气阻力可使实测机械能下降，用给定允许误差判断数据与守恒模型的一致性。依据 <code>bishua-2027-physics-p06-lab-energy</code>。</p>
+<section class="blk blk-concept" id="blk-11" data-kind="concept" data-label="解题步骤：由纸带独立核验机械能">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：由纸带独立核验机械能</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：有等时间隔纸带点、两点速率或能量差，需要用测量判断守恒。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定同一原点）</strong>：选同一条纸带上的清晰点为原点，纵向向下为正，所有 <math><msub><mi>y</mi><mi>i</mi></msub></math> 均由此量起，势能差取 <math><mi>m</mi><mi>g</mi><mo>(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><mo>)</mo></math> 的下降量。 2. <strong>第二步（独立测算动能）</strong>：以每个被比较点为中心各取两邻点估速，保留起点速度。用这两点的速率平方差求动能增量。 3. <strong>第三步（按不确定度比较）</strong>：比较势能下降量与动能增量，换一组点复验，记录两者差值大小、符号及误差可能来源。</li><li><strong>分岔判据</strong>：首个记录点的速率未知时，选能做中心差分的内部点作初态。若检测到超出不确定度的系统性机械能下降，检查阻力及测量设置，再根据数据范围下结论。</li><li><strong>收尾检验</strong>：长度换米，功与能换焦耳。位置、速率和时刻一一配对，不能用假定守恒算出的速度反证守恒。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-12" data-kind="example" data-label="例 6：两段纸带窗的守恒判据（原创演算数据）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-sub">：两段纸带窗的守恒判据（原创演算数据）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的重锤竖直下行，纸带相邻点间隔 <math><mi>T</mi><mo>=</mo><mn>0.020</mn><mspace width="0.278em"/><mtext>s</mtext></math>。表中 O 是同一纸带上最先选用的记录点。所有距离都从 O 向下量，取 <math><mi>g</mi><mo>=</mo><mn>9.80</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。本题用原创构造数据演练，每组能量差的比较允许偏差均设为 <math><mn>0.003</mn><mspace width="0.278em"/><mtext>J</mtext></math>。求 A、B、C 三点速率，判断 A 到 B、A 到 C 的数据是否各自支持机械能近似守恒。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>点</th><th>O</th><th>A</th><th>第 2 点</th><th>B</th><th>C</th><th>第 5 点</th></tr></thead><tbody><tr><td>从 O 量起 / cm</td><td>0</td><td>2.592</td><td>5.568</td><td>8.928</td><td>12.672</td><td>16.800</td></tr></tbody></table></div>
+<figure class="fig"><div class="fig-body"><svg id="fig-p07-paper-tape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" role="img" aria-label="六个等时间隔纸带点共用原点O，三条括号标出估计A、B和C速度所用的邻点" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-paper-tape{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-paper-tape text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-paper-tape .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-paper-tape .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-paper-tape .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-paper-tape .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-paper-tape .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-paper-tape .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-paper-tape .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-paper-tape .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-paper-tape .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-paper-tape .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-paper-tape .fig-label{font-size:12px}
+#fig-p07-paper-tape .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-paper-tape .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-paper-tape .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<text class="p07-label" x="35" y="24" text-anchor="start" style="font-size:15px;font-weight:600;fill:#3d3d3a">从 O 向下量距（cm）</text>
+<path class="track" d="M 52 72 V 65 H 220.7104 V 72"/>
+<text class="p07-label" x="136.3552" y="58" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">A 点估速</text>
+<path class="track" d="M 220.7104 57 V 50 H 435.96160000000003 V 57"/>
+<text class="p07-label" x="328.336" y="43" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">B 点估速</text>
+<rect x="29" y="91" width="561" height="72" rx="4" fill="#faf9f5" stroke="#d8d4c4"/>
+<path class="aux" d="M 42 123 H 574"/>
+<circle cx="52" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="52" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">O</text>
+<text class="p07-label" x="52" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<circle cx="130.5376" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="130.5376" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">A</text>
+<text class="p07-label" x="130.5376" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">2.592</text>
+<circle cx="220.7104" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="220.7104" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">第 2 点</text>
+<text class="p07-label" x="220.7104" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">5.568</text>
+<circle cx="322.51840000000004" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="322.51840000000004" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">B</text>
+<text class="p07-label" x="322.51840000000004" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">8.928</text>
+<circle cx="435.96160000000003" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="435.96160000000003" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">C</text>
+<text class="p07-label" x="435.96160000000003" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">12.672</text>
+<circle cx="561.04" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="561.04" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">第 5 点</text>
+<text class="p07-label" x="561.04" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">16.800</text>
+<path class="track" d="M 322.51840000000004 174 V 181 H 561.04 V 174"/>
+<text class="p07-label" x="441.7792" y="200" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">C 点估速</text>
+<line class="arrow" x1="52" y1="212" x2="249" y2="212" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="249,212 240.78,208.33 240.78,215.67" fill="#1B365D"/>
+<text class="p07-label" x="151" y="233" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">重锤下落方向（沿纸带）</text>
+</svg></div><figcaption>图 5：从同一记录点 O 量距，分别用 A、B、C 左右相邻点估速，点按等时顺序示意</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定同一原点）</strong> 取重锤和地球，向下为正，O 为纸带坐标和重力势能零位。A 到 B 下降 <math><mn>0.06336</mn><mspace width="0.278em"/><mtext>m</mtext></math>，A 到 C 下降 <math><mn>0.10080</mn><mspace width="0.278em"/><mtext>m</mtext></math>。O 只是记录起点，两组比较都从 A 开始。</p>
+<p><strong>第二步（独立测算动能）</strong> 速度从对称相邻点的位移除以 <math><mn>0.040</mn><mspace width="0.278em"/><mtext>s</mtext></math> 求得。A、B、C 的速率分别为 <math><mn>1.392</mn></math>、<math><mn>1.776</mn></math>、<math><mn>1.968</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p>
+<p><strong>第三步（按不确定度比较）</strong></p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>区间</th><th>重力势能下降 / J</th><th>动能增加 / J</th><th>差额 / J</th><th>与给定允许偏差比较</th></tr></thead><tbody><tr><td>A 到 B</td><td>0.124186</td><td>0.121651</td><td>0.002534</td><td>支持近似守恒</td></tr><tr><td>A 到 C</td><td>0.197568</td><td>0.193536</td><td>0.004032</td><td>超出允许偏差</td></tr></tbody></table></div>
+<p>前一组结果在给定精度内与守恒相容。较长窗口检出了机械能净下降。两段中动能增量均小于势能下降量，与存在反向阻力的方向一致。真实实验还要排查计时、纸带与打点器摩擦、空气阻力和距离读数误差，单靠差额的符号无法确认唯一来源。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>相邻间距的二阶差恒为 <math><mn>0.00384</mn><mspace width="0.278em"/><mtext>m</mtext></math>，除以 <math><msup><mi>T</mi><mn>2</mn></msup></math> 得 <math><mi>a</mi><mo>=</mo><mn>9.60</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。按这组演算数据所对应的匀加速模型，用 <math><mi>m</mi><mo>(</mo><mi>g</mi><mo>−</mo><mi>a</mi><mo>)</mo><mi mathvariant="normal">Δ</mi><mi>y</mi></math> 独立预测两段差额，分别为 <math><mn>0.0025344</mn></math> 与 <math><mn>0.004032</mn><mspace width="0.278em"/><mtext>J</mtext></math>，和中心差分相符。</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-13" data-kind="pitfall" data-label="易错对照">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-warn"><thead><tr><th>易错做法</th><th>正确路径</th><th>可操作的检查</th></tr></thead><tbody><tr><td>把恒功率写成恒牵引力</td><td><math><mi>F</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>/</mo><mi>v</mi></math> 只用于恒功率且 <math><mi>v</mi><mo>&gt;</mo><mn>0</mn></math> 的阶段</td><td>对照切换点与后续一点的牵引力</td></tr><tr><td>用物块位移算移动带面上的生热</td><td>对系统累计两表面的相对滑动路程</td><td>先画双方对地位移，再求相对路程</td></tr><tr><td>把任意 <math><mi>E</mi></math> 图的斜率都当成合力</td><td>先读能量种类，再核对横轴及单位</td><td>比较例 5 同一点的动能斜率与机械能斜率</td></tr><tr><td>纸带首点自行按静止处理</td><td>有可用的中间点时，两端速度均独立估算</td><td>检查每个速度是否来自本点两侧</td></tr></tbody></table></div></div>
+</section>
+<h2 id="h11-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-14" data-kind="practice" data-label="自测题（S1–S4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">自测题（S1–S4）</span></div></header>
+<div class="blk-body"><ul><li><strong>S1</strong> 光滑水平面上，<math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 物块从 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 以 <math><mn>2</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右运动。水平合力在 <math><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>2</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时为 <math><mo>+</mo><mn>3</mn><mspace width="0.278em"/><mtext>N</mtext></math>，在 <math><mn>2</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>5</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时为 <math><mo>−</mo><mn>5</mn><mspace width="0.278em"/><mtext>N</mtext></math>。物块首次速度为零的位置在哪里？能否在首次停下之前到达 <math><mn>5</mn><mspace width="0.278em"/><mtext>m</mtext></math>？</li><li><strong>S2</strong> <math><mn>1500</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的牵引车按例 3 的限力及限功率控制从静止起步，最大牵引力 <math><mn>3000</mn><mspace width="0.278em"/><mtext>N</mtext></math>，最大功率 <math><mn>12</mn><mspace width="0.278em"/><mtext>kW</mtext></math>，恒定运动阻力 <math><mn>750</mn><mspace width="0.278em"/><mtext>N</mtext></math>，忽略静止起动阻力与转动能。求切换速率、切换时刻、极限速度及车速为 <math><mn>8</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 时的加速度。</li><li><strong>S3</strong> <math><mn>1</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块以 <math><mn>4</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 向右穿过长 <math><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的水平粗糙桌面，滑动摩擦力恒为 <math><mn>3</mn><mspace width="0.278em"/><mtext>N</mtext></math>。它从同一高度进入光滑面，同时接触原长的 <math><mi>k</mi><mo>=</mo><mn>40</mn><mspace width="0.278em"/><mtext>N/m</mtext></math> 理想轻弹簧，弹簧右端固定且保持弹性。求粗糙段生热、最大压缩量和最短时的加速度。</li><li><strong>S4</strong> 一条演算纸带的同一原点坐标依次为 <math><mn>0</mn></math>、<math><mn>2.2</mn></math>、<math><mn>4.8</mn></math>、<math><mn>7.8</mn></math>、<math><mn>11.2</mn><mspace width="0.278em"/><mtext>cm</mtext></math>，相邻时间间隔 <math><mn>0.020</mn><mspace width="0.278em"/><mtext>s</mtext></math>，取 <math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。比较 <math><mn>2.2</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 与 <math><mn>7.8</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 两点之间单位质量的动能增量与重力势能下降量。若把前一个点误作静止，算得的动能增量是多少？</li></ul>
+<details>
+<summary>自测答案与复核提示</summary>
+<ul><li>S1：<math><mi>x</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>m</mtext></math> 时动能为 <math><mn>10</mn><mspace width="0.278em"/><mtext>J</mtext></math>，后段再走 <math><mn>2</mn><mspace width="0.278em"/><mtext>m</mtext></math> 做 <math><mo>−</mo><mn>10</mn><mspace width="0.278em"/><mtext>J</mtext></math> 的功，因此在 <math><mi>x</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 首次停下，停下前达不到 <math><mn>5</mn><mspace width="0.278em"/><mtext>m</mtext></math>。用两段的加速度和速度—位移式可独立得到同一停点。</li><li>S2：切换速率 <math><mn>4</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，恒力段加速度 <math><mn>1.5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，切换时刻 <math><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="0.278em"/><mtext>s</mtext></math>。极限速度 <math><mn>16</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。<math><mn>8</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 时牵引力 <math><mn>1500</mn><mspace width="0.278em"/><mtext>N</mtext></math>，加速度 <math><mn>0.50</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。切换点两段的牵引力都为 <math><mn>3000</mn><mspace width="0.278em"/><mtext>N</mtext></math>，极限点牵引力等于阻力。</li><li>S3：固定桌面故相对路程为 <math><mn>1</mn><mspace width="0.278em"/><mtext>m</mtext></math>，生热 <math><mn>3</mn><mspace width="0.278em"/><mtext>J</mtext></math>。初始动能 <math><mn>8</mn><mspace width="0.278em"/><mtext>J</mtext></math>，出粗糙段剩 <math><mn>5</mn><mspace width="0.278em"/><mtext>J</mtext></math>，最大压缩量 <math><mn>0.50</mn><mspace width="0.278em"/><mtext>m</mtext></math>，最短时加速度 <math><mn>20</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> 向左。初始能量等于内能增加量与弹性势能之和。</li><li>S4：两点速度分别为 <math><mn>1.2</mn></math>、<math><mn>1.6</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。单位质量动能增量与势能下降量均为 <math><mn>0.56</mn><mspace width="0.278em"/><mtext>J/kg</mtext></math>。若误把前一点速度置零，前一点起算的单位质量动能增量会被算为 <math><mn>1.28</mn><mspace width="0.278em"/><mtext>J/kg</mtext></math>。二阶差分给 <math><mi>a</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，用 <math><mi>a</mi><mi mathvariant="normal">Δ</mi><mi>y</mi></math> 可复核正确值。</li></ul>
+</details></div>
+</section>
+<h2 id="h12-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>来源</th><th>定位与用途</th></tr></thead><tbody><tr><td><code>SRC-STD-PHYS-2017</code>、<code>SRC-TB-PHYS-RJ-2019-VOL2</code></td><td>机械能守恒与实验，必修第二册第八章，印刷页码未核验</td></tr><tr><td><code>SRC-CARD-PHYS-BISHUA</code>、<code>SRC-CARD-PHYS-MECH</code></td><td>p06-work、p06-energy、p06-lab-energy、physics-11、physics-12</td></tr><tr><td><code>SRC-CN-TAXONOMY-2026-11-27</code></td><td><code>cnp_h045</code>–<code>cnp_h052</code> 与先修关系</td></tr></tbody></table></div>
+<p>六道例题、练习、五幅配图与演算纸带数据均为原创。逐题复算和适用边界见 <a href="../checks/physics-P-07.md">P-07 复核记录</a>。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-07-work-energy.md</code> · 2026-12-09</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

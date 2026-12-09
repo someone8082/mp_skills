@@ -1,0 +1,45 @@
+<svg id="fig-solid-hinge" xmlns="http://www.w3.org/2000/svg" data-spatial-view="" viewBox="0 0 430 256" role="img" aria-label="三角板 ABQ 固定，三角板 ABP 沿公共边 AB 翻折到 ABP′。虚线表示翻折前的位置。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-solid-hinge{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-solid-hinge text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-solid-hinge .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-solid-hinge .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-solid-hinge .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-solid-hinge .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-hinge .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-hinge .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-solid-hinge .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-hinge .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-hinge .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-hinge .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-hinge .fig-label{font-size:12px}
+#fig-solid-hinge .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-solid-hinge .space-edge{fill:none;stroke:#3d3d3a;stroke-width:1.6}
+#fig-solid-hinge .space-hidden{fill:none;stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-solid-hinge .space-face{fill:#1B365D;fill-opacity:.09;stroke:#1B365D;stroke-width:1.6}
+#fig-solid-hinge .space-face-contrast{fill:#8b4513;fill-opacity:.09;stroke:#8b4513;stroke-width:1.8;stroke-dasharray:8 4}
+#fig-solid-hinge .space-key{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round}
+#fig-solid-hinge .space-aux{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-dasharray:7 4}
+#fig-solid-hinge .space-axis{fill:none;stroke:#8b4513;stroke-width:2.7;stroke-dasharray:2 4}
+#fig-solid-hinge .space-label{font-size:20px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#f5f4ed;stroke-width:5px;stroke-linejoin:round}
+#fig-solid-hinge .space-dot{fill:#3d3d3a}
+</style>
+<metadata>{"points":{"A":[0,0,0],"B":[1.55,0,0],"P":[0,1,0],"Q":[0,-1,0],"P′":[0,0,1]},"paths":[{"points":["A","B","Q"],"style":"face","closed":true},{"points":["A","B","P′"],"style":"face","closed":true},{"points":["A","B"],"style":"key"},{"points":["A","P"],"style":"aux"},{"points":["B","P"],"style":"aux"},{"points":["P′","Q"],"style":"axis"}],"labels":["A","B","P","Q","P′"],"center":[0.45,0,0.45],"origin":[215,128],"bounds":[430,256],"scale":81,"view":[39,28],"fold":true}</metadata>
+<polygon data-space-path="0" class="space-face" points="186.67,149.41 284.24,186.51 237.65,119.86"/>
+<polygon data-space-path="1" class="space-face" points="186.67,149.41 284.24,186.51 186.67,77.90"/>
+<polyline data-space-path="2" class="space-key" points="186.67,149.41 284.24,186.51"/>
+<polyline data-space-path="3" class="space-aux" points="186.67,149.41 135.70,178.97"/>
+<polyline data-space-path="4" class="space-aux" points="284.24,186.51 135.70,178.97"/>
+<polyline data-space-path="5" class="space-axis" points="186.67,77.90 237.65,119.86"/>
+<circle class="space-dot" data-space-dot="A" cx="186.67" cy="149.41" r="3"/>
+<text class="space-label" data-space-label="A" x="174.61" y="133.46">A</text>
+<circle class="space-dot" data-space-dot="B" cx="284.24" cy="186.51" r="3"/>
+<text class="space-label" data-space-label="B" x="299.52" y="199.42">B</text>
+<circle class="space-dot" data-space-dot="P" cx="135.70" cy="178.97" r="3"/>
+<text class="space-label" data-space-label="P" x="118.87" y="189.78">P</text>
+<circle class="space-dot" data-space-dot="Q" cx="237.65" cy="119.86" r="3"/>
+<text class="space-label" data-space-label="Q" x="256.47" y="113.10">Q</text>
+<circle class="space-dot" data-space-dot="P′" cx="186.67" cy="77.90" r="3"/>
+<text class="space-label" data-space-label="P′" x="176.83" y="60.49">P′</text>
+
+</svg>

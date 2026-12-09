@@ -1,0 +1,60 @@
+<svg id="fig-force" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="t3 d3">
+  <title id="t3">水平传送带两个阶段的受力图</title>
+  <desc id="d3">加速阶段物块受重力、支持力与向右的滑动摩擦力；共速后水平方向无摩擦，物块随带匀速。</desc>
+  <style>
+    #fig-force .belt { fill: #e8e6dc; stroke: #a9a494; stroke-width: 1.5; }
+    #fig-force .roller { fill: #cdc8b6; stroke: #a9a494; stroke-width: 1.5; }
+    #fig-force .blk { fill: #f5f4ed; stroke: #141413; stroke-width: 2; }
+    #fig-force .n { stroke: #1B365D; stroke-width: 2.2; }
+    #fig-force .g { stroke: #3d3d3a; stroke-width: 2.2; }
+    #fig-force .f { stroke: #8b4513; stroke-width: 2.2; }
+    #fig-force .tx { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #141413; }
+    #fig-force .cap { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #504e49; }
+  </style>
+  <rect width="640" height="320" fill="#f5f4ed"/>
+
+  <!-- 传送带 -->
+  <rect class="belt" x="70" y="200" width="500" height="18" rx="9"/>
+  <circle class="roller" cx="70" cy="209" r="17"/>
+  <circle class="roller" cx="570" cy="209" r="17"/>
+  <line x1="70" y1="209" x2="570" y2="209" stroke="#a9a494" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <!-- 带速 -->
+  <line x1="110" y1="262" x2="300" y2="262" stroke="#6b6a64" stroke-width="2.2"/>
+  <polygon points="300,262 288,256 288,268" fill="#6b6a64"/>
+  <text class="tx" x="180" y="282" fill="#6b6a64">v（带速，向右恒定）</text>
+
+  <!-- 物块 A：加速段 -->
+  <rect class="blk" x="150" y="164" width="44" height="36"/>
+  <text class="tx" x="158" y="188">m</text>
+
+  <!-- N -->
+  <line class="n" x1="172" y1="164" x2="172" y2="122"/>
+  <polygon points="172,122 167,134 177,134" fill="#1B365D"/>
+  <text class="tx" x="178" y="128" fill="#1B365D">N</text>
+  <!-- G -->
+  <line class="g" x1="172" y1="200" x2="172" y2="242"/>
+  <polygon points="172,242 167,230 177,230" fill="#3d3d3a"/>
+  <text class="tx" x="178" y="238" fill="#3d3d3a">G</text>
+  <!-- f -->
+  <line class="f" x1="194" y1="182" x2="248" y2="182"/>
+  <polygon points="248,182 236,177 236,187" fill="#8b4513"/>
+  <text class="tx" x="200" y="174" fill="#8b4513">f = μmg</text>
+
+  <text class="cap" x="120" y="60">加速段（物块速 &lt; 带速）</text>
+  <text class="cap" x="120" y="78">物块相对带向左滑，摩擦力向右</text>
+
+  <!-- 物块 B：共速后 -->
+  <rect class="blk" x="420" y="164" width="44" height="36"/>
+  <text class="tx" x="428" y="188">m</text>
+  <line class="n" x1="442" y1="164" x2="442" y2="122"/>
+  <polygon points="442,122 437,134 447,134" fill="#1B365D"/>
+  <text class="tx" x="448" y="128" fill="#1B365D">N</text>
+  <line class="g" x1="442" y1="200" x2="442" y2="242"/>
+  <polygon points="442,242 437,230 447,230" fill="#3d3d3a"/>
+  <text class="tx" x="448" y="238" fill="#3d3d3a">G</text>
+
+  <text class="cap" x="400" y="60">共速后（水平带）</text>
+  <text class="cap" x="400" y="78">沿带方向无其他外力，f = 0</text>
+  <text class="cap" x="400" y="96">物块随带匀速</text>
+</svg>

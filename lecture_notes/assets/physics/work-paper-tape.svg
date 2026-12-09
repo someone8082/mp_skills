@@ -1,0 +1,50 @@
+<svg id="fig-p07-paper-tape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" role="img" aria-label="六个等时间隔纸带点共用原点O，三条括号标出估计A、B和C速度所用的邻点" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-paper-tape{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-paper-tape text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-paper-tape .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-paper-tape .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-paper-tape .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-paper-tape .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-paper-tape .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-paper-tape .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-paper-tape .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-paper-tape .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-paper-tape .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-paper-tape .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-paper-tape .fig-label{font-size:12px}
+#fig-p07-paper-tape .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-paper-tape .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-paper-tape .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<text class="p07-label" x="35" y="24" text-anchor="start" style="font-size:15px;font-weight:600;fill:#3d3d3a">从 O 向下量距（cm）</text>
+<path class="track" d="M 52 72 V 65 H 220.7104 V 72"/>
+<text class="p07-label" x="136.3552" y="58" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">A 点估速</text>
+<path class="track" d="M 220.7104 57 V 50 H 435.96160000000003 V 57"/>
+<text class="p07-label" x="328.336" y="43" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">B 点估速</text>
+<rect x="29" y="91" width="561" height="72" rx="4" fill="#faf9f5" stroke="#d8d4c4"/>
+<path class="aux" d="M 42 123 H 574"/>
+<circle cx="52" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="52" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">O</text>
+<text class="p07-label" x="52" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<circle cx="130.5376" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="130.5376" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">A</text>
+<text class="p07-label" x="130.5376" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">2.592</text>
+<circle cx="220.7104" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="220.7104" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">第 2 点</text>
+<text class="p07-label" x="220.7104" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">5.568</text>
+<circle cx="322.51840000000004" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="322.51840000000004" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">B</text>
+<text class="p07-label" x="322.51840000000004" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">8.928</text>
+<circle cx="435.96160000000003" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="435.96160000000003" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">C</text>
+<text class="p07-label" x="435.96160000000003" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">12.672</text>
+<circle cx="561.04" cy="123" r="3.8" fill="#1B365D"/>
+<text class="p07-label" x="561.04" y="112" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">第 5 点</text>
+<text class="p07-label" x="561.04" y="148" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">16.800</text>
+<path class="track" d="M 322.51840000000004 174 V 181 H 561.04 V 174"/>
+<text class="p07-label" x="441.7792" y="200" text-anchor="middle" style="font-size:14px;font-weight:400;fill:#3d3d3a">C 点估速</text>
+<line class="arrow" x1="52" y1="212" x2="249" y2="212" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="249,212 240.78,208.33 240.78,215.67" fill="#1B365D"/>
+<text class="p07-label" x="151" y="233" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">重锤下落方向（沿纸带）</text>
+</svg>

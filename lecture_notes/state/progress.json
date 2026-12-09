@@ -1,0 +1,936 @@
+{
+  "updated": "2026-12-07",
+  "convention": "status 取「未开始 / 编写中 / 待复核 / 已验证 / 受阻」；证据路径相对 lecture_notes/。",
+  "knowledgePoints": [
+    {
+      "id": "M-01",
+      "subject": "math",
+      "title": "集合、逻辑与量词",
+      "curriculum": "必修·预备知识",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 3 讲（2026-12-06 完成），开启数学函数主干 M-01 → M-04。6 例 4 测 6 SOP 全覆（代表元素与分式去零分母交并补、德摩根律互校、充要语序辨析与真子集端点检验、离散互异枚举与连续含参空集分支及闭/开翻转、假命题转否定与全实数绝对值尾部斜率+分点法、三集合 8 原子区容斥与局部为负无解反例、新定义差集与对称差 8 区穷举构造极小反例）。calc-M-01.mjs 10 组断言全过；5 张同源 SVG（figures-M-01.mjs）138 处文字 0 越界 0 压字并经二次拼版目检调轻底色与消去压线；共享引擎 math-ml.mjs 顺手补齐 \\subsetneq/\\supsetneq/\\setminus/\\complement/\\nRightarrow/\\leftrightarrow；真实 390/320 px 零溢出；PDF 教师 18 页 / 学生 13 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-01-sets-logic.md",
+        "deliverable": "deliverables/M-01-sets-logic.html",
+        "assets": [
+          "assets/math/sets-interval-ops.svg",
+          "assets/math/sets-logic-bridge.svg",
+          "assets/math/sets-param-branches.svg",
+          "assets/math/sets-quantifier-abs.svg",
+          "assets/math/sets-venn-inclusion.svg"
+        ],
+        "check": "checks/math-M-01.md",
+        "calc": "checks/calc-M-01.mjs",
+        "figures": "scripts/figures-M-01.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-02",
+      "subject": "math",
+      "title": "不等式工具：一元二次、含参与基本不等式",
+      "curriculum": "必修·预备知识",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 4 讲（2026-12-06 完成），推进数学函数主干 M-01 → M-02。6 例 4 测 6 SOP 全覆（三个二次反求与分式移项通分排零分母、含参二次四级分类树五分支与全实数恒正退化 k=0、开区间下确界不可达四命题对照与对勾函数等号不可达转单调性、添减配凑正负双支与常数 1 代换乘 1 法、双变量显式消元与积和转化双路互校及双换元、多次放缩同时取等冲突反例与展开/齐次配权修复）。calc-M-02.mjs 10 组断言全过；5 张同源 SVG（figures-M-02.mjs）172 处文字 0 越界 0 压字并经拼版目检修净压线；共享引擎 math-ml.mjs 顺手补齐 \\implies；真实 390/320 px 首轮零溢出；PDF 教师 17 页 / 学生 12 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-02-inequalities.md",
+        "deliverable": "deliverables/M-02-inequalities.html",
+        "assets": [
+          "assets/math/ineq-quadratic-parabola.svg",
+          "assets/math/ineq-param-roots.svg",
+          "assets/math/ineq-amgm-unreachable.svg",
+          "assets/math/ineq-amgm-chain.svg",
+          "assets/math/ineq-multi-amgm.svg"
+        ],
+        "check": "checks/math-M-02.md",
+        "calc": "checks/calc-M-02.mjs",
+        "figures": "scripts/figures-M-02.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-03",
+      "subject": "math",
+      "title": "函数概念与性质：定义域、单调、奇偶、对称、周期",
+      "curriculum": "必修·函数",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 5 讲（2026-12-06 完成），打通 M-01 → M-02 → M-03 → M-05 → M-06 函数与导数主干。6 例 4 测 6 SOP 全覆（复合定义域双向转换、方程组求解析式与分离常数值域、对勾函数定义法单调证明与奇函数参数充分性回代、偶函数绝对值与奇函数定义域交集解抽象不等式、新定义位移集合 D(a) 与全局单调性等价刻画、双对称反射复合推周期与非最小周期反例、不等高双中心纵向漂移/同横轴中心常值退化/零因子迭代失效反例）。calc-M-03.mjs 8 组断言全过；5 张同源 SVG（figures-M-03.mjs）137 处文字 0 越界 0 压字并经独立视觉 QA 清零压线；真实 390/320 px 零溢出；PDF 教师 18 页 / 学生 12 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-03-function-properties.md",
+        "deliverable": "deliverables/M-03-function-properties.html",
+        "assets": [
+          "assets/math/func-domain-range.svg",
+          "assets/math/func-mono-parity.svg",
+          "assets/math/func-abstract-ineq.svg",
+          "assets/math/func-sym-period.svg",
+          "assets/math/func-coexist-constraints.svg"
+        ],
+        "check": "checks/math-M-03.md",
+        "calc": "checks/calc-M-03.mjs",
+        "figures": "scripts/figures-M-03.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-04",
+      "subject": "math",
+      "title": "指数、对数、幂函数与比大小",
+      "curriculum": "必修·函数",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 6 讲（2026-12-06 完成），正式闭合 M-01 → M-02 → M-03 → M-04 → M-05 → M-06 数学函数与导数六讲主干。6 例 4 测 6 SOP 全覆（指数幂与根式互化、五类代表幂函数第一象限交叉与跨零倒数不等式、对数换底化简/复合禁区三要素与零点范围 k、比大小四级决策树与有理闸门 4/3·3/2 整数幂排序、水平线设参正负双支与反函数交点镜像求和、g(x)=ln x/x 峰值等高点跨峰警戒与重复数字 t=0.2 作差/作商选型、1/(1-t) 越界翻号反例 t=1.2 与指对同构 G(u)=u e^u 跨谷反例、开放追问对数糖水向 1 收缩）。calc-M-04.mjs 8 组断言全过；5 张同源 SVG（figures-M-04.mjs）192 处文字 0 越界 0 压字并经独立视觉 QA 清零压线；真实 390/320 px 零溢出；PDF 教师 19 页 / 学生 13 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-04-exp-log-power.md",
+        "deliverable": "deliverables/M-04-exp-log-power.html",
+        "assets": [
+          "assets/math/power-profiles.svg",
+          "assets/math/exp-log-symmetry.svg",
+          "assets/math/compare-tiers-horizon.svg",
+          "assets/math/construct-peak-ratio.svg",
+          "assets/math/boundary-failure-iso.svg"
+        ],
+        "check": "checks/math-M-04.md",
+        "calc": "checks/calc-M-04.mjs",
+        "figures": "scripts/figures-M-04.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-05",
+      "subject": "math",
+      "title": "分段函数的定义域、图像与跨段单调性",
+      "curriculum": "必修·主题二 函数",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "批次 1 第 2 讲（2026-12-02 完成；2026-12-05 Phase 2.5 实战升维）。升维内容：新增 §4.5「嵌套方程 f(f(x)) = k 的根的个数」，配四要素解题步骤（设 t=f(x) 拆层 → 外层数 f(t)=k 的解 → 内层逐 t 数 f(x)=t 的交点 → 合并去重检端点），分岔判据写明「t 与各支值域端点」「x 与分段点」两处比较；例 6 三问：f(f(x))=0 得 4 根（−4、√2−2、0、√(2+√2)）、k=3 得 1 根（√(2+√5)）、左支改 x≤0 后降为 3 根（x=0 被排除）；另配「嵌套题三个常见错法」表。新增图 3 seg-nested.svg（双面板两层水平线，由 figures-M-05.mjs 生成，四条根由求根公式算出后代回断言）。calc-M-05 新增例 6 一组复算：40 万格点扫描 + 80 次二分的数值求根与闭式逐根比对，跳变点用残差剔除。单讲 verify 55/0（3 图 64 处文字 0 越界 0 压字）；构建 3 图 / 目录 7 项 / 语义块 19 处 / 94.9 KB；PDF 教师 16 页 / 学生 14 页。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-05-segment-function.md",
+        "deliverable": "deliverables/M-05-segment-function.html",
+        "assets": [
+          "assets/math/seg-abs.svg",
+          "assets/math/seg-jump.svg",
+          "assets/math/seg-nested.svg"
+        ],
+        "check": "checks/math-M-05.md",
+        "calc": "checks/calc-M-05.mjs",
+        "figures": "scripts/figures-M-05.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-06",
+      "subject": "math",
+      "title": "导数与单调性、极值、零点",
+      "curriculum": "选择性必修·一元函数导数及其应用",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "批次 1 第 2 讲（2026-12-04 完成，2026-12-05 实战升维）。D1-D4/例 1-8/S1-S4 全复算（calc-M-06 共 9 组：中心差分核对导数公式、重根相切恒等式、含参两分支扫描、逐 c 变号计数、隐零点二分定位 + ξe^ξ=2 代换、指对同构切点与值域/参数反例、三次函数四等分代回、隐函数切线判别式为零 + 圆心距互校）。**Phase 2.5 升维**：四个核心考向改 `解题步骤` 四要素（含参单调、数根水平线、隐零点、隐函数求导），新增 §5.2 指对同构 + 例 6 + 图 4、§5.4 隐函数求导与曲线切线（选读）+ 例 8 + 图 5；三次函数与开放追问顺延为例 7 / §5.5；补「本讲不做什么」边界段。首轮遗留修正：math-ml 缺 \\Longrightarrow（补 4 个长箭头）、7 列公式表 320px 溢出、四条长行内公式溢出。本轮修正：\\square 不受支持（改文字表述）、三处长行内公式把移动端布局视口撑到 481/325 px（改独立公式行后回到 390/320）、图 4 两处标注（切点压曲线、右上标签被裁）、图 5 图注的 (9,0) 在画布外。verify 门禁 55/0（5 图 120 处文字过 getBBox 双检）；PDF 教师 22 页/学生 18 页（打印分页调整前 24/20），无空白页，图 4 在 p14、图 5 在 p18 与图注同页。 `\\square` 已由引擎补齐（2026-12-05 前置工程），本讲正文仍取文字表述。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-06-derivative-basics.md",
+        "deliverable": "deliverables/M-06-derivative-basics.html",
+        "assets": [
+          "assets/math/deriv-secant-tangent.svg",
+          "assets/math/deriv-cubic-extrema.svg",
+          "assets/math/deriv-zero-count.svg",
+          "assets/math/deriv-isomorphism.svg",
+          "assets/math/deriv-ellipse-tangent.svg"
+        ],
+        "check": "checks/math-M-06.md",
+        "calc": "checks/calc-M-06.mjs",
+        "figures": "scripts/figures-M-06.mjs"
+      },
+      "next": [
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-08",
+      "subject": "math",
+      "title": "三角函数与解三角形",
+      "curriculum": "必修·函数 / 必修·几何与代数",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 7 讲（2026-12-07 完成），开启数学非函数主干 M-08 → M-09 → M-10。6 例 4 测 6 SOP 全覆（单位圆符号/弦切齐次与缩域给值求角强制钝角支、边角一次齐次化角与角平分线面积拆和/中线互补角余弦拼接及 SSA 两解机制、五点峰谷读图定解析式/先移后缩值域与水平线闭端 3 根求和、三角复合二次型换元 t=sin x+cos x 与一对多恰两根左闭右开、相位扇形带反求整段单调 ω 双支并集及零点卡 3 挡 4 边界、定边定角化边/化角双路互校与锐角域封口下 b+c 及非对称 2b+c 偏心峰值、开放追问定面积周长下界对比）。calc-M-08.mjs 8 组断言全过；5 张同源 SVG（figures-M-08.mjs）132 处文字 0 越界 0 压字并经独立视觉 QA 10/10 面板全过；真实 390/320 px 零溢出；PDF 教师 19 页 / 学生 13 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-08-trig-triangle.md",
+        "deliverable": "deliverables/M-08-trig-triangle.html",
+        "assets": [
+          "assets/math/trig-unit-circle.svg",
+          "assets/math/triangle-splice-lines.svg",
+          "assets/math/trig-phase-roots.svg",
+          "assets/math/omega-phase-bands.svg",
+          "assets/math/triangle-acute-range.svg"
+        ],
+        "check": "checks/math-M-08.md",
+        "calc": "checks/calc-M-08.mjs",
+        "figures": "scripts/figures-M-08.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第一册/第二册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "M-09",
+      "subject": "math",
+      "title": "平面向量与复数",
+      "curriculum": "必修·几何与代数",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 8 讲（2026-12-07）。六例、四诊断、四自测、六 SOP、五图。7 组独立复算，Chrome 单讲门禁 64/0，320/390 px 无整页溢出，五图 35 处文字无越界或压字。A4 教师 12 页、学生 10 页，抽验学生版答案隐藏。接通 M-08 → M-09 → M-11 → M-12 的几何先修链。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-09-vector-complex.md",
+        "deliverable": "deliverables/M-09-vector-complex.html",
+        "assets": [
+          "assets/math/vector-basis.svg",
+          "assets/math/vector-projection.svg",
+          "assets/math/vector-methods.svg",
+          "assets/math/vector-centers.svg",
+          "assets/math/complex-circles.svg"
+        ],
+        "check": "checks/math-M-09.md",
+        "calc": "checks/calc-M-09.mjs",
+        "figures": "scripts/figures-M-09.mjs"
+      },
+      "next": [
+        "核对人教 A 版必修第二册印刷页码（需纸书）",
+        "收集一次学生试读反馈"
+      ]
+    },
+    {
+      "id": "M-10",
+      "subject": "math",
+      "title": "数列：通项、求和与数列不等式",
+      "curriculum": "选择性必修·数列",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 9 讲（2026-12-07）。六例、四诊断、四自测、六套四要素解题步骤、五张同源图。v1.1 补足部分和最值、负公比与固定值递推的适用条件，明确例 6 的求和目标并标明图 3 的示意项数。独立复算覆盖全部题目及新增分支。Chrome 单讲门禁 65/0，五图 69 处文字无越界或压字。A4 PDF 教师 12 页、学生 10 页，五张图均与题干同页，学生版抽查解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-10-sequences.md",
+        "deliverable": "deliverables/M-10-sequences.html",
+        "assets": [
+          "assets/math/seq-increments.svg",
+          "assets/math/seq-restore.svg",
+          "assets/math/seq-sum-alignment.svg",
+          "assets/math/seq-bounds.svg",
+          "assets/math/seq-parity.svg"
+        ],
+        "check": "checks/math-M-10.md",
+        "calc": "checks/calc-M-10.mjs",
+        "figures": "scripts/figures-M-10.mjs"
+      },
+      "next": [
+        "核对人教 A 版选择性必修第二册印刷页码（需纸书）",
+        "收集一次学生试读反馈"
+      ]
+    },
+    {
+      "id": "M-11",
+      "subject": "math",
+      "title": "立体几何：位置关系、空间角距、球与截面",
+      "curriculum": "必修·立体几何初步 / 选择性必修·空间向量与立体几何",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "六道例题均有空间图。离线 HTML 支持旋转、复位、截面正视和翻折角调节；A4 两版用静态图。集成复核修正：空间标签自动留白改为「近处压线优先」并加纸色描边，M 由 65 单位外回到交点旁 20 单位；图 2 换到 az −65°、el 30°，AC₁ 屏幕长度由竖棱的 0.42 倍回到 2.0 倍；结尾「三张配图」改为「六张」。**Phase 2.5 升维（2026-12-05）**：六个核心考向补四要素 `解题步骤`（位置关系判定链含两个硬条件、建系求角四步含半平面判向、点面距离与指定二面角（向量法/垂棱截面法+等面积法）、截面三步含交线延长法与三类退化、球心三步含 t<0 与 3V/S 核对、翻折不变量与折后坐标）；例 2 主解改为建系四步、几何法降为互校，例 3/4/5/6 全部按步骤编号呼应；补「本讲不做什么」边界段与来源表 k30/k31 行。修正：$a \\not\\subset \\alpha$ 引擎不支持（3 处）→ 改文字表述。verify 55/0（6 图 25 处文字过配图双检）；成品 127.7 KB；PDF 教师 17 页 / 学生 13 页，六张图注落在 p5、p7、p9、p11、p13、p15（分页调整前 18/15，图注在 p5、p8、p10、p12、p14、p16）。`\\not\\subset` 也已进引擎，本讲文字表述保留。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-11-solid-geometry.md",
+        "deliverable": "deliverables/M-11-solid-geometry.html",
+        "assets": [
+          "assets/math/solid-line-face.svg",
+          "assets/math/solid-line-plane.svg",
+          "assets/math/solid-dihedral.svg",
+          "assets/math/solid-cube-section.svg",
+          "assets/math/solid-sphere-section.svg",
+          "assets/math/solid-hinge.svg"
+        ],
+        "check": "checks/math-M-11.md",
+        "calc": "checks/calc-M-11.mjs",
+        "figures": "scripts/figures-M-11.mjs"
+      },
+      "next": [
+        "教材印刷页码核验",
+        "学生试读"
+      ]
+    },
+    {
+      "id": "M-12",
+      "subject": "math",
+      "title": "解析几何：直线圆与圆锥曲线",
+      "curriculum": "选择性必修·平面解析几何",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "实战升维 v1.1：七个核心考向补齐四要素 `解题步骤` 区块（线圆弦长切线 / 由焦点建方程 / 联立韦达五步 / 点差法四步 / 定点定值主元恒等式四步 / 焦点三角形三量四步 / 抛物线焦点弦定值三步），七道例题按「第一步 → 收尾检验」编号呼应。新增 §5.2 焦点三角形 SOP 与离心率正弦口径、§5.3 抛物线焦点弦四个定值（+ 例 7 + 图 7），兑现 outline L3 的 k38/k39/k41；§3.1 补切线长与切点弦（k36）；例 5 五个 `####` 重排为 SOP 四步。定值表首轮踩过 `\\|` 被当列分隔的坑，已由表格切分修复（`scripts/table-split.mjs`）并回改为 `$|AB|$` 自然写法；切点弦公式的行宽坑改行内短式解决。门禁：verify M-12 通过 55 / 失败 0（7 图 55 处文字双检通过），calc-M-12 通过；教师版 20 页 / 学生版 17 页（升维前 14 / 10；解开长 SOP 整块跳页后由 21/18 降为 20/17），图注落在教师版 p5、p7、p9、p11、p13、p15、p18。2026-12-07 v1.2：修正焦点条件、跨支弦、消元降次和定点模板，统一焦点弦参数，补齐 S4 条件和 S5 两个倾斜角，图 5 标出定点。HTML 的 75 对竖线在四档视口实测同高对齐，M-12 单讲门禁 68/0。PDF 教师 20 页、学生 17 页，已复核答案遮蔽。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-12-analytic-geometry.md",
+        "deliverable": "deliverables/M-12-analytic-geometry.html",
+        "assets": [
+          "assets/math/conic-circle-chord.svg",
+          "assets/math/conic-ellipse-focus.svg",
+          "assets/math/conic-ellipse-chord.svg",
+          "assets/math/conic-hyperbola-midpoint.svg",
+          "assets/math/conic-parabola-chord.svg",
+          "assets/math/conic-hyperbola-focus.svg",
+          "assets/math/conic-parabola-focus.svg"
+        ],
+        "check": "checks/math-M-12.md",
+        "calc": "checks/calc-M-12.mjs",
+        "figures": "scripts/figures-M-12.mjs"
+      },
+      "next": [
+        "教材印刷页码核验",
+        "学生试读"
+      ]
+    },
+    {
+      "id": "P-01",
+      "subject": "physics",
+      "title": "运动的描述与图像",
+      "curriculum": "必修 1·机械运动与物理模型",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 1 讲（2026-12-06 完成），闭合 P-01 → P-02 先修主干。7 例 4 测 6 SOP 全覆（含参考系一维相对速度、刹车有效时段、竖直上抛同高两根与落地筛根、v-t 跨零与 x-t 折返对照、a-t 矩形 + (x/t)-t + v²-x 非常规图像、追及三分支、刹车追及 1 s 追尾截断与 5 s 伪根舍去、纸带中点速度与逐差法）。calc-P-01.mjs 17 组断言全过；6 张同源 SVG（figures-P-01.mjs）145 处文字 0 越界 0 压字并经截图目检消去标签压线；真实 390/320 px 零溢出；PDF 教师 20 页 / 学生 15 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-01-kinematics-graphs.md",
+        "deliverable": "deliverables/P-01-kinematics-graphs.html",
+        "assets": [
+          "assets/physics/kinematics-brake.svg",
+          "assets/physics/kinematics-vt-xt.svg",
+          "assets/physics/kinematics-unconventional.svg",
+          "assets/physics/kinematics-chase-distance.svg",
+          "assets/physics/kinematics-chase-brake.svg",
+          "assets/physics/kinematics-tape.svg"
+        ],
+        "check": "checks/physics-P-01.md",
+        "calc": "checks/calc-P-01.mjs",
+        "figures": "scripts/figures-P-01.mjs"
+      },
+      "next": [
+        "核对人教版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "P-02",
+      "subject": "physics",
+      "title": "摩擦方向到动态平衡与临界",
+      "curriculum": "必修 1·相互作用与运动规律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "批次 1 第 1 讲（2026-12-04 完成；2026-12-05 配图与文字重做；2026-12-05 Phase 2.5 实战升维）。升维内容：四个核心考向（§3.2 单物体共点力平衡、§4.1 动态平衡图解法极值、§4.2 叠放体临界滑动判定、§5.1 临界「恰好」三事件取等）各配结构化「解题步骤」区块（审题信号→分步动作→分岔判据→收尾检验），例 1/例 2/例 3/例 4 的解答按步骤编号显式对应；新增例 4（双物块叠放水平：拉上块 10 N / 拉下块 25 N）与例 5（斜面叠放：拉 B 36 N、拉 A 拉不动需 μ₁ ≥ 1.375），配图 4 stack-critical、图 5 stack-incline（同源 figures-P-02.mjs，内嵌比例尺断言）。复算覆盖：例 4/例 5 两临界闭式 + 整体－隔离双路互检 + 临界两侧扰动 + 越界后加速度封顶 + 粗糙地面分岔 + θ→0 退化。五图由 scripts/figures-P-02.mjs 生成并内嵌边长↔力值断言；图内文字越界/压字检查已固化为全 31 讲默认门禁，P-02 实测 5 图 50 处文字 0 越界 0 压字。函数名细空格在成品中生效 115 处。PDF 教师 17 页 / 学生 14 页（图 1 p5、图 2 p8、图 4 p10、图 5 p11、图 3 p14；学生版 p4/p6/p8/p9/p11 见图且解答正文隐藏）。verify 单讲 55/0 全绿。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-02-friction-balance.md",
+        "deliverable": "deliverables/P-02-friction-balance.html",
+        "assets": [
+          "assets/physics/balance-incline.svg",
+          "assets/physics/balance-dyn-triangle.svg",
+          "assets/physics/balance-pull-push.svg",
+          "assets/physics/stack-critical.svg",
+          "assets/physics/stack-incline.svg"
+        ],
+        "check": "checks/physics-P-02.md",
+        "calc": "checks/calc-P-02.mjs",
+        "figures": "scripts/figures-P-02.mjs"
+      },
+      "next": [
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "P-03",
+      "subject": "physics",
+      "title": "牛顿定律与连接体",
+      "curriculum": "必修 1·相互作用与运动规律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "Phase 3 批次 2 第 2 讲（2026-12-06 完成），完整打通 P-01 → P-02 → P-03 → P-04 四讲力学主干。6 例 4 测 6 SOP 全覆（单物体与超重失重、绳突变 vs 弹簧不突变双构型、水平共加速度与定滑轮异向连接体 + 多 μ 内力不变性、a–F 斜率截距与 F–t/v–t 联动、探究牛顿第二定律实验 m≪M 误差核算与四线故障诊断、力学三大观点选用判据与三路互校）。calc-P-03.mjs 15 组断言全过；5 张同源 SVG（figures-P-03.mjs）103 处文字 0 越界 0 压字并经截图目检修净压线；共享引擎 math-ml.mjs 顺手补齐 \\ll/\\gg 并入 calc-mathml 回归；真实 390/320 px 零溢出；PDF 教师 16 页 / 学生 13 页 A4。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-03-newton-systems.md",
+        "deliverable": "deliverables/P-03-newton-systems.html",
+        "assets": [
+          "assets/physics/newton-instant-cut.svg",
+          "assets/physics/newton-connected-bodies.svg",
+          "assets/physics/newton-dynamics-graphs.svg",
+          "assets/physics/newton-lab-errors.svg",
+          "assets/physics/newton-three-views.svg"
+        ],
+        "check": "checks/physics-P-03.md",
+        "calc": "checks/calc-P-03.mjs",
+        "figures": "scripts/figures-P-03.mjs"
+      },
+      "next": [
+        "核对人教版必修第一册印刷页码（需纸书）",
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "P-04",
+      "subject": "physics",
+      "title": "摩擦力、受力图与传送带共速",
+      "curriculum": "必修 1·相互作用与运动规律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "批次 1 第 4 讲（2026-12-02 完成；2026-12-03 五轮复核；2026-12-05 Phase 2.5 实战升维）。升维内容：兑现 outline.json L3 承诺，新增 §4.3 板块模型「滑块—木板」（四要素解题步骤：统一参考系定相对滑动 → 隔离求两体加速度 → 速度关系定共速 → 位移关系定板长/滑离/生热，含分岔判据与收尾检验）；例 5 无外力初速度型（m=1、v₀=6、M=2、L=3、μ=0.4：t*=1 s、v*=2 m/s、Δx=3 m 恰为最小板长、Q=12 J、共速后一起匀速）；例 6 有外力拉动型（M=2、L=1.5、m=1：临界 F=12 N；F=18 N 时 t=1 s 滑离、4 m/s 与 7 m/s、Q=6 J；F 改作用在滑块上临界仅 6 N）。新增图 4 board-vt.svg（双面板 v–t，由本讲首配图脚本 figures-P-04.mjs 生成，内嵌面积断言 3.000/1.500）；calc-P-04 新增例 5/例 6 两组复算（闭式 + 相对运动路径 + 20 万步数值积分 + 能量账四路互校）。同时把「本讲不做什么」原句「不涉及板块模型的相对位移计算」改为边界说明，学习目标与易错表同步补板块条目。单讲 verify 51/0（4 图 66 处文字 0 越界 0 压字）；构建 4 图 / 目录 7 项 / 语义块 20 处 / 84.5 KB；PDF 教师 16 页 / 学生 13 页，A4 无近空白页。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-04-friction-belt.md",
+        "deliverable": "deliverables/P-04-friction-belt.html",
+        "assets": [
+          "assets/physics/belt-force.svg",
+          "assets/physics/belt-vt.svg",
+          "assets/physics/belt-incline.svg",
+          "assets/physics/board-vt.svg"
+        ],
+        "check": "checks/physics-P-04.md",
+        "calc": "checks/calc-P-04.mjs",
+        "figures": "scripts/figures-P-04.mjs"
+      },
+      "next": [
+        "收集一次学生试读反馈，校准四层难度"
+      ]
+    },
+    {
+      "id": "P-05",
+      "subject": "physics",
+      "title": "曲线运动：运动合成、抛体与圆周临界",
+      "curriculum": "必修2·曲线运动与万有引力定律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 66/0。A4 PDF 教师版 12 页、学生版 10 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-05-curve-motion.md",
+        "deliverable": "deliverables/P-05-curve-motion.html",
+        "assets": [
+          "assets/physics/curve-rope-projection.svg",
+          "assets/physics/curve-projectile-samples.svg",
+          "assets/physics/curve-loop-constraints.svg",
+          "assets/physics/curve-slope-window.svg",
+          "assets/physics/curve-arc-entry.svg"
+        ],
+        "check": "checks/physics-P-05.md",
+        "calc": "checks/calc-P-05.mjs",
+        "figures": "scripts/figures-P-05.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-06",
+      "subject": "physics",
+      "title": "万有引力与航天",
+      "curriculum": "必修2·曲线运动与万有引力定律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 71/0。A4 PDF 教师版 15 页、学生版 12 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-06-gravity-orbits.md",
+        "deliverable": "deliverables/P-06-gravity-orbits.html",
+        "assets": [
+          "assets/physics/gravity-radius.svg",
+          "assets/physics/gravity-transfer.svg",
+          "assets/physics/gravity-phase.svg",
+          "assets/physics/gravity-binary.svg",
+          "assets/physics/gravity-test-mass.svg"
+        ],
+        "check": "checks/physics-P-06.md",
+        "calc": "checks/calc-P-06.mjs",
+        "figures": "scripts/figures-P-06.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-07",
+      "subject": "physics",
+      "title": "功与能：机车启动到机械能守恒",
+      "curriculum": "必修2·机械能及其守恒定律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 68/0。A4 PDF 教师版 15 页、学生版 11 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-07-work-energy.md",
+        "deliverable": "deliverables/P-07-work-energy.html",
+        "assets": [
+          "assets/physics/work-force-displacement.svg",
+          "assets/physics/work-engine-start.svg",
+          "assets/physics/work-belt-spring.svg",
+          "assets/physics/work-energy-slopes.svg",
+          "assets/physics/work-paper-tape.svg"
+        ],
+        "check": "checks/physics-P-07.md",
+        "calc": "checks/calc-P-07.mjs",
+        "figures": "scripts/figures-P-07.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-08",
+      "subject": "physics",
+      "title": "动量：冲量、碰撞与反冲",
+      "curriculum": "选择性必修1·动量与动量守恒定律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 73/0。A4 PDF 教师版 16 页、学生版 13 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-08-momentum-collisions.md",
+        "deliverable": "deliverables/P-08-momentum-collisions.html",
+        "assets": [
+          "assets/physics/momentum-impulse-graph.svg",
+          "assets/physics/momentum-collision-order.svg",
+          "assets/physics/momentum-lab-methods.svg",
+          "assets/physics/momentum-recoil-skater.svg",
+          "assets/physics/momentum-stage-models.svg"
+        ],
+        "check": "checks/physics-P-08.md",
+        "calc": "checks/calc-P-08.mjs",
+        "figures": "scripts/figures-P-08.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-09",
+      "subject": "physics",
+      "title": "机械振动与机械波",
+      "curriculum": "选择性必修1·机械振动与机械波",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 74/0。A4 PDF 教师版 14 页、学生版 11 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-09-oscillation-waves.md",
+        "deliverable": "deliverables/P-09-oscillation-waves.html",
+        "assets": [
+          "assets/physics/oscillation-phase.svg",
+          "assets/physics/wave-two-graphs.svg",
+          "assets/physics/wave-interference-paths.svg",
+          "assets/physics/pendulum-length-period.svg",
+          "assets/physics/oscillation-resonance.svg"
+        ],
+        "check": "checks/physics-P-09.md",
+        "calc": "checks/calc-P-09.mjs",
+        "figures": "scripts/figures-P-09.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-10",
+      "subject": "physics",
+      "title": "静电场：场强、电势、电容器与带电粒子",
+      "curriculum": "必修3·静电场",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 75/0。A4 PDF 教师版 13 页、学生版 12 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-10-electrostatics.md",
+        "deliverable": "deliverables/P-10-electrostatics.html",
+        "assets": [
+          "assets/physics/electrostatic-superposition.svg",
+          "assets/physics/electrostatic-field-graph.svg",
+          "assets/physics/capacitor-fixed-quantity.svg",
+          "assets/physics/capacitor-current-trace.svg",
+          "assets/physics/electrostatic-particle-stages.svg"
+        ],
+        "check": "checks/physics-P-10.md",
+        "calc": "checks/calc-P-10.mjs",
+        "figures": "scripts/figures-P-10.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-11",
+      "subject": "physics",
+      "title": "恒定电流与电路分析",
+      "curriculum": "必修3·电路及其应用",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-08。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 76/0。A4 PDF 教师版 15 页、学生版 12 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-11-dc-circuits.md",
+        "deliverable": "deliverables/P-11-dc-circuits.html",
+        "assets": [
+          "assets/physics/dc-load-lines.svg",
+          "assets/physics/dc-balanced-bridge.svg",
+          "assets/physics/dc-meter-layouts.svg",
+          "assets/physics/dc-source-fitting.svg",
+          "assets/physics/dc-capacitor-switch.svg"
+        ],
+        "check": "checks/physics-P-11.md",
+        "calc": "checks/calc-P-11.mjs",
+        "figures": "scripts/figures-P-11.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    }
+  ],
+  "batch": {
+    "plan": "批次号沿用总纲。P-10 静电场与 P-11 恒定电流按先修顺序收官批次 2。done 统计全部已验证讲次，remaining 只列批次 2 未完成项。",
+    "done": [
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04",
+      "M-05",
+      "M-06",
+      "M-08",
+      "M-09",
+      "M-10",
+      "M-11",
+      "M-12",
+      "P-01",
+      "P-02",
+      "P-03",
+      "P-04",
+      "P-05",
+      "P-06",
+      "P-07",
+      "P-08",
+      "P-09",
+      "P-10",
+      "P-11"
+    ],
+    "remaining": []
+  },
+  "pending": [
+    "教材印刷页码未核验（无纸书），sources/registry.json 中已标 null 并注明",
+    "外部资料（OpenStax）只核章节号，未逐段比对表述",
+    "未做学生试读"
+  ],
+  "assumptions": [
+    "默认用人教 A 版数学、人教版物理 2019 年版作章节对照，用户未指定地区与卷别",
+    "g 取 10 m/s²，sin37° 取 0.6、cos37° 取 0.8（稿件内均显式声明）",
+    "只给动摩擦因数时，不默认最大静摩擦等于滑动摩擦，按题设缺口处理"
+  ],
+  "reviews": [
+    {
+      "date": "2026-12-03",
+      "by": "外部离线审核（Edge，断网，320/390/478/900 px）",
+      "found": "数学 3 项（1×P1、2×P2）、物理 2 项（1×P1、1×P2）、交付与样式 4 项",
+      "fixed": "全部修正并重建；明细见 checks/math-M-05.md 与 checks/physics-P-04.md 第四节",
+      "residual": [
+        "第三方未重做审核，本轮为自验",
+        "教材印刷页码、PDF 打印分页、学生试读仍未验证"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "by": "版式改造（自验，Edge 无头，1258/878/478 px 三档）",
+      "found": "三类：图标色与纸色冲突、目录落在页尾、Unicode 上下标落到后备字体",
+      "fixed": "五张 SVG 重配色；目录移到信息表后并改两栏；上下标全量改 sub/sup；顺带修 v-t 图压线与辅助线出头",
+      "residual": [
+        "打印分页未实测",
+        "第三轮未请他人复看"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "复审修正与回归验证",
+      "found": "M-05 斜率条件、P-04 例 3 阶段与带端临界、M-04 教材章号、行内代码中的链接误解析",
+      "fixed": "修正并重建两讲。临时样稿复现链接误解析，修复后回归通过。Edge 断网实测 320/390 px 无整页横向溢出，图内可滚动，三处分段式正常。23 条本地文件链接与 14 个页内锚点均有效。",
+      "residual": [
+        "教材印刷页码、PDF 打印分页、学生试读仍未验证"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "讲义内容审核与修正",
+      "found": "M-05 分段端点的极限、两支递增的反例与接缝图；P-04 共速后的摩擦判定、能量账的适用条件和带速可变的追问",
+      "fixed": "修正文稿与两张 SVG，同步复核表并重建成品。反例、能量账和追问条件复算通过。Edge 断网实测 320 px，接缝对齐、流程框文字完整，两页无横向溢出，五图可在图内滚动。",
+      "residual": [
+        "教材印刷页码、PDF 打印分页、学生试读仍未验证"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "verify.mjs 门禁首轮（含 CDP 真实 320/390px 视口）",
+      "found": "mobile-320/390 之前只能测 478px 钳制值；学习目标表对账此前靠人眼",
+      "fixed": "verify.mjs 用 CDP 实测真实视口（iw=320/390 均无溢出）；目标表题号对账自动化（可拦「幽灵例 6」）",
+      "residual": [
+        "PDF 分页仍未实测",
+        "门禁无法替代对抗式内容复审"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "PDF 导出流水线首轮（pypdf 自动抽检）",
+      "found": "progress.json 长期挂起的「PDF 未生成」待办",
+      "fixed": "export-pdf.mjs 落地（教师/学生/纸色三参数）；print CSS 改为长例题可跨页、只保护题干与复核段；A4 实测 595x842pt",
+      "residual": [
+        "PDF 逐页人工目视未做（已做近空白页/字形/内容自动抽检）"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "Phase 1 之 4 首轮（总目录页 + svg-kit）",
+      "found": "index.html 首版缺 M-05/P-04 直达链接（verify 检查逻辑用错字段名）；svg-kit 示例受力图 N/f 方向反（屏幕坐标 y 向下）",
+      "fixed": "verify 改用 name 推导 href；示例方向向量修正并重截图核对；verify 门禁 79/0 全绿",
+      "residual": [
+        "index 移动端未做真机试读（CDP 390/312 无溢出）",
+        "svg-kit 立体几何投影内核接入留待 M-11"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "P-02 首轮（SOP 六步）",
+      "found": "S2/3.1 静摩擦反例用滑动摩擦场景不对题；跨讲链接 ../deliverables 少一级；例 1 行内公式 320px 溢出；calc-P-02 口径混用与二分/单调性方向写反",
+      "fixed": "反例改随加速带共同加速；链接改 ../../deliverables；「≥12 N」拆散文；calc 分族统一口径后全过；verify 115/0",
+      "residual": [
+        "教材页码未核验（无纸书）",
+        "图 1 标注含上限结论（12.8 N ≥ 12 N），学生版保留属体例内教学图"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "M-06 首轮（SOP 六步，公式压测讲）",
+      "found": "math-ml 缺 \\Longrightarrow；320px 下 5 处溢出（7 列公式表 + 4 条长行内公式）；例 6 零点区间笔误；calc 例 4 计数口径首版在网格恰零点重复计数",
+      "fixed": "补长箭头符号；公式表竖排、长公式拆 display/缩短；改 (−4,−3)/(0,1)/(3,4)；计数口径改奇重根穿轴变号；verify 152/0",
+      "residual": [
+        "教材页码未核验（无纸书）",
+        "例 5 界 2 为教学取向宽松放缩（实际 min≈2.664），已在稿件注明"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "by": "P-02 与 M-06 内容复审",
+      "found": "P-02 受力箭头、加速度符号、动态平衡几何、摩擦角与滑动临界；M-06 数根图参数符号与极值、重根判法条件",
+      "fixed": "修订正文、绘图源和复算记录，重建 HTML 并导出教师与学生 PDF。全量门禁 152/0；四份 PDF 逐页缩略图与修订图所在页抽检，学生版追问答案仍收起。",
+      "residual": [
+        "教材印刷页码未核验，未做学生试读"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "by": "M-11／M-12 内容与离线成品复核",
+      "found": "部分点名贴近曲线或棱线；PDF 图与题干分离、解答标签独占页尾；Edge 启动失败时导出命令可能把旧文件报为成功。",
+      "fixed": "调整标注和刻度，例 3、例 4 的图随题干排版，解答标签与首段相连。用本次成功生成的临时 PDF 替换成品；模拟启动失败时返回非零，旧文件保留。复算与实测证据见 checks/math-M-11.md、checks/math-M-12.md。",
+      "residual": [
+        "教材印刷页码未核验，未做学生试读"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "by": "M-12 恢复稿集成（重建 / 门禁 / PDF 重导）",
+      "found": "恢复稿与新配图、复核表不同步：结尾仍写「三张图」，复核表只列三张图；M-11 图 2 视角把体对角线压到竖棱的 0.42 倍，图 3 的 M 标签被推到 65 单位外；M-11/M-12 旧页数记录为 10/8 与 12/9。",
+      "fixed": "结尾改「六张」并补齐复核表；空间标签改为近处压线优先 + 纸色描边（六图标签距点均 20 单位）；图 2 视角改 az −65°、el 30°（AC₁/CC₁ = 2.00）。全量重建后 224/0 全绿，六讲 PDF 全部重导，M-11 11/10 页、M-12 14/10 页，A4 无近空白页，学生版答案正文串确认缺失。",
+      "residual": [
+        "教材印刷页码未核验",
+        "未做学生试读",
+        "P-02 未提交的配图/文字修订因 θ 弧脱离底角已回退，待单独重做"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "by": "P-02 配图与文字重做（单独提交）",
+      "found": "图 1 物块未随斜面旋转、三力自中心出发致 f 箭头大半藏在块内；图 2 两状态叠在同一三角形上，T₁/T₂ 边长与标注对调、滑移线与 T₁ 不平行、标签互相压线；图 3 两面板说明文字在中缝互压、37° 标注贴线、块内 G 标注被箭头穿过；例 1 换成 μs = 0.5 后沿用「沿斜面向上为正」却给出正加速度，符号口径不闭合；S4 答案一条行内公式在 320px 下宽 300px、超出 34px。",
+      "fixed": "重写 figures-P-02.mjs（题设口径 0.6/0.8 统一，内嵌边长↔力值、直角点积、临界取等断言）：图 1 物块旋转贴合斜面、三力自边界出发、整体左移居中；图 2 拆两面板并重算 T₁ 边（16 N / 144 px）与 T₂ 边（12 N / 108 px），滑移线过 A 且平行 T₁；图 3 补 G 箭头、面板标题与统一比例尺，标注全部让线。例 1 增「本段改取沿斜面向下为正」并解释 a > 0；S4 拆成两式。三图 getBBox 越界 0 项，1366/390/320 无横向溢出，灰度下箭头/虚线/标注可辨。PDF 重导教师 13 页、学生 11 页，学生版解答隐藏。verify 224/0。",
+      "residual": [
+        "教材印刷页码未核验，未做学生试读",
+        "math-ml 在函数名前不补细空格，`mg\\sin\\theta` 成品读作 mgsinθ（六讲共通，本轮未改引擎）"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "by": "批次 1 跨讲互链与总目录核对",
+      "found": "① P-02 元信息把先修写成「摩擦方向的相对运动判定（P-04 第 1 节同源）」，既把下游讲次 P-04 当前置，也与总纲 outline.json 的 P-01 不符；② P-02 §3.1 引「P-04 第 1 节」，而 P-04 该内容实际在 3.1 节，章节号已失效；③ P-04「本讲不做什么」写「归 P-04 的下一节」，在本讲页面内指向自己；④ M-06 元信息把先修声明为「M-05 的接缝取到/仅趋近口径」，但正文从未提及分段函数或 M-05，声明与调用脱节。总目录页 18 条先修关系、M-11 与 M-12 的先修链、M-05 与 M-06 的单调性分工经核对无误。",
+      "fixed": "P-02 先修改为「P-01 运动的描述与图像（参考系与相对运动的语言）；力的合成分解、作用力与反作用力」，§3.1 的跨讲引用改为 P-04 的 3.1 节；P-04 自指改为「归同一知识点的『板块』一节」；M-06 在「零点与边界」易错块后补一句互链，指到 M-05 的 3.2 节与 4.4 节。新建 checks/cross-links.md 作为批次级互链核对台账，四份单讲台账各加一节互链记录。重建六讲无公式错误，全量 verify 224/0；重导 P-02、P-04、M-06、M-12 共 8 份 PDF，页数与本轮前一致（13/11、13/10、14/13、14/10），无近空白页。",
+      "residual": [
+        "教材印刷页码仍未核验（无纸书）",
+        "批次 2 各讲与批次 1 的衔接（P-03←P-02、M-07/M-08 与 M-06 的导数应用链）留待下一批次核对"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "by": "现有 14 讲整批审核与优化",
+      "found": "旧 PDF 尚含竖线失配；部分图说明显示裸星号，公式粗体字重未落实。若干跨题通用判据缺少成立条件，涉及数根、导数、三角分式、立体几何和摩擦能量账。",
+      "fixed": "修订讲义正文及相关复算，重建 14 讲。全量浏览器门禁 605/0，包括图说明、公式字重和竖线对齐。最新双版 PDF 的页数与遮蔽核对记录见 checks/corpus-review-2026-12-07.md。",
+      "residual": [
+        "教材印刷页码未核验",
+        "未做学生试读"
+      ]
+    }
+  ],
+  "design": {
+    "system": "kami（纸）：暖纸底 #f5f4ed + 单一藏青 #1B365D + 衬线撑层级",
+    "tokens": "scripts/build.mjs 顶部 const CSS 的 :root",
+    "fonts": "STSong → SimSun → Georgia（本机无 TsangerJinKai02）",
+    "deviations": [
+      "标题与粗体用 600/700：STSong 无 500 档，500 会退化成常规体",
+      "打印改白底省墨；屏幕保持纸色",
+      "Unicode 上下标由构建器改写成 sub/sup，避免落到后备字体按全角排"
+    ],
+    "canvas": "桌面 1200px 双栏书桌（左 252px 书签栏 + 右 880px 纸面，76px 内边距，17px/1.8）；<=1159px 收起为吸顶薄栏 + 抽屉",
+    "semanticBlocks": ":::concept（藏青书眉块）、:::example（象牙纸笺+藏青左脊，自动拆分题干/解/复核）、:::pitfall（淡暖赭底+赭石左脊，对照表标 ✕/✓）、:::practice（点线试卷框）",
+    "navigation": "纯原生 JS 离线可用：跨讲义切换、全文搜索（/ 或 Ctrl+K、高亮、步进、命中自动展开折叠）、两级目录 ScrollSpy、刷题模式（隐藏/显示例题解答）、全部答案展开/收起；打印态隐藏所有交互控件"
+  },
+  "tooling": {
+    "verify": {
+      "command": "node lecture_notes/scripts/verify.mjs",
+      "checks": "静态（脚本语法/:::残留/语义块/锚点链接/SVG #fig-* 隔离与违规色/公式错误/目标表题号对账）+ 浏览器（桌面1440/平板900 探针；真实 320/390px 用 CDP Emulation.setDeviceMetricsOverride；桌面档新增配图文字门禁：每处 <text> 的屏幕矩形须落在画布内且两两不重叠）+ calc-*.mjs 复算聚合 + progress/outline 对账",
+      "baseline": "批次 2 收官全量门禁 925 项通过、0 失败（22 讲）。另核对 23 个 HTML 文件的 717 条站内链接及锚点。"
+    },
+    "exportPdf": {
+      "command": "node lecture_notes/scripts/export-pdf.mjs [--student] [--paper-tint] [ID...]",
+      "output": "deliverables/pdf/（gitignore，按需构建）",
+      "validation": "检查 A4 尺寸、页数、图注、学生版答案遮蔽，重点页查看灰度配图和公式",
+      "baseline": "批次 2 收官共 22 讲、44 份师生 PDF，合计 640 页，全部为 A4。P-10、P-11 的两版均保留五张图，诊断、例题和自测答案遮蔽抽查通过。"
+    },
+    "indexPage": {
+      "command": "随 build.mjs 全量构建自动生成 deliverables/index.html",
+      "features": "学科/状态筛选 + 标题知识点搜索（/ 聚焦）+ 四层目标摘要 + 先修关系（已建成可点）+ 成品直达链接",
+      "sidebar": "跨讲下拉按学科 <optgroup> 分组；顶部「← 全部讲义」入口",
+      "baseline": "2026-12-04 首轮：verify 新增 6 项检查全过；CDP 390px 实测无溢出"
+    },
+    "svgKit": {
+      "path": "scripts/svg-kit.mjs",
+      "exports": "PALETTE（与 build.mjs CSS :root 同源）/ figStyle（#fig-<slug> 作用域）/ mapper/grid/axes/plot/dot/text/auxLine/spatialProjector/forceArrow/angleArc/block/hatch/svgDoc/writeSvg",
+      "smoke": "node scripts/svg-kit-example.mjs → tmp/svgkit/ 两张示例图（分段函数曲线 + 斜面受力图），截图核对通过"
+    },
+    "engine": {
+      "path": "scripts/math-ml.mjs（LaTeX 子集 → MathML）+ scripts/table-split.mjs（表格按未受保护的竖线切列）",
+      "regression": "checks/calc-mathml.mjs（33 正例 + 9 反例 + 8 细空格 + 12 符号输出）、checks/calc-table.mjs（12 例切分）",
+      "baseline": "2026-12-05 起可用 \\arcsin/\\arccos/\\arctan、\\not\\subset/\\nsubseteq/\\nsupseteq/\\supset/\\supseteq/\\mid/\\bar/\\square；表格切分跳过 $...$、`...`、\\| 内的竖线"
+    }
+  }
+}

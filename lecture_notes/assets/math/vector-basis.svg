@@ -1,0 +1,32 @@
+<svg id="fig-m09-basis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 246" role="img" aria-label="基底位移从 P 经 T 到 Q，射线延长至 R" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m09-basis{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m09-basis text{font-size:13px;fill:#3d3d3a}
+#fig-m09-basis .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m09-basis .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m09-basis .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m09-basis .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m09-basis .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m09-basis .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m09-basis .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m09-basis .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m09-basis .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m09-basis .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m09-basis .fig-label{font-size:12px}
+#fig-m09-basis .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="133" y1="202" x2="205" y2="112" stroke="#3d3d3a" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="205" y1="112" x2="277" y2="22" stroke="#3d3d3a" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line class="arrow" x1="133" y1="202" x2="169" y2="184" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="169,184 162.01,184.31 164.56,189.41" fill="#1B365D"/>
+<line class="arrow" x1="169" y1="184" x2="205" y2="112" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="205,112 199.59,116.44 204.69,118.99" fill="#8b4513"/>
+<circle cx="133" cy="202" r="3.15" fill="#3d3d3a"/>
+<circle cx="205" cy="112" r="3.15" fill="#3d3d3a"/>
+<circle cx="277" cy="22" r="3.15" fill="#3d3d3a"/>
+<text x="121" y="220" text-anchor="end">P (1, 1)</text>
+<text x="170" y="206" text-anchor="start">e</text>
+<text x="202" y="152" text-anchor="start">2f</text>
+<text x="217" y="116" text-anchor="start">Q (5, 6)</text>
+<text x="291" y="26" text-anchor="start">R (9, 11)</text>
+</svg>

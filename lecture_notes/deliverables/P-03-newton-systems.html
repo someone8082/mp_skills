@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-03 牛顿定律与连接体</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-03 牛顿定律与连接体</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html" selected>P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-牛顿第二定律与超重失重">3.1 牛顿第二定律与超重失重</a></li><li><a class="lv3" href="#h4-3-2-瞬时加速度-细绳-接触面突变-vs-轻弹">3.2 瞬时加速度：细绳/接触面突变 vs 轻弹簧不突变</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-连接体-整体法与隔离法互译">4.1 连接体：整体法与隔离法互译</a></li><li><a class="lv3" href="#h7-4-2-动力学图像-a-text-F-解码与-F">4.2 动力学图像：$a\text{–}F$ 解码与 $F\text{–}t$ 过程翻译</a></li><li><a class="lv3" href="#h8-4-3-高考综合易错对照">4.3 高考综合易错对照</a></li><li><a class="lv2" href="#h9-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h10-5-1-探究牛顿第二定律实验-控制变量与系统误差">5.1 探究牛顿第二定律实验：控制变量与系统误差</a></li><li><a class="lv3" href="#h11-5-2-力学三大观点的选用判据与双路互校">5.2 力学三大观点的选用判据与双路互校</a></li><li><a class="lv3" href="#h12-5-3-开放追问">5.3 开放追问</a></li><li><a class="lv2" href="#h13-六-自测">六、自测</a></li><li><a class="lv2" href="#h14-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-03 牛顿定律与连接体</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-03（对应 <code>docs/handout/outline.json</code>）</td></tr><tr><td>学科 / 模块</td><td>物理 · 必修 1 相互作用与运动规律</td></tr><tr><td>教材对照</td><td>人教版必修第一册 第四章 运动和力的关系（4.1–4.6，含实验与超重失重）（印刷页码未核验）</td></tr><tr><td>先修</td><td><a href="P-01-kinematics-graphs.html">P-01 · 运动的描述与图像</a>、<a href="P-02-friction-balance.html">P-02 · 摩擦方向、动态平衡与临界</a></td></tr><tr><td>建议课时</td><td>3 课时：单物体与瞬时加速度 1 课时，连接体与动力学图像 1 课时，实验误差与三大观点 1 课时</td></tr><tr><td>版本</td><td>v1.0 · 2026-12-06</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h9-五-选读拓展">五、选读拓展</a></li><li><a href="#h13-六-自测">六、自测</a></li><li><a href="#h14-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<p>同一份材料按四种读法组织，读者按自己的缺口选入口。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>对单物体列牛顿第二定律方程并区分合力与单个外力；说出胡克定律与超重失重的加速度判据</td><td>诊断题 D1–D4</td></tr><tr><td>课内基础</td><td>用 <math><mi>N</mi><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi></math> 判断超重、失重与完全失重；区分细绳/接触面突变与轻弹簧弹力不突变，求约束解除瞬间的加速度</td><td>例 1、例 2，自测 S1、S2</td></tr><tr><td>高考综合</td><td>对共加速度连接体用「整体求 <math><mi>a</mi></math> → 隔离求内力」求解并识别异方向加速度陷阱；由受力方程解码 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 与 <math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 动力学图像</td><td>例 3、例 4，自测 S3、S4</td></tr><tr><td>选读拓展</td><td>分析探究牛顿第二定律实验中 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math> 的系统误差与图像截距故障；用力学三大观点（力、能、动量）的选用判据双路求解并互校</td><td>例 5、例 6，开放追问</td></tr></tbody></table></div>
+<div class="note-editorial"><p><strong>本讲不做什么</strong>：不重复叠放体双临界细节（已在 <a href="P-02-friction-balance.html">P-02 · 摩擦方向、动态平衡与临界</a> 4.2/4.3 节展开）；不展开传送带共速与滑块—木板相对滑动（归 <a href="P-04-friction-belt.html">P-04 · 摩擦力与传送带</a>）；不系统推导功能关系与动量守恒（分别归后续功与能、动量主线，本讲只在 5.2 节建立三大观点的选用与互校口径）。</p></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<p>四个先修关不打通，列动力学方程必出错：合力与外力混用、拿速度方向判超重失重、胡克定律漏换米、约束一断还当成同一加速度。</p>
+<section class="blk blk-practice" id="blk-0" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 质量 <math><mi>m</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块在水平地面上受向右 <math><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math> 拉力与向左 <math><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math> 滑动摩擦力。求加速度大小与方向。</li><li><strong>D2</strong> 判断并说明理由：「物体向上运动时一定处于超重状态，向下运动时一定处于失重状态。」</li><li><strong>D3</strong> 轻弹簧原长 <math><mn>10</mn><mspace width="0.278em"/><mtext>cm</mtext></math>，在弹性限度内受 <math><mn>2</mn><mspace width="0.278em"/><mtext>N</mtext></math> 拉力伸长至 <math><mn>14</mn><mspace width="0.278em"/><mtext>cm</mtext></math>。求劲度系数 <math><mi>k</mi></math>。</li><li><strong>D4</strong> 两物块由绷紧轻绳相连一起向右加速。若某瞬间剪断细绳，剪断瞬间两物块的加速度是否仍必然相等？</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：<math><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，水平向右。合力 <math><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mn>10</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>，故 <math><mi>a</mi><mo>=</mo><mn>6</mn><mo>/</mo><mn>2</mn><mo>=</mo><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。<strong>缺口信号</strong>：直接拿拉力 <math><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math> 除以 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 得 <math><mn>5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，把「单个外力」错当「合外力」。</li><li>D2：错。超重与失重只取决于<strong>竖直加速度方向</strong>，与速度方向无关（向下减速时加速度向上，仍是超重）。<strong>缺口信号</strong>：把「运动方向」和「加速度方向」混为一谈。</li><li>D3：<math><mi>k</mi><mo>=</mo><mn>50</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。伸长量 <math><mi mathvariant="normal">Δ</mi><mi>l</mi><mo>=</mo><mn>0.14</mn><mo>−</mo><mn>0.10</mn><mo>=</mo><mn>0.04</mn><mspace width="0.278em"/><mtext>m</mtext></math>，由 <math><mi>F</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mi>l</mi></math> 得 <math><mi>k</mi><mo>=</mo><mn>2</mn><mo>/</mo><mn>0.04</mn><mo>=</mo><mn>50</mn><mspace width="0.278em"/><mtext>N/m</mtext></math>。<strong>缺口信号</strong>：直接用总长 <math><mn>14</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 代替形变量 <math><mi mathvariant="normal">Δ</mi><mi>l</mi></math>，或忘记把 <math><mtext>cm</mtext></math> 换算为 <math><mtext>m</mtext></math>。</li><li>D4：不一定相等。轻绳是刚性单向约束，剪断瞬间张力突变为零，两物块约束解除，必须各自按剪断后的新合力重新计算加速度。<strong>缺口信号</strong>：沿用剪断前的整体加速度。</li></ul>
+<p>四项全对可直接从第三节开始；D2、D4 有疑问的，3.1 与 3.2 节是必读。</p>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-牛顿第二定律与超重失重">3.1 牛顿第二定律与超重失重</h3>
+<p>牛顿第二定律 <math><msub><mover accent="true"><mrow><mi>F</mi></mrow><mo stretchy="false">→</mo></mover><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi>m</mi><mover accent="true"><mrow><mi>a</mi></mrow><mo stretchy="false">→</mo></mover></math> 有两条铁律：<strong>矢量同向性</strong>（加速度方向始终与合外力方向一致）与<strong>瞬时性</strong>（合力改变的同一瞬间，加速度同步改变）。</p>
+<section class="blk blk-concept" id="blk-1" data-kind="concept" data-label="解题步骤：单物体动力学与超重失重">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：单物体动力学与超重失重</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：已知受力求运动（或已知运动求某力），或出现「台秤示数」「视重」「升降机加减速」「超重 / 失重 / 完全失重」。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（定对象、坐标系与正方向）</strong>：明确研究对象；沿加速度方向（或竖直方向）建立坐标轴，电梯题固定取<strong>竖直向上为正</strong>。 2. <strong>第二步（画规范受力图列分量式）</strong>：按「重力 → 弹力 → 摩擦力 → 其他外力」画出实际受力（绝不画「惯性力」或「超重力」），列 <math><mo movablelimits="true">∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>x</mi></msub></math>、<math><mo movablelimits="true">∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>y</mi></msub></math>。竖直电梯里写 <span class="math-display"><math display="block"><mi>N</mi><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>N</mi><mo>=</mo><mi>m</mi><mo>(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo>)</mo><mo>。</mo></math></span> 3. <strong>第三步（桥梁衔接运动学）</strong>：加速度 <math><mi>a</mi></math> 是联系「受力」与「运动」的唯一桥梁；已知运动求力时先用 <a href="P-01-kinematics-graphs.html">P-01</a> 运动学公式定 <math><mi>a</mi></math>，再代入动力学方程。 4. <strong>第四步（读视重判超失重）</strong>：由牛顿第三定律，台秤示数（视重）等于支持力大小 <math><mi>N</mi></math>（或绳拉力 <math><mi>T</mi></math>）。</li><li><strong>分岔判据</strong>： - <math><mi>a</mi><mo>&gt;</mo><mn>0</mn></math>（加速度<strong>向上</strong>，包括向上加速与向下减速）：<math><mi>N</mi><mo>&gt;</mo><mi>m</mi><mi>g</mi></math> → <strong>超重</strong>； - <math><mi>a</mi><mo>&lt;</mo><mn>0</mn></math>（加速度<strong>向下</strong>，包括向下加速与向上减速）：<math><mi>N</mi><mo>&lt;</mo><mi>m</mi><mi>g</mi></math> → <strong>失重</strong>； - <math><mi>a</mi><mo>=</mo><mo>−</mo><mi>g</mi></math>（仅受重力）：<math><mi>N</mi><mo>=</mo><mn>0</mn></math> → <strong>完全失重</strong>。</li><li><strong>收尾检验</strong>：超重失重不改变物体的真实重力 <math><mi>m</mi><mi>g</mi></math>，改变的只是支持力/拉力（视重）；检查 <math><mi>N</mi><mo>≥</mo><mn>0</mn></math> 是否满足接触面只能推的约束。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-2" data-kind="example" data-label="例 1（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mi>m</mi><mo>=</mo><mn>60</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的乘客站在升降机的台秤上，<math><mi>g</mi></math> 取 <math><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。求以下三种状态下台秤的示数（视重），并判断乘客处于超重还是失重状态：<math><mo>(</mo><mn>1</mn><mo>)</mo></math> 升降机以 <math><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> 向下加速；<math><mo>(</mo><mn>2</mn><mo>)</mo></math> 升降机<strong>向下运动</strong>但以 <math><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> 减速；<math><mo>(</mo><mn>3</mn><mo>)</mo></math> 曳引绳突然断裂，升降机自由下落。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定对象与正方向）</strong>：以乘客为研究对象，取<strong>竖直向上为正方向</strong>，乘客真实重力 <math><mi>m</mi><mi>g</mi><mo>=</mo><mn>600</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</p>
+<p><strong>第二步（受力分析列方程）</strong>：乘客受竖直向下的重力 <math><mi>m</mi><mi>g</mi></math> 与台秤竖直向上的支持力 <math><mi>N</mi></math>，由牛顿第二定律：</p>
+<div class="math-display"><math display="block"><mi>N</mi><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>N</mi><mo>=</mo><mi>m</mi><mo>(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo>)</mo><mo>。</mo></math></div>
+<p><strong>第三步（逐态代入加速度符号并判超失重）</strong>：</p>
+<ul><li><strong><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 向下加速</strong>：加速度向下，取 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>， <span class="math-display"><math display="block"><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mn>60</mn><mo>×</mo><mo>(</mo><mn>10</mn><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>480</mn><mspace width="0.278em"/><mtext>N</mtext><mo>&lt;</mo><mn>600</mn><mspace width="0.278em"/><mtext>N</mtext><mo>，</mo></math></span> 台秤示数 <math><mn>480</mn><mspace width="0.278em"/><mtext>N</mtext></math>，处于<strong>失重</strong>状态。</li><li><strong><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 向下减速</strong>：速度向下但正在减速，加速度方向与速度相反即<strong>竖直向上</strong>，故取 <math><mi>a</mi><mo>=</mo><mo>+</mo><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>， <span class="math-display"><math display="block"><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mn>60</mn><mo>×</mo><mo>(</mo><mn>10</mn><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>720</mn><mspace width="0.278em"/><mtext>N</mtext><mo>&gt;</mo><mn>600</mn><mspace width="0.278em"/><mtext>N</mtext><mo>，</mo></math></span> 台秤示数 <math><mn>720</mn><mspace width="0.278em"/><mtext>N</mtext></math>，处于<strong>超重</strong>状态。</li><li><strong><math><mo>(</mo><mn>3</mn><mo>)</mo></math> 自由下落</strong>：<math><mi>a</mi><mo>=</mo><mo>−</mo><mi>g</mi><mo>=</mo><mo>−</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>， <span class="math-display"><math display="block"><msub><mi>N</mi><mn>3</mn></msub><mo>=</mo><mn>60</mn><mo>×</mo><mo>(</mo><mn>10</mn><mo>−</mo><mn>10</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>，</mo></math></span> 台秤示数为 <math><mn>0</mn></math>，处于<strong>完全失重</strong>状态。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>三种状态下人的真实重力始终是 <math><mn>600</mn><mspace width="0.278em"/><mtext>N</mtext></math>；对比 <math><mo>(</mo><mn>1</mn><mo>)</mo></math> 与 <math><mo>(</mo><mn>2</mn><mo>)</mo></math>，两者速度均向下，仅加速度反向，示数从 <math><mn>480</mn><mspace width="0.278em"/><mtext>N</mtext></math> 跃升至 <math><mn>720</mn><mspace width="0.278em"/><mtext>N</mtext></math>，验证了「超重失重只看 <math><mi>a</mi></math> 方向、不看 <math><mi>v</mi></math> 方向」。✓</p></div></div>
+</section>
+<h3 id="h4-3-2-瞬时加速度-细绳-接触面突变-vs-轻弹">3.2 瞬时加速度：细绳/接触面突变 vs 轻弹簧不突变</h3>
+<section class="blk blk-concept" id="blk-3" data-kind="concept" data-label="解题步骤：约束解除瞬间的瞬时加速度">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：约束解除瞬间的瞬时加速度</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：题目出现「剪断细绳瞬间」「突然撤去外力/挡板瞬间」「烧断瞬间」，系统同时含有轻绳/刚性杆/接触面与轻弹簧（或橡皮条）。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（先算剪断前的静态力）</strong>：在事件发生前的平衡状态下，逐个求出所有绳拉力 <math><mi>T</mi></math>、接触弹力 <math><mi>N</mi></math> 与弹簧弹力 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub></math>。 2. <strong>第二步（按元件性质判「变」与「不变」）</strong>： - <strong>可突变元件</strong>：轻绳、轻杆、刚性接触面——微小形变瞬间恢复，约束解除时其弹力<strong>立即突变为零</strong>（或立即重算新值）； - <strong>不突变元件</strong>：完好且两端挂有质量物体的轻弹簧（或橡皮条）——形变量 <math><mi mathvariant="normal">Δ</mi><mi>l</mi></math> 宏观连续不能瞬间跳变，故剪断瞬间其弹力 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mi>l</mi></math> <strong>大小与方向均保持原值不变</strong>。 3. <strong>第三步（重画剪断瞬间受力图）</strong>：把归零的力抹去、保留不变的弹簧力，对每个物体独立列出 <math><msub><mover accent="true"><mrow><mi>F</mi></mrow><mo stretchy="false">→</mo></mover><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi>m</mi><mover accent="true"><mrow><mi>a</mi></mrow><mo stretchy="false">→</mo></mover></math>。 4. <strong>第四步（读出大小与方向）</strong>：分别写出各物体瞬时加速度的大小与方向。</li><li><strong>分岔判据</strong>：若被剪断的恰好是<strong>轻弹簧本身</strong>（或弹簧一端变成自由端无质量），该弹簧弹力也立刻归零；只有<strong>完好且仍连接着质量物块</strong>的弹簧才保持弹力不变。</li><li><strong>收尾检验</strong>：极端检验——把下方物块质量令为 <math><mn>0</mn></math>，上方物块剪绳后应退化为自由落体 <math><mi>a</mi><mo>=</mo><mi>g</mi></math>。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-4" data-kind="example" data-label="例 2（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量分别为 <math><msub><mi>m</mi><mi>A</mi></msub><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>kg</mtext></math>、<math><msub><mi>m</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的两小球用轻弹簧与细绳竖直悬挂于天花板（图 1），系统保持静止，<math><mi>g</mi></math> 取 <math><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。分两种构型求剪断细绳<strong>瞬间</strong> A、B 的加速度：<math><mo>(</mo><mn>1</mn><mo>)</mo></math> 构型甲：天花板—细绳—A—轻弹簧—B，剪断顶部细绳；<math><mo>(</mo><mn>2</mn><mo>)</mo></math> 构型乙：天花板—轻弹簧—A—细绳—B，剪断 A、B 间细绳。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 构型甲（剪断顶部细绳）</strong>：</p>
+<ul><li><strong>第一步（剪断前平衡力）</strong>：隔离 B 得弹簧弹力 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>=</mo><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>（向上拉 B、向下拉 A）；对整体得顶部细绳拉力 <math><mi>T</mi><mo>=</mo><mo>(</mo><msub><mi>m</mi><mi>A</mi></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub><mo>)</mo><mi>g</mi><mo>=</mo><mn>30</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</li><li><strong>第二步（判突变与不突变）</strong>：剪断顶部细绳瞬间，<math><mi>T</mi><mo>→</mo><mn>0</mn></math>（突变）；下方弹簧完好且两端挂有 A、B，<math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math> 保持不变。</li><li><strong>第三步（重算各球瞬时加速度）</strong>： - 对 A（受向下重力 <math><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math> 与向下弹簧拉力 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>），取向下为正： <span class="math-display"><math display="block"><msub><mi>a</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>A</mi></msub><mi>g</mi><mo>+</mo><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mi>A</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mo>+</mo><mn>20</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>30</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>（</mo><mtext>竖直向下</mtext><mo>）</mo><mo>。</mo></math></span> - 对 B（受向下重力 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math> 与向上弹簧拉力 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>）：合力仍为零，故 <math><msub><mi>a</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn></math>。</li></ul>
+<p><strong><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 构型乙（剪断 A、B 间细绳）</strong>：</p>
+<ul><li><strong>第一步（剪断前平衡力）</strong>：隔离 B 得中间细绳拉力 <math><mi>T</mi><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>=</mo><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>；对整体得顶部弹簧拉力 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><mo>(</mo><msub><mi>m</mi><mi>A</mi></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub><mo>)</mo><mi>g</mi><mo>=</mo><mn>30</mn><mspace width="0.278em"/><mtext>N</mtext></math>（向上拉 A）。</li><li><strong>第二步（判突变与不突变）</strong>：剪断中间细绳瞬间，<math><mi>T</mi><mo>→</mo><mn>0</mn></math>；顶部弹簧完好，<math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><mn>30</mn><mspace width="0.278em"/><mtext>N</mtext></math> 保持不变。</li><li><strong>第三步（重算各球瞬时加速度）</strong>： - 对 A（受向上弹簧拉力 <math><mn>30</mn><mspace width="0.278em"/><mtext>N</mtext></math> 与向下重力 <math><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math>），取向上为正： <span class="math-display"><math display="block"><msub><mi>a</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>−</mo><msub><mi>m</mi><mi>A</mi></msub><mi>g</mi></mrow><mrow><msub><mi>m</mi><mi>A</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>30</mn><mo>−</mo><mn>10</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>20</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>（</mo><mtext>竖直向上</mtext><mo>）</mo><mo>。</mo></math></span> - 对 B（仅受重力 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>）：<math><msub><mi>a</mi><mi>B</mi></msub><mo>=</mo><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>（竖直向下）。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>构型甲中若令 <math><msub><mi>m</mi><mi>B</mi></msub><mo>→</mo><mn>0</mn></math>，则 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>→</mo><mn>0</mn></math>，<math><msub><mi>a</mi><mi>A</mi></msub><mo>→</mo><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，退化为单球自由落体；构型乙中剪断前 A 受 <math><mn>30</mn><mo>−</mo><mn>10</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>0</mn></math> 平衡，剪去向下 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math> 后净合力恰为向上 <math><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>，得 <math><mn>20</mn><mo>/</mo><mn>1</mn><mo>=</mo><mn>20</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，两路自洽。✓</p></div></div>
+</section>
+<figure class="fig"><div class="fig-body"><svg id="fig-p03-instant-cut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="例 2 绳与弹簧剪断瞬间对比：构型甲剪顶部绳得 aA 向下 30、aB 为 0；构型乙剪中间绳得 aA 向上 20、aB 向下 10" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-instant-cut{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-instant-cut text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-instant-cut .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-instant-cut .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-instant-cut .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-instant-cut .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-instant-cut .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-instant-cut .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-instant-cut .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-instant-cut .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-instant-cut .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-instant-cut .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-instant-cut .fig-label{font-size:12px}
+#fig-p03-instant-cut .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-instant-cut .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-p03-instant-cut .sub-note{font-size:11px;fill:#6b6a64}
+</style>
+<text class="panel-title" x="160" y="22" text-anchor="middle">构型甲：剪断顶部细绳（T → 0）</text>
+<line x1="90" y1="52" x2="230" y2="52" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="97.78" y1="52" x2="97.78" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="113.33" y1="52" x2="113.33" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="128.89" y1="52" x2="128.89" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="144.44" y1="52" x2="144.44" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="160" y1="52" x2="160" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="175.56" y1="52" x2="175.56" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="191.11" y1="52" x2="191.11" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="206.67" y1="52" x2="206.67" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="222.22" y1="52" x2="222.22" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="160" y1="52" x2="160" y2="112" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="fig-label" x="174" y="78" fill="#8b4513" font-size="11">✕ 剪断细绳</text>
+<path d="M 160 144 L 160 152 L 167 154.1 L 153 158.3 L 167 162.5 L 153 166.7 L 167 170.9 L 153 175.1 L 167 179.3 L 153 183.5 L 167 187.7 L 153 191.9 L 160 194 L 160 202" fill="none" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="144" y="179" text-anchor="end" fill="#1B365D" font-size="11">F弹 = 20 N 不变</text>
+<circle cx="160" cy="128" r="16" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="160" y="132" text-anchor="middle" fill="#141413" font-weight="600">A</text>
+<circle cx="160" cy="222" r="20" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="160" y="226" text-anchor="middle" fill="#141413" font-weight="600">B</text>
+<line class="arrow" x1="196" y1="118" x2="196" y2="172" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="196,172 199.67,163.78 192.33,163.78" fill="#8b4513"/>
+<text class="fig-label" x="204" y="166" fill="#8b4513" font-size="11" text-anchor="start">aA = 30 m/s² ↓</text>
+<text class="fig-label" x="196" y="226" fill="#1B365D" font-size="11" font-weight="600">aB = 0（暂平衡）</text>
+<text class="sub-note" x="160" y="280" text-anchor="middle">mA = 1 kg，mB = 2 kg</text>
+<line x1="336" y1="30" x2="336" y2="275" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="500" y="22" text-anchor="middle">构型乙：剪断中间细绳（T → 0）</text>
+<line x1="430" y1="52" x2="570" y2="52" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="437.78" y1="52" x2="437.78" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="453.33" y1="52" x2="453.33" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="468.89" y1="52" x2="468.89" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="484.44" y1="52" x2="484.44" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="500" y1="52" x2="500" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="515.56" y1="52" x2="515.56" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="531.11" y1="52" x2="531.11" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="546.67" y1="52" x2="546.67" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<line x1="562.22" y1="52" x2="562.22" y2="45" stroke="#6b6a64" stroke-width="1"/>
+<path d="M 500 52 L 500 60 L 507 62.2 L 493 66.6 L 507 71 L 493 75.4 L 507 79.8 L 493 84.2 L 507 88.6 L 493 93 L 507 97.4 L 493 101.8 L 500 104 L 500 112" fill="none" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="484" y="86" text-anchor="end" fill="#1B365D" font-size="11">F弹 = 30 N 不变</text>
+<line x1="500" y1="144" x2="500" y2="202" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="fig-label" x="484" y="179" text-anchor="end" fill="#8b4513" font-size="11">✕ 剪断细绳</text>
+<circle cx="500" cy="128" r="16" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="500" y="132" text-anchor="middle" fill="#141413" font-weight="600">A</text>
+<circle cx="500" cy="222" r="20" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<text class="fig-label" x="500" y="226" text-anchor="middle" fill="#141413" font-weight="600">B</text>
+<line class="arrow" x1="536" y1="142" x2="536" y2="96" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="536,96 532.33,104.22 539.67,104.22" fill="#1B365D"/>
+<text class="fig-label" x="544" y="102" fill="#1B365D" font-size="11" text-anchor="start">aA = 20 m/s² ↑</text>
+<line class="arrow" x1="536" y1="210" x2="536" y2="248" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="536,248 539.67,239.78 532.33,239.78" fill="#8b4513"/>
+<text class="fig-label" x="544" y="246" fill="#8b4513" font-size="11" text-anchor="start">aB = 10 m/s² ↓</text>
+<text class="sub-note" x="500" y="280" text-anchor="middle">细绳力可突变，完好弹簧弹力不突变</text>
+</svg></div><figcaption>图 1　例 2 绳与弹簧剪断瞬间对比：构型甲剪顶部绳得 aA = 30 m/s² ↓、aB = 0；构型乙剪中间绳得 aA = 20 m/s² ↑、aB = 10 m/s² ↓</figcaption></figure>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-连接体-整体法与隔离法互译">4.1 连接体：整体法与隔离法互译</h3>
+<p>多物体连接体的核心不是死套「先整体后隔离」，而是<strong>先检查各物体是否具有相同矢量加速度</strong>。</p>
+<section class="blk blk-concept" id="blk-5" data-kind="concept" data-label="解题步骤：连接体的整体法与隔离法">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：连接体的整体法与隔离法</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：两个或多个物块靠在一起推动、用轻绳/轻杆相连、或跨过定滑轮联动，要求求系统加速度与物体间内力（弹力 <math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math>、绳拉力 <math><mi>T</mi></math>）。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（先查加速度是否同向同大）</strong>：确认所有物块在研究时段内是否有相同的加速度矢量 <math><mover accent="true"><mrow><mi>a</mi></mrow><mo stretchy="false">→</mo></mover></math>（大小和方向都相同）。 2. <strong>第二步（共加速度：先整体求 <math><mi>a</mi></math>）</strong>：把系统视作总质量 <math><mi>M</mi><mo>=</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mi>i</mi></msub></math> 的整体，<strong>只画外力、忽略系统内力</strong>，列 <math><mo movablelimits="true">∑</mo><msub><mi>F</mi><mrow><mtext>外</mtext></mrow></msub><mo>=</mo><mo>(</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mi>i</mi></msub><mo>)</mo><mi>a</mi></math> 求出共同加速度 <math><mi>a</mi></math>。 3. <strong>第三步（再隔离受力最少的单件求内力）</strong>：切开目标界面，选受力最简单的那一块（通常是未被外力直接推拉的被动块）单独列式，解出内力 <math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> 或 <math><mi>T</mi></math>。 4. <strong>第四步（异方向加速度：分别隔离联立）</strong>：如定滑轮连接一水平块与一竖直块，两块加速度<strong>方向不同</strong>但沿绳方向大小相等，必须分别对各块隔离列式，再相加消去内力 <math><mi>T</mi></math>。</li><li><strong>分岔判据</strong>： - <strong>光滑或同摩擦因数 <math><mi>μ</mi></math> 的共加速度连接体</strong>（外力 <math><mi>F</mi></math> 只作用于 A 推/拉 B）：直接有内力分配规律 <span class="math-display"><math display="block"><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>B</mi></msub></mrow><mrow><msub><mi>m</mi><mi>A</mi></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub></mrow></mfrac><mi>F</mi><mo>，</mo></math></span> 与 <math><mi>μ</mi></math> 和 <math><mi>g</mi></math> 无关（只要系统真的加速起来）；若两块摩擦因数不同，则不得套用该简式，必须老实隔离求解。 - 若界面靠静摩擦带动（如叠放体），按 <a href="P-02-friction-balance.html">P-02</a> 4.2 节检验所需静摩擦是否超过上限。超界后，对各块分别列式求加速度。对整体仍可用总外力求质心加速度，它是各块加速度按质量加权的平均。</li><li><strong>收尾检验</strong>：把求出的内力代回<strong>另一块</strong>的隔离方程，验证算出的加速度与整体法完全一致。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-6" data-kind="example" data-label="例 3（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 水平地面上有两个紧挨着的物块 A、B（质量 <math><msub><mi>m</mi><mi>A</mi></msub><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math>、<math><msub><mi>m</mi><mi>B</mi></msub><mo>=</mo><mn>3</mn><mspace width="0.278em"/><mtext>kg</mtext></math>），与地面间的动摩擦因数均为 <math><mi>μ</mi><mo>=</mo><mn>0.2</mn></math>，<math><mi>g</mi></math> 取 <math><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。用水平向右的恒力 <math><mi>F</mi><mo>=</mo><mn>25</mn><mspace width="0.278em"/><mtext>N</mtext></math> 推 A（图 2 左），求共同加速度 <math><mi>a</mi></math> 与 A、B 间的弹力 <math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math>。</p>
+<p><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 如图 2 右，光滑水平桌面上质量 <math><msub><mi>m</mi><mi>A</mi></msub><mo>=</mo><mn>3</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块 A 通过轻绳绕过光滑定滑轮，与竖直悬挂、质量 <math><msub><mi>m</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块 B 相连。由静止释放后，求加速度大小 <math><mi>a</mi></math> 与轻绳拉力 <math><mi>T</mi></math>（并比较 <math><mi>T</mi></math> 与 <math><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi></math>）。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 水平推连接体（共加速度）</strong>：</p>
+<ul><li><strong>第一步（检共加速度）</strong>：A、B 紧靠向右一起运动，矢量加速度相同，可用整体法。</li><li><strong>第二步（整体求 <math><mi>a</mi></math>）</strong>：整体总质量 <math><mn>5</mn><mspace width="0.278em"/><mtext>kg</mtext></math>，受向右外力 <math><mi>F</mi><mo>=</mo><mn>25</mn><mspace width="0.278em"/><mtext>N</mtext></math> 与向左总滑动摩擦力 <math><msub><mi>f</mi><mrow><mtext>总</mtext></mrow></msub><mo>=</mo><mi>μ</mi><mo>(</mo><msub><mi>m</mi><mi>A</mi></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub><mo>)</mo><mi>g</mi></math>，代入得 <math><msub><mi>f</mi><mrow><mtext>总</mtext></mrow></msub><mo>=</mo><mn>0.2</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math>， <span class="math-display"><math display="block"><mi>a</mi><mo>=</mo><mfrac><mrow><mn>25</mn><mo>−</mo><mn>10</mn></mrow><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>（</mo><mtext>水平向右</mtext><mo>）</mo><mo>。</mo></math></span></li><li><strong>第三步（隔离受力更少的 B 求内力）</strong>：B 受向右弹力 <math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> 与向左摩擦 <math><msub><mi>f</mi><mi>B</mi></msub><mo>=</mo><mi>μ</mi><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>， <span class="math-display"><math display="block"><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>−</mo><mn>6</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>3</mn><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>15</mn><mspace width="0.278em"/><mtext>N</mtext><mo>。</mo></math></span></li></ul>
+<p><strong><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 定滑轮连接体（加速度异方向）</strong>：</p>
+<ul><li><strong>第一步（判加速度方向）</strong>：A 水平向右加速、B 竖直向下加速，加速度方向不同，不能把「A + B」当同一矢量加速度的刚性整体，须分别隔离；轻绳绷紧且不可伸长，故两者加速度大小相等，记为 <math><mi>a</mi></math>。</li><li><strong>第二步（分别隔离列式）</strong>： - 对 A（水平向右为正）：<math><mi>T</mi><mo>=</mo><msub><mi>m</mi><mi>A</mi></msub><mi>a</mi><mo>=</mo><mn>3</mn><mi>a</mi></math>； - 对 B（竖直向下为正）：<math><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>−</mo><mi>T</mi><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><mi>a</mi></math>，即 <math><mn>20</mn><mo>−</mo><mi>T</mi><mo>=</mo><mn>2</mn><mi>a</mi></math>。</li><li><strong>第三步（联立消元）</strong>：两式相加消去 <math><mi>T</mi></math>，得 <math><mn>20</mn><mo>=</mo><mn>5</mn><mi>a</mi><mo>⇒</mo><mi>a</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，代回得 <math><mi>T</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>N</mtext></math>。因 B 向下加速处于失重状态，绳拉力 <math><mi>T</mi><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>N</mtext></math> <strong>严格小于</strong> <math><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>=</mo><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 隔离 A 回代检验：<math><mi>F</mi><mo>−</mo><msub><mi>f</mi><mi>A</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>25</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>15</mn></math>，恰为 <math><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext><mo>=</mo><msub><mi>m</mi><mi>A</mi></msub><mi>a</mi></math> ✓，且与质量分配公式 <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow></mfrac><mo>×</mo><mn>25</mn><mo>=</mo><mn>15</mn><mspace width="0.278em"/><mtext>N</mtext></math> 吻合（与 <math><mi>μ</mi></math> 无关）。<math><mo>(</mo><mn>2</mn><mo>)</mo></math> 代回 B 方程：<math><mn>20</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>8</mn><mspace width="0.278em"/><mtext>N</mtext><mo>=</mo><mn>2</mn><mo>×</mo><mn>4</mn></math> ✓。</p></div></div>
+</section>
+<figure class="fig"><div class="fig-body"><svg id="fig-p03-connected" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" role="img" aria-label="例 3 两类连接体示意图：左为水平推 A、B 共同加速 3 米每二次方秒、内力 15 牛；右为定滑轮连接体加速度异向但大小均为 4、绳拉力 12 牛" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-connected{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-connected text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-connected .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-connected .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-connected .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-connected .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-connected .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-connected .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-connected .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-connected .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-connected .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-connected .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-connected .fig-label{font-size:12px}
+#fig-p03-connected .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-connected .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-p03-connected .sub-note{font-size:11px;fill:#6b6a64}
+</style>
+<text class="panel-title" x="165" y="22" text-anchor="middle">左：共加速度连接体（水平推）</text>
+<line x1="24" y1="186" x2="310" y2="186" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="34.21" y1="186" x2="34.21" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="54.64" y1="186" x2="54.64" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="75.07" y1="186" x2="75.07" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="95.5" y1="186" x2="95.5" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="115.93" y1="186" x2="115.93" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="136.36" y1="186" x2="136.36" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="156.79" y1="186" x2="156.79" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="177.21" y1="186" x2="177.21" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="197.64" y1="186" x2="197.64" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="218.07" y1="186" x2="218.07" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="238.5" y1="186" x2="238.5" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="258.93" y1="186" x2="258.93" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="279.36" y1="186" x2="279.36" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="299.79" y1="186" x2="299.79" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<rect x="102" y="142" width="56" height="44" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="130" y="168" text-anchor="middle" fill="#3d3d3a">A (2kg)</text>
+<rect x="158" y="142" width="72" height="44" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="194" y="168" text-anchor="middle" fill="#3d3d3a">B (3kg)</text>
+<line class="arrow" x1="44" y1="164" x2="100" y2="164" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="100,164 91.78,160.33 91.78,167.67" fill="#1B365D"/>
+<text class="fig-label" x="54" y="150" fill="#1B365D" font-size="11" text-anchor="start">F = 25 N</text>
+<line class="arrow" x1="120" y1="96" x2="210" y2="96" stroke="#1B365D" stroke-width="1.5"/>
+<polygon points="210,96 201.78,92.33 201.78,99.67" fill="#1B365D"/>
+<text class="fig-label" x="165" y="86" fill="#1B365D" font-size="11" text-anchor="middle">a = 3 m/s²（共向）</text>
+<line x1="158" y1="140" x2="158" y2="124" stroke="#8b4513" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text class="fig-label" x="158" y="118" text-anchor="middle" fill="#8b4513" font-size="11">内力 NAB = 15 N</text>
+<text class="sub-note" x="165" y="232" text-anchor="middle">粗糙地面 μ = 0.2（fA = 4 N，fB = 6 N）</text>
+<text class="sub-note" x="165" y="252" text-anchor="middle">整体求 a → 隔离 B 求内力 NAB</text>
+<line x1="336" y1="30" x2="336" y2="262" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="506" y="22" text-anchor="middle">右：定滑轮连接体（加速度异向）</text>
+<rect x="376" y="118" width="180" height="12" fill="#e8e6dc" stroke="#504e49" stroke-width="1.2"/>
+<line x1="556" y1="118" x2="556" y2="255" stroke="#504e49" stroke-width="1.2"/>
+<line x1="556" y1="118" x2="564" y2="110" stroke="#504e49" stroke-width="1.6"/>
+<circle cx="564" cy="110" r="14" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<circle cx="564" cy="110" r="2.5" fill="#3d3d3a"/>
+<rect x="415" y="78" width="66" height="40" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="448" y="102" text-anchor="middle" fill="#3d3d3a">A (3kg)</text>
+<rect x="553" y="181" width="50" height="38" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="578" y="204" text-anchor="middle" fill="#3d3d3a">B (2kg)</text>
+<line x1="481" y1="96" x2="564" y2="96" stroke="#1B365D" stroke-width="1.6"/>
+<line x1="578" y1="110" x2="578" y2="181" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="518" y="88" text-anchor="middle" fill="#1B365D" font-size="11">T = 12 N</text>
+<line class="arrow" x1="420" y1="62" x2="484" y2="62" stroke="#1B365D" stroke-width="1.5"/>
+<polygon points="484,62 475.78,58.33 475.78,65.67" fill="#1B365D"/>
+<text class="fig-label" x="452" y="52" fill="#1B365D" font-size="11" text-anchor="middle">aA = 4 m/s² →</text>
+<line class="arrow" x1="618" y1="174" x2="618" y2="224" stroke="#8b4513" stroke-width="1.5"/>
+<polygon points="618,224 621.67,215.78 614.33,215.78" fill="#8b4513"/>
+<text class="fig-label" x="624" y="206" fill="#8b4513" font-size="11" text-anchor="start">aB = 4 ↓</text>
+<text class="sub-note" x="462" y="156" text-anchor="middle">光滑桌面（T = mAa）</text>
+<text class="sub-note" x="462" y="246" text-anchor="middle">B 失重：T = 12 N &lt; mBg = 20 N</text>
+</svg></div><figcaption>图 2　例 3 两类连接体：左为共加速度水平推（a = 3 m/s²、NAB = 15 N），右为定滑轮异向加速（a = 4 m/s²、T = 12 N &lt; mBg）</figcaption></figure>
+<h3 id="h7-4-2-动力学图像-a-text-F-解码与-F">4.2 动力学图像：<math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 解码与 <math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 过程翻译</h3>
+<p>延续 <a href="P-01-kinematics-graphs.html">P-01</a> 4.2 节「先写函数式再读斜率截距」的思路，把图像与牛顿第二定律直接挂钩。</p>
+<section class="blk blk-concept" id="blk-7" data-kind="concept" data-label="解题步骤：动力学图像解码">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：动力学图像解码</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给出 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math>、<math><mi>F</mi><mtext>–</mtext><mi>a</mi></math>、<math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 图像，要求反求质量 <math><mi>m</mi></math>、动摩擦因数 <math><mi>μ</mi></math>，或根据变力图像判断物体是否反向及求总位移。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（辨清图中 <math><mi>F</mi></math> 是合力还是某个外力）</strong>：只有 <math><mi>F</mi></math> 是<strong>合外力</strong>时 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图线才必过原点；若 <math><mi>F</mi></math> 是某个外力（存在阻力或重力分量），图线一定带截距。 2. <strong>第二步（由牛顿第二定律写线性函数）</strong>：例如粗糙水平面受拉 <math><mi>F</mi></math>（<math><mi>F</mi><mo>&gt;</mo><mi>μ</mi><mi>m</mi><mi>g</mi></math>）， <span class="math-display"><math display="block"><mi>F</mi><mo>−</mo><mi>μ</mi><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><mi>F</mi><mo>−</mo><mi>μ</mi><mi>g</mi><mo>。</mo></math></span> 由此直接锁定：<math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 斜率 <math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac></math>、横截距 <math><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mi>μ</mi><mi>m</mi><mi>g</mi></math>、延拓纵截距 <math><mo>−</mo><mi>μ</mi><mi>g</mi></math>（若是 <math><mi>F</mi><mtext>–</mtext><mi>a</mi></math> 图，则斜率为 <math><mi>m</mi></math>、纵截距为 <math><mi>μ</mi><mi>m</mi><mi>g</mi></math>）。 3. <strong>第三步（<math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 先转 <math><mi>a</mi><mtext>–</mtext><mi>t</mi></math> 再算速度位移）</strong>：由 <math><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>/</mo><mi>m</mi></math> 画出各段加速度，逐段累加 <math><mi mathvariant="normal">Δ</mi><mi>v</mi></math> 判断速度是否过零。 4. <strong>第四步（检查阶段失效点）</strong>：一旦摩擦方向反转、物块脱离接触面或两块相对滑动，旧直线方程即刻失效，须换新段重列。</li><li><strong>分岔判据</strong>：<math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 图线穿过时间轴（外力反向）只代表<strong>加速度反向</strong>，<strong>不代表物体立刻调头</strong>——物体必须先沿原方向减速到 <math><mi>v</mi><mo>=</mo><mn>0</mn></math> 后才可能反向。</li><li><strong>收尾检验</strong>：核对斜率量纲（<math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 斜率单位为 <math><msup><mtext>kg</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>），并取图上格点代回原受力方程校验。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-8" data-kind="example" data-label="例 4（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 用水平拉力 <math><mi>F</mi></math> 拉水平面上的物块（设最大静摩擦等于滑动摩擦 <math><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><mi>μ</mi><mi>m</mi><mi>g</mi></math>），测得 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图像如图 3 左所示：<math><mi>F</mi><mo>≤</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math> 时 <math><mi>a</mi><mo>=</mo><mn>0</mn></math>，<math><mi>F</mi><mo>&gt;</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math> 时为过 <math><mo>(</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext><mo>,</mo><mn>0</mn><mo>)</mo></math> 与 <math><mo>(</mo><mn>14</mn><mspace width="0.278em"/><mtext>N</mtext><mo>,</mo><mn>5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>)</mo></math> 的直线。求质量 <math><mi>m</mi></math> 与动摩擦因数 <math><mi>μ</mi></math>（<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>）。</p>
+<p><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 另一质量 <math><mi>m</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的物块静止在光滑水平面上，受如图 3 右所示的水平力 <math><mi>F</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> 作用：<math><mn>0</mn><mtext>–</mtext><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内 <math><mi>F</mi><mo>=</mo><mo>+</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>，<math><mn>2</mn><mtext>–</mtext><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内 <math><mi>F</mi><mo>=</mo><mo>−</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>。求 <math><mi>t</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math> 与 <math><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math> 的速度以及 <math><mn>0</mn><mtext>–</mtext><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math> 总位移（并说明 <math><mi>t</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math> 时物块是否立刻反向）。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong><math><mo>(</mo><mn>1</mn><mo>)</mo></math> <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图像解码</strong>：</p>
+<ul><li><strong>第一步（写函数式）</strong>：当 <math><mi>F</mi><mo>&gt;</mo><mi>μ</mi><mi>m</mi><mi>g</mi></math> 时，由 <math><mi>F</mi><mo>−</mo><mi>μ</mi><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi></math> 得 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><mi>F</mi><mo>−</mo><mi>μ</mi><mi>g</mi></math>。</li><li><strong>第二步（读斜率与截距）</strong>：直线斜率 <span class="math-display"><math display="block"><mi>k</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>0</mn></mrow><mrow><mn>14</mn><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.5</mn><mspace width="0.278em"/><msup><mtext>kg</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>m</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext><mo>。</mo></math></span> 横截距 <math><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mi>μ</mi><mi>m</mi><mi>g</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math>，代入 <math><mi>m</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 得 <math><mi>μ</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>20</mn></mrow></mfrac><mo>=</mo><mn>0.2</mn></math>（延拓纵截距为 <math><mo>−</mo><mi>μ</mi><mi>g</mi><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>）。</li></ul>
+<p><strong><math><mo>(</mo><mn>2</mn><mo>)</mo></math> <math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 转运动过程</strong>：</p>
+<ul><li><strong>第一步（求两段加速度）</strong>：光滑无摩擦，<math><mn>0</mn><mtext>–</mtext><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内 <math><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>+</mo><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>；<math><mn>2</mn><mtext>–</mtext><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math> 内 <math><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。</li><li><strong>第二步（逐段求速度与位移）</strong>： - <math><mn>0</mn><mtext>–</mtext><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math>：<math><mi>v</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，<math><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>； - <math><mn>2</mn><mtext>–</mtext><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math>：<math><mi>t</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>s</mtext></math> 时虽外力反向，但物块仍有 <math><mo>+</mo><mn>6</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 的正向速度，因此<strong>不反向</strong>，而是继续向前匀减速：<math><mi>v</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>6</mn><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>×</mo><mn>2</mn><mo>=</mo><mn>0</mn></math>，<math><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>6</mn><mo>+</mo><mn>0</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>m</mtext></math>。</li><li><strong>第三步（汇总）</strong>：<math><mn>0</mn><mtext>–</mtext><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math> 总位移 <math><mi>x</mi><mo>=</mo><mn>6</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>m</mtext></math>（始终沿正方向前进）。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 代回 <math><mi>F</mi><mo>=</mo><mn>14</mn><mspace width="0.278em"/><mtext>N</mtext></math>：<math><mi>a</mi><mo>=</mo><mo>(</mo><mn>14</mn><mo>−</mo><mn>0.2</mn><mo>×</mo><mn>20</mn><mo>)</mo><mo>/</mo><mn>2</mn><mo>=</mo><mn>5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> ✓。<math><mo>(</mo><mn>2</mn><mo>)</mo></math> 图 3 右中 <math><mi>v</mi><mtext>–</mtext><mi>t</mi></math> 虚线三角形底 <math><mn>4</mn><mspace width="0.278em"/><mtext>s</mtext></math>、高 <math><mn>6</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，面积 <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>m</mtext></math>，全程无负速度段。✓</p></div></div>
+</section>
+<figure class="fig"><div class="fig-body"><svg id="fig-p03-dyn-graphs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-label="例 4 动力学图像双面板：左图为 a-F 图像过 (4,0) 与 (14,5) 解得 m 等于 2 千克、μ 等于 0.2；右图为 F-t 反向但 v-t 始终为正减速至 0" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-dyn-graphs{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-dyn-graphs text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-dyn-graphs .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-dyn-graphs .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-dyn-graphs .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-dyn-graphs .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-dyn-graphs .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-dyn-graphs .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-dyn-graphs .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-dyn-graphs .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-dyn-graphs .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-dyn-graphs .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-dyn-graphs .fig-label{font-size:12px}
+#fig-p03-dyn-graphs .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-dyn-graphs .panel-title{font-size:12px;font-weight:600;fill:#141413}
+</style>
+<g><text class="panel-title" x="181" y="18" text-anchor="middle">左：a–F 图像（斜率 = 1/m）</text>
+<line class="grid-line" x1="48" y1="272" x2="48" y2="36"/>
+<line class="grid-line" x1="114.5" y1="272" x2="114.5" y2="36"/>
+<line class="grid-line" x1="181" y1="272" x2="181" y2="36"/>
+<line class="grid-line" x1="247.5" y1="272" x2="247.5" y2="36"/>
+<line class="grid-line" x1="314" y1="272" x2="314" y2="36"/>
+<line class="grid-line" x1="48" y1="251.02" x2="314" y2="251.02"/>
+<line class="grid-line" x1="48" y1="198.58" x2="314" y2="198.58"/>
+<line class="grid-line" x1="48" y1="146.13" x2="314" y2="146.13"/>
+<line class="grid-line" x1="48" y1="93.69" x2="314" y2="93.69"/>
+<line class="grid-line" x1="48" y1="41.24" x2="314" y2="41.24"/>
+<line class="axis-line" x1="48" y1="198.58" x2="314" y2="198.58"/>
+<line class="axis-line" x1="48" y1="272" x2="48" y2="36"/>
+<line class="axis-line" x1="114.5" y1="195.58" x2="114.5" y2="201.58"/>
+<text class="tick-label" x="114.5" y="212.58" text-anchor="middle">4</text>
+<line class="axis-line" x1="181" y1="195.58" x2="181" y2="201.58"/>
+<text class="tick-label" x="181" y="212.58" text-anchor="middle">8</text>
+<line class="axis-line" x1="247.5" y1="195.58" x2="247.5" y2="201.58"/>
+<text class="tick-label" x="247.5" y="212.58" text-anchor="middle">12</text>
+<line class="axis-line" x1="314" y1="195.58" x2="314" y2="201.58"/>
+<text class="tick-label" x="314" y="212.58" text-anchor="middle">16</text>
+<line class="axis-line" x1="45" y1="251.02" x2="51" y2="251.02"/>
+<text class="tick-label" x="41" y="254.52" text-anchor="end">−2</text>
+<line class="axis-line" x1="45" y1="146.13" x2="51" y2="146.13"/>
+<text class="tick-label" x="41" y="149.63" text-anchor="end">2</text>
+<line class="axis-line" x1="45" y1="93.69" x2="51" y2="93.69"/>
+<text class="tick-label" x="41" y="97.19" text-anchor="end">4</text>
+<line class="axis-line" x1="45" y1="41.24" x2="51" y2="41.24"/>
+<text class="tick-label" x="41" y="44.74" text-anchor="end">6</text>
+<text class="tick-label" x="41" y="212.58" text-anchor="end">0</text>
+<text class="fig-label" x="310" y="190.58" text-anchor="end" fill="#504e49">F / N</text>
+<text class="fig-label" x="58" y="48" fill="#504e49">a / (m·s⁻²)</text>
+<polyline class="curve" points="48,198.58 48.28,198.58 48.55,198.58 48.83,198.58 49.11,198.58 49.39,198.58 49.66,198.58 49.94,198.58 50.22,198.58 50.49,198.58 50.77,198.58 51.05,198.58 51.33,198.58 51.6,198.58 51.88,198.58 52.16,198.58 52.43,198.58 52.71,198.58 52.99,198.58 53.26,198.58 53.54,198.58 53.82,198.58 54.1,198.58 54.37,198.58 54.65,198.58 54.93,198.58 55.2,198.58 55.48,198.58 55.76,198.58 56.04,198.58 56.31,198.58 56.59,198.58 56.87,198.58 57.14,198.58 57.42,198.58 57.7,198.58 57.98,198.58 58.25,198.58 58.53,198.58 58.81,198.58 59.08,198.58 59.36,198.58 59.64,198.58 59.91,198.58 60.19,198.58 60.47,198.58 60.75,198.58 61.02,198.58 61.3,198.58 61.58,198.58 61.85,198.58 62.13,198.58 62.41,198.58 62.69,198.58 62.96,198.58 63.24,198.58 63.52,198.58 63.79,198.58 64.07,198.58 64.35,198.58 64.63,198.58 64.9,198.58 65.18,198.58 65.46,198.58 65.73,198.58 66.01,198.58 66.29,198.58 66.56,198.58 66.84,198.58 67.12,198.58 67.4,198.58 67.67,198.58 67.95,198.58 68.23,198.58 68.5,198.58 68.78,198.58 69.06,198.58 69.34,198.58 69.61,198.58 69.89,198.58 70.17,198.58 70.44,198.58 70.72,198.58 71,198.58 71.28,198.58 71.55,198.58 71.83,198.58 72.11,198.58 72.38,198.58 72.66,198.58 72.94,198.58 73.21,198.58 73.49,198.58 73.77,198.58 74.05,198.58 74.32,198.58 74.6,198.58 74.88,198.58 75.15,198.58 75.43,198.58 75.71,198.58 75.99,198.58 76.26,198.58 76.54,198.58 76.82,198.58 77.09,198.58 77.37,198.58 77.65,198.58 77.93,198.58 78.2,198.58 78.48,198.58 78.76,198.58 79.03,198.58 79.31,198.58 79.59,198.58 79.86,198.58 80.14,198.58 80.42,198.58 80.7,198.58 80.97,198.58 81.25,198.58 81.53,198.58 81.8,198.58 82.08,198.58 82.36,198.58 82.64,198.58 82.91,198.58 83.19,198.58 83.47,198.58 83.74,198.58 84.02,198.58 84.3,198.58 84.58,198.58 84.85,198.58 85.13,198.58 85.41,198.58 85.68,198.58 85.96,198.58 86.24,198.58 86.51,198.58 86.79,198.58 87.07,198.58 87.35,198.58 87.62,198.58 87.9,198.58 88.18,198.58 88.45,198.58 88.73,198.58 89.01,198.58 89.29,198.58 89.56,198.58 89.84,198.58 90.12,198.58 90.39,198.58 90.67,198.58 90.95,198.58 91.23,198.58 91.5,198.58 91.78,198.58 92.06,198.58 92.33,198.58 92.61,198.58 92.89,198.58 93.16,198.58 93.44,198.58 93.72,198.58 94,198.58 94.27,198.58 94.55,198.58 94.83,198.58 95.1,198.58 95.38,198.58 95.66,198.58 95.94,198.58 96.21,198.58 96.49,198.58 96.77,198.58 97.04,198.58 97.32,198.58 97.6,198.58 97.88,198.58 98.15,198.58 98.43,198.58 98.71,198.58 98.98,198.58 99.26,198.58 99.54,198.58 99.81,198.58 100.09,198.58 100.37,198.58 100.65,198.58 100.92,198.58 101.2,198.58 101.48,198.58 101.75,198.58 102.03,198.58 102.31,198.58 102.59,198.58 102.86,198.58 103.14,198.58 103.42,198.58 103.69,198.58 103.97,198.58 104.25,198.58 104.53,198.58 104.8,198.58 105.08,198.58 105.36,198.58 105.63,198.58 105.91,198.58 106.19,198.58 106.46,198.58 106.74,198.58 107.02,198.58 107.3,198.58 107.57,198.58 107.85,198.58 108.13,198.58 108.4,198.58 108.68,198.58 108.96,198.58 109.24,198.58 109.51,198.58 109.79,198.58 110.07,198.58 110.34,198.58 110.62,198.58 110.9,198.58 111.18,198.58 111.45,198.58 111.73,198.58 112.01,198.58 112.28,198.58 112.56,198.58 112.84,198.58 113.11,198.58 113.39,198.58 113.67,198.58 113.95,198.58 114.22,198.58 114.5,198.58"/>
+<polyline class="curve" points="114.5,198.58 115.26,197.98 116.02,197.38 116.79,196.78 117.55,196.17 118.31,195.57 119.07,194.97 119.83,194.37 120.6,193.77 121.36,193.17 122.12,192.57 122.88,191.97 123.64,191.37 124.41,190.77 125.17,190.16 125.93,189.56 126.69,188.96 127.45,188.36 128.22,187.76 128.98,187.16 129.74,186.56 130.5,185.96 131.26,185.36 132.03,184.76 132.79,184.16 133.55,183.55 134.31,182.95 135.07,182.35 135.84,181.75 136.6,181.15 137.36,180.55 138.12,179.95 138.88,179.35 139.65,178.75 140.41,178.15 141.17,177.55 141.93,176.94 142.69,176.34 143.46,175.74 144.22,175.14 144.98,174.54 145.74,173.94 146.5,173.34 147.27,172.74 148.03,172.14 148.79,171.54 149.55,170.94 150.31,170.33 151.07,169.73 151.84,169.13 152.6,168.53 153.36,167.93 154.12,167.33 154.88,166.73 155.65,166.13 156.41,165.53 157.17,164.93 157.93,164.33 158.69,163.72 159.46,163.12 160.22,162.52 160.98,161.92 161.74,161.32 162.5,160.72 163.27,160.12 164.03,159.52 164.79,158.92 165.55,158.32 166.31,157.71 167.08,157.11 167.84,156.51 168.6,155.91 169.36,155.31 170.12,154.71 170.89,154.11 171.65,153.51 172.41,152.91 173.17,152.31 173.93,151.71 174.7,151.1 175.46,150.5 176.22,149.9 176.98,149.3 177.74,148.7 178.51,148.1 179.27,147.5 180.03,146.9 180.79,146.3 181.55,145.7 182.32,145.1 183.08,144.49 183.84,143.89 184.6,143.29 185.36,142.69 186.13,142.09 186.89,141.49 187.65,140.89 188.41,140.29 189.17,139.69 189.94,139.09 190.7,138.49 191.46,137.88 192.22,137.28 192.98,136.68 193.75,136.08 194.51,135.48 195.27,134.88 196.03,134.28 196.79,133.68 197.56,133.08 198.32,132.48 199.08,131.88 199.84,131.27 200.6,130.67 201.37,130.07 202.13,129.47 202.89,128.87 203.65,128.27 204.41,127.67 205.18,127.07 205.94,126.47 206.7,125.87 207.46,125.26 208.22,124.66 208.99,124.06 209.75,123.46 210.51,122.86 211.27,122.26 212.03,121.66 212.8,121.06 213.56,120.46 214.32,119.86 215.08,119.26 215.84,118.65 216.61,118.05 217.37,117.45 218.13,116.85 218.89,116.25 219.65,115.65 220.42,115.05 221.18,114.45 221.94,113.85 222.7,113.25 223.46,112.65 224.23,112.04 224.99,111.44 225.75,110.84 226.51,110.24 227.27,109.64 228.03,109.04 228.8,108.44 229.56,107.84 230.32,107.24 231.08,106.64 231.84,106.04 232.61,105.43 233.37,104.83 234.13,104.23 234.89,103.63 235.65,103.03 236.42,102.43 237.18,101.83 237.94,101.23 238.7,100.63 239.46,100.03 240.23,99.43 240.99,98.82 241.75,98.22 242.51,97.62 243.27,97.02 244.04,96.42 244.8,95.82 245.56,95.22 246.32,94.62 247.08,94.02 247.85,93.42 248.61,92.81 249.37,92.21 250.13,91.61 250.89,91.01 251.66,90.41 252.42,89.81 253.18,89.21 253.94,88.61 254.7,88.01 255.47,87.41 256.23,86.81 256.99,86.2 257.75,85.6 258.51,85 259.28,84.4 260.04,83.8 260.8,83.2 261.56,82.6 262.32,82 263.09,81.4 263.85,80.8 264.61,80.2 265.37,79.59 266.13,78.99 266.9,78.39 267.66,77.79 268.42,77.19 269.18,76.59 269.94,75.99 270.71,75.39 271.47,74.79 272.23,74.19 272.99,73.59 273.75,72.98 274.52,72.38 275.28,71.78 276.04,71.18 276.8,70.58 277.56,69.98 278.33,69.38 279.09,68.78 279.85,68.18 280.61,67.58 281.37,66.98 282.14,66.37 282.9,65.77 283.66,65.17 284.42,64.57 285.18,63.97 285.95,63.37 286.71,62.77 287.47,62.17 288.23,61.57 288.99,60.97 289.76,60.36 290.52,59.76 291.28,59.16 292.04,58.56 292.8,57.96 293.57,57.36 294.33,56.76 295.09,56.16 295.85,55.56 296.61,54.96 297.38,54.36"/>
+<polyline class="curve-warn" stroke-dasharray="5 3" points="48,251.02 48.28,250.8 48.55,250.59 48.83,250.37 49.11,250.15 49.39,249.93 49.66,249.71 49.94,249.49 50.22,249.27 50.49,249.06 50.77,248.84 51.05,248.62 51.33,248.4 51.6,248.18 51.88,247.96 52.16,247.74 52.43,247.53 52.71,247.31 52.99,247.09 53.26,246.87 53.54,246.65 53.82,246.43 54.1,246.21 54.37,246 54.65,245.78 54.93,245.56 55.2,245.34 55.48,245.12 55.76,244.9 56.04,244.69 56.31,244.47 56.59,244.25 56.87,244.03 57.14,243.81 57.42,243.59 57.7,243.37 57.98,243.16 58.25,242.94 58.53,242.72 58.81,242.5 59.08,242.28 59.36,242.06 59.64,241.84 59.91,241.63 60.19,241.41 60.47,241.19 60.75,240.97 61.02,240.75 61.3,240.53 61.58,240.31 61.85,240.1 62.13,239.88 62.41,239.66 62.69,239.44 62.96,239.22 63.24,239 63.52,238.79 63.79,238.57 64.07,238.35 64.35,238.13 64.63,237.91 64.9,237.69 65.18,237.47 65.46,237.26 65.73,237.04 66.01,236.82 66.29,236.6 66.56,236.38 66.84,236.16 67.12,235.94 67.4,235.73 67.67,235.51 67.95,235.29 68.23,235.07 68.5,234.85 68.78,234.63 69.06,234.41 69.34,234.2 69.61,233.98 69.89,233.76 70.17,233.54 70.44,233.32 70.72,233.1 71,232.89 71.28,232.67 71.55,232.45 71.83,232.23 72.11,232.01 72.38,231.79 72.66,231.57 72.94,231.36 73.21,231.14 73.49,230.92 73.77,230.7 74.05,230.48 74.32,230.26 74.6,230.04 74.88,229.83 75.15,229.61 75.43,229.39 75.71,229.17 75.99,228.95 76.26,228.73 76.54,228.51 76.82,228.3 77.09,228.08 77.37,227.86 77.65,227.64 77.93,227.42 78.2,227.2 78.48,226.99 78.76,226.77 79.03,226.55 79.31,226.33 79.59,226.11 79.86,225.89 80.14,225.67 80.42,225.46 80.7,225.24 80.97,225.02 81.25,224.8 81.53,224.58 81.8,224.36 82.08,224.14 82.36,223.93 82.64,223.71 82.91,223.49 83.19,223.27 83.47,223.05 83.74,222.83 84.02,222.61 84.3,222.4 84.58,222.18 84.85,221.96 85.13,221.74 85.41,221.52 85.68,221.3 85.96,221.09 86.24,220.87 86.51,220.65 86.79,220.43 87.07,220.21 87.35,219.99 87.62,219.77 87.9,219.56 88.18,219.34 88.45,219.12 88.73,218.9 89.01,218.68 89.29,218.46 89.56,218.24 89.84,218.03 90.12,217.81 90.39,217.59 90.67,217.37 90.95,217.15 91.23,216.93 91.5,216.71 91.78,216.5 92.06,216.28 92.33,216.06 92.61,215.84 92.89,215.62 93.16,215.4 93.44,215.19 93.72,214.97 94,214.75 94.27,214.53 94.55,214.31 94.83,214.09 95.1,213.87 95.38,213.66 95.66,213.44 95.94,213.22 96.21,213 96.49,212.78 96.77,212.56 97.04,212.34 97.32,212.13 97.6,211.91 97.88,211.69 98.15,211.47 98.43,211.25 98.71,211.03 98.98,210.81 99.26,210.6 99.54,210.38 99.81,210.16 100.09,209.94 100.37,209.72 100.65,209.5 100.92,209.29 101.2,209.07 101.48,208.85 101.75,208.63 102.03,208.41 102.31,208.19 102.59,207.97 102.86,207.76 103.14,207.54 103.42,207.32 103.69,207.1 103.97,206.88 104.25,206.66 104.53,206.44 104.8,206.23 105.08,206.01 105.36,205.79 105.63,205.57 105.91,205.35 106.19,205.13 106.46,204.91 106.74,204.7 107.02,204.48 107.3,204.26 107.57,204.04 107.85,203.82 108.13,203.6 108.4,203.39 108.68,203.17 108.96,202.95 109.24,202.73 109.51,202.51 109.79,202.29 110.07,202.07 110.34,201.86 110.62,201.64 110.9,201.42 111.18,201.2 111.45,200.98 111.73,200.76 112.01,200.54 112.28,200.33 112.56,200.11 112.84,199.89 113.11,199.67 113.39,199.45 113.67,199.23 113.95,199.01 114.22,198.8 114.5,198.58"/>
+<line class="aux" x1="280.75" y1="198.58" x2="280.75" y2="67.47"/>
+<line class="aux" x1="48" y1="67.47" x2="280.75" y2="67.47"/>
+<circle class="dot-closed" cx="114.5" cy="198.58" r="4"/>
+<text class="fig-label" x="120.5" y="226.58" text-anchor="start">(4, 0) = μmg</text>
+<circle class="dot-closed" cx="280.75" cy="67.47" r="4"/>
+<text class="fig-label" x="272.75" y="59.47" text-anchor="end">(14, 5)</text>
+<circle class="dot-warn-open" cx="48" cy="251.02" r="4"/>
+<text class="fig-label" x="56" y="255.02" text-anchor="start">−μg = −2</text>
+<text class="fig-label" x="151.07" y="91.07" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="600">k = 0.5 ⇒ m = 2 kg</text></g>
+<g transform="translate(348 0)"><text class="panel-title" x="181" y="18" text-anchor="middle">右：F–t（折线）与 v–t（虚线）联动</text>
+<line class="grid-line" x1="48" y1="272" x2="48" y2="36"/>
+<line class="grid-line" x1="103.42" y1="272" x2="103.42" y2="36"/>
+<line class="grid-line" x1="158.83" y1="272" x2="158.83" y2="36"/>
+<line class="grid-line" x1="214.25" y1="272" x2="214.25" y2="36"/>
+<line class="grid-line" x1="269.67" y1="272" x2="269.67" y2="36"/>
+<line class="grid-line" x1="48" y1="249.16" x2="314" y2="249.16"/>
+<line class="grid-line" x1="48" y1="218.71" x2="314" y2="218.71"/>
+<line class="grid-line" x1="48" y1="188.26" x2="314" y2="188.26"/>
+<line class="grid-line" x1="48" y1="157.81" x2="314" y2="157.81"/>
+<line class="grid-line" x1="48" y1="127.35" x2="314" y2="127.35"/>
+<line class="grid-line" x1="48" y1="96.9" x2="314" y2="96.9"/>
+<line class="grid-line" x1="48" y1="66.45" x2="314" y2="66.45"/>
+<line class="grid-line" x1="48" y1="36" x2="314" y2="36"/>
+<line class="axis-line" x1="48" y1="157.81" x2="314" y2="157.81"/>
+<line class="axis-line" x1="48" y1="272" x2="48" y2="36"/>
+<line class="axis-line" x1="103.42" y1="154.81" x2="103.42" y2="160.81"/>
+<text class="tick-label" x="103.42" y="171.81" text-anchor="middle">1</text>
+<line class="axis-line" x1="158.83" y1="154.81" x2="158.83" y2="160.81"/>
+<text class="tick-label" x="158.83" y="171.81" text-anchor="middle">2</text>
+<line class="axis-line" x1="214.25" y1="154.81" x2="214.25" y2="160.81"/>
+<text class="tick-label" x="214.25" y="171.81" text-anchor="middle">3</text>
+<line class="axis-line" x1="269.67" y1="154.81" x2="269.67" y2="160.81"/>
+<text class="tick-label" x="269.67" y="171.81" text-anchor="middle">4</text>
+<line class="axis-line" x1="45" y1="249.16" x2="51" y2="249.16"/>
+<text class="tick-label" x="41" y="252.66" text-anchor="end">−6</text>
+<line class="axis-line" x1="45" y1="218.71" x2="51" y2="218.71"/>
+<text class="tick-label" x="41" y="222.21" text-anchor="end">−4</text>
+<line class="axis-line" x1="45" y1="188.26" x2="51" y2="188.26"/>
+<text class="tick-label" x="41" y="191.76" text-anchor="end">−2</text>
+<line class="axis-line" x1="45" y1="127.35" x2="51" y2="127.35"/>
+<text class="tick-label" x="41" y="130.85" text-anchor="end">2</text>
+<line class="axis-line" x1="45" y1="96.9" x2="51" y2="96.9"/>
+<text class="tick-label" x="41" y="100.4" text-anchor="end">4</text>
+<line class="axis-line" x1="45" y1="66.45" x2="51" y2="66.45"/>
+<text class="tick-label" x="41" y="69.95" text-anchor="end">6</text>
+<line class="axis-line" x1="45" y1="36" x2="51" y2="36"/>
+<text class="tick-label" x="41" y="39.5" text-anchor="end">8</text>
+<text class="tick-label" x="41" y="171.81" text-anchor="end">0</text>
+<text class="fig-label" x="310" y="149.81" text-anchor="end" fill="#504e49">t / s</text>
+<text class="fig-label" x="58" y="48" fill="#504e49">F(N) / v(m·s⁻¹)</text>
+<polyline class="curve" points="48,66.45 48.46,66.45 48.92,66.45 49.39,66.45 49.85,66.45 50.31,66.45 50.77,66.45 51.23,66.45 51.69,66.45 52.16,66.45 52.62,66.45 53.08,66.45 53.54,66.45 54,66.45 54.47,66.45 54.93,66.45 55.39,66.45 55.85,66.45 56.31,66.45 56.77,66.45 57.24,66.45 57.7,66.45 58.16,66.45 58.62,66.45 59.08,66.45 59.55,66.45 60.01,66.45 60.47,66.45 60.93,66.45 61.39,66.45 61.85,66.45 62.32,66.45 62.78,66.45 63.24,66.45 63.7,66.45 64.16,66.45 64.63,66.45 65.09,66.45 65.55,66.45 66.01,66.45 66.47,66.45 66.93,66.45 67.4,66.45 67.86,66.45 68.32,66.45 68.78,66.45 69.24,66.45 69.7,66.45 70.17,66.45 70.63,66.45 71.09,66.45 71.55,66.45 72.01,66.45 72.48,66.45 72.94,66.45 73.4,66.45 73.86,66.45 74.32,66.45 74.78,66.45 75.25,66.45 75.71,66.45 76.17,66.45 76.63,66.45 77.09,66.45 77.56,66.45 78.02,66.45 78.48,66.45 78.94,66.45 79.4,66.45 79.86,66.45 80.33,66.45 80.79,66.45 81.25,66.45 81.71,66.45 82.17,66.45 82.64,66.45 83.1,66.45 83.56,66.45 84.02,66.45 84.48,66.45 84.94,66.45 85.41,66.45 85.87,66.45 86.33,66.45 86.79,66.45 87.25,66.45 87.72,66.45 88.18,66.45 88.64,66.45 89.1,66.45 89.56,66.45 90.02,66.45 90.49,66.45 90.95,66.45 91.41,66.45 91.87,66.45 92.33,66.45 92.8,66.45 93.26,66.45 93.72,66.45 94.18,66.45 94.64,66.45 95.1,66.45 95.57,66.45 96.03,66.45 96.49,66.45 96.95,66.45 97.41,66.45 97.88,66.45 98.34,66.45 98.8,66.45 99.26,66.45 99.72,66.45 100.18,66.45 100.65,66.45 101.11,66.45 101.57,66.45 102.03,66.45 102.49,66.45 102.95,66.45 103.42,66.45 103.88,66.45 104.34,66.45 104.8,66.45 105.26,66.45 105.73,66.45 106.19,66.45 106.65,66.45 107.11,66.45 107.57,66.45 108.03,66.45 108.5,66.45 108.96,66.45 109.42,66.45 109.88,66.45 110.34,66.45 110.81,66.45 111.27,66.45 111.73,66.45 112.19,66.45 112.65,66.45 113.11,66.45 113.58,66.45 114.04,66.45 114.5,66.45 114.96,66.45 115.42,66.45 115.89,66.45 116.35,66.45 116.81,66.45 117.27,66.45 117.73,66.45 118.19,66.45 118.66,66.45 119.12,66.45 119.58,66.45 120.04,66.45 120.5,66.45 120.97,66.45 121.43,66.45 121.89,66.45 122.35,66.45 122.81,66.45 123.27,66.45 123.74,66.45 124.2,66.45 124.66,66.45 125.12,66.45 125.58,66.45 126.05,66.45 126.51,66.45 126.97,66.45 127.43,66.45 127.89,66.45 128.35,66.45 128.82,66.45 129.28,66.45 129.74,66.45 130.2,66.45 130.66,66.45 131.13,66.45 131.59,66.45 132.05,66.45 132.51,66.45 132.97,66.45 133.43,66.45 133.9,66.45 134.36,66.45 134.82,66.45 135.28,66.45 135.74,66.45 136.2,66.45 136.67,66.45 137.13,66.45 137.59,66.45 138.05,66.45 138.51,66.45 138.98,66.45 139.44,66.45 139.9,66.45 140.36,66.45 140.82,66.45 141.28,66.45 141.75,66.45 142.21,66.45 142.67,66.45 143.13,66.45 143.59,66.45 144.06,66.45 144.52,66.45 144.98,66.45 145.44,66.45 145.9,66.45 146.36,66.45 146.83,66.45 147.29,66.45 147.75,66.45 148.21,66.45 148.67,66.45 149.14,66.45 149.6,66.45 150.06,66.45 150.52,66.45 150.98,66.45 151.44,66.45 151.91,66.45 152.37,66.45 152.83,66.45 153.29,66.45 153.75,66.45 154.22,66.45 154.68,66.45 155.14,66.45 155.6,66.45 156.06,66.45 156.52,66.45 156.99,66.45 157.45,66.45 157.91,66.45 158.37,66.45 158.83,66.45"/>
+<polyline class="curve-warn" points="158.83,249.16 159.3,249.16 159.76,249.16 160.22,249.16 160.68,249.16 161.14,249.16 161.6,249.16 162.07,249.16 162.53,249.16 162.99,249.16 163.45,249.16 163.91,249.16 164.38,249.16 164.84,249.16 165.3,249.16 165.76,249.16 166.22,249.16 166.68,249.16 167.15,249.16 167.61,249.16 168.07,249.16 168.53,249.16 168.99,249.16 169.45,249.16 169.92,249.16 170.38,249.16 170.84,249.16 171.3,249.16 171.76,249.16 172.23,249.16 172.69,249.16 173.15,249.16 173.61,249.16 174.07,249.16 174.53,249.16 175,249.16 175.46,249.16 175.92,249.16 176.38,249.16 176.84,249.16 177.31,249.16 177.77,249.16 178.23,249.16 178.69,249.16 179.15,249.16 179.61,249.16 180.08,249.16 180.54,249.16 181,249.16 181.46,249.16 181.92,249.16 182.39,249.16 182.85,249.16 183.31,249.16 183.77,249.16 184.23,249.16 184.69,249.16 185.16,249.16 185.62,249.16 186.08,249.16 186.54,249.16 187,249.16 187.47,249.16 187.93,249.16 188.39,249.16 188.85,249.16 189.31,249.16 189.77,249.16 190.24,249.16 190.7,249.16 191.16,249.16 191.62,249.16 192.08,249.16 192.55,249.16 193.01,249.16 193.47,249.16 193.93,249.16 194.39,249.16 194.85,249.16 195.32,249.16 195.78,249.16 196.24,249.16 196.7,249.16 197.16,249.16 197.63,249.16 198.09,249.16 198.55,249.16 199.01,249.16 199.47,249.16 199.93,249.16 200.4,249.16 200.86,249.16 201.32,249.16 201.78,249.16 202.24,249.16 202.7,249.16 203.17,249.16 203.63,249.16 204.09,249.16 204.55,249.16 205.01,249.16 205.48,249.16 205.94,249.16 206.4,249.16 206.86,249.16 207.32,249.16 207.78,249.16 208.25,249.16 208.71,249.16 209.17,249.16 209.63,249.16 210.09,249.16 210.56,249.16 211.02,249.16 211.48,249.16 211.94,249.16 212.4,249.16 212.86,249.16 213.33,249.16 213.79,249.16 214.25,249.16 214.71,249.16 215.17,249.16 215.64,249.16 216.1,249.16 216.56,249.16 217.02,249.16 217.48,249.16 217.94,249.16 218.41,249.16 218.87,249.16 219.33,249.16 219.79,249.16 220.25,249.16 220.72,249.16 221.18,249.16 221.64,249.16 222.1,249.16 222.56,249.16 223.02,249.16 223.49,249.16 223.95,249.16 224.41,249.16 224.87,249.16 225.33,249.16 225.8,249.16 226.26,249.16 226.72,249.16 227.18,249.16 227.64,249.16 228.1,249.16 228.57,249.16 229.03,249.16 229.49,249.16 229.95,249.16 230.41,249.16 230.88,249.16 231.34,249.16 231.8,249.16 232.26,249.16 232.72,249.16 233.18,249.16 233.65,249.16 234.11,249.16 234.57,249.16 235.03,249.16 235.49,249.16 235.95,249.16 236.42,249.16 236.88,249.16 237.34,249.16 237.8,249.16 238.26,249.16 238.73,249.16 239.19,249.16 239.65,249.16 240.11,249.16 240.57,249.16 241.03,249.16 241.5,249.16 241.96,249.16 242.42,249.16 242.88,249.16 243.34,249.16 243.81,249.16 244.27,249.16 244.73,249.16 245.19,249.16 245.65,249.16 246.11,249.16 246.58,249.16 247.04,249.16 247.5,249.16 247.96,249.16 248.42,249.16 248.89,249.16 249.35,249.16 249.81,249.16 250.27,249.16 250.73,249.16 251.19,249.16 251.66,249.16 252.12,249.16 252.58,249.16 253.04,249.16 253.5,249.16 253.97,249.16 254.43,249.16 254.89,249.16 255.35,249.16 255.81,249.16 256.27,249.16 256.74,249.16 257.2,249.16 257.66,249.16 258.12,249.16 258.58,249.16 259.05,249.16 259.51,249.16 259.97,249.16 260.43,249.16 260.89,249.16 261.35,249.16 261.82,249.16 262.28,249.16 262.74,249.16 263.2,249.16 263.66,249.16 264.13,249.16 264.59,249.16 265.05,249.16 265.51,249.16 265.97,249.16 266.43,249.16 266.9,249.16 267.36,249.16 267.82,249.16 268.28,249.16 268.74,249.16 269.2,249.16 269.67,249.16"/>
+<line class="aux" x1="158.83" y1="249.16" x2="158.83" y2="66.45"/>
+<polyline class="curve" stroke-dasharray="6 3" points="48,157.81 48.92,157.05 49.85,156.28 50.77,155.52 51.69,154.76 52.62,154 53.54,153.24 54.47,152.48 55.39,151.72 56.31,150.95 57.24,150.19 58.16,149.43 59.08,148.67 60.01,147.91 60.93,147.15 61.85,146.39 62.78,145.63 63.7,144.86 64.63,144.1 65.55,143.34 66.47,142.58 67.4,141.82 68.32,141.06 69.24,140.3 70.17,139.54 71.09,138.77 72.01,138.01 72.94,137.25 73.86,136.49 74.78,135.73 75.71,134.97 76.63,134.21 77.56,133.45 78.48,132.68 79.4,131.92 80.33,131.16 81.25,130.4 82.17,129.64 83.1,128.88 84.02,128.12 84.94,127.35 85.87,126.59 86.79,125.83 87.72,125.07 88.64,124.31 89.56,123.55 90.49,122.79 91.41,122.03 92.33,121.26 93.26,120.5 94.18,119.74 95.1,118.98 96.03,118.22 96.95,117.46 97.88,116.7 98.8,115.94 99.72,115.17 100.65,114.41 101.57,113.65 102.49,112.89 103.42,112.13 104.34,111.37 105.26,110.61 106.19,109.85 107.11,109.08 108.03,108.32 108.96,107.56 109.88,106.8 110.81,106.04 111.73,105.28 112.65,104.52 113.58,103.75 114.5,102.99 115.42,102.23 116.35,101.47 117.27,100.71 118.19,99.95 119.12,99.19 120.04,98.43 120.97,97.66 121.89,96.9 122.81,96.14 123.74,95.38 124.66,94.62 125.58,93.86 126.51,93.1 127.43,92.34 128.35,91.57 129.28,90.81 130.2,90.05 131.13,89.29 132.05,88.53 132.97,87.77 133.9,87.01 134.82,86.25 135.74,85.48 136.67,84.72 137.59,83.96 138.51,83.2 139.44,82.44 140.36,81.68 141.28,80.92 142.21,80.15 143.13,79.39 144.06,78.63 144.98,77.87 145.9,77.11 146.83,76.35 147.75,75.59 148.67,74.83 149.6,74.06 150.52,73.3 151.44,72.54 152.37,71.78 153.29,71.02 154.22,70.26 155.14,69.5 156.06,68.74 156.99,67.97 157.91,67.21 158.83,66.45 159.76,67.21 160.68,67.97 161.6,68.74 162.53,69.5 163.45,70.26 164.38,71.02 165.3,71.78 166.22,72.54 167.15,73.3 168.07,74.06 168.99,74.83 169.92,75.59 170.84,76.35 171.76,77.11 172.69,77.87 173.61,78.63 174.53,79.39 175.46,80.15 176.38,80.92 177.31,81.68 178.23,82.44 179.15,83.2 180.08,83.96 181,84.72 181.92,85.48 182.85,86.25 183.77,87.01 184.69,87.77 185.62,88.53 186.54,89.29 187.47,90.05 188.39,90.81 189.31,91.57 190.24,92.34 191.16,93.1 192.08,93.86 193.01,94.62 193.93,95.38 194.85,96.14 195.78,96.9 196.7,97.66 197.63,98.43 198.55,99.19 199.47,99.95 200.4,100.71 201.32,101.47 202.24,102.23 203.17,102.99 204.09,103.75 205.01,104.52 205.94,105.28 206.86,106.04 207.78,106.8 208.71,107.56 209.63,108.32 210.56,109.08 211.48,109.85 212.4,110.61 213.33,111.37 214.25,112.13 215.17,112.89 216.1,113.65 217.02,114.41 217.94,115.17 218.87,115.94 219.79,116.7 220.72,117.46 221.64,118.22 222.56,118.98 223.49,119.74 224.41,120.5 225.33,121.26 226.26,122.03 227.18,122.79 228.1,123.55 229.03,124.31 229.95,125.07 230.88,125.83 231.8,126.59 232.72,127.35 233.65,128.12 234.57,128.88 235.49,129.64 236.42,130.4 237.34,131.16 238.26,131.92 239.19,132.68 240.11,133.45 241.03,134.21 241.96,134.97 242.88,135.73 243.81,136.49 244.73,137.25 245.65,138.01 246.58,138.77 247.5,139.54 248.42,140.3 249.35,141.06 250.27,141.82 251.19,142.58 252.12,143.34 253.04,144.1 253.97,144.86 254.89,145.63 255.81,146.39 256.74,147.15 257.66,147.91 258.58,148.67 259.51,149.43 260.43,150.19 261.35,150.95 262.28,151.72 263.2,152.48 264.13,153.24 265.05,154 265.97,154.76 266.9,155.52 267.82,156.28 268.74,157.05 269.67,157.81"/>
+<circle class="dot-closed" cx="158.83" cy="66.45" r="4"/>
+<text class="fig-label" x="166.83" y="62.45" text-anchor="start">v(2) = 6 m/s</text>
+<circle class="dot-closed" cx="269.67" cy="157.81" r="4"/>
+<text class="fig-label" x="259.67" y="171.81" text-anchor="end">v(4) = 0</text>
+<text class="fig-label" x="95.1" y="83.2" text-anchor="middle" fill="#1B365D" font-size="11">F = +6 N</text>
+<text class="fig-label" x="214.25" y="227.85" text-anchor="middle" fill="#8b4513" font-size="11">F = −6 N（减速不反向）</text></g>
+</svg></div><figcaption>图 3　例 4 动力学图像双面板：左为 a–F 图像（斜率 1/m、横截距 μmg），右为 F–t 反向但 v–t 始终为正减速至 0</figcaption></figure>
+<h3 id="h8-4-3-高考综合易错对照">4.3 高考综合易错对照</h3>
+<section class="blk blk-pitfall" id="blk-9" data-kind="pitfall" data-label="易错对照（连接体与动力学图像）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照（连接体与动力学图像）</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-pitfall"><thead><tr><th>错误做法</th><th>错在哪</th><th>正确路径</th></tr></thead><tbody><tr><td>剪断弹簧与剪断细绳一样直接令弹力为零</td><td>完好弹簧形变连续，剪断另一根绳时弹簧力不突变</td><td>先列剪断前各力，只抹去被剪断的绳/接触力</td></tr><tr><td>对定滑轮一水平一竖直两块直接列二维整体方程</td><td>两块加速度方向不同，不能合成单一矢量 <math><mover accent="true"><mrow><mi>a</mi></mrow><mo stretchy="false">→</mo></mover></math></td><td>分别隔离列式，再利用沿绳加速度大小相等联立</td></tr><tr><td>认为 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图像不过原点一定是实验做错了</td><td>当 <math><mi>F</mi></math> 为外拉力而非合力时，恒定阻力必然产生截距</td><td>先写 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><mi>F</mi><mo>−</mo><mi>μ</mi><mi>g</mi></math> 再判定截距物理意义</td></tr><tr><td>见 <math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 图像变负就认为物体立即反向运动</td><td>外力反向只说明加速度反向，速度由之前积累决定</td><td>转成 <math><mi>v</mi><mtext>–</mtext><mi>t</mi></math> 跟踪速度过零时刻再判换向</td></tr></tbody></table></div></div>
+</section>
+<h2 id="h9-五-选读拓展">五、选读拓展</h2>
+<h3 id="h10-5-1-探究牛顿第二定律实验-控制变量与系统误差">5.1 探究牛顿第二定律实验：控制变量与系统误差</h3>
+<p>本节兑现总纲 <code>bishua-2027-physics-p03-lab-newton</code> 的实验要求，直接承接例 3(2) 的定滑轮失重结论。</p>
+<section class="blk blk-concept" id="blk-10" data-kind="concept" data-label="解题步骤：牛顿第二定律实验误差与截距诊断">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：牛顿第二定律实验误差与截距诊断</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：小车连槽码探究 <math><mi>a</mi></math> 与 <math><mi>F</mi></math>、<math><mi>M</mi></math> 关系，问「为何平衡摩擦力」「为何要求 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math>」「图线出现截距或弯曲的原因」「换用力传感器后的变化」。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（明确控制变量与坐标化直）</strong>：保持 <math><mi>M</mi></math> 不变作 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图；保持 <math><mi>F</mi></math> 不变作 <math><mi>a</mi><mtext>–</mtext><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac></math> 图（把反比曲线化为过原点直线，便于检验线性关系）。 2. <strong>第二步（检查阻力补偿）</strong>：垫高木板一端，使不挂槽码的小车轻推后能拖动纸带匀速下滑（<math><mi>m</mi><msub><mi>g</mi><mrow><mtext>车</mtext></mrow></msub><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mi>f</mi></math>）；<strong>此后改变小车质量时无需重新平衡</strong>（因 <math><mi>M</mi></math> 约掉）。 3. <strong>第三步（用连接体模型定量核算系统误差）</strong>：挂槽码 <math><mi>m</mi></math> 后，由例 3(2) 的滑轮模型得系统真实加速度与真实绳拉力： <span class="math-display"><math display="block"><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow></mfrac><mo>，</mo><mspace width="2em"/><mi>T</mi><mo>=</mo><mi>M</mi><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow></mfrac><mi>m</mi><mi>g</mi><mo>。</mo></math></span></li><li><strong>分岔判据</strong>： - 用 <math><mi>m</mi><mi>g</mi></math> 近似 <math><mi>T</mi></math> 时，相对误差 <math><mfrac><mrow><msub><mi>a</mi><mrow><mtext>近</mtext></mrow></msub><mo>−</mo><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub></mrow><mrow><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>M</mi></mrow></mfrac></math>，故必须满足 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math>；<math><mi>m</mi></math> 增大时 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图线<strong>向下弯曲</strong>（渐近于 <math><mi>g</mi></math>）。 - 若改用<strong>力传感器直接测 <math><mi>T</mi></math></strong>，或把「小车 + 槽码」当作总质量恒定的整体研究，则严格线性，<strong>不再需要 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math></strong>。 - 截距诊断：横轴正截距 = 阻力未平衡够；纵轴正截距 = 平衡过度（木板过陡）。</li><li><strong>收尾检验</strong>：把 <math><mi>m</mi><mo>/</mo><mi>M</mi><mo>→</mo><mn>0</mn></math> 代入误差式，确认 <math><mi>T</mi><mo>→</mo><mi>m</mi><mi>g</mi></math>、曲线回归直线 <math><mi>a</mi><mo>=</mo><mi>F</mi><mo>/</mo><mi>M</mi></math>。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-11" data-kind="example" data-label="例 5（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>用质量 <math><mi>M</mi><mo>=</mo><mn>0.40</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的小车通过轻绳绕定滑轮悬挂槽码（质量 <math><mi>m</mi></math>）做「探究 <math><mi>a</mi></math> 与 <math><mi>F</mi></math> 关系」实验，<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，已准确平衡摩擦力。<math><mo>(</mo><mn>1</mn><mo>)</mo></math> 挂上 <math><mi>m</mi><mo>=</mo><mn>0.10</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 槽码时，求真实加速度 <math><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub></math>、真实绳拉力 <math><mi>T</mi></math>，以及若误把 <math><mi>m</mi><mi>g</mi></math> 当小车合力算出 <math><msub><mi>a</mi><mrow><mtext>近</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mi>M</mi></mrow></mfrac></math> 产生的相对误差；<math><mo>(</mo><mn>2</mn><mo>)</mo></math> 说明图 4 中三条异常图线各对应什么原因。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong><math><mo>(</mo><mn>1</mn><mo>)</mo></math> 系统误差定量核算</strong>：</p>
+<ul><li><strong>第一步（按连接体求真实值）</strong>：对「小车 + 槽码」沿绳方向列式： <span class="math-display"><math display="block"><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.10</mn><mo>×</mo><mn>10</mn></mrow><mrow><mn>0.40</mn><mo>+</mo><mn>0.10</mn></mrow></mfrac><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>。</mo></math></span> 隔离小车得真实绳拉力 <math><mi>T</mi><mo>=</mo><mi>M</mi><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub><mo>=</mo><mn>0.40</mn><mo>×</mo><mn>2.0</mn><mo>=</mo><mn>0.80</mn><mspace width="0.278em"/><mtext>N</mtext></math>（比 <math><mi>m</mi><mi>g</mi><mo>=</mo><mn>1.0</mn><mspace width="0.278em"/><mtext>N</mtext></math> 小 <math><mn>20</mn><mo>%</mo></math>）。</li><li><strong>第二步（求近似值与相对误差）</strong>：若把 <math><mi>m</mi><mi>g</mi></math> 当合力，则 <math><msub><mi>a</mi><mrow><mtext>近</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1.0</mn></mrow><mrow><mn>0.40</mn></mrow></mfrac><mo>=</mo><mn>2.5</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，相对误差为 <span class="math-display"><math display="block"><mfrac><mrow><msub><mi>a</mi><mrow><mtext>近</mtext></mrow></msub><mo>−</mo><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub></mrow><mrow><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2.5</mn><mo>−</mo><mn>2.0</mn></mrow><mrow><mn>2.0</mn></mrow></mfrac><mo>=</mo><mn>25</mn><mo>%</mo><mo>=</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>M</mi></mrow></mfrac><mo>。</mo></math></span> 只有 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math> 时该误差才足够小；若小车前端加装力传感器直接读 <math><mi>T</mi></math>，就不再需要 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math>。</li></ul>
+<p><strong><math><mo>(</mo><mn>2</mn><mo>)</mo></math> 图 4 异常图线诊断</strong>：</p>
+<ul><li><strong>高 <math><mi>F</mi></math> 端向下弯曲（虚线）</strong>：槽码质量 <math><mi>m</mi></math> 增大后不再满足 <math><mi>m</mi><mo>≪</mo><mi>M</mi></math>，真实值 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>M</mi><mo>+</mo><mi>F</mi><mo>/</mo><mi>g</mi></mrow></mfrac></math> 明显低于直线 <math><mi>F</mi><mo>/</mo><mi>M</mi></math>；</li><li><strong>横轴正截距（赭线）</strong>：施加一定拉力后小车才开始加速，说明<strong>未平衡摩擦力或倾角过小</strong>；</li><li><strong>纵轴正截距（点线）</strong>：未挂槽码已有加速度，说明<strong>平衡摩擦力过度（木板倾角过大）</strong>。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>令 <math><mi>m</mi><mo>=</mo><mn>0.004</mn><mspace width="0.278em"/><mtext>kg</mtext></math>（<math><mi>m</mi><mo>/</mo><mi>M</mi><mo>=</mo><mn>1</mn><mo>%</mo></math>），代入得 <math><msub><mi>a</mi><mrow><mtext>真</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.04</mn></mrow><mrow><mn>0.404</mn></mrow></mfrac><mo>≈</mo><mn>0.0990</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>、<math><msub><mi>a</mi><mrow><mtext>近</mtext></mrow></msub><mo>=</mo><mn>0.100</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，相对误差恰为 <math><mn>1</mn><mo>%</mo></math>，与 <math><mfrac><mrow><mi>m</mi></mrow><mrow><mi>M</mi></mrow></mfrac></math> 规律精确吻合。✓</p></div></div>
+</section>
+<figure class="fig"><div class="fig-body"><svg id="fig-p03-lab-errors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="例 5 探究牛顿第二定律实验 a-F 四线诊断图：理想直线、m 增大向下弯曲、未平衡摩擦右移横截距、过度平衡上移纵截距" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-lab-errors{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-lab-errors text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-lab-errors .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-lab-errors .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-lab-errors .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-lab-errors .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-lab-errors .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-lab-errors .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-lab-errors .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-lab-errors .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-lab-errors .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-lab-errors .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-lab-errors .fig-label{font-size:12px}
+#fig-p03-lab-errors .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="grid-line" x1="52" y1="272" x2="52" y2="24"/>
+<line class="grid-line" x1="134.94" y1="272" x2="134.94" y2="24"/>
+<line class="grid-line" x1="217.88" y1="272" x2="217.88" y2="24"/>
+<line class="grid-line" x1="300.82" y1="272" x2="300.82" y2="24"/>
+<line class="grid-line" x1="383.76" y1="272" x2="383.76" y2="24"/>
+<line class="grid-line" x1="466.71" y1="272" x2="466.71" y2="24"/>
+<line class="grid-line" x1="549.65" y1="272" x2="549.65" y2="24"/>
+<line class="grid-line" x1="52" y1="272" x2="616" y2="272"/>
+<line class="grid-line" x1="52" y1="238.93" x2="616" y2="238.93"/>
+<line class="grid-line" x1="52" y1="205.87" x2="616" y2="205.87"/>
+<line class="grid-line" x1="52" y1="172.8" x2="616" y2="172.8"/>
+<line class="grid-line" x1="52" y1="139.73" x2="616" y2="139.73"/>
+<line class="grid-line" x1="52" y1="106.67" x2="616" y2="106.67"/>
+<line class="grid-line" x1="52" y1="73.6" x2="616" y2="73.6"/>
+<line class="grid-line" x1="52" y1="40.53" x2="616" y2="40.53"/>
+<line class="axis-line" x1="52" y1="272" x2="616" y2="272"/>
+<line class="axis-line" x1="52" y1="272" x2="52" y2="24"/>
+<line class="axis-line" x1="134.94" y1="269" x2="134.94" y2="275"/>
+<text class="tick-label" x="134.94" y="286" text-anchor="middle">0.5</text>
+<line class="axis-line" x1="217.88" y1="269" x2="217.88" y2="275"/>
+<text class="tick-label" x="217.88" y="286" text-anchor="middle">1</text>
+<line class="axis-line" x1="300.82" y1="269" x2="300.82" y2="275"/>
+<text class="tick-label" x="300.82" y="286" text-anchor="middle">1.5</text>
+<line class="axis-line" x1="383.76" y1="269" x2="383.76" y2="275"/>
+<text class="tick-label" x="383.76" y="286" text-anchor="middle">2</text>
+<line class="axis-line" x1="466.71" y1="269" x2="466.71" y2="275"/>
+<text class="tick-label" x="466.71" y="286" text-anchor="middle">2.5</text>
+<line class="axis-line" x1="549.65" y1="269" x2="549.65" y2="275"/>
+<text class="tick-label" x="549.65" y="286" text-anchor="middle">3</text>
+<line class="axis-line" x1="49" y1="238.93" x2="55" y2="238.93"/>
+<text class="tick-label" x="45" y="242.43" text-anchor="end">1</text>
+<line class="axis-line" x1="49" y1="205.87" x2="55" y2="205.87"/>
+<text class="tick-label" x="45" y="209.37" text-anchor="end">2</text>
+<line class="axis-line" x1="49" y1="172.8" x2="55" y2="172.8"/>
+<text class="tick-label" x="45" y="176.3" text-anchor="end">3</text>
+<line class="axis-line" x1="49" y1="139.73" x2="55" y2="139.73"/>
+<text class="tick-label" x="45" y="143.23" text-anchor="end">4</text>
+<line class="axis-line" x1="49" y1="106.67" x2="55" y2="106.67"/>
+<text class="tick-label" x="45" y="110.17" text-anchor="end">5</text>
+<line class="axis-line" x1="49" y1="73.6" x2="55" y2="73.6"/>
+<text class="tick-label" x="45" y="77.1" text-anchor="end">6</text>
+<line class="axis-line" x1="49" y1="40.53" x2="55" y2="40.53"/>
+<text class="tick-label" x="45" y="44.03" text-anchor="end">7</text>
+<text class="tick-label" x="45" y="286" text-anchor="end">0</text>
+<text class="fig-label" x="612" y="264" text-anchor="end" fill="#504e49">F = mg / N</text>
+<text class="fig-label" x="62" y="36" fill="#504e49">a / (m·s⁻²)</text>
+<polyline class="curve" points="52,272 54,271 56.01,270 58.01,269 60.02,268 62.02,267.01 64.03,266.01 66.03,265.01 68.04,264.01 70.04,263.01 72.04,262.01 74.05,261.01 76.05,260.01 78.06,259.01 80.06,258.02 82.07,257.02 84.07,256.02 86.08,255.02 88.08,254.02 90.08,253.02 92.09,252.02 94.09,251.02 96.1,250.02 98.1,249.03 100.11,248.03 102.11,247.03 104.11,246.03 106.12,245.03 108.12,244.03 110.13,243.03 112.13,242.03 114.14,241.03 116.14,240.04 118.15,239.04 120.15,238.04 122.15,237.04 124.16,236.04 126.16,235.04 128.17,234.04 130.17,233.04 132.18,232.04 134.18,231.05 136.19,230.05 138.19,229.05 140.19,228.05 142.2,227.05 144.2,226.05 146.21,225.05 148.21,224.05 150.22,223.05 152.22,222.06 154.23,221.06 156.23,220.06 158.23,219.06 160.24,218.06 162.24,217.06 164.25,216.06 166.25,215.06 168.26,214.06 170.26,213.07 172.26,212.07 174.27,211.07 176.27,210.07 178.28,209.07 180.28,208.07 182.29,207.07 184.29,206.07 186.3,205.07 188.3,204.08 190.3,203.08 192.31,202.08 194.31,201.08 196.32,200.08 198.32,199.08 200.33,198.08 202.33,197.08 204.34,196.08 206.34,195.09 208.34,194.09 210.35,193.09 212.35,192.09 214.36,191.09 216.36,190.09 218.37,189.09 220.37,188.09 222.38,187.09 224.38,186.1 226.38,185.1 228.39,184.1 230.39,183.1 232.4,182.1 234.4,181.1 236.41,180.1 238.41,179.1 240.41,178.1 242.42,177.11 244.42,176.11 246.43,175.11 248.43,174.11 250.44,173.11 252.44,172.11 254.45,171.11 256.45,170.11 258.45,169.11 260.46,168.12 262.46,167.12 264.47,166.12 266.47,165.12 268.48,164.12 270.48,163.12 272.49,162.12 274.49,161.12 276.49,160.12 278.5,159.13 280.5,158.13 282.51,157.13 284.51,156.13 286.52,155.13 288.52,154.13 290.52,153.13 292.53,152.13 294.53,151.13 296.54,150.14 298.54,149.14 300.55,148.14 302.55,147.14 304.56,146.14 306.56,145.14 308.56,144.14 310.57,143.14 312.57,142.14 314.58,141.15 316.58,140.15 318.59,139.15 320.59,138.15 322.6,137.15 324.6,136.15 326.6,135.15 328.61,134.15 330.61,133.15 332.62,132.16 334.62,131.16 336.63,130.16 338.63,129.16 340.64,128.16 342.64,127.16 344.64,126.16 346.65,125.16 348.65,124.16 350.66,123.17 352.66,122.17 354.67,121.17 356.67,120.17 358.67,119.17 360.68,118.17 362.68,117.17 364.69,116.17 366.69,115.17 368.7,114.18 370.7,113.18 372.71,112.18 374.71,111.18 376.71,110.18 378.72,109.18 380.72,108.18 382.73,107.18 384.73,106.18 386.74,105.19 388.74,104.19 390.75,103.19 392.75,102.19 394.75,101.19 396.76,100.19 398.76,99.19 400.77,98.19 402.77,97.19 404.78,96.2 406.78,95.2 408.79,94.2 410.79,93.2 412.79,92.2 414.8,91.2 416.8,90.2 418.81,89.2 420.81,88.2 422.82,87.21 424.82,86.21 426.83,85.21 428.83,84.21 430.83,83.21 432.84,82.21 434.84,81.21 436.85,80.21 438.85,79.21 440.86,78.22 442.86,77.22 444.86,76.22 446.87,75.22 448.87,74.22 450.88,73.22 452.88,72.22 454.89,71.22 456.89,70.22 458.9,69.23 460.9,68.23 462.9,67.23 464.91,66.23 466.91,65.23 468.92,64.23 470.92,63.23 472.93,62.23 474.93,61.23 476.94,60.24 478.94,59.24 480.94,58.24 482.95,57.24 484.95,56.24 486.96,55.24 488.96,54.24 490.97,53.24 492.97,52.24 494.98,51.25 496.98,50.25 498.98,49.25 500.99,48.25 502.99,47.25 505,46.25 507,45.25 509.01,44.25 511.01,43.25 513.01,42.26 515.02,41.26 517.02,40.26 519.03,39.26 521.03,38.26 523.04,37.26 525.04,36.26 527.05,35.26 529.05,34.26 531.05,33.27 533.06,32.27"/>
+<polyline class="curve" stroke-dasharray="6 4" points="52,272 54.14,270.94 56.29,269.88 58.43,268.83 60.57,267.78 62.71,266.75 64.86,265.72 67,264.69 69.14,263.67 71.28,262.66 73.43,261.66 75.57,260.66 77.71,259.66 79.85,258.68 82,257.7 84.14,256.72 86.28,255.75 88.43,254.79 90.57,253.84 92.71,252.89 94.85,251.94 97,251 99.14,250.07 101.28,249.14 103.42,248.22 105.57,247.3 107.71,246.39 109.85,245.48 111.99,244.58 114.14,243.69 116.28,242.8 118.42,241.91 120.56,241.03 122.71,240.16 124.85,239.29 126.99,238.42 129.14,237.56 131.28,236.71 133.42,235.86 135.56,235.01 137.71,234.17 139.85,233.34 141.99,232.51 144.13,231.68 146.28,230.86 148.42,230.05 150.56,229.23 152.7,228.43 154.85,227.62 156.99,226.83 159.13,226.03 161.27,225.24 163.42,224.46 165.56,223.68 167.7,222.9 169.85,222.13 171.99,221.36 174.13,220.6 176.27,219.84 178.42,219.08 180.56,218.33 182.7,217.58 184.84,216.84 186.99,216.1 189.13,215.37 191.27,214.64 193.41,213.91 195.56,213.18 197.7,212.46 199.84,211.75 201.99,211.04 204.13,210.33 206.27,209.62 208.41,208.92 210.56,208.22 212.7,207.53 214.84,206.84 216.98,206.15 219.13,205.47 221.27,204.79 223.41,204.11 225.55,203.44 227.7,202.77 229.84,202.11 231.98,201.44 234.13,200.79 236.27,200.13 238.41,199.48 240.55,198.83 242.7,198.18 244.84,197.54 246.98,196.9 249.12,196.26 251.27,195.63 253.41,195 255.55,194.37 257.69,193.75 259.84,193.13 261.98,192.51 264.12,191.9 266.26,191.29 268.41,190.68 270.55,190.07 272.69,189.47 274.84,188.87 276.98,188.27 279.12,187.68 281.26,187.09 283.41,186.5 285.55,185.91 287.69,185.33 289.83,184.75 291.98,184.17 294.12,183.6 296.26,183.03 298.4,182.46 300.55,181.89 302.69,181.33 304.83,180.77 306.98,180.21 309.12,179.65 311.26,179.1 313.4,178.55 315.55,178 317.69,177.45 319.83,176.91 321.97,176.37 324.12,175.83 326.26,175.3 328.4,174.76 330.54,174.23 332.69,173.7 334.83,173.18 336.97,172.65 339.11,172.13 341.26,171.61 343.4,171.1 345.54,170.58 347.69,170.07 349.83,169.56 351.97,169.05 354.11,168.55 356.26,168.04 358.4,167.54 360.54,167.04 362.68,166.55 364.83,166.05 366.97,165.56 369.11,165.07 371.25,164.58 373.4,164.1 375.54,163.61 377.68,163.13 379.83,162.65 381.97,162.18 384.11,161.7 386.25,161.23 388.4,160.76 390.54,160.29 392.68,159.82 394.82,159.36 396.97,158.89 399.11,158.43 401.25,157.97 403.39,157.51 405.54,157.06 407.68,156.61 409.82,156.15 411.96,155.7 414.11,155.26 416.25,154.81 418.39,154.37 420.54,153.92 422.68,153.48 424.82,153.04 426.96,152.61 429.11,152.17 431.25,151.74 433.39,151.31 435.53,150.88 437.68,150.45 439.82,150.02 441.96,149.6 444.1,149.18 446.25,148.76 448.39,148.34 450.53,147.92 452.68,147.5 454.82,147.09 456.96,146.68 459.1,146.27 461.25,145.86 463.39,145.45 465.53,145.04 467.67,144.64 469.82,144.24 471.96,143.83 474.1,143.43 476.24,143.04 478.39,142.64 480.53,142.24 482.67,141.85 484.81,141.46 486.96,141.07 489.1,140.68 491.24,140.29 493.39,139.91 495.53,139.52 497.67,139.14 499.81,138.76 501.96,138.38 504.1,138 506.24,137.62 508.38,137.25 510.53,136.87 512.67,136.5 514.81,136.13 516.95,135.76 519.1,135.39 521.24,135.02 523.38,134.66 525.53,134.29 527.67,133.93 529.81,133.57 531.95,133.21 534.1,132.85 536.24,132.49 538.38,132.14 540.52,131.78 542.67,131.43 544.81,131.08 546.95,130.73 549.09,130.38 551.24,130.03 553.38,129.68 555.52,129.33 557.66,128.99 559.81,128.65 561.95,128.3 564.09,127.96 566.24,127.62"/>
+<polyline class="curve-warn" points="151.53,272 153.26,271.14 154.99,270.28 156.71,269.42 158.44,268.56 160.17,267.69 161.9,266.83 163.63,265.97 165.35,265.11 167.08,264.25 168.81,263.39 170.54,262.53 172.26,261.67 173.99,260.81 175.72,259.94 177.45,259.08 179.18,258.22 180.9,257.36 182.63,256.5 184.36,255.64 186.09,254.78 187.82,253.92 189.54,253.06 191.27,252.19 193,251.33 194.73,250.47 196.46,249.61 198.18,248.75 199.91,247.89 201.64,247.03 203.37,246.17 205.1,245.31 206.82,244.44 208.55,243.58 210.28,242.72 212.01,241.86 213.74,241 215.46,240.14 217.19,239.28 218.92,238.42 220.65,237.56 222.38,236.69 224.1,235.83 225.83,234.97 227.56,234.11 229.29,233.25 231.01,232.39 232.74,231.53 234.47,230.67 236.2,229.81 237.93,228.94 239.65,228.08 241.38,227.22 243.11,226.36 244.84,225.5 246.57,224.64 248.29,223.78 250.02,222.92 251.75,222.06 253.48,221.19 255.21,220.33 256.93,219.47 258.66,218.61 260.39,217.75 262.12,216.89 263.85,216.03 265.57,215.17 267.3,214.31 269.03,213.44 270.76,212.58 272.49,211.72 274.21,210.86 275.94,210 277.67,209.14 279.4,208.28 281.13,207.42 282.85,206.56 284.58,205.69 286.31,204.83 288.04,203.97 289.76,203.11 291.49,202.25 293.22,201.39 294.95,200.53 296.68,199.67 298.4,198.81 300.13,197.94 301.86,197.08 303.59,196.22 305.32,195.36 307.04,194.5 308.77,193.64 310.5,192.78 312.23,191.92 313.96,191.06 315.68,190.19 317.41,189.33 319.14,188.47 320.87,187.61 322.6,186.75 324.32,185.89 326.05,185.03 327.78,184.17 329.51,183.31 331.24,182.44 332.96,181.58 334.69,180.72 336.42,179.86 338.15,179 339.88,178.14 341.6,177.28 343.33,176.42 345.06,175.56 346.79,174.69 348.51,173.83 350.24,172.97 351.97,172.11 353.7,171.25 355.43,170.39 357.15,169.53 358.88,168.67 360.61,167.81 362.34,166.94 364.07,166.08 365.79,165.22 367.52,164.36 369.25,163.5 370.98,162.64 372.71,161.78 374.43,160.92 376.16,160.06 377.89,159.19 379.62,158.33 381.35,157.47 383.07,156.61 384.8,155.75 386.53,154.89 388.26,154.03 389.99,153.17 391.71,152.31 393.44,151.44 395.17,150.58 396.9,149.72 398.62,148.86 400.35,148 402.08,147.14 403.81,146.28 405.54,145.42 407.26,144.56 408.99,143.69 410.72,142.83 412.45,141.97 414.18,141.11 415.9,140.25 417.63,139.39 419.36,138.53 421.09,137.67 422.82,136.81 424.54,135.94 426.27,135.08 428,134.22 429.73,133.36 431.46,132.5 433.18,131.64 434.91,130.78 436.64,129.92 438.37,129.06 440.1,128.19 441.82,127.33 443.55,126.47 445.28,125.61 447.01,124.75 448.74,123.89 450.46,123.03 452.19,122.17 453.92,121.31 455.65,120.44 457.38,119.58 459.1,118.72 460.83,117.86 462.56,117 464.29,116.14 466.01,115.28 467.74,114.42 469.47,113.56 471.2,112.69 472.93,111.83 474.65,110.97 476.38,110.11 478.11,109.25 479.84,108.39 481.57,107.53 483.29,106.67 485.02,105.81 486.75,104.94 488.48,104.08 490.21,103.22 491.93,102.36 493.66,101.5 495.39,100.64 497.12,99.78 498.85,98.92 500.57,98.06 502.3,97.19 504.03,96.33 505.76,95.47 507.49,94.61 509.21,93.75 510.94,92.89 512.67,92.03 514.4,91.17 516.13,90.31 517.85,89.44 519.58,88.58 521.31,87.72 523.04,86.86 524.76,86 526.49,85.14 528.22,84.28 529.95,83.42 531.68,82.56 533.4,81.69 535.13,80.83 536.86,79.97 538.59,79.11 540.32,78.25 542.04,77.39 543.77,76.53 545.5,75.67 547.23,74.81 548.96,73.94 550.68,73.08 552.41,72.22 554.14,71.36 555.87,70.5 557.6,69.64 559.32,68.78 561.05,67.92 562.78,67.06 564.51,66.19 566.24,65.33"/>
+<polyline class="curve" stroke-dasharray="2 3" points="52,232.32 53.45,231.6 54.9,230.87 56.35,230.15 57.81,229.43 59.26,228.7 60.71,227.98 62.16,227.26 63.61,226.53 65.06,225.81 66.51,225.09 67.97,224.36 69.42,223.64 70.87,222.92 72.32,222.19 73.77,221.47 75.22,220.75 76.68,220.02 78.13,219.3 79.58,218.58 81.03,217.85 82.48,217.13 83.93,216.41 85.38,215.68 86.84,214.96 88.29,214.24 89.74,213.51 91.19,212.79 92.64,212.07 94.09,211.34 95.54,210.62 97,209.9 98.45,209.17 99.9,208.45 101.35,207.73 102.8,207 104.25,206.28 105.7,205.56 107.16,204.83 108.61,204.11 110.06,203.39 111.51,202.66 112.96,201.94 114.41,201.22 115.86,200.49 117.32,199.77 118.77,199.05 120.22,198.32 121.67,197.6 123.12,196.88 124.57,196.15 126.03,195.43 127.48,194.71 128.93,193.98 130.38,193.26 131.83,192.54 133.28,191.81 134.73,191.09 136.19,190.37 137.64,189.64 139.09,188.92 140.54,188.2 141.99,187.47 143.44,186.75 144.89,186.03 146.35,185.3 147.8,184.58 149.25,183.86 150.7,183.13 152.15,182.41 153.6,181.69 155.05,180.96 156.51,180.24 157.96,179.52 159.41,178.79 160.86,178.07 162.31,177.35 163.76,176.62 165.21,175.9 166.67,175.18 168.12,174.45 169.57,173.73 171.02,173.01 172.47,172.28 173.92,171.56 175.38,170.84 176.83,170.11 178.28,169.39 179.73,168.67 181.18,167.94 182.63,167.22 184.08,166.5 185.54,165.77 186.99,165.05 188.44,164.33 189.89,163.6 191.34,162.88 192.79,162.16 194.24,161.43 195.7,160.71 197.15,159.99 198.6,159.26 200.05,158.54 201.5,157.82 202.95,157.09 204.4,156.37 205.86,155.65 207.31,154.92 208.76,154.2 210.21,153.48 211.66,152.75 213.11,152.03 214.56,151.31 216.02,150.58 217.47,149.86 218.92,149.14 220.37,148.41 221.82,147.69 223.27,146.97 224.73,146.24 226.18,145.52 227.63,144.8 229.08,144.07 230.53,143.35 231.98,142.63 233.43,141.9 234.89,141.18 236.34,140.46 237.79,139.73 239.24,139.01 240.69,138.29 242.14,137.56 243.59,136.84 245.05,136.12 246.5,135.39 247.95,134.67 249.4,133.95 250.85,133.22 252.3,132.5 253.75,131.78 255.21,131.05 256.66,130.33 258.11,129.61 259.56,128.88 261.01,128.16 262.46,127.44 263.91,126.71 265.37,125.99 266.82,125.27 268.27,124.54 269.72,123.82 271.17,123.1 272.62,122.37 274.08,121.65 275.53,120.93 276.98,120.2 278.43,119.48 279.88,118.76 281.33,118.03 282.78,117.31 284.24,116.59 285.69,115.86 287.14,115.14 288.59,114.42 290.04,113.69 291.49,112.97 292.94,112.25 294.4,111.52 295.85,110.8 297.3,110.08 298.75,109.35 300.2,108.63 301.65,107.91 303.1,107.18 304.56,106.46 306.01,105.74 307.46,105.01 308.91,104.29 310.36,103.57 311.81,102.84 313.26,102.12 314.72,101.4 316.17,100.67 317.62,99.95 319.07,99.23 320.52,98.5 321.97,97.78 323.43,97.06 324.88,96.33 326.33,95.61 327.78,94.89 329.23,94.16 330.68,93.44 332.13,92.72 333.59,91.99 335.04,91.27 336.49,90.55 337.94,89.82 339.39,89.1 340.84,88.38 342.29,87.65 343.75,86.93 345.2,86.21 346.65,85.48 348.1,84.76 349.55,84.04 351,83.31 352.45,82.59 353.91,81.87 355.36,81.14 356.81,80.42 358.26,79.7 359.71,78.97 361.16,78.25 362.61,77.53 364.07,76.8 365.52,76.08 366.97,75.36 368.42,74.63 369.87,73.91 371.32,73.19 372.78,72.46 374.23,71.74 375.68,71.02 377.13,70.29 378.58,69.57 380.03,68.85 381.48,68.12 382.94,67.4 384.39,66.68 385.84,65.95 387.29,65.23 388.74,64.51 390.19,63.78 391.64,63.06 393.1,62.34 394.55,61.61 396,60.89 397.45,60.17 398.9,59.44 400.35,58.72"/>
+<line class="aux" x1="217.88" y1="272" x2="217.88" y2="189.33"/>
+<circle class="dot-closed" cx="217.88" cy="189.33" r="4"/>
+<text class="fig-label" x="209.88" y="181.33" text-anchor="end">近似 2.5</text>
+<circle class="dot-open" cx="217.88" cy="205.87" r="4"/>
+<text class="fig-label" x="225.88" y="215.87" text-anchor="start">真实 2.0</text>
+<circle class="dot-warn-closed" cx="151.53" cy="272" r="4"/>
+<circle class="dot-closed" cx="52" cy="232.32" r="4"/>
+<text class="fig-label" x="226.18" y="66.99" text-anchor="middle" fill="#504e49" font-size="11">过度平衡（纵轴正截距）</text>
+<text class="fig-label" x="458.41" y="37.23" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="600">理想 a = F/M</text>
+<text class="fig-label" x="508.18" y="152.96" text-anchor="middle" fill="#3d3d3a" font-size="11">m 增大向下弯</text>
+<text class="fig-label" x="483.29" y="225.71" text-anchor="middle" fill="#8b4513" font-size="11">未平衡摩擦（横轴正截距）</text>
+</svg></div><figcaption>图 4　例 5 牛顿实验 a–F 四线诊断图：理想直线、m 增大向下弯曲、未平衡摩擦右移横截距、过度平衡上移纵截距</figcaption></figure>
+<h3 id="h11-5-2-力学三大观点的选用判据与双路互校">5.2 力学三大观点的选用判据与双路互校</h3>
+<p>本节兑现总纲 L3 的 <code>physics-15</code>（用三大观点解释同一题的解法差异），为后续功与能、动量主线建立统一视角。</p>
+<section class="blk blk-concept" id="blk-12" data-kind="concept" data-label="解题步骤：力学三大观点的选用判据">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：力学三大观点的选用判据</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：同一力学过程既可能用牛顿定律解，也可以用动能定理或动量定理解，需要判断哪条路最省算或用两法互相复核。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（看设问目标锁定首选观点）</strong>： - 问<strong>瞬时加速度、接触力、临界张力</strong> → <strong>动力学观点</strong>（<math><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi>m</mi><mi>a</mi></math>，关注瞬时状态）； - 问<strong>初末速度与位移</strong>（尤其含曲线轨道或变力） → <strong>能量观点</strong>（<math><msub><mi>W</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>k</mi></msub></math>，空间积累，跳过时间 <math><mi>t</mi></math>）； - 问<strong>初末速度与时间</strong>（尤其含短时碰撞或相互作用系统） → <strong>动量观点</strong>（<math><msub><mi>I</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>p</mi></math>，时间积累，跳过位移 <math><mi>s</mi></math>）。 2. <strong>第二步（逐段核对适用条件）</strong>：动能定理与动量定理对单个质点恒成立（无须守恒条件，只须算全所有外力的功/冲量）；若要用守恒律，必须分别核对非保守功为零（机械能）或外冲量为零（动量）。 3. <strong>第三步（双路互校）</strong>：恒力直线问题中，优先用一条主路径求解，再用另一观点交叉验算结果。</li><li><strong>分岔判据</strong>：遇到多阶段往返运动（如上滑再下滑回底端），动力学必须拆段重算，而动能定理可直接对全程列式（重力总功为零，摩擦功按总路程计算）。</li><li><strong>收尾检验</strong>：确认能量式为标量式（功有正负、无方向合成），动量式与动力学式为矢量式（必先定正方向）。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-13" data-kind="example" data-label="例 6（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>质量 <math><mi>m</mi><mo>=</mo><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的滑块以初速度 <math><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 冲上倾角 <math><mi>θ</mi><mo>=</mo><msup><mn>37</mn><mo>°</mo></msup></math> 的粗糙斜面，滑块与斜面间动摩擦因数 <math><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><mn>0.25</mn></math>，<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，<math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>0.6</mn></math>，<math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>0.8</mn></math>。求滑块上滑的最大距离 <math><mi>s</mi></math> 与上滑总时间 <math><mi>t</mi></math>，分别用<strong>动力学观点</strong>和<strong>能量/动量观点</strong>求解并比较。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（先算沿斜面合外力）</strong>：取沿斜面向上为正方向。正压力 <math><mi>N</mi><mo>=</mo><mi>m</mi><mi>g</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>16</mn><mspace width="0.278em"/><mtext>N</mtext></math>，滑动摩擦力 <math><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>N</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>N</mtext></math>（沿斜面向下），重力沿斜面分量 <math><mi>m</mi><mi>g</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>12</mn><mspace width="0.278em"/><mtext>N</mtext></math>（沿斜面向下），故合外力</p>
+<div class="math-display"><math display="block"><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mo>−</mo><mo>(</mo><mn>12</mn><mo>+</mo><mn>4</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>16</mn><mspace width="0.278em"/><mtext>N</mtext><mo>。</mo></math></div>
+<p><strong>第二步（路径 A：动力学观点）</strong>：由 <math><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mo>=</mo><mi>m</mi><mi>a</mi></math> 得 <math><mi>a</mi><mo>=</mo><mo>−</mo><mn>8</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>；再由运动学公式</p>
+<div class="math-display"><math display="block"><mi>s</mi><mo>=</mo><mfrac><mrow><mn>0</mn><mo>−</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>64</mn></mrow><mrow><mo>−</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext><mo>，</mo><mspace width="2em"/><mi>t</mi><mo>=</mo><mfrac><mrow><mn>0</mn><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub></mrow><mrow><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>8</mn></mrow><mrow><mo>−</mo><mn>8</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>s</mtext><mo>。</mo></math></div>
+<p><strong>第三步（路径 B：能量与动量观点）</strong>：</p>
+<ul><li><strong>求位移 <math><mi>s</mi></math>（能量观点·动能定理，免求 <math><mi>a</mi></math> 与 <math><mi>t</mi></math>）</strong>：合外力做功等于动能变化量， <span class="math-display"><math display="block"><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mi>s</mi><mo>=</mo><mn>0</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mo>−</mo><mn>16</mn><mi>s</mi><mo>=</mo><mo>−</mo><mn>64</mn><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>s</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext><mo>。</mo></math></span></li><li><strong>求时间 <math><mi>t</mi></math>（动量观点·动量定理，免求 <math><mi>a</mi></math> 与 <math><mi>s</mi></math>）</strong>：合外力冲量等于动量变化量， <span class="math-display"><math display="block"><msub><mi>F</mi><mrow><mtext>合</mtext></mrow></msub><mi>t</mi><mo>=</mo><mn>0</mn><mo>−</mo><mi>m</mi><msub><mi>v</mi><mn>0</mn></msub><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mo>−</mo><mn>16</mn><mi>t</mi><mo>=</mo><mo>−</mo><mn>16</mn><mspace width="0.278em"/><mo>⟹</mo><mspace width="0.278em"/><mi>t</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>s</mtext><mo>。</mo></math></span></li></ul>
+<p><strong>第四步（方法差异总结）</strong>：三种观点给出完全一致的 <math><mi>s</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 与 <math><mi>t</mi><mo>=</mo><mn>1</mn><mspace width="0.278em"/><mtext>s</mtext></math>（图 5）。本例恒力直线下三法均简洁；一旦斜面换成弯曲滑道（变力、非匀变速），动力学无法直接套公式，而动能定理依然一行出解。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>三种独立路径全部互校通过，且量纲均闭合（<math><mtext>N</mtext><mo>⋅</mo><mtext>m</mtext><mo>=</mo><mtext>J</mtext></math>、<math><mtext>N</mtext><mo>⋅</mo><mtext>s</mtext><mo>=</mo><mtext>kg</mtext><mo>⋅</mo><mtext>m/s</mtext></math>）。✓</p></div></div>
+</section>
+<figure class="fig"><div class="fig-body"><svg id="fig-p03-three-views" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" role="img" aria-label="例 6 力学三大观点选用与数值互校示意图：动力学求瞬时加速度负 8，能量观点免求时间直接得位移 4 米，动量观点免求位移直接得时间 1 秒" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-three-views{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-three-views text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-three-views .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-three-views .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-three-views .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-three-views .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-three-views .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-three-views .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-three-views .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-three-views .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-three-views .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-three-views .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-three-views .fig-label{font-size:12px}
+#fig-p03-three-views .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-three-views .mono-f{font-family:"JetBrains Mono",Consolas,monospace;font-weight:600}
+</style>
+<rect x="20" y="22" width="192" height="136" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1.5"/>
+<text x="116" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#1B365D">动力学观点（瞬时）</text>
+<line x1="34" y1="56" x2="198" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="116" y="82" text-anchor="middle" font-size="13" fill="#141413">F合 = ma</text>
+<text x="116" y="108" text-anchor="middle" font-size="11" fill="#504e49">求瞬时加速度、内力与临界</text>
+<text x="116" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#1B365D">例 6：a = −8 m/s²</text>
+<rect x="234" y="22" width="192" height="136" rx="3" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/>
+<text x="330" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#504e49">能量观点（空间积累）</text>
+<line x1="248" y1="56" x2="412" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="330" y="82" text-anchor="middle" font-size="13" fill="#141413">W合 = ΔEk</text>
+<text x="330" y="108" text-anchor="middle" font-size="11" fill="#504e49">求位移与速度、含曲线/变力</text>
+<text x="330" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#504e49">例 6：s = 4 m（免求 t）</text>
+<rect x="448" y="22" width="192" height="136" rx="3" fill="#f7efe9" stroke="#8b4513" stroke-width="1.5"/>
+<text x="544" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#8b4513">动量观点（时间积累）</text>
+<line x1="462" y1="56" x2="626" y2="56" stroke="#d8d4c4" stroke-width="1"/>
+<text class="mono-f" x="544" y="82" text-anchor="middle" font-size="13" fill="#141413">I合 = Δp</text>
+<text x="544" y="108" text-anchor="middle" font-size="11" fill="#504e49">求时间与速度、含短时碰撞</text>
+<text x="544" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#8b4513">例 6：t = 1 s（免求 s）</text>
+<rect x="20" y="182" width="620" height="58" rx="3" fill="#f5f4ed" stroke="#d8d4c4" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="330" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#1B365D">三路互校（例 6 粗糙斜面：m = 2 kg，v₀ = 8 m/s，F合 = −16 N）</text>
+<text x="330" y="227" text-anchor="middle" font-size="11" fill="#3d3d3a">动力学 v₀² = 2|a|s ⇒ s = 4 m，t = 1 s  ｜  动能定理 −16s = −64 ⇒ s = 4 m  ｜  动量定理 −16t = −16 ⇒ t = 1 s</text>
+</svg></div><figcaption>图 5　例 6 力学三大观点选用与数值互校示意图：力定瞬时加速度、能定空间位移、动量定时间积累</figcaption></figure>
+<h3 id="h12-5-3-开放追问">5.3 开放追问</h3>
+<div class="note-editorial"><p><strong>开放追问</strong>（承例 6 的往返与题设缺口）：滑块滑到最高点 <math><mi>s</mi><mo>=</mo><mn>4</mn><mspace width="0.278em"/><mtext>m</mtext></math> 瞬间速度为零。若题设只给 <math><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><mn>0.25</mn></math> 而未给 <math><msub><mi>μ</mi><mi>s</mi></msub></math>，能无条件断言滑块一定下滑吗？若题设补充「最大静摩擦等于滑动摩擦」，分别用动力学与全程动能定理求滑块滑回斜面底端时的速度。（提示：按 <a href="P-02-friction-balance.html">P-02</a> §5.3 口径，未给 <math><msub><mi>μ</mi><mi>s</mi></msub></math> 属题设缺口；补设 <math><msub><mi>μ</mi><mi>s</mi></msub><mo>=</mo><mn>0.25</mn><mo>&lt;</mo><mi mathvariant="normal">tan</mi><mspace width="0.167em"/><msup><mn>37</mn><mo>°</mo></msup><mo>=</mo><mn>0.75</mn></math> 后必下滑，下滑加速度 <math><msub><mi>a</mi><mrow><mtext>下</mtext></mrow></msub><mo>=</mo><mn>4</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>，动力学给 <math><mi>v</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>4</mn></mrow></msqrt></math>，即 <math><mi>v</mi><mo>=</mo><mn>4</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≈</mo><mn>5.66</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>；全程动能定理 <math><mo>−</mo><mn>2</mn><msub><mi>f</mi><mi>k</mi></msub><mi>s</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></math> 一步给出 <math><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>64</mn><mo>−</mo><mn>32</mn><mo>=</mo><mn>32</mn></math>，即 <math><mi>v</mi><mo>=</mo><mn>4</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>——全程往返中能量观点比动力学省掉分段与时间。）</p></div>
+<h2 id="h13-六-自测">六、自测</h2>
+<p>先独立完成再展开答案。每题标有对应层次。</p>
+<section class="blk blk-practice" id="blk-14" data-kind="practice" data-label="本讲自测（S1–S4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">本讲自测（S1–S4）</span></div></header>
+<div class="blk-body"><p><strong>S1（课内）</strong> 质量 <math><mn>50</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的乘客站在向上运行但以 <math><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math> 减速的升降机台秤上（<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>）。求台秤示数并判断超重还是失重。</p>
+<p><strong>S2（课内）</strong> 质量均为 <math><mn>2</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 的 A、B 两球按「天花板—细绳—A—轻弹簧—B」竖直悬挂静止（<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>）。剪断顶部细绳瞬间，求 A、B 的加速度。</p>
+<p><strong>S3（综合）</strong> 光滑水平面上紧靠着 <math><msub><mi>m</mi><mi>A</mi></msub><mo>=</mo><mn>3</mn><mspace width="0.278em"/><mtext>kg</mtext></math>、<math><msub><mi>m</mi><mi>B</mi></msub><mo>=</mo><mn>5</mn><mspace width="0.278em"/><mtext>kg</mtext></math> 两物块。用水平向右的力 <math><mi>F</mi><mo>=</mo><mn>16</mn><mspace width="0.278em"/><mtext>N</mtext></math> 推 A，求共同加速度与 A、B 间弹力；若改用同样 <math><mn>16</mn><mspace width="0.278em"/><mtext>N</mtext></math> 从右侧向左推 B，弹力变为多少？</p>
+<p><strong>S4（综合）</strong> 粗糙水平面上某物块的 <math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> 图像（<math><mi>F</mi></math> 为水平拉力）在 <math><mi>F</mi><mo>&gt;</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math> 时为过点 <math><mo>(</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext><mo>,</mo><mn>0</mn><mo>)</mo></math> 与 <math><mo>(</mo><mn>18</mn><mspace width="0.278em"/><mtext>N</mtext><mo>,</mo><mn>4</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mo>)</mo></math> 的直线（<math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>）。求物块质量 <math><mi>m</mi></math> 与动摩擦因数 <math><mi>μ</mi></math>。</p>
+<details>
+<summary>自测答案</summary>
+<p><strong>S1</strong> 向上减速意味着加速度向下（<math><mi>a</mi><mo>=</mo><mo>−</mo><mn>3</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>），由 <math><mi>N</mi><mo>=</mo><mi>m</mi><mo>(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo>)</mo></math> 得 <math><mi>N</mi><mo>=</mo><mn>50</mn><mo>×</mo><mn>7</mn><mo>=</mo><mn>350</mn><mspace width="0.278em"/><mtext>N</mtext><mo>&lt;</mo><mn>500</mn><mspace width="0.278em"/><mtext>N</mtext></math>，处于<strong>失重</strong>状态。</p>
+<p><strong>S2</strong> 剪断前弹簧拉力 <math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><mi>g</mi><mo>=</mo><mn>20</mn><mspace width="0.278em"/><mtext>N</mtext></math>。剪断顶部绳瞬间 <math><mi>T</mi><mo>→</mo><mn>0</mn></math>、<math><msub><mi>F</mi><mrow><mtext>弹</mtext></mrow></msub></math> 不变：对 A 有 <math><msub><mi>a</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><mn>20</mn><mo>+</mo><mn>20</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>20</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>（竖直向下）；对 B 合力仍为零，<math><msub><mi>a</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn></math>。</p>
+<p><strong>S3</strong> 两种推法共同加速度大小均为 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>3</mn><mo>+</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。向右推 A 时 B 是被动块，<math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><mi>a</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><mtext>N</mtext></math>；向左推 B 时 A 是被动块，<math><msub><mi>N</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>′</mo><mo>=</mo><msub><mi>m</mi><mi>A</mi></msub><mi>a</mi><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>（内力始终按被动块质量占比分配）。</p>
+<p><strong>S4</strong> 由 <math><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><mi>F</mi><mo>−</mo><mi>μ</mi><mi>g</mi></math>，斜率 <math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mn>0</mn></mrow><mrow><mn>18</mn><mo>−</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="0.278em"/><msup><mtext>kg</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac></math>，得 <math><mi>m</mi><mo>=</mo><mn>3</mn><mspace width="0.278em"/><mtext>kg</mtext></math>；横截距 <math><mi>μ</mi><mi>m</mi><mi>g</mi><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>N</mtext></math>，得 <math><mi>μ</mi><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>30</mn></mrow></mfrac><mo>=</mo><mn>0.2</mn></math>。</p>
+</details></div>
+</section>
+<h2 id="h14-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>依据</th><th>定位</th><th>用途</th></tr></thead><tbody><tr><td><code>SRC-STD-PHYS-2017</code></td><td>必修 1「相互作用与运动规律」</td><td>内容范围、超重失重与探究实验要求</td></tr><tr><td><code>SRC-TB-PHYS-RJ-2019</code></td><td>第四章 运动和力的关系（页码未核验）</td><td>术语口径与章节编排</td></tr><tr><td><code>SRC-CARD-PHYS-BISHUA</code></td><td><code>bishua-2027-physics-p03-systems</code>、<code>p03-lab-newton</code></td><td>整体隔离、瞬时加速度、超重失重与实验误差；卡片 <code>conditions</code> 已在正文逐条核对</td></tr><tr><td><code>SRC-CARD-PHYS-MECH</code></td><td><code>physics-04</code> 动力学图像、<code>physics-15</code> 力学三大观点</td><td><math><mi>a</mi><mtext>–</mtext><mi>F</mi></math> / <math><mi>F</mi><mtext>–</mtext><mi>t</mi></math> 解码与三大观点选用判据</td></tr><tr><td><code>SRC-OPENSTAX-CP</code></td><td>Newton's Laws of Motion（仅阅读链接）</td><td>牛顿定律与多体系统英文术语对照</td></tr></tbody></table></div>
+<p><strong>复核记录</strong>：全部诊断题、六道例题、开放追问与四道自测题已由独立脚本 <a href="../checks/calc-P-03.mjs">checks/calc-P-03.mjs</a>（15 组断言：整体/隔离双路、不同 <math><mi>μ</mi></math> 内力不变性、实验误差极限与三大观点互校）复算通过，详见 <a href="../checks/physics-P-03.md">checks/physics-P-03.md</a>。五张配图均由 <a href="../scripts/figures-P-03.mjs">scripts/figures-P-03.mjs</a> 同源生成并内嵌断言。</p>
+<p><strong>已知限制</strong>：人教版教材印刷页码未核验（无纸书）；题目均为原创数据，未标注真题年份与卷别；未做学生试读。下游传送带与滑块—木板模型见 <a href="P-04-friction-belt.html">P-04 · 摩擦力与传送带</a>，二维曲线运动见后续 P-05。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-03-newton-systems.md</code> · 2026-12-09</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

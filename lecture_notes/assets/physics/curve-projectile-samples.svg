@@ -1,0 +1,39 @@
+<svg id="fig-p05-projectile-samples" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 232" role="img" aria-label="平抛每 0.2 秒记录一次，横向等距，竖直落差逐渐增大" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p05-projectile-samples{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p05-projectile-samples text{font-size:15px;fill:#3d3d3a}
+#fig-p05-projectile-samples .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p05-projectile-samples .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p05-projectile-samples .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p05-projectile-samples .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-projectile-samples .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p05-projectile-samples .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p05-projectile-samples .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-projectile-samples .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p05-projectile-samples .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-projectile-samples .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p05-projectile-samples .fig-label{font-size:12px}
+#fig-p05-projectile-samples .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="arrow" x1="54" y1="43" x2="483.25" y2="43" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="483.25,43 475.95,39.74 475.95,46.26" fill="#504e49"/>
+<line class="arrow" x1="54" y1="43" x2="54" y2="205.44" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="54,205.44 57.26,198.14 50.74,198.14" fill="#504e49"/>
+<polyline points="54,43 67.47,43.17 80.93,43.69 94.4,44.55 107.87,45.76 121.33,47.31 134.8,49.2 148.27,51.44 161.73,54.02 175.2,56.95 188.67,60.22 202.13,63.84 215.6,67.8 229.07,72.11 242.53,76.76 256,81.75 269.47,87.09 282.93,92.77 296.4,98.8 309.87,105.17 323.33,111.89 336.8,118.95 350.27,126.36 363.73,134.11 377.2,142.2 390.67,150.64 404.13,159.42 417.6,168.55 431.07,178.02 444.53,187.84 458,198" fill="none" stroke="#1B365D" stroke-width="2.5"/>
+<circle cx="54" cy="43" r="4" fill="#1B365D"/>
+<text x="59" y="29" text-anchor="middle">0.0 s</text>
+<circle cx="134.8" cy="49.2" r="4" fill="#1B365D"/>
+<text x="139.8" y="70.2" text-anchor="middle">0.2 s</text>
+<circle cx="215.6" cy="67.8" r="4" fill="#1B365D"/>
+<text x="220.6" y="88.8" text-anchor="middle">0.4 s</text>
+<circle cx="296.4" cy="98.8" r="4" fill="#1B365D"/>
+<text x="301.4" y="119.8" text-anchor="middle">0.6 s</text>
+<circle cx="377.2" cy="142.2" r="4" fill="#1B365D"/>
+<text x="382.2" y="163.2" text-anchor="middle">0.8 s</text>
+<circle cx="458" cy="198" r="4" fill="#1B365D"/>
+<text x="446" y="219" text-anchor="middle">1.0 s</text>
+<line x1="54" y1="198" x2="478.2" y2="198" stroke="#6b6a64" stroke-width="1.6"/>
+<text x="492" y="37" text-anchor="middle">x</text>
+<text x="49" y="219" text-anchor="middle">y</text>
+<text x="390" y="218" text-anchor="middle">地面</text>
+</svg>

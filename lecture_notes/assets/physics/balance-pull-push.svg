@@ -1,0 +1,96 @@
+<svg id="fig-balance-pull-push" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="左右对比：斜向上拉时支持力 29.1 牛、临界拉力 18.2 牛；斜向下推时支持力 64 牛、临界推力 40 牛；拉比推更容易让物块滑动" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-balance-pull-push{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-balance-pull-push text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-balance-pull-push .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-balance-pull-push .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-balance-pull-push .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-balance-pull-push .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-pull-push .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-pull-push .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-balance-pull-push .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-pull-push .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-pull-push .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-pull-push .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-pull-push .fig-label{font-size:12px}
+#fig-balance-pull-push .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="25" y1="300" x2="615" y2="300" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="32.38" y1="300" x2="32.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="47.13" y1="300" x2="47.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="61.88" y1="300" x2="61.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="76.63" y1="300" x2="76.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="91.38" y1="300" x2="91.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="106.13" y1="300" x2="106.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="120.88" y1="300" x2="120.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="135.63" y1="300" x2="135.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="150.38" y1="300" x2="150.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="165.13" y1="300" x2="165.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="179.88" y1="300" x2="179.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="194.63" y1="300" x2="194.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="209.38" y1="300" x2="209.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="224.13" y1="300" x2="224.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="238.88" y1="300" x2="238.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="253.63" y1="300" x2="253.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="268.38" y1="300" x2="268.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="283.13" y1="300" x2="283.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="297.88" y1="300" x2="297.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="312.63" y1="300" x2="312.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="327.38" y1="300" x2="327.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="342.13" y1="300" x2="342.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="356.88" y1="300" x2="356.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="371.63" y1="300" x2="371.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="386.38" y1="300" x2="386.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="401.13" y1="300" x2="401.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="415.88" y1="300" x2="415.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="430.63" y1="300" x2="430.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="445.38" y1="300" x2="445.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="460.13" y1="300" x2="460.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="474.88" y1="300" x2="474.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="489.63" y1="300" x2="489.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="504.38" y1="300" x2="504.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="519.13" y1="300" x2="519.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="533.88" y1="300" x2="533.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="548.63" y1="300" x2="548.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="563.38" y1="300" x2="563.38" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="578.13" y1="300" x2="578.13" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="592.88" y1="300" x2="592.88" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<line x1="607.63" y1="300" x2="607.63" y2="307" stroke="#6b6a64" stroke-width="1"/>
+<rect x="137" y="264" width="56" height="36" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="165" y="286" text-anchor="middle" fill="#3d3d3a">m</text>
+<line class="arrow" x1="165" y1="300" x2="165" y2="380" stroke="#504e49" stroke-width="1.6"/>
+<polygon points="165,380 168.67,371.78 161.33,371.78" fill="#504e49"/>
+<line class="arrow" x1="165" y1="264" x2="165" y2="205.82" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="165,205.82 161.33,214.04 168.67,214.04" fill="#1B365D"/>
+<line class="arrow" x1="137" y1="282" x2="107.91" y2="282" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="107.91,282 116.13,285.67 116.13,278.33" fill="#8b4513"/>
+<line class="arrow" x1="193" y1="264" x2="222.09" y2="242.18" stroke="#1B365D" stroke-width="2.2"/>
+<polygon points="222.09,242.18 213.31,244.18 217.72,250.05" fill="#1B365D"/>
+<line class="aux" x1="193" y1="264" x2="243" y2="264"/>
+<path class="aux" d="M 213.76 248.35 A 26 26 0 0 1 219 264" stroke="#504e49"/>
+<text class="fig-label" x="246" y="281" text-anchor="start" fill="#504e49" font-size="11">37°</text>
+<text class="fig-label" x="173" y="384" text-anchor="start" fill="#504e49" font-size="12">G = 40 N</text>
+<text class="fig-label" x="173" y="209.82" text-anchor="start" fill="#1B365D" font-size="12">N ≈ 29.1 N</text>
+<text class="fig-label" x="99.91" y="278" text-anchor="end" fill="#8b4513" font-size="12">f = 14.5 N</text>
+<text class="fig-label" x="230.09" y="246.18" text-anchor="start" fill="#1B365D" font-size="12">F ≈ 18.2 N</text>
+<text class="fig-label" x="165" y="120" text-anchor="middle" fill="#3d3d3a" font-size="13.5" font-weight="600">（1）斜向上拉</text>
+<rect x="437" y="264" width="56" height="36" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="465" y="286" text-anchor="middle" fill="#3d3d3a">m</text>
+<line class="arrow" x1="465" y1="300" x2="465" y2="380" stroke="#504e49" stroke-width="1.6"/>
+<polygon points="465,380 468.67,371.78 461.33,371.78" fill="#504e49"/>
+<line class="arrow" x1="465" y1="264" x2="465" y2="136" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="465,136 461.33,144.22 468.67,144.22" fill="#1B365D"/>
+<line class="arrow" x1="437" y1="282" x2="373" y2="282" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="373,282 381.22,285.67 381.22,278.33" fill="#8b4513"/>
+<line class="arrow" x1="373" y1="216" x2="437" y2="264" stroke="#1B365D" stroke-width="2.2"/>
+<polygon points="437,264 432.63,256.13 428.22,262.01" fill="#1B365D"/>
+<line class="aux" x1="373" y1="216" x2="423" y2="216"/>
+<path class="aux" d="M 399 216 A 26 26 0 0 1 393.76 231.65" stroke="#504e49"/>
+<text class="fig-label" x="426" y="233" text-anchor="start" fill="#504e49" font-size="11">37°</text>
+<text class="fig-label" x="473" y="384" text-anchor="start" fill="#504e49" font-size="12">G = 40 N</text>
+<text class="fig-label" x="473" y="140" text-anchor="start" fill="#1B365D" font-size="12">N = 64 N</text>
+<text class="fig-label" x="405" y="274" text-anchor="middle" fill="#8b4513" font-size="12">f = 32 N</text>
+<text class="fig-label" x="367" y="208" text-anchor="end" fill="#1B365D" font-size="12">F = 40 N</text>
+<text class="fig-label" x="465" y="120" text-anchor="middle" fill="#3d3d3a" font-size="13.5" font-weight="600">（2）斜向下推</text>
+<text class="fig-label" x="20" y="414" text-anchor="start" fill="#3d3d3a" font-size="12">两图同一物块 G = 40 N、μs = 0.5：拉使 N 减小、摩擦上限缩水；推使 N 增大、上限扩容，所以拉比推容易</text>
+</svg>

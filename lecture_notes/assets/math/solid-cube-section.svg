@@ -1,0 +1,42 @@
+<svg id="fig-solid-cube-section" xmlns="http://www.w3.org/2000/svg" data-spatial-view="" viewBox="0 0 442 243" role="img" aria-label="左图为平面 x+y+z=3 与棱长为 2 的正方体相交。右图沿截平面的法向观察。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-solid-cube-section{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-solid-cube-section text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-solid-cube-section .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-solid-cube-section .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-solid-cube-section .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-solid-cube-section .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-cube-section .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-cube-section .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-solid-cube-section .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-cube-section .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-cube-section .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-cube-section .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-cube-section .fig-label{font-size:12px}
+#fig-solid-cube-section .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-solid-cube-section .space-edge{fill:none;stroke:#3d3d3a;stroke-width:1.6}
+#fig-solid-cube-section .space-hidden{fill:none;stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-solid-cube-section .space-face{fill:#1B365D;fill-opacity:.09;stroke:#1B365D;stroke-width:1.6}
+#fig-solid-cube-section .space-face-contrast{fill:#8b4513;fill-opacity:.09;stroke:#8b4513;stroke-width:1.8;stroke-dasharray:8 4}
+#fig-solid-cube-section .space-key{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round}
+#fig-solid-cube-section .space-aux{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-dasharray:7 4}
+#fig-solid-cube-section .space-axis{fill:none;stroke:#8b4513;stroke-width:2.7;stroke-dasharray:2 4}
+#fig-solid-cube-section .space-label{font-size:20px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#f5f4ed;stroke-width:5px;stroke-linejoin:round}
+#fig-solid-cube-section .space-dot{fill:#3d3d3a}
+</style>
+<metadata>{"points":{"A":[0,0,0],"B":[2,0,0],"C":[2,2,0],"D":[0,2,0],"A₁":[0,0,2],"B₁":[2,0,2],"C₁":[2,2,2],"D₁":[0,2,2]},"paths":[{"points":["A","B"],"style":"edge","faces":[[1,-1],[2,-1]]},{"points":["A","D"],"style":"edge","faces":[[0,-1],[2,-1]]},{"points":["A","A₁"],"style":"edge","faces":[[0,-1],[1,-1]]},{"points":["B","C"],"style":"edge","faces":[[0,1],[2,-1]]},{"points":["B","B₁"],"style":"edge","faces":[[0,1],[1,-1]]},{"points":["C","D"],"style":"edge","faces":[[1,1],[2,-1]]},{"points":["C","C₁"],"style":"edge","faces":[[0,1],[1,1]]},{"points":["D","D₁"],"style":"edge","faces":[[0,-1],[1,1]]},{"points":["A₁","B₁"],"style":"edge","faces":[[1,-1],[2,1]]},{"points":["A₁","D₁"],"style":"edge","faces":[[0,-1],[2,1]]},{"points":["B₁","C₁"],"style":"edge","faces":[[0,1],[2,1]]},{"points":["C₁","D₁"],"style":"edge","faces":[[1,1],[2,1]]},{"points":[[1.0000000000000004,2,0],[0,2,1.0000000000000004],[0,1.0000000000000007,2],[1.0000000000000004,0,2],[2,0,1.0000000000000004],[2,1.0000000000000007,0]],"style":"face","closed":true}],"labels":[],"center":[1,1,1],"origin":[136,119],"bounds":[442,243],"scale":52,"view":[35,24],"sectionView":[45,35.264389682754654]}</metadata>
+<polyline data-space-path="0" class="space-hidden" points="123.23,137.05 208.42,161.31"/>
+<polyline data-space-path="1" class="space-hidden" points="123.23,137.05 63.58,171.70"/>
+<polyline data-space-path="2" class="space-hidden" points="123.23,137.05 123.23,42.04"/>
+<polyline data-space-path="3" class="space-edge" points="208.42,161.31 148.77,195.96"/>
+<polyline data-space-path="4" class="space-edge" points="208.42,161.31 208.42,66.30"/>
+<polyline data-space-path="5" class="space-edge" points="148.77,195.96 63.58,171.70"/>
+<polyline data-space-path="6" class="space-edge" points="148.77,195.96 148.77,100.95"/>
+<polyline data-space-path="7" class="space-edge" points="63.58,171.70 63.58,76.69"/>
+<polyline data-space-path="8" class="space-edge" points="123.23,42.04 208.42,66.30"/>
+<polyline data-space-path="9" class="space-edge" points="123.23,42.04 63.58,76.69"/>
+<polyline data-space-path="10" class="space-edge" points="208.42,66.30 148.77,100.95"/>
+<polyline data-space-path="11" class="space-edge" points="148.77,100.95 63.58,76.69"/>
+<polygon data-space-path="12" class="space-face" points="106.17,183.83 63.58,124.19 93.40,59.36 165.83,54.17 208.42,113.81 178.60,178.64"/>
+<polygon class="space-face" points="320.72,167.99 292.43,119.00 320.72,70.01 377.28,70.01 405.57,119.00 377.28,167.99"/><text class="space-label" x="349" y="210">沿法向观察</text>
+</svg>

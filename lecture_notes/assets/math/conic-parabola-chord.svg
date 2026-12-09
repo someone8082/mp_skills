@@ -1,0 +1,77 @@
+<svg id="fig-conic-parabola-chord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" role="img" aria-label="例 5 的一条斜弦 AB。O 是顶点，OA 与 OB 垂直，弦穿过定点 K(8, 0)。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-parabola-chord{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-parabola-chord text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-parabola-chord .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-parabola-chord .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-parabola-chord .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-parabola-chord .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-chord .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-chord .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-parabola-chord .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-chord .fig-label{font-size:15px}
+#fig-conic-parabola-chord .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-parabola-chord .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-parabola-chord .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-parabola-chord .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="596" x2="32" y2="20"/>
+<line class="grid-line" x1="62.32" y1="596" x2="62.32" y2="20"/>
+<line class="grid-line" x1="92.63" y1="596" x2="92.63" y2="20"/>
+<line class="grid-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<line class="grid-line" x1="153.26" y1="596" x2="153.26" y2="20"/>
+<line class="grid-line" x1="183.58" y1="596" x2="183.58" y2="20"/>
+<line class="grid-line" x1="213.89" y1="596" x2="213.89" y2="20"/>
+<line class="grid-line" x1="244.21" y1="596" x2="244.21" y2="20"/>
+<line class="grid-line" x1="274.53" y1="596" x2="274.53" y2="20"/>
+<line class="grid-line" x1="304.84" y1="596" x2="304.84" y2="20"/>
+<line class="grid-line" x1="335.16" y1="596" x2="335.16" y2="20"/>
+<line class="grid-line" x1="365.47" y1="596" x2="365.47" y2="20"/>
+<line class="grid-line" x1="395.79" y1="596" x2="395.79" y2="20"/>
+<line class="grid-line" x1="426.11" y1="596" x2="426.11" y2="20"/>
+<line class="grid-line" x1="456.42" y1="596" x2="456.42" y2="20"/>
+<line class="grid-line" x1="486.74" y1="596" x2="486.74" y2="20"/>
+<line class="grid-line" x1="517.05" y1="596" x2="517.05" y2="20"/>
+<line class="grid-line" x1="547.37" y1="596" x2="547.37" y2="20"/>
+<line class="grid-line" x1="577.68" y1="596" x2="577.68" y2="20"/>
+<line class="grid-line" x1="608" y1="596" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="596" x2="608" y2="596"/>
+<line class="grid-line" x1="32" y1="565.68" x2="608" y2="565.68"/>
+<line class="grid-line" x1="32" y1="535.37" x2="608" y2="535.37"/>
+<line class="grid-line" x1="32" y1="505.05" x2="608" y2="505.05"/>
+<line class="grid-line" x1="32" y1="474.74" x2="608" y2="474.74"/>
+<line class="grid-line" x1="32" y1="444.42" x2="608" y2="444.42"/>
+<line class="grid-line" x1="32" y1="414.11" x2="608" y2="414.11"/>
+<line class="grid-line" x1="32" y1="383.79" x2="608" y2="383.79"/>
+<line class="grid-line" x1="32" y1="353.47" x2="608" y2="353.47"/>
+<line class="grid-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="grid-line" x1="32" y1="292.84" x2="608" y2="292.84"/>
+<line class="grid-line" x1="32" y1="262.53" x2="608" y2="262.53"/>
+<line class="grid-line" x1="32" y1="232.21" x2="608" y2="232.21"/>
+<line class="grid-line" x1="32" y1="201.89" x2="608" y2="201.89"/>
+<line class="grid-line" x1="32" y1="171.58" x2="608" y2="171.58"/>
+<line class="grid-line" x1="32" y1="141.26" x2="608" y2="141.26"/>
+<line class="grid-line" x1="32" y1="110.95" x2="608" y2="110.95"/>
+<line class="grid-line" x1="32" y1="80.63" x2="608" y2="80.63"/>
+<line class="grid-line" x1="32" y1="50.32" x2="608" y2="50.32"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="axis-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<text class="fig-label" x="604" y="315.16" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="132.95" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="429.89,596.00 419.19,591.20 408.67,586.40 398.35,581.60 388.21,576.80 378.27,572.00 368.51,567.20 358.95,562.40 349.57,557.60 340.39,552.80 331.39,548.00 322.59,543.20 313.97,538.40 305.55,533.60 297.31,528.80 289.27,524.00 281.41,519.20 273.75,514.40 266.27,509.60 258.99,504.80 251.89,500.00 244.99,495.20 238.27,490.40 231.75,485.60 225.41,480.80 219.27,476.00 213.31,471.20 207.55,466.40 201.97,461.60 196.59,456.80 191.39,452.00 186.39,447.20 181.57,442.40 176.95,437.60 172.51,432.80 168.27,428.00 164.21,423.20 160.35,418.40 156.67,413.60 153.19,408.80 149.89,404.00 146.79,399.20 143.87,394.40 141.15,389.60 138.61,384.80 136.27,380.00 134.11,375.20 132.15,370.40 130.37,365.60 128.79,360.80 127.39,356.00 126.19,351.20 125.17,346.40 124.35,341.60 123.71,336.80 123.27,332.00 123.01,327.20 122.95,322.40 123.07,317.60 123.39,312.80 123.89,308.00 124.59,303.20 125.47,298.40 126.55,293.60 127.81,288.80 129.27,284.00 130.91,279.20 132.75,274.40 134.77,269.60 136.99,264.80 139.39,260.00 141.99,255.20 144.77,250.40 147.75,245.60 150.91,240.80 154.27,236.00 157.81,231.20 161.55,226.40 165.47,221.60 169.59,216.80 173.89,212.00 178.39,207.20 183.07,202.40 187.95,197.60 193.01,192.80 198.27,188.00 203.71,183.20 209.35,178.40 215.17,173.60 221.19,168.80 227.39,164.00 233.79,159.20 240.37,154.40 247.15,149.60 254.11,144.80 261.27,140.00 268.61,135.20 276.15,130.40 283.87,125.60 291.79,120.80 299.89,116.00 308.19,111.20 316.67,106.40 325.35,101.60 334.21,96.80 343.27,92.00 352.51,87.20 361.95,82.40 371.57,77.60 381.39,72.80 391.39,68.00 401.59,63.20 411.97,58.40 422.55,53.60 433.31,48.80 444.27,44.00 455.41,39.20 466.75,34.40 478.27,29.60 489.99,24.80 501.89,20.00"/>
+<polyline class="guide" points="311.95,537.26 122.95,323.16 434.16,48.43"/>
+<polyline class="chord" points="311.95,537.26 434.16,48.43"/>
+<polyline class="curve" points="131.98,333.39 142.20,324.36 133.17,314.13"/>
+<circle class="dot-closed" cx="311.95" cy="537.26" r="4"/>
+<text class="fig-label" x="329.95" y="525.26" text-anchor="start">A</text>
+<circle class="dot-closed" cx="434.16" cy="48.43" r="4"/>
+<text class="fig-label" x="454.16" y="60.43" text-anchor="start">B</text>
+<circle class="dot-closed" cx="122.95" cy="323.16" r="4"/>
+<text class="fig-label" x="109.95" y="342.16" text-anchor="end">O</text>
+<circle class="dot-closed" cx="365.47" cy="323.16" r="4"/>
+<text class="fig-label" x="380.47" y="341.16" text-anchor="start">K(8, 0)</text>
+</svg>

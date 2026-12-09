@@ -1,0 +1,94 @@
+<svg id="fig-m03-abstract-ineq" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 285" role="img" aria-label="例 3 双面板图：左为偶函数 ln(9减x平方) 在正负 3 内越近原点值越大；右为抽象奇函数不等式脱去 f 后与定义域负 1 到 2 取交得负 1 到 1" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m03-abstract-ineq{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m03-abstract-ineq text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m03-abstract-ineq .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m03-abstract-ineq .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m03-abstract-ineq .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m03-abstract-ineq .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m03-abstract-ineq .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m03-abstract-ineq .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m03-abstract-ineq .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m03-abstract-ineq .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m03-abstract-ineq .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m03-abstract-ineq .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m03-abstract-ineq .fig-label{font-size:12px}
+#fig-m03-abstract-ineq .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m03-abstract-ineq .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m03-abstract-ineq .sub-note{font-size:10.5px;fill:#6b6a64}
+</style>
+<g><text class="panel-title" x="181" y="18" text-anchor="middle">左：偶函数 f(x) = ln(9 − x²) 离原点越近越大</text>
+<line class="grid-line" x1="65.29" y1="237" x2="65.29" y2="36"/>
+<line class="grid-line" x1="103.86" y1="237" x2="103.86" y2="36"/>
+<line class="grid-line" x1="142.43" y1="237" x2="142.43" y2="36"/>
+<line class="grid-line" x1="181" y1="237" x2="181" y2="36"/>
+<line class="grid-line" x1="219.57" y1="237" x2="219.57" y2="36"/>
+<line class="grid-line" x1="258.14" y1="237" x2="258.14" y2="36"/>
+<line class="grid-line" x1="296.71" y1="237" x2="296.71" y2="36"/>
+<line class="grid-line" x1="46" y1="219.13" x2="316" y2="219.13"/>
+<line class="grid-line" x1="46" y1="174.47" x2="316" y2="174.47"/>
+<line class="grid-line" x1="46" y1="129.8" x2="316" y2="129.8"/>
+<line class="grid-line" x1="46" y1="85.13" x2="316" y2="85.13"/>
+<line class="grid-line" x1="46" y1="40.47" x2="316" y2="40.47"/>
+<line class="axis-line" x1="46" y1="174.47" x2="316" y2="174.47"/>
+<line class="axis-line" x1="181" y1="237" x2="181" y2="36"/>
+<line class="axis-line" x1="65.29" y1="171.47" x2="65.29" y2="177.47"/>
+<text class="tick-label" x="65.29" y="188.47" text-anchor="middle">−3</text>
+<line class="axis-line" x1="103.86" y1="171.47" x2="103.86" y2="177.47"/>
+<text class="tick-label" x="103.86" y="188.47" text-anchor="middle">−2</text>
+<line class="axis-line" x1="142.43" y1="171.47" x2="142.43" y2="177.47"/>
+<text class="tick-label" x="142.43" y="188.47" text-anchor="middle">−1</text>
+<line class="axis-line" x1="219.57" y1="171.47" x2="219.57" y2="177.47"/>
+<text class="tick-label" x="219.57" y="188.47" text-anchor="middle">1</text>
+<line class="axis-line" x1="258.14" y1="171.47" x2="258.14" y2="177.47"/>
+<text class="tick-label" x="258.14" y="188.47" text-anchor="middle">2</text>
+<line class="axis-line" x1="296.71" y1="171.47" x2="296.71" y2="177.47"/>
+<text class="tick-label" x="296.71" y="188.47" text-anchor="middle">3</text>
+<line class="axis-line" x1="178" y1="219.13" x2="184" y2="219.13"/>
+<text class="tick-label" x="174" y="222.63" text-anchor="end">−1</text>
+<line class="axis-line" x1="178" y1="129.8" x2="184" y2="129.8"/>
+<text class="tick-label" x="174" y="133.3" text-anchor="end">1</text>
+<line class="axis-line" x1="178" y1="85.13" x2="184" y2="85.13"/>
+<text class="tick-label" x="174" y="88.63" text-anchor="end">2</text>
+<line class="axis-line" x1="178" y1="40.47" x2="184" y2="40.47"/>
+<text class="tick-label" x="174" y="43.97" text-anchor="end">3</text>
+<text class="tick-label" x="174" y="188.47" text-anchor="end">0</text>
+<text class="fig-label" x="312" y="166.47" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="191" y="48" fill="#504e49">f(x)</text>
+<line class="aux" x1="65.29" y1="165.53" x2="65.29" y2="53.87"/>
+<line class="aux" x1="296.71" y1="165.53" x2="296.71" y2="53.87"/>
+<polyline class="curve" points="67.78,217.24 68.73,202.99 69.68,192.29 70.63,183.73 71.59,176.6 72.54,170.51 73.49,165.19 74.44,160.48 75.39,156.26 76.34,152.43 77.29,148.94 78.25,145.72 79.2,142.75 80.15,140 81.1,137.42 82.05,135.01 83,132.74 83.95,130.6 84.91,128.58 85.86,126.67 86.81,124.85 87.76,123.12 88.71,121.48 89.66,119.9 90.61,118.4 91.57,116.96 92.52,115.58 93.47,114.25 94.42,112.98 95.37,111.75 96.32,110.57 97.27,109.44 98.23,108.34 99.18,107.29 100.13,106.26 101.08,105.28 102.03,104.32 102.98,103.4 103.93,102.51 104.89,101.64 105.84,100.8 106.79,99.99 107.74,99.2 108.69,98.44 109.64,97.7 110.59,96.98 111.55,96.28 112.5,95.6 113.45,94.94 114.4,94.3 115.35,93.67 116.3,93.07 117.25,92.48 118.21,91.91 119.16,91.35 120.11,90.81 121.06,90.28 122.01,89.77 122.96,89.27 123.91,88.78 124.87,88.31 125.82,87.85 126.77,87.4 127.72,86.97 128.67,86.54 129.62,86.13 130.57,85.73 131.53,85.34 132.48,84.96 133.43,84.59 134.38,84.24 135.33,83.89 136.28,83.55 137.23,83.22 138.19,82.9 139.14,82.59 140.09,82.29 141.04,82 141.99,81.71 142.94,81.44 143.89,81.17 144.85,80.91 145.8,80.66 146.75,80.42 147.7,80.19 148.65,79.96 149.6,79.74 150.55,79.53 151.51,79.32 152.46,79.13 153.41,78.94 154.36,78.76 155.31,78.58 156.26,78.41 157.21,78.25 158.17,78.1 159.12,77.95 160.07,77.81 161.02,77.68 161.97,77.55 162.92,77.43 163.87,77.31 164.83,77.21 165.78,77.1 166.73,77.01 167.68,76.92 168.63,76.84 169.58,76.76 170.53,76.69 171.49,76.63 172.44,76.57 173.39,76.52 174.34,76.47 175.29,76.43 176.24,76.4 177.19,76.37 178.15,76.35 179.1,76.34 180.05,76.33 181,76.32 181.95,76.33 182.9,76.34 183.85,76.35 184.81,76.37 185.76,76.4 186.71,76.43 187.66,76.47 188.61,76.52 189.56,76.57 190.51,76.63 191.47,76.69 192.42,76.76 193.37,76.84 194.32,76.92 195.27,77.01 196.22,77.1 197.17,77.21 198.13,77.31 199.08,77.43 200.03,77.55 200.98,77.68 201.93,77.81 202.88,77.95 203.83,78.1 204.79,78.25 205.74,78.41 206.69,78.58 207.64,78.76 208.59,78.94 209.54,79.13 210.49,79.32 211.45,79.53 212.4,79.74 213.35,79.96 214.3,80.19 215.25,80.42 216.2,80.66 217.15,80.91 218.11,81.17 219.06,81.44 220.01,81.71 220.96,82 221.91,82.29 222.86,82.59 223.81,82.9 224.77,83.22 225.72,83.55 226.67,83.89 227.62,84.24 228.57,84.59 229.52,84.96 230.47,85.34 231.43,85.73 232.38,86.13 233.33,86.54 234.28,86.97 235.23,87.4 236.18,87.85 237.13,88.31 238.09,88.78 239.04,89.27 239.99,89.77 240.94,90.28 241.89,90.81 242.84,91.35 243.79,91.91 244.75,92.48 245.7,93.07 246.65,93.67 247.6,94.3 248.55,94.94 249.5,95.6 250.45,96.28 251.41,96.98 252.36,97.7 253.31,98.44 254.26,99.2 255.21,99.99 256.16,100.8 257.11,101.64 258.07,102.51 259.02,103.4 259.97,104.32 260.92,105.28 261.87,106.26 262.82,107.29 263.77,108.34 264.73,109.44 265.68,110.57 266.63,111.75 267.58,112.98 268.53,114.25 269.48,115.58 270.43,116.96 271.39,118.4 272.34,119.9 273.29,121.48 274.24,123.12 275.19,124.85 276.14,126.67 277.09,128.58 278.05,130.6 279,132.74 279.95,135.01 280.9,137.42 281.85,140 282.8,142.75 283.75,145.72 284.71,148.94 285.66,152.43 286.61,156.26 287.56,160.48 288.51,165.19 289.46,170.51 290.41,176.6 291.37,183.73 292.32,192.29 293.27,202.99 294.22,217.24"/>
+<circle class="dot-closed" cx="181" cy="76.32" r="4"/>
+<text class="fig-label" x="191" y="70.32" text-anchor="start">顶点 (0, ln9)</text>
+<circle class="dot-closed" cx="219.57" cy="81.58" r="4"/>
+<circle class="dot-warn-closed" cx="258.14" cy="102.58" r="4"/>
+<text class="fig-label" x="181" y="274" text-anchor="middle" fill="#1B365D" font-size="10.5" font-weight="600">|2a−1| &lt; |a+1| &lt; 3 ⇒ a ∈ (0, 2)</text></g>
+<g transform="translate(348 0)"><text class="panel-title" x="172" y="18" text-anchor="middle">右：例 3(2) 脱 f 后必须与定义域取交</text>
+<text class="sub-note" x="172" y="44" text-anchor="middle">奇函数 h 在 [−3, 3] 递增：h(2t−1) ≤ h(2−t)</text>
+<rect x="110.18" y="68" width="98.91" height="160" fill="undefined" opacity="0.14"/>
+<line x1="110.18" y1="104" x2="258.55" y2="104" stroke="#3d3d3a" stroke-width="2.4"/>
+<circle cx="110.18" cy="104" r="3.6" fill="#3d3d3a"/>
+<circle cx="258.55" cy="104" r="3.6" fill="#3d3d3a"/>
+<text class="fig-label" x="184.36" y="94" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="600">① 定义域锁死：t ∈ [−1, 2]</text>
+<line x1="36" y1="172" x2="209.09" y2="172" stroke="#8b4513" stroke-width="2.4"/>
+
+<circle cx="209.09" cy="172" r="3.6" fill="#8b4513"/>
+<text class="fig-label" x="122.55" y="162" text-anchor="middle" fill="#8b4513" font-size="11" font-weight="600">② 脱去 h：t ≤ 1</text>
+<line x1="36" y1="228" x2="308" y2="228" stroke="#504e49" stroke-width="1.2"/>
+<polygon points="308,228 301,225 301,231" fill="#504e49"/>
+<line x1="60.73" y1="224" x2="60.73" y2="232" stroke="#504e49" stroke-width="1"/>
+<text class="fig-tick" x="60.73" y="244" text-anchor="middle">-2</text>
+<line x1="110.18" y1="224" x2="110.18" y2="232" stroke="#504e49" stroke-width="1"/>
+<text class="fig-tick" x="110.18" y="244" text-anchor="middle">-1</text>
+<line x1="159.64" y1="224" x2="159.64" y2="232" stroke="#504e49" stroke-width="1"/>
+<text class="fig-tick" x="159.64" y="244" text-anchor="middle">0</text>
+<line x1="209.09" y1="224" x2="209.09" y2="232" stroke="#504e49" stroke-width="1"/>
+<text class="fig-tick" x="209.09" y="244" text-anchor="middle">1</text>
+<line x1="258.55" y1="224" x2="258.55" y2="232" stroke="#504e49" stroke-width="1"/>
+<text class="fig-tick" x="258.55" y="244" text-anchor="middle">2</text>
+<line x1="110.18" y1="228" x2="209.09" y2="228" stroke="#1B365D" stroke-width="2.4"/>
+<circle cx="110.18" cy="228" r="3.6" fill="#1B365D"/>
+<circle cx="209.09" cy="228" r="3.6" fill="#1B365D"/>
+<text class="fig-label" x="159.64" y="218" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="600">③ 交集解集：[−1, 1]</text>
+<text class="sub-note" x="172" y="268" text-anchor="middle">漏查定义域会错写成 (−∞, 1]</text></g>
+</svg>

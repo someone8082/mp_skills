@@ -1,0 +1,90 @@
+<svg id="fig-m02-quad-parabola" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img" aria-label="例 1 双面板图：左为抛物线负 x 平方加 x 加 6 在负 2 到 3 之间取正；右为分式不等式移项通分后的数轴正负号表与零分母空心点" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-m02-quad-parabola{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-m02-quad-parabola text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-m02-quad-parabola .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-m02-quad-parabola .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-m02-quad-parabola .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-m02-quad-parabola .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m02-quad-parabola .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-m02-quad-parabola .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-m02-quad-parabola .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-m02-quad-parabola .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-m02-quad-parabola .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-m02-quad-parabola .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-m02-quad-parabola .fig-label{font-size:12px}
+#fig-m02-quad-parabola .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-m02-quad-parabola .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-m02-quad-parabola .sub-note{font-size:10.6px;fill:#6b6a64}
+</style>
+<g><text class="panel-title" x="181" y="18" text-anchor="middle">左：y = −x² + x + 6 &gt; 0 的解集 (−2, 3)</text>
+<line class="grid-line" x1="53.3" y1="252" x2="53.3" y2="36"/>
+<line class="grid-line" x1="89.78" y1="252" x2="89.78" y2="36"/>
+<line class="grid-line" x1="126.27" y1="252" x2="126.27" y2="36"/>
+<line class="grid-line" x1="162.76" y1="252" x2="162.76" y2="36"/>
+<line class="grid-line" x1="199.24" y1="252" x2="199.24" y2="36"/>
+<line class="grid-line" x1="235.73" y1="252" x2="235.73" y2="36"/>
+<line class="grid-line" x1="272.22" y1="252" x2="272.22" y2="36"/>
+<line class="grid-line" x1="308.7" y1="252" x2="308.7" y2="36"/>
+<line class="grid-line" x1="46" y1="248.31" x2="316" y2="248.31"/>
+<line class="grid-line" x1="46" y1="211.38" x2="316" y2="211.38"/>
+<line class="grid-line" x1="46" y1="174.46" x2="316" y2="174.46"/>
+<line class="grid-line" x1="46" y1="137.54" x2="316" y2="137.54"/>
+<line class="grid-line" x1="46" y1="100.62" x2="316" y2="100.62"/>
+<line class="grid-line" x1="46" y1="63.69" x2="316" y2="63.69"/>
+<line class="axis-line" x1="46" y1="174.46" x2="316" y2="174.46"/>
+<line class="axis-line" x1="162.76" y1="252" x2="162.76" y2="36"/>
+<line class="axis-line" x1="53.3" y1="171.46" x2="53.3" y2="177.46"/>
+<text class="tick-label" x="53.3" y="188.46" text-anchor="middle">−3</text>
+<line class="axis-line" x1="89.78" y1="171.46" x2="89.78" y2="177.46"/>
+<text class="tick-label" x="89.78" y="188.46" text-anchor="middle">−2</text>
+<line class="axis-line" x1="126.27" y1="171.46" x2="126.27" y2="177.46"/>
+<text class="tick-label" x="126.27" y="188.46" text-anchor="middle">−1</text>
+<line class="axis-line" x1="199.24" y1="171.46" x2="199.24" y2="177.46"/>
+<text class="tick-label" x="199.24" y="188.46" text-anchor="middle">1</text>
+<line class="axis-line" x1="235.73" y1="171.46" x2="235.73" y2="177.46"/>
+<text class="tick-label" x="235.73" y="188.46" text-anchor="middle">2</text>
+<line class="axis-line" x1="272.22" y1="171.46" x2="272.22" y2="177.46"/>
+<text class="tick-label" x="272.22" y="188.46" text-anchor="middle">3</text>
+<line class="axis-line" x1="308.7" y1="171.46" x2="308.7" y2="177.46"/>
+<text class="tick-label" x="308.7" y="188.46" text-anchor="middle">4</text>
+<line class="axis-line" x1="159.76" y1="248.31" x2="165.76" y2="248.31"/>
+<text class="tick-label" x="155.76" y="251.81" text-anchor="end">−4</text>
+<line class="axis-line" x1="159.76" y1="211.38" x2="165.76" y2="211.38"/>
+<text class="tick-label" x="155.76" y="214.88" text-anchor="end">−2</text>
+<line class="axis-line" x1="159.76" y1="137.54" x2="165.76" y2="137.54"/>
+<text class="tick-label" x="155.76" y="141.04" text-anchor="end">2</text>
+<line class="axis-line" x1="159.76" y1="100.62" x2="165.76" y2="100.62"/>
+<text class="tick-label" x="155.76" y="104.12" text-anchor="end">4</text>
+<line class="axis-line" x1="159.76" y1="63.69" x2="165.76" y2="63.69"/>
+<text class="tick-label" x="155.76" y="67.19" text-anchor="end">6</text>
+<text class="tick-label" x="155.76" y="188.46" text-anchor="end">0</text>
+<text class="fig-label" x="312" y="166.46" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="172.76" y="48" fill="#504e49">y</text>
+<path d="M 89.78 174.46 L 89.78 174.46 L 93.43 165.42 L 97.08 156.74 L 100.73 148.43 L 104.38 140.49 L 108.03 132.92 L 111.68 125.72 L 115.32 118.89 L 118.97 112.43 L 122.62 106.34 L 126.27 100.62 L 129.92 95.26 L 133.57 90.28 L 137.22 85.66 L 140.86 81.42 L 144.51 77.54 L 148.16 74.03 L 151.81 70.89 L 155.46 68.12 L 159.11 65.72 L 162.76 63.69 L 166.41 62.03 L 170.05 60.74 L 173.7 59.82 L 177.35 59.26 L 181 59.08 L 184.65 59.26 L 188.3 59.82 L 191.95 60.74 L 195.59 62.03 L 199.24 63.69 L 202.89 65.72 L 206.54 68.12 L 210.19 70.89 L 213.84 74.03 L 217.49 77.54 L 221.14 81.42 L 224.78 85.66 L 228.43 90.28 L 232.08 95.26 L 235.73 100.62 L 239.38 106.34 L 243.03 112.43 L 246.68 118.89 L 250.32 125.72 L 253.97 132.92 L 257.62 140.49 L 261.27 148.43 L 264.92 156.74 L 268.57 165.42 L 272.22 174.46 L 272.22 174.46 Z" fill="undefined" opacity="0.16"/>
+<polyline class="curve" points="64.24,248.12 65.22,244.99 66.19,241.87 67.16,238.79 68.14,235.73 69.11,232.7 70.08,229.69 71.05,226.71 72.03,223.76 73,220.83 73.97,217.93 74.95,215.05 75.92,212.2 76.89,209.38 77.86,206.59 78.84,203.82 79.81,201.07 80.78,198.35 81.76,195.66 82.73,193 83.7,190.36 84.68,187.75 85.65,185.16 86.62,182.6 87.59,180.07 88.57,177.56 89.54,175.08 90.51,172.62 91.49,170.19 92.46,167.79 93.43,165.42 94.41,163.07 95.38,160.74 96.35,158.44 97.32,156.17 98.3,153.93 99.27,151.71 100.24,149.52 101.22,147.35 102.19,145.21 103.16,143.1 104.14,141.01 105.11,138.95 106.08,136.91 107.05,134.91 108.03,132.92 109,130.97 109.97,129.04 110.95,127.13 111.92,125.26 112.89,123.41 113.86,121.58 114.84,119.78 115.81,118.01 116.78,116.26 117.76,114.54 118.73,112.85 119.7,111.18 120.68,109.54 121.65,107.93 122.62,106.34 123.59,104.78 124.57,103.24 125.54,101.73 126.51,100.25 127.49,98.79 128.46,97.36 129.43,95.95 130.41,94.58 131.38,93.22 132.35,91.9 133.32,90.6 134.3,89.32 135.27,88.08 136.24,86.86 137.22,85.66 138.19,84.49 139.16,83.35 140.14,82.24 141.11,81.15 142.08,80.08 143.05,79.04 144.03,78.03 145,77.05 145.97,76.09 146.95,75.16 147.92,74.25 148.89,73.37 149.86,72.52 150.84,71.69 151.81,70.89 152.78,70.12 153.76,69.37 154.73,68.65 155.7,67.95 156.68,67.28 157.65,66.64 158.62,66.02 159.59,65.43 160.57,64.87 161.54,64.33 162.51,63.82 163.49,63.33 164.46,62.87 165.43,62.44 166.41,62.03 167.38,61.65 168.35,61.3 169.32,60.97 170.3,60.67 171.27,60.39 172.24,60.14 173.22,59.92 174.19,59.72 175.16,59.55 176.14,59.41 177.11,59.29 178.08,59.2 179.05,59.13 180.03,59.09 181,59.08 181.97,59.09 182.95,59.13 183.92,59.2 184.89,59.29 185.86,59.41 186.84,59.55 187.81,59.72 188.78,59.92 189.76,60.14 190.73,60.39 191.7,60.67 192.68,60.97 193.65,61.3 194.62,61.65 195.59,62.03 196.57,62.44 197.54,62.87 198.51,63.33 199.49,63.82 200.46,64.33 201.43,64.87 202.41,65.43 203.38,66.02 204.35,66.64 205.32,67.28 206.3,67.95 207.27,68.65 208.24,69.37 209.22,70.12 210.19,70.89 211.16,71.69 212.14,72.52 213.11,73.37 214.08,74.25 215.05,75.16 216.03,76.09 217,77.05 217.97,78.03 218.95,79.04 219.92,80.08 220.89,81.15 221.86,82.24 222.84,83.35 223.81,84.49 224.78,85.66 225.76,86.86 226.73,88.08 227.7,89.32 228.68,90.6 229.65,91.9 230.62,93.22 231.59,94.58 232.57,95.95 233.54,97.36 234.51,98.79 235.49,100.25 236.46,101.73 237.43,103.24 238.41,104.78 239.38,106.34 240.35,107.93 241.32,109.54 242.3,111.18 243.27,112.85 244.24,114.54 245.22,116.26 246.19,118.01 247.16,119.78 248.14,121.58 249.11,123.41 250.08,125.26 251.05,127.13 252.03,129.04 253,130.97 253.97,132.92 254.95,134.91 255.92,136.91 256.89,138.95 257.86,141.01 258.84,143.1 259.81,145.21 260.78,147.35 261.76,149.52 262.73,151.71 263.7,153.93 264.68,156.17 265.65,158.44 266.62,160.74 267.59,163.07 268.57,165.42 269.54,167.79 270.51,170.19 271.49,172.62 272.46,175.08 273.43,177.56 274.41,180.07 275.38,182.6 276.35,185.16 277.32,187.75 278.3,190.36 279.27,193 280.24,195.66 281.22,198.35 282.19,201.07 283.16,203.82 284.14,206.59 285.11,209.38 286.08,212.2 287.05,215.05 288.03,217.93 289,220.83 289.97,223.76 290.95,226.71 291.92,229.69 292.89,232.7 293.86,235.73 294.84,238.79 295.81,241.87 296.78,244.99 297.76,248.12"/>
+<circle class="dot-open" cx="89.78" cy="174.46" r="4"/>
+<text class="fig-label" x="83.78" y="164.46" text-anchor="end">(−2, 0)</text>
+<circle class="dot-open" cx="272.22" cy="174.46" r="4"/>
+<text class="fig-label" x="278.22" y="164.46" text-anchor="start">(3, 0)</text>
+<text class="fig-label" x="184.65" y="115.38" text-anchor="middle" fill="#1B365D" font-size="12" font-weight="600">y &gt; 0</text>
+<text class="fig-label" x="181" y="233.54" text-anchor="middle" fill="#6b6a64" font-size="10.8">开口向下：两根之间取正</text></g>
+<g transform="translate(348 0)"><text class="panel-title" x="172" y="18" text-anchor="middle">右：移项通分 (x+1)/(x−2) ≥ 0 符号表</text>
+<text class="sub-note" x="172" y="44" text-anchor="middle">严禁直接乘 (x−2)：必须移项通分后排零分母</text>
+<rect x="36" y="88" width="80" height="60" fill="undefined" opacity="0.15"/>
+<rect x="212" y="88" width="88" height="60" fill="undefined" opacity="0.15"/>
+<rect x="116" y="88" width="96" height="60" fill="#f7efe9" opacity="0.35"/>
+<line x1="36" y1="148" x2="308" y2="148" stroke="#504e49" stroke-width="1.3"/>
+<polygon points="308,148 301,145 301,151" fill="#504e49"/>
+<line x1="36" y1="148" x2="116" y2="148" stroke="#1B365D" stroke-width="2.6"/>
+<line x1="212" y1="148" x2="300" y2="148" stroke="#1B365D" stroke-width="2.6"/>
+<circle cx="116" cy="148" r="4.2" fill="#1B365D" stroke="#1B365D" stroke-width="1.5"/>
+<circle cx="212" cy="148" r="4.2" fill="#f5f4ed" stroke="#8b4513" stroke-width="1.8"/>
+<text class="fig-label" x="76" y="122" text-anchor="middle" fill="#1B365D" font-size="13" font-weight="700">+</text>
+<text class="fig-label" x="164" y="122" text-anchor="middle" fill="#8b4513" font-size="13" font-weight="700">−</text>
+<text class="fig-label" x="256" y="122" text-anchor="middle" fill="#1B365D" font-size="13" font-weight="700">+</text>
+<text class="fig-label" x="116" y="172" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="600">−1（实心）</text>
+<text class="fig-label" x="212" y="172" text-anchor="middle" fill="#8b4513" font-size="11" font-weight="600">2（零分母空心）</text>
+<text class="fig-label" x="172" y="214" text-anchor="middle" fill="#1B365D" font-size="11.5" font-weight="600">解集：(−∞, −1] ∪ (2, +∞)</text>
+<text class="sub-note" x="172" y="242" text-anchor="middle">错乘 (x−2) 会丢掉整段 (−∞, −1]</text></g>
+</svg>

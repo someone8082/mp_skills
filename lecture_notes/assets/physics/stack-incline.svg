@@ -1,0 +1,60 @@
+<svg id="fig-stack-incline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 398" role="img" aria-label="斜面叠放：A 叠在 B 上，沿斜面向上拉 B，临界拉力 36 牛时 A 刚要相对 B 下滑；界面最大静摩擦 12.8 牛，斜面摩擦 4 牛" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-stack-incline{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-stack-incline text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-stack-incline .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-stack-incline .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-stack-incline .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-stack-incline .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-stack-incline .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-stack-incline .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-stack-incline .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-stack-incline .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-stack-incline .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-stack-incline .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-stack-incline .fig-label{font-size:12px}
+#fig-stack-incline .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="60" y1="345" x2="560" y2="345" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="70.42" y1="345" x2="70.42" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="91.25" y1="345" x2="91.25" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="112.08" y1="345" x2="112.08" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="132.92" y1="345" x2="132.92" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="153.75" y1="345" x2="153.75" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="174.58" y1="345" x2="174.58" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="195.42" y1="345" x2="195.42" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="216.25" y1="345" x2="216.25" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="237.08" y1="345" x2="237.08" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="257.92" y1="345" x2="257.92" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="278.75" y1="345" x2="278.75" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="299.58" y1="345" x2="299.58" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="320.42" y1="345" x2="320.42" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="341.25" y1="345" x2="341.25" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="362.08" y1="345" x2="362.08" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="382.92" y1="345" x2="382.92" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="403.75" y1="345" x2="403.75" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="424.58" y1="345" x2="424.58" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="445.42" y1="345" x2="445.42" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="466.25" y1="345" x2="466.25" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="487.08" y1="345" x2="487.08" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="507.92" y1="345" x2="507.92" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="528.75" y1="345" x2="528.75" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<line x1="549.58" y1="345" x2="549.58" y2="352" stroke="#6b6a64" stroke-width="1"/>
+<polygon points="150,120 450,345 150,345" fill="#faf9f5" stroke="#504e49" stroke-width="1.4"/>
+<line x1="150" y1="120" x2="450" y2="345" stroke="#504e49" stroke-width="1.8"/>
+<g transform="rotate(36.87 288 198.5)">
+<rect x="228" y="178.5" width="120" height="40" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+</g>
+<g transform="rotate(36.87 310.2 168.9)">
+<rect x="268.2" y="151.9" width="84" height="34" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+</g>
+<text class="fig-label" x="314" y="214.5" text-anchor="start" fill="#3d3d3a" font-size="13">B</text>
+<text class="fig-label" x="304.2" y="172.9" text-anchor="middle" fill="#3d3d3a" font-size="13">A</text>
+<line class="arrow" x1="394.56" y1="278.42" x2="331.2" y2="230.9" stroke="#1B365D" stroke-width="2"/>
+<polygon points="331.2,230.9 335.57,238.77 339.98,232.89" fill="#1B365D"/>
+<text class="fig-label" x="414.96" y="259.22" text-anchor="start" fill="#1B365D" font-size="12.5">F = 36 N</text>
+<path class="aux" d="M 386 345 A 64 64 0 0 1 398.8 306.6" stroke="#504e49"/>
+<text class="fig-label" x="334" y="327" text-anchor="start" fill="#3d3d3a" font-size="12.5">θ = 37°</text>
+<text class="fig-label" x="20" y="372" text-anchor="start" fill="#504e49" font-size="11.5">沿斜面向上拉 B：36 N 时 A 刚要相对 B 下滑（a = 0.4 m/s²）</text>
+<text class="fig-label" x="20" y="390" text-anchor="start" fill="#504e49" font-size="11.5">同样的力作用在 A 上带不动 B：需 μ₁ ≥ 1.375</text>
+</svg>

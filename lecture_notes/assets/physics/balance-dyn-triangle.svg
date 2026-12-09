@@ -1,0 +1,48 @@
+<svg id="fig-balance-dyn-triangle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" role="img" aria-label="例 2 的闭合矢量三角形两状态分列：左图两绳垂直、T2 最小 12 牛、T1 为 16 牛；右图 T2 约 15.2 牛、T1 约 6.6 牛；重力边固定，T2 端点沿 T1 方向线滑动" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-balance-dyn-triangle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-balance-dyn-triangle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-balance-dyn-triangle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-balance-dyn-triangle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-balance-dyn-triangle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-balance-dyn-triangle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-dyn-triangle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-balance-dyn-triangle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-balance-dyn-triangle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-dyn-triangle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-balance-dyn-triangle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-dyn-triangle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-balance-dyn-triangle .fig-label{font-size:12px}
+#fig-balance-dyn-triangle .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="aux" x1="174.60" y1="282.80" x2="60.60" y2="130.80"/>
+<line class="arrow" x1="165" y1="90" x2="165" y2="270" stroke="#504e49" stroke-width="1.9"/>
+<polygon points="165,270 168.67,261.78 161.33,261.78" fill="#504e49"/>
+<line class="arrow" x1="165" y1="270" x2="78.6" y2="154.8" stroke="#1B365D" stroke-width="2"/>
+<polygon points="78.6,154.8 80.59,163.58 86.47,159.17" fill="#1B365D"/>
+<line class="arrow" x1="78.6" y1="154.8" x2="165" y2="90" stroke="#1B365D" stroke-width="2"/>
+<polygon points="165,90 156.22,91.99 160.63,97.87" fill="#1B365D"/>
+<text class="fig-label" x="177" y="180" text-anchor="start" fill="#504e49" font-size="12.5">G = 20 N</text>
+<text class="fig-label" x="109" y="205" text-anchor="end" fill="#1B365D" font-size="12.5">T₁ = 16 N</text>
+<text class="fig-label" x="113.4" y="111.2" text-anchor="end" fill="#1B365D" font-size="12.5">T₂ = 12 N</text>
+<polyline class="aux" fill="none" points="85.80,164.40 95.40,157.20 88.20,147.60" stroke="#1B365D"/>
+<line class="aux" x1="165" y1="90" x2="165" y2="46"/>
+<path class="aux" d="M 141 58 A 40 40 0 0 1 165 50" stroke="#504e49"/>
+<text class="fig-label" x="172" y="56" text-anchor="start" fill="#504e49" font-size="12">θ = 37°</text>
+<text class="fig-label" x="165" y="302" text-anchor="middle" fill="#3d3d3a" font-size="11.5">α = 37°：T₂ = 12 N（最小）、T₁ = 16 N</text>
+<line class="aux" x1="484.60" y1="282.80" x2="421.53" y2="198.70"/>
+<line class="arrow" x1="475" y1="90" x2="475" y2="270" stroke="#504e49" stroke-width="1.9"/>
+<polygon points="475,270 478.67,261.78 471.33,261.78" fill="#504e49"/>
+<line class="arrow" x1="475" y1="270" x2="439.53" y2="222.7" stroke="#1B365D" stroke-width="2"/>
+<polygon points="439.53,222.7 441.52,231.48 447.39,227.08" fill="#1B365D"/>
+<line class="arrow" x1="439.53" y1="222.7" x2="475" y2="90" stroke="#1B365D" stroke-width="2"/>
+<polygon points="475,90 469.33,96.99 476.42,98.89" fill="#1B365D"/>
+<text class="fig-label" x="487" y="180" text-anchor="start" fill="#504e49" font-size="12.5">G = 20 N</text>
+<text class="fig-label" x="419" y="205" text-anchor="end" fill="#1B365D" font-size="12.5">T₁ = 6.6 N</text>
+<text class="fig-label" x="443.74" y="152.74" text-anchor="end" fill="#1B365D" font-size="12.5">T₂ = 15.2 N</text>
+<line class="aux" x1="439.53" y1="222.70" x2="497.53" y2="222.70"/>
+<path class="aux" d="M 469.53 222.7 A 30 30 0 0 0 447.29 193.73" stroke="#504e49"/>
+<text class="fig-label" x="501.53" y="216.7" text-anchor="start" fill="#504e49" font-size="12">α = 75°</text>
+<text class="fig-label" x="475" y="302" text-anchor="middle" fill="#3d3d3a" font-size="11.5">α = 75°：T₂ ≈ 15.2 N、T₁ ≈ 6.6 N</text>
+<text class="fig-label" x="20" y="347" text-anchor="start" fill="#3d3d3a" font-size="11.5">虚线为 T₁ 方向：T₂ 的端点 B 沿虚线滑动，B 到 O 的距离即 T₂；OB ⊥ OA 时最短</text>
+</svg>

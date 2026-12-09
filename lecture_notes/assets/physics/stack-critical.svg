@@ -1,0 +1,74 @@
+<svg id="fig-stack-critical" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="双物块叠放的两种拉法：A 叠在 B 上。拉上块 A 时临界拉力 10 牛，拉下块 B 时临界拉力 25 牛；界面最大静摩擦 8 牛，地面 5 牛" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-stack-critical{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-stack-critical text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-stack-critical .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-stack-critical .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-stack-critical .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-stack-critical .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-stack-critical .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-stack-critical .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-stack-critical .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-stack-critical .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-stack-critical .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-stack-critical .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-stack-critical .fig-label{font-size:12px}
+#fig-stack-critical .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="24" y1="250" x2="616" y2="250" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="35.38" y1="250" x2="35.38" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="58.15" y1="250" x2="58.15" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="80.92" y1="250" x2="80.92" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="103.69" y1="250" x2="103.69" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="126.46" y1="250" x2="126.46" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="149.23" y1="250" x2="149.23" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="172" y1="250" x2="172" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="194.77" y1="250" x2="194.77" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="217.54" y1="250" x2="217.54" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="240.31" y1="250" x2="240.31" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="263.08" y1="250" x2="263.08" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="285.85" y1="250" x2="285.85" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="308.62" y1="250" x2="308.62" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="331.38" y1="250" x2="331.38" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="354.15" y1="250" x2="354.15" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="376.92" y1="250" x2="376.92" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="399.69" y1="250" x2="399.69" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="422.46" y1="250" x2="422.46" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="445.23" y1="250" x2="445.23" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="468" y1="250" x2="468" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="490.77" y1="250" x2="490.77" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="513.54" y1="250" x2="513.54" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="536.31" y1="250" x2="536.31" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="559.08" y1="250" x2="559.08" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="581.85" y1="250" x2="581.85" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<line x1="604.62" y1="250" x2="604.62" y2="257" stroke="#6b6a64" stroke-width="1"/>
+<rect x="90" y="204" width="120" height="46" rx="3" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.6"/>
+<text class="fig-label" x="198" y="239" text-anchor="end" fill="#3d3d3a" font-size="13">B</text>
+<rect x="110" y="168" width="80" height="36" rx="3" fill="#f5f4ed" stroke="#141413" stroke-width="1.6"/>
+<text class="fig-label" x="124" y="191" text-anchor="start" fill="#3d3d3a" font-size="13">A</text>
+<line class="arrow" x1="116" y1="204" x2="140" y2="204" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="140,204 131.78,200.33 131.78,207.67" fill="#8b4513"/>
+<text class="fig-label" x="146" y="226" text-anchor="start" fill="#8b4513" font-size="12">f₁</text>
+<line class="arrow" x1="184" y1="250" x2="169" y2="250" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="169,250 177.22,253.67 177.22,246.33" fill="#504e49"/>
+<text class="fig-label" x="163" y="242" text-anchor="end" fill="#504e49" font-size="12">f₂</text>
+<line class="arrow" x1="190" y1="186" x2="220" y2="186" stroke="#1B365D" stroke-width="2"/>
+<polygon points="220,186 211.78,182.33 211.78,189.67" fill="#1B365D"/>
+<text class="fig-label" x="228" y="180" text-anchor="start" fill="#1B365D" font-size="12.5">F</text>
+<text class="fig-label" x="150" y="294" text-anchor="middle" fill="#3d3d3a" font-size="12.5">拉上块 A</text>
+<rect x="390" y="204" width="120" height="46" rx="3" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.6"/>
+<text class="fig-label" x="498" y="239" text-anchor="end" fill="#3d3d3a" font-size="13">B</text>
+<rect x="410" y="168" width="80" height="36" rx="3" fill="#f5f4ed" stroke="#141413" stroke-width="1.6"/>
+<text class="fig-label" x="424" y="191" text-anchor="start" fill="#3d3d3a" font-size="13">A</text>
+<line class="arrow" x1="416" y1="204" x2="440" y2="204" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="440,204 431.78,200.33 431.78,207.67" fill="#8b4513"/>
+<text class="fig-label" x="446" y="226" text-anchor="start" fill="#8b4513" font-size="12">f₁</text>
+<line class="arrow" x1="484" y1="250" x2="469" y2="250" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="469,250 477.22,253.67 477.22,246.33" fill="#504e49"/>
+<text class="fig-label" x="463" y="242" text-anchor="end" fill="#504e49" font-size="12">f₂</text>
+<line class="arrow" x1="510" y1="227" x2="585" y2="227" stroke="#1B365D" stroke-width="2"/>
+<polygon points="585,227 576.78,223.33 576.78,230.67" fill="#1B365D"/>
+<text class="fig-label" x="593" y="221" text-anchor="start" fill="#1B365D" font-size="12.5">F</text>
+<text class="fig-label" x="450" y="294" text-anchor="middle" fill="#3d3d3a" font-size="12.5">拉下块 B</text>
+<text class="fig-label" x="20" y="322" text-anchor="start" fill="#504e49" font-size="11.5">f₁max = 8 N、f₂max = 5 N；临界拉力：拉上块 10 N、拉下块 25 N（箭头同一 3 px/N）</text>
+</svg>

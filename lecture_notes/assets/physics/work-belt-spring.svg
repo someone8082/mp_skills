@@ -1,0 +1,62 @@
+<svg id="fig-p07-belt-spring" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 238" role="img" aria-label="水平传送带后接固定弹簧，物块先减速滑出，再由原长压至最大形变" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-belt-spring{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-belt-spring text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-belt-spring .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-belt-spring .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-belt-spring .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-belt-spring .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-belt-spring .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-belt-spring .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-belt-spring .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-belt-spring .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-belt-spring .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-belt-spring .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-belt-spring .fig-label{font-size:12px}
+#fig-p07-belt-spring .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-belt-spring .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-belt-spring .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<line class="aux" x1="310" x2="310" y1="25" y2="216"/>
+<text class="p07-label" x="151" y="26" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">甲　传送带段</text>
+<text class="p07-label" x="465" y="26" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#3d3d3a">乙　光滑压簧段</text>
+<rect x="34" y="127" width="243" height="43" rx="21.5" fill="#e9e6dc" stroke="#504e49" stroke-width="1.4"/>
+<rect x="80" y="97" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="103" y="116" text-anchor="middle" fill="#3d3d3a">物块</text>
+<line class="arrow" x1="80" y1="76" x2="159" y2="76" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="159,76 150.78,72.33 150.78,79.67" fill="#1B365D"/>
+<text class="p07-label" x="119" y="64" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">起始 4 m/s</text>
+<line class="arrow" x1="80" y1="112" x2="43" y2="112" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="43,112 51.22,115.67 51.22,108.33" fill="#8b4513"/>
+<text class="p07-label" x="62" y="99" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#8b4513">fₖ</text>
+<line class="arrow" x1="123" y1="148" x2="204" y2="148" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="204,148 195.78,144.33 195.78,151.67" fill="#1B365D"/>
+<text class="p07-label" x="164" y="190" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">带速 2 m/s</text>
+<text class="p07-label" x="52" y="217" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#3d3d3a">入口</text>
+<text class="p07-label" x="254" y="217" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#3d3d3a">出口</text>
+<path class="track" d="M 348 107 H 577"/>
+<line x1="577" y1="69" x2="577" y2="107" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="577" y1="72.8" x2="570" y2="72.8" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="80.4" x2="570" y2="80.4" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="88" x2="570" y2="88" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="95.6" x2="570" y2="95.6" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="103.2" x2="570" y2="103.2" stroke="#6b6a64" stroke-width="1"/>
+<path class="track" d="M 348 193 H 577"/>
+<line x1="577" y1="155" x2="577" y2="193" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="577" y1="158.8" x2="570" y2="158.8" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="166.4" x2="570" y2="166.4" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="174" x2="570" y2="174" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="181.6" x2="570" y2="181.6" stroke="#6b6a64" stroke-width="1"/>
+<line x1="577" y1="189.2" x2="570" y2="189.2" stroke="#6b6a64" stroke-width="1"/>
+<rect x="416" y="77" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<polyline class="curve" points="462,92 470,92 476.60,85 483.20,99 489.80,85 496.40,99 503.00,85 509.60,99 516.20,85 522.80,99 529.40,85 536.00,99 542.60,85 549.20,99 555.80,85 562.40,99 569,92 577,92"/>
+<line class="arrow" x1="361" y1="92" x2="404" y2="92" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="404,92 395.78,88.33 395.78,95.67" fill="#1B365D"/>
+<text class="p07-label" x="509" y="60" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">接触原长</text>
+<rect x="446" y="163" width="46" height="30" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<polyline class="curve" points="492,178 500,178 504.60,171 509.20,185 513.80,171 518.40,185 523.00,171 527.60,185 532.20,171 536.80,185 541.40,171 546.00,185 550.60,171 555.20,185 559.80,171 564.40,185 569,178 577,178"/>
+<line class="arrow" x1="446" y1="178" x2="399" y2="178" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="399,178 407.22,181.67 407.22,174.33" fill="#8b4513"/>
+<text class="p07-label" x="425" y="162" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#8b4513">a 向左</text>
+<text class="p07-label" x="505" y="219" text-anchor="middle" style="font-size:15px;font-weight:400;fill:#1B365D">最短，压缩 0.50 m</text>
+</svg>

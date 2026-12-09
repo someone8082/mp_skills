@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-12 解析几何：直线圆与圆锥曲线</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">M-12 解析几何</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html" selected>M-12 · M-12 解析几何</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-线与圆先量距离">3.1 线与圆先量距离</a></li><li><a class="lv3" href="#h4-3-2-把定义翻译成方程">3.2 把定义翻译成方程</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-先确认有弦-再套韦达">4.1 先确认有弦，再套韦达</a></li><li><a class="lv3" href="#h7-4-2-点差给候选方向-实交点作最后核验">4.2 点差给候选方向，实交点作最后核验</a></li><li><a class="lv2" href="#h8-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h9-5-1-从直角条件推出定点">5.1 从直角条件推出定点</a></li><li><a class="lv3" href="#h10-5-2-焦点三角形-三量互算">5.2 焦点三角形：三量互算</a></li><li><a class="lv3" href="#h11-5-3-抛物线的焦点弦-弦长-面积与定值">5.3 抛物线的焦点弦：弦长、面积与定值</a></li><li><a class="lv2" href="#h12-六-自测">六、自测</a></li><li><a class="lv2" href="#h13-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 数学</p>
+    <h1>M-12 解析几何：直线圆与圆锥曲线</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>M-12</td></tr><tr><td>学科 / 模块</td><td>数学 · 选择性必修平面解析几何</td></tr><tr><td>教材对照</td><td>人教 A 版选择性必修第一册第二、三章（印刷页码未核验）</td></tr><tr><td>先修</td><td>M-11 的坐标与向量方法；配方、判别式、韦达定理</td></tr><tr><td>建议课时</td><td>3 课时，分别学习直线与圆、圆锥曲线联立和定点定值</td></tr><tr><td>版本</td><td>v1.2 · 2026-12-07（修订定义边界、弦的判据及自测题设）</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h8-五-选读拓展">五、选读拓展</a></li><li><a href="#h12-六-自测">六、自测</a></li><li><a href="#h13-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>按已知条件选择直线方程，识别垂线和退化圆，计算距离及根和、根积</td><td>诊断题 D1–D4</td></tr><tr><td>课内基础</td><td>判断线圆和圆圆位置关系；由圆心距求弦长，由半径判切线，写出切线长与切点弦方程；从焦点条件建立标准方程</td><td>例 1、例 2，自测 S1</td></tr><tr><td>高考综合</td><td>设直线时先堵住斜率不存在；核查二次项与判别式，用韦达求弦中点、弦长和面积；用点差法找中点弦的候选方向并用实交点裁决</td><td>例 3、例 4，自测 S2、S3</td></tr><tr><td>选读拓展</td><td>在真实交点和非退化条件下证明定点结论；把焦点三角形的角和面积转回距离关系，读出离心率；用焦半径公式求弦长与面积，识别不随方向改变的量</td><td>例 5、例 6、例 7，自测 S4、S5</td></tr></tbody></table></div>
+<div class="note-editorial"><p><strong>本讲不做什么</strong>：不推导圆与圆锥曲线标准方程的来历（§3.2 只做「由定义定型、定参、回代」三步）；不放任参数方程与极坐标（归后续专题），所有曲线都用直角坐标方程处理；§4.1、§4.2 只做<strong>直线与曲线</strong>的联立，曲线与曲线的交点计数、切点弦与极线的完整理论不展开（§3.1 只给圆的切点弦公式与出处）；§5.1 只做一条定点主线、不铺开定直线的分类讨论；§5.2 只处理「顶角已知、三量互算」的焦点三角形，内切圆、角平分线与第二定义不在本讲；离心率只做「由定义直接算」与「由焦点三角形读」，齐次化求 e 的范围归 M-07 之后的专题复习。</p></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<section class="blk blk-concept" id="blk-0" data-kind="concept" data-label="直线方程如何选择">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">直线方程如何选择</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>形式</th><th>方程</th><th>使用条件</th></tr></thead><tbody><tr><td>点斜式</td><td><math><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mi>k</mi><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></td><td>已知一点和有限斜率</td></tr><tr><td>斜截式</td><td><math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></math></td><td>有限斜率与纵截距</td></tr><tr><td>两点式</td><td><math><mfrac><mrow><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></math></td><td>横、纵坐标差都非零</td></tr><tr><td>截距式</td><td><math><mfrac><mrow><mi>x</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mn>1</mn></math></td><td>两个有限截距都非零</td></tr><tr><td>一般式</td><td><math><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></math></td><td><math><mi>A</mi><mo>,</mo><mi>B</mi></math> 不同时为零</td></tr></tbody></table></div>
+<p>水平线可写成 <math><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math>，竖直线可写成 <math><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math>。两点不同就能确定直线，用交叉相乘的两点关系可直接涵盖水平和竖直情况。一般式的一个法向量是 <math><mover accent="true"><mrow><mi>n</mi></mrow><mo stretchy="false">→</mo></mover><mo>=</mo><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></math>，它垂直于直线。</p>
+<p>圆的标准式为 <math><mo>(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>y</mi><mo>−</mo><mi>b</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></math>，圆心 <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>、半径 <math><mi>r</mi><mo>&gt;</mo><mn>0</mn></math>。一般式配方后，右侧为零时仅有一点，右侧为负时无实点。</p></div>
+</section>
+<section class="blk blk-practice" id="blk-1" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 写出过 <math><mo>(</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>)</mo></math>、<math><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> 的直线，并说明能否使用斜截式。</li><li><strong>D2</strong> 方程 <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi><mo>+</mo><mi>k</mi><mo>=</mo><mn>0</mn></math> 在什么条件下表示圆、一个点和空集？</li><li><strong>D3</strong> 原点到直线 <math><mi>x</mi><mo>=</mo><mn>2</mn></math> 的距离是多少？给出垂足。</li><li><strong>D4</strong> 已知 <math><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></math> 有两个根，求根和与根积，再用因式分解核对。</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：<math><mi>x</mi><mo>=</mo><mn>2</mn></math>。<strong>缺口信号</strong>：直接求斜率会除以零。横坐标固定时写竖直线方程。</li><li>D2：配方得 <math><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>y</mi><mo>+</mo><mn>2</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>5</mn><mo>−</mo><mi>k</mi></math>。<math><mi>k</mi><mo>&lt;</mo><mn>5</mn></math> 表示圆，<math><mi>k</mi><mo>=</mo><mn>5</mn></math> 只表示点 <math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>，<math><mi>k</mi><mo>&gt;</mo><mn>5</mn></math> 无实点。</li><li>D3：垂足 <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>，距离 2。直线上其余点的距离是 <math><msqrt><mrow><mn>4</mn><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></math>，均大于 2。</li><li>D4：根和 <math><mn>7</mn><mo>/</mo><mn>2</mn></math>、根积 <math><mn>3</mn><mo>/</mo><mn>2</mn></math>。分解为 <math><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></math> 后可用两根 <math><mn>1</mn><mo>/</mo><mn>2</mn><mo>,</mo><mn>3</mn></math> 验算。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-线与圆先量距离">3.1 线与圆先量距离</h3>
+<section class="blk blk-concept" id="blk-2" data-kind="concept" data-label="解题步骤：线圆位置关系、弦长与切线（三步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：线圆位置关系、弦长与切线（三步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：题目出现「求弦长」「判断直线与圆的位置关系」「过某点作圆的切线」「两圆的公共弦」。看到「弦」就想距离，看到「切线」就想 <math><mi>d</mi><mo>=</mo><mi>r</mi></math> 或垂直半径——两类问题的入口都是<strong>圆心到直线的距离</strong>。</p>
+<p><strong>第一步（先标准化）</strong>：圆配成 <math><mo>(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>y</mi><mo>−</mo><mi>b</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></math>（一般式配方后右侧必须为正才表示圆），直线化成 <math><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></math>。这一步不做，后面量出来的距离对不上圆心。</p>
+<p><strong>第二步（量距离、判三态、取弦长）</strong>：点 <math><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></math> 到一般式直线的距离</p>
+<div class="math-display"><math display="block"><mi>d</mi><mo>=</mo><mfrac><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>u</mi><mo>+</mo><mi>B</mi><mi>v</mi><mo>+</mo><mi>C</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow><mrow><msqrt><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>。</mo></math></div>
+<p>与半径比较：<math><mi>d</mi><mo>&lt;</mo><mi>r</mi></math> 两交点，弦长 <math><mn>2</mn><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt></math>；<math><mi>d</mi><mo>=</mo><mi>r</mi></math> 相切；<math><mi>d</mi><mo>&gt;</mo><mi>r</mi></math> 无交点。两圆则用圆心距 <math><mi>D</mi></math> 与 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>r</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>、<math><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub></math> 比：<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>r</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>&lt;</mo><mi>D</mi><mo>&lt;</mo><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub></math> 相交两点，取等分别内切、外切，两端之外无交点；圆心重合且半径相同为重合，半径不同为内含。</p>
+<p><strong>第三步（切线走两条分支）</strong>：</p>
+<ul><li><strong>切点在圆上</strong>：切线垂直于过该点的半径，斜率直接由「半径斜率的负倒数」得到（半径竖直时切线水平，半径水平时切线竖直；其余情形才取负倒数）；</li><li><strong>切点未知（过圆外一点）</strong>：设切线斜率 <math><mi>k</mi></math>，用 <math><mi>d</mi><mo>=</mo><mi>r</mi></math> 解 <math><mi>k</mi></math>，一般得两个解即两条切线；<strong>解只有一个时，另一条是竖直线</strong>，必须回头补上（先单独试 <math><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math> 是通用做法）。</li><li><strong>切线长与切点弦</strong>：圆外点 <math><mi>P</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math> 到圆心 <math><mi>C</mi></math> 的距离记为 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><mi>C</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，则切线长 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><msup><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><mi>C</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msqrt></math>；两个切点 <math><msub><mi>Q</mi><mn>1</mn></msub><mo>,</mo><msub><mi>Q</mi><mn>2</mn></msub></math> 的连线（<strong>切点弦</strong>）方程是</li></ul>
+<div class="math-display"><math display="block"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>+</mo><mo>(</mo><msub><mi>y</mi><mn>0</mn></msub><mo>−</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mo>，</mo></math></div>
+<p>圆心在原点时退化为 <math><msub><mi>x</mi><mn>0</mn></msub><mi>x</mi><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><mi>y</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></math>。这条式子与「<math><mi>P</mi></math> 在圆上时的切线方程」<strong>完全同形</strong>，区别只在 <math><mi>P</mi></math> 的位置——同一个公式，<math><mi>P</mi></math> 在圆上是切线，在圆外是切点弦。</p>
+<p><strong>分岔判据</strong>：三个分支要分清——① 所给点在圆内（到圆心距离小于 <math><mi>r</mi></math>）时<strong>没有</strong>实切线，方程无解不是算错；② 所给点在圆上时只有一条切线；③ 斜率不存在的情形（竖直线）永远要单独试一次，它不会被「设斜率 <math><mi>k</mi></math>」覆盖。先确认两圆有两个不同交点，再用<strong>两圆方程相减</strong>得到公共弦所在的直线。切点弦公式也不能乱用：点在圆内时它给出的直线与圆没有交点，此时它既不是切线也不是切点弦。</p>
+<p><strong>收尾检验</strong>：切点代回圆方程必须成立；切线到圆心的距离回代必须等于 <math><mi>r</mi></math>；弦长用「半弦、弦心距、半径」的勾股关系再算一遍；切点弦方程代回两个切点应当同时成立。</p>
+<blockquote><p>椭圆、双曲线、抛物线上一点的切线还有另一条路径：把曲线写成 <math><mi>F</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>，在切点处 <math><msub><mi>F</mi><mi>y</mi></msub><mo>≠</mo><mn>0</mn></math> 时可用 <math><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><msub><mi>F</mi><mi>x</mi></msub><mo>/</mo><msub><mi>F</mi><mi>y</mi></msub></math>。若 <math><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></math> 且 <math><msub><mi>F</mi><mi>x</mi></msub><mo>≠</mo><mn>0</mn></math>，切线是过切点的竖直线。详见 <a href="M-06-derivative-basics.html">M-06 · 5.4 隐函数求导与曲线切线</a>。也可用联立互校：先确认消元后二次项非零，再用判别式为零检查相切。</p></blockquote></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-3" data-kind="example" data-label="例 1（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>两圆圆心分别为 <math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>、<math><mo>(</mo><mn>7</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>，半径均为 5。求公共弦长，并求过 <math><mo>(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> 的第一圆的切线。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-circle-chord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 418" role="img" aria-label="例 1，两圆的圆心为 O₁ 和 O₂。竖线连接两个交点，P 为题设中的外点。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-circle-chord{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-circle-chord text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-circle-chord .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-circle-chord .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-circle-chord .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-circle-chord .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-circle-chord .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-circle-chord .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-circle-chord .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-circle-chord .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-circle-chord .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-circle-chord .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-circle-chord .fig-label{font-size:15px}
+#fig-conic-circle-chord .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-circle-chord .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-circle-chord .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-circle-chord .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="394" x2="32" y2="20"/>
+<line class="grid-line" x1="60.8" y1="394" x2="60.8" y2="20"/>
+<line class="grid-line" x1="89.6" y1="394" x2="89.6" y2="20"/>
+<line class="grid-line" x1="118.4" y1="394" x2="118.4" y2="20"/>
+<line class="grid-line" x1="147.2" y1="394" x2="147.2" y2="20"/>
+<line class="grid-line" x1="176" y1="394" x2="176" y2="20"/>
+<line class="grid-line" x1="204.8" y1="394" x2="204.8" y2="20"/>
+<line class="grid-line" x1="233.6" y1="394" x2="233.6" y2="20"/>
+<line class="grid-line" x1="262.4" y1="394" x2="262.4" y2="20"/>
+<line class="grid-line" x1="291.2" y1="394" x2="291.2" y2="20"/>
+<line class="grid-line" x1="320" y1="394" x2="320" y2="20"/>
+<line class="grid-line" x1="348.8" y1="394" x2="348.8" y2="20"/>
+<line class="grid-line" x1="377.6" y1="394" x2="377.6" y2="20"/>
+<line class="grid-line" x1="406.4" y1="394" x2="406.4" y2="20"/>
+<line class="grid-line" x1="435.2" y1="394" x2="435.2" y2="20"/>
+<line class="grid-line" x1="464" y1="394" x2="464" y2="20"/>
+<line class="grid-line" x1="492.8" y1="394" x2="492.8" y2="20"/>
+<line class="grid-line" x1="521.6" y1="394" x2="521.6" y2="20"/>
+<line class="grid-line" x1="550.4" y1="394" x2="550.4" y2="20"/>
+<line class="grid-line" x1="579.2" y1="394" x2="579.2" y2="20"/>
+<line class="grid-line" x1="608" y1="394" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="394" x2="608" y2="394"/>
+<line class="grid-line" x1="32" y1="365.23" x2="608" y2="365.23"/>
+<line class="grid-line" x1="32" y1="336.46" x2="608" y2="336.46"/>
+<line class="grid-line" x1="32" y1="307.69" x2="608" y2="307.69"/>
+<line class="grid-line" x1="32" y1="278.92" x2="608" y2="278.92"/>
+<line class="grid-line" x1="32" y1="250.15" x2="608" y2="250.15"/>
+<line class="grid-line" x1="32" y1="221.38" x2="608" y2="221.38"/>
+<line class="grid-line" x1="32" y1="192.62" x2="608" y2="192.62"/>
+<line class="grid-line" x1="32" y1="163.85" x2="608" y2="163.85"/>
+<line class="grid-line" x1="32" y1="135.08" x2="608" y2="135.08"/>
+<line class="grid-line" x1="32" y1="106.31" x2="608" y2="106.31"/>
+<line class="grid-line" x1="32" y1="77.54" x2="608" y2="77.54"/>
+<line class="grid-line" x1="32" y1="48.77" x2="608" y2="48.77"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="163.85" x2="608" y2="163.85"/>
+<line class="axis-line" x1="204.8" y1="394" x2="204.8" y2="20"/>
+<text class="fig-label" x="604" y="155.85" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="214.8" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="377.60,221.38 377.55,217.62 377.40,213.86 377.16,210.10 376.81,206.35 376.37,202.61 375.83,198.88 375.19,195.17 374.45,191.48 373.62,187.80 372.69,184.15 371.67,180.53 370.55,176.93 369.34,173.37 368.04,169.83 366.64,166.34 365.15,162.88 363.57,159.46 361.90,156.08 360.15,152.75 358.31,149.46 356.38,146.23 354.37,143.04 352.27,139.91 350.10,136.83 347.84,133.82 345.51,130.86 343.10,127.96 340.61,125.13 338.05,122.37 335.42,119.67 332.72,117.04 329.95,114.49 327.12,112.00 324.22,109.60 321.26,107.26 318.24,105.01 315.16,102.84 312.03,100.75 308.84,98.74 305.60,96.81 302.31,94.97 298.97,93.22 295.59,91.55 292.17,89.97 288.71,88.49 285.20,87.09 281.67,85.79 278.10,84.58 274.50,83.46 270.87,82.44 267.22,81.51 263.54,80.68 259.84,79.95 256.13,79.31 252.40,78.77 248.65,78.33 244.90,77.98 241.14,77.74 237.37,77.59 233.60,77.54 229.83,77.59 226.06,77.74 222.30,77.98 218.55,78.33 214.80,78.77 211.07,79.31 207.36,79.95 203.66,80.68 199.98,81.51 196.33,82.44 192.70,83.46 189.10,84.58 185.53,85.79 182.00,87.09 178.49,88.49 175.03,89.97 171.61,91.55 168.23,93.22 164.89,94.97 161.60,96.81 158.36,98.74 155.17,100.75 152.04,102.84 148.96,105.01 145.94,107.26 142.98,109.60 140.08,112.00 137.25,114.49 134.48,117.04 131.78,119.67 129.15,122.37 126.59,125.13 124.10,127.96 121.69,130.86 119.36,133.82 117.10,136.83 114.93,139.91 112.83,143.04 110.82,146.23 108.89,149.46 107.05,152.75 105.30,156.08 103.63,159.46 102.05,162.88 100.56,166.34 99.16,169.83 97.86,173.37 96.65,176.93 95.53,180.53 94.51,184.15 93.58,187.80 92.75,191.48 92.01,195.17 91.37,198.88 90.83,202.61 90.39,206.35 90.04,210.10 89.80,213.86 89.65,217.62 89.60,221.38 89.65,225.15 89.80,228.91 90.04,232.67 90.39,236.42 90.83,240.16 91.37,243.89 92.01,247.60 92.75,251.29 93.58,254.96 94.51,258.61 95.53,262.24 96.65,265.84 97.86,269.40 99.16,272.93 100.56,276.43 102.05,279.89 103.63,283.31 105.30,286.69 107.05,290.02 108.89,293.31 110.82,296.54 112.83,299.73 114.93,302.86 117.10,305.94 119.36,308.95 121.69,311.91 124.10,314.81 126.59,317.64 129.15,320.40 131.78,323.10 134.48,325.73 137.25,328.28 140.08,330.77 142.98,333.17 145.94,335.51 148.96,337.76 152.04,339.93 155.17,342.02 158.36,344.03 161.60,345.96 164.89,347.80 168.23,349.55 171.61,351.22 175.03,352.79 178.49,354.28 182.00,355.68 185.53,356.98 189.10,358.19 192.70,359.31 196.33,360.33 199.98,361.26 203.66,362.09 207.36,362.82 211.07,363.46 214.80,364.00 218.55,364.44 222.30,364.79 226.06,365.03 229.83,365.18 233.60,365.23 237.37,365.18 241.14,365.03 244.90,364.79 248.65,364.44 252.40,364.00 256.13,363.46 259.84,362.82 263.54,362.09 267.22,361.26 270.87,360.33 274.50,359.31 278.10,358.19 281.67,356.98 285.20,355.68 288.71,354.28 292.17,352.79 295.59,351.22 298.97,349.55 302.31,347.80 305.60,345.96 308.84,344.03 312.03,342.02 315.16,339.93 318.24,337.76 321.26,335.51 324.22,333.17 327.12,330.77 329.95,328.28 332.72,325.73 335.42,323.10 338.05,320.40 340.61,317.64 343.10,314.81 345.51,311.91 347.84,308.95 350.10,305.94 352.27,302.86 354.37,299.73 356.38,296.54 358.31,293.31 360.15,290.02 361.90,286.69 363.57,283.31 365.15,279.89 366.64,276.43 368.04,272.93 369.34,269.40 370.55,265.84 371.67,262.24 372.69,258.61 373.62,254.96 374.45,251.29 375.19,247.60 375.83,243.89 376.37,240.16 376.81,236.42 377.16,232.67 377.40,228.91 377.55,225.15 377.60,221.38"/>
+<polyline class="curve-dashed" points="550.40,221.38 550.35,217.62 550.20,213.86 549.96,210.10 549.61,206.35 549.17,202.61 548.63,198.88 547.99,195.17 547.25,191.48 546.42,187.80 545.49,184.15 544.47,180.53 543.35,176.93 542.14,173.37 540.84,169.83 539.44,166.34 537.95,162.88 536.37,159.46 534.70,156.08 532.95,152.75 531.11,149.46 529.18,146.23 527.17,143.04 525.07,139.91 522.90,136.83 520.64,133.82 518.31,130.86 515.90,127.96 513.41,125.13 510.85,122.37 508.22,119.67 505.52,117.04 502.75,114.49 499.92,112.00 497.02,109.60 494.06,107.26 491.04,105.01 487.96,102.84 484.83,100.75 481.64,98.74 478.40,96.81 475.11,94.97 471.77,93.22 468.39,91.55 464.97,89.97 461.51,88.49 458.00,87.09 454.47,85.79 450.90,84.58 447.30,83.46 443.67,82.44 440.02,81.51 436.34,80.68 432.64,79.95 428.93,79.31 425.20,78.77 421.45,78.33 417.70,77.98 413.94,77.74 410.17,77.59 406.40,77.54 402.63,77.59 398.86,77.74 395.10,77.98 391.35,78.33 387.60,78.77 383.87,79.31 380.16,79.95 376.46,80.68 372.78,81.51 369.13,82.44 365.50,83.46 361.90,84.58 358.33,85.79 354.80,87.09 351.29,88.49 347.83,89.97 344.41,91.55 341.03,93.22 337.69,94.97 334.40,96.81 331.16,98.74 327.97,100.75 324.84,102.84 321.76,105.01 318.74,107.26 315.78,109.60 312.88,112.00 310.05,114.49 307.28,117.04 304.58,119.67 301.95,122.37 299.39,125.13 296.90,127.96 294.49,130.86 292.16,133.82 289.90,136.83 287.73,139.91 285.63,143.04 283.62,146.23 281.69,149.46 279.85,152.75 278.10,156.08 276.43,159.46 274.85,162.88 273.36,166.34 271.96,169.83 270.66,173.37 269.45,176.93 268.33,180.53 267.31,184.15 266.38,187.80 265.55,191.48 264.81,195.17 264.17,198.88 263.63,202.61 263.19,206.35 262.84,210.10 262.60,213.86 262.45,217.62 262.40,221.38 262.45,225.15 262.60,228.91 262.84,232.67 263.19,236.42 263.63,240.16 264.17,243.89 264.81,247.60 265.55,251.29 266.38,254.96 267.31,258.61 268.33,262.24 269.45,265.84 270.66,269.40 271.96,272.93 273.36,276.43 274.85,279.89 276.43,283.31 278.10,286.69 279.85,290.02 281.69,293.31 283.62,296.54 285.63,299.73 287.73,302.86 289.90,305.94 292.16,308.95 294.49,311.91 296.90,314.81 299.39,317.64 301.95,320.40 304.58,323.10 307.28,325.73 310.05,328.28 312.88,330.77 315.78,333.17 318.74,335.51 321.76,337.76 324.84,339.93 327.97,342.02 331.16,344.03 334.40,345.96 337.69,347.80 341.03,349.55 344.41,351.22 347.83,352.79 351.29,354.28 354.80,355.68 358.33,356.98 361.90,358.19 365.50,359.31 369.13,360.33 372.78,361.26 376.46,362.09 380.16,362.82 383.87,363.46 387.60,364.00 391.35,364.44 395.10,364.79 398.86,365.03 402.63,365.18 406.40,365.23 410.17,365.18 413.94,365.03 417.70,364.79 421.45,364.44 425.20,364.00 428.93,363.46 432.64,362.82 436.34,362.09 440.02,361.26 443.67,360.33 447.30,359.31 450.90,358.19 454.47,356.98 458.00,355.68 461.51,354.28 464.97,352.79 468.39,351.22 471.77,349.55 475.11,347.80 478.40,345.96 481.64,344.03 484.83,342.02 487.96,339.93 491.04,337.76 494.06,335.51 497.02,333.17 499.92,330.77 502.75,328.28 505.52,325.73 508.22,323.10 510.85,320.40 513.41,317.64 515.90,314.81 518.31,311.91 520.64,308.95 522.90,305.94 525.07,302.86 527.17,299.73 529.18,296.54 531.11,293.31 532.95,290.02 534.70,286.69 536.37,283.31 537.95,279.89 539.44,276.43 540.84,272.93 542.14,269.40 543.35,265.84 544.47,262.24 545.49,258.61 546.42,254.96 547.25,251.29 547.99,247.60 548.63,243.89 549.17,240.16 549.61,236.42 549.96,232.67 550.20,228.91 550.35,225.15 550.40,221.38"/>
+<polyline class="chord" points="320.00,336.46 320.00,106.31"/>
+<circle class="dot-closed" cx="320" cy="106.31" r="4"/>
+<text class="fig-label" x="320" y="84.31" text-anchor="middle">A</text>
+<circle class="dot-closed" cx="320" cy="336.46" r="4"/>
+<text class="fig-label" x="320" y="361.46" text-anchor="middle">B</text>
+<circle class="dot-closed" cx="233.6" cy="221.38" r="4"/>
+<text class="fig-label" x="233.6" y="205.38" text-anchor="middle">O₁</text>
+<circle class="dot-closed" cx="406.4" cy="221.38" r="4"/>
+<text class="fig-label" x="415.4" y="209.38" text-anchor="start">O₂</text>
+<circle class="dot-closed" cx="377.6" cy="77.54" r="4"/>
+<text class="fig-label" x="387.6" y="64.54" text-anchor="start">P</text>
+</svg></div><figcaption>图 1　实线圆的圆心是 O<sub>1</sub>，虚线圆的圆心是 O<sub>2</sub>。A、B 为两圆交点，P 为题设中的外点。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（判位置、得公共弦）</strong>：两圆半径均为 5，圆心距为 <math><mi>D</mi><mo>=</mo><mn>6</mn></math>，满足 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>r</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>0</mn><mo>&lt;</mo><mn>6</mn><mo>&lt;</mo><mn>10</mn><mo>=</mo><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub></math>，故两圆相交于两点。两圆方程相减，二次项抵消，得公共弦所在直线 <math><mi>x</mi><mo>=</mo><mn>4</mn></math>。</p>
+<p><strong>第二步（量距离、求弦长）</strong>：直线 <math><mi>x</mi><mo>=</mo><mn>4</mn></math> 到第一圆圆心 <math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math> 的距离是 3，小于半径 5，故</p>
+<div class="math-display"><math display="block"><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>2</mn><msqrt><mrow><mn>25</mn><mo>−</mo><mn>9</mn></mrow></msqrt><mo>=</mo><mn>8</mn><mo>。</mo></math></div>
+<p><strong>第三步（切线：先竖直线，再设斜率）</strong>：外点 <math><mo>(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> 到圆心 <math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math> 的距离为 <math><msqrt><mrow><mn>25</mn><mo>+</mo><mn>25</mn></mrow></msqrt><mo>=</mo><mn>5</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>&gt;</mo><mn>5</mn></math>，是圆外点，有两条切线。先试竖直线 <math><mi>x</mi><mo>=</mo><mn>6</mn></math>：到圆心距离恰为 <math><mn>5</mn><mo>=</mo><mi>r</mi></math>，成立；再试水平线 <math><mi>y</mi><mo>=</mo><mn>3</mn></math>：到圆心距离也是 <math><mn>5</mn></math>，成立。两条切线分别是 <math><mi>x</mi><mo>=</mo><mn>6</mn></math> 与 <math><mi>y</mi><mo>=</mo><mn>3</mn></math>。</p>
+<p>切线长 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>50</mn><mo>−</mo><mn>25</mn></mrow></msqrt><mo>=</mo><mn>5</mn></math>。两个切点分别是 <math><mo>(</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>、<math><mo>(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>)</mo></math>，代入切点弦公式得 <math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>4</mn></math>，两个切点都满足它（把 <math><mn>5</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>5</mn><mo>(</mo><mi>y</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>25</mn></math> 约去公因数即得）。</p>
+<p>切点至多两个（圆与以「外点—圆心」为直径的圆至多交于两点），找到两条就到齐了。</p>
+<p><strong>收尾检验</strong>：公共弦两端 <math><mo>(</mo><mn>4</mn><mo>,</mo><mo>−</mo><mn>6</mn><mo>)</mo></math>、<math><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo></math> 代回两圆方程均成立；切点 <math><mo>(</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>、<math><mo>(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> 处的半径分别水平、竖直，与对应切线垂直；切线长 <math><mn>5</mn></math> 与 <math><msqrt><mrow><mo>(</mo><mn>5</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><msup><mo>)</mo><mn>2</mn></msup><mo>−</mo><msup><mn>5</mn><mn>2</mn></msup></mrow></msqrt></math> 互校。✓</p></div></div>
+</section>
+<h3 id="h4-3-2-把定义翻译成方程">3.2 把定义翻译成方程</h3>
+<section class="blk blk-concept" id="blk-4" data-kind="concept" data-label="解题步骤：由焦点条件建标准方程（三步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：由焦点条件建标准方程（三步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「到两定点的距离<strong>之和</strong>为定值」「距离<strong>差的绝对值</strong>为定值」「到定点和定直线<strong>距离相等</strong>」。这三句话就是三种曲线的定义式本身——看到就定型，不必先猜是哪种曲线。</p>
+<p><strong>第一步（先比较距离定值和焦距）</strong>：设两焦点不同，焦距为 <math><mn>2</mn><mi>c</mi></math>。</p>
+<ul><li><strong>距离和</strong>为 <math><mn>2</mn><mi>a</mi></math>：<math><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><mi>c</mi></math> 得椭圆；<math><mn>2</mn><mi>a</mi><mo>=</mo><mn>2</mn><mi>c</mi></math> 得两焦点间的闭线段；<math><mn>2</mn><mi>a</mi><mo>&lt;</mo><mn>2</mn><mi>c</mi></math> 无轨迹。</li><li><strong>距离差的绝对值</strong>为 <math><mn>2</mn><mi>a</mi></math>：<math><mn>0</mn><mo>&lt;</mo><mn>2</mn><mi>a</mi><mo>&lt;</mo><mn>2</mn><mi>c</mi></math> 得双曲线；<math><mn>2</mn><mi>a</mi><mo>=</mo><mn>2</mn><mi>c</mi></math> 得从两焦点向外延伸的两条射线（含端点）；<math><mn>2</mn><mi>a</mi><mo>=</mo><mn>0</mn></math> 得焦点连线的垂直平分线；<math><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><mi>c</mi></math> 无轨迹。</li><li><strong>到定点与定直线等距</strong>：定点不在定直线上时得抛物线。</li></ul>
+<p><strong>第二步（定参、定向）</strong>：椭圆用 <math><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup></math>，双曲线用 <math><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></math>，按题设焦点位置确定焦点轴。抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math>（<math><mi>p</mi><mo>&gt;</mo><mn>0</mn></math>）的焦点为 <math><mo>(</mo><mi>p</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>，准线为 <math><mi>x</mi><mo>=</mo><mo>−</mo><mi>p</mi><mo>/</mo><mn>2</mn></math>。换成沿正纵轴开口的 <math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>y</mi></math> 时，焦点为 <math><mo>(</mo><mn>0</mn><mo>,</mo><mi>p</mi><mo>/</mo><mn>2</mn><mo>)</mo></math>，准线为 <math><mi>y</mi><mo>=</mo><mo>−</mo><mi>p</mi><mo>/</mo><mn>2</mn></math>。</p>
+<p><strong>第三步（回代验证）</strong>：拿曲线上一个已知点（短轴端点、顶点）代回<strong>定义式原式</strong>核对；再查焦点轴方向上的坐标范围（椭圆为绝对值不超过 <math><mi>a</mi></math>，双曲线为绝对值至少为 <math><mi>a</mi></math>）。化简过程中一旦平方过，就必须回原始距离式检验——平方会引入增根。</p>
+<p><strong>分岔判据</strong>：双曲线的「差的绝对值」一旦去掉绝对值，就只剩一支（<math><mi>P</mi><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>a</mi></math> 是离 <math><msub><mi>F</mi><mn>2</mn></msub></math> 较近的那支），题目问哪支就得保留符号；本讲取 <math><mi>p</mi><mo>&gt;</mo><mn>0</mn></math>，<math><mi>p</mi></math> 是焦点到准线的距离。<math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math> 沿正横轴开口，<math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>y</mi></math> 沿正纵轴开口。</p>
+<p><strong>收尾检验</strong>：把方程写回定义式，对<strong>两个不同点</strong>各验一次（只验一个点可能只是巧合）；离心率与图形对照——椭圆 <math><mn>0</mn><mo>&lt;</mo><mi>e</mi><mo>&lt;</mo><mn>1</mn></math>、双曲线 <math><mi>e</mi><mo>&gt;</mo><mn>1</mn></math>、抛物线 <math><mi>e</mi><mo>=</mo><mn>1</mn></math>。</p>
+<p>三种标准形式与参数关系：</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>曲线</th><th>焦点口径</th><th>本讲采用的标准形式</th></tr></thead><tbody><tr><td>椭圆</td><td>到两焦点距离和为 <math><mn>2</mn><mi>a</mi></math>，且 <math><mi>a</mi><mo>&gt;</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></math></td><td><math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></math>，<math><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup></math></td></tr><tr><td>双曲线</td><td>到两焦点距离差的绝对值为 <math><mn>2</mn><mi>a</mi></math>，且 <math><mi>c</mi><mo>&gt;</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></math></td><td><math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></math>，<math><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></math></td></tr><tr><td>抛物线</td><td>到焦点和到准线的距离相等</td><td><math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math>，<math><mi>p</mi><mo>&gt;</mo><mn>0</mn></math>，焦点 <math><mo>(</mo><mi>p</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>，准线 <math><mi>x</mi><mo>=</mo><mo>−</mo><mi>p</mi><mo>/</mo><mn>2</mn></math></td></tr></tbody></table></div>
+<p>表中两焦点是 <math><mo>(</mo><mo>−</mo><mi>c</mi><mo>,</mo><mn>0</mn><mo>)</mo></math>、<math><mo>(</mo><mi>c</mi><mo>,</mo><mn>0</mn><mo>)</mo></math>，椭圆和双曲线的离心率均为 <math><mi>e</mi><mo>=</mo><mi>c</mi><mo>/</mo><mi>a</mi></math>；抛物线的离心率为 1。离心率反映几何关系，比例式仍需结合焦点、准线与坐标方向使用。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-5" data-kind="example" data-label="例 2（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>点到 <math><mo>(</mo><mo>−</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>、<math><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 的距离和为 10。建立轨迹方程，求离心率。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-ellipse-focus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-label="例 2，椭圆的两个焦点 F₁、F₂ 与短轴端点 P；虚线段 PF₁、PF₂ 等长。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-ellipse-focus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-ellipse-focus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-ellipse-focus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-ellipse-focus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-ellipse-focus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-ellipse-focus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-focus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-focus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-ellipse-focus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-focus .fig-label{font-size:15px}
+#fig-conic-ellipse-focus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-ellipse-focus .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-ellipse-focus .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-ellipse-focus .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="404" x2="32" y2="20"/>
+<line class="grid-line" x1="80" y1="404" x2="80" y2="20"/>
+<line class="grid-line" x1="128" y1="404" x2="128" y2="20"/>
+<line class="grid-line" x1="176" y1="404" x2="176" y2="20"/>
+<line class="grid-line" x1="224" y1="404" x2="224" y2="20"/>
+<line class="grid-line" x1="272" y1="404" x2="272" y2="20"/>
+<line class="grid-line" x1="320" y1="404" x2="320" y2="20"/>
+<line class="grid-line" x1="368" y1="404" x2="368" y2="20"/>
+<line class="grid-line" x1="416" y1="404" x2="416" y2="20"/>
+<line class="grid-line" x1="464" y1="404" x2="464" y2="20"/>
+<line class="grid-line" x1="512" y1="404" x2="512" y2="20"/>
+<line class="grid-line" x1="560" y1="404" x2="560" y2="20"/>
+<line class="grid-line" x1="608" y1="404" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="404" x2="608" y2="404"/>
+<line class="grid-line" x1="32" y1="356" x2="608" y2="356"/>
+<line class="grid-line" x1="32" y1="308" x2="608" y2="308"/>
+<line class="grid-line" x1="32" y1="260" x2="608" y2="260"/>
+<line class="grid-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="grid-line" x1="32" y1="164" x2="608" y2="164"/>
+<line class="grid-line" x1="32" y1="116" x2="608" y2="116"/>
+<line class="grid-line" x1="32" y1="68" x2="608" y2="68"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="axis-line" x1="320" y1="404" x2="320" y2="20"/>
+<line class="axis-line" x1="32" y1="209" x2="32" y2="215"/>
+<text class="tick-label" x="32" y="226" text-anchor="middle">−6</text>
+<line class="axis-line" x1="128" y1="209" x2="128" y2="215"/>
+<text class="tick-label" x="128" y="226" text-anchor="middle">−4</text>
+<line class="axis-line" x1="224" y1="209" x2="224" y2="215"/>
+<text class="tick-label" x="224" y="226" text-anchor="middle">−2</text>
+<line class="axis-line" x1="416" y1="209" x2="416" y2="215"/>
+<text class="tick-label" x="416" y="226" text-anchor="middle">2</text>
+<line class="axis-line" x1="512" y1="209" x2="512" y2="215"/>
+<text class="tick-label" x="512" y="226" text-anchor="middle">4</text>
+<line class="axis-line" x1="608" y1="209" x2="608" y2="215"/>
+<text class="tick-label" x="608" y="226" text-anchor="middle">6</text>
+<line class="axis-line" x1="317" y1="404" x2="323" y2="404"/>
+<text class="tick-label" x="313" y="407.5" text-anchor="end">−4</text>
+<line class="axis-line" x1="317" y1="308" x2="323" y2="308"/>
+<text class="tick-label" x="313" y="311.5" text-anchor="end">−2</text>
+<line class="axis-line" x1="317" y1="116" x2="323" y2="116"/>
+<text class="tick-label" x="313" y="119.5" text-anchor="end">2</text>
+<line class="axis-line" x1="317" y1="20" x2="323" y2="20"/>
+<text class="tick-label" x="313" y="23.5" text-anchor="end">4</text>
+<text class="tick-label" x="313" y="226" text-anchor="end">0</text>
+<text class="fig-label" x="604" y="204" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="560.00,212.00 559.92,208.23 559.67,204.46 559.26,200.70 558.69,196.95 557.95,193.20 557.05,189.47 555.98,185.76 554.76,182.06 553.37,178.38 551.82,174.73 550.12,171.10 548.25,167.50 546.23,163.93 544.06,160.40 541.73,156.89 539.25,153.43 536.62,150.01 533.84,146.63 530.92,143.29 527.85,140.00 524.63,136.76 521.28,133.57 517.79,130.44 514.16,127.36 510.40,124.34 506.52,121.38 502.50,118.48 498.35,115.65 494.09,112.88 489.71,110.18 485.21,107.55 480.59,104.99 475.87,102.50 471.04,100.09 466.10,97.76 461.07,95.50 455.94,93.33 450.71,91.23 445.40,89.22 440.00,87.29 434.52,85.45 428.96,83.70 423.32,82.03 417.62,80.45 411.84,78.96 406.01,77.56 400.11,76.26 394.16,75.05 388.16,73.93 382.12,72.91 376.03,71.98 369.90,71.15 363.74,70.41 357.54,69.77 351.33,69.23 345.09,68.79 338.83,68.44 332.56,68.20 326.28,68.05 320.00,68.00 313.72,68.05 307.44,68.20 301.17,68.44 294.91,68.79 288.67,69.23 282.46,69.77 276.26,70.41 270.10,71.15 263.97,71.98 257.88,72.91 251.84,73.93 245.84,75.05 239.89,76.26 233.99,77.56 228.16,78.96 222.38,80.45 216.68,82.03 211.04,83.70 205.48,85.45 200.00,87.29 194.60,89.22 189.29,91.23 184.06,93.33 178.93,95.50 173.90,97.76 168.96,100.09 164.13,102.50 159.41,104.99 154.79,107.55 150.29,110.18 145.91,112.88 141.65,115.65 137.50,118.48 133.48,121.38 129.60,124.34 125.84,127.36 122.21,130.44 118.72,133.57 115.37,136.76 112.15,140.00 109.08,143.29 106.16,146.63 103.38,150.01 100.75,153.43 98.27,156.89 95.94,160.40 93.77,163.93 91.75,167.50 89.88,171.10 88.18,174.73 86.63,178.38 85.24,182.06 84.02,185.76 82.95,189.47 82.05,193.20 81.31,196.95 80.74,200.70 80.33,204.46 80.08,208.23 80.00,212.00 80.08,215.77 80.33,219.54 80.74,223.30 81.31,227.05 82.05,230.80 82.95,234.53 84.02,238.24 85.24,241.94 86.63,245.62 88.18,249.27 89.88,252.90 91.75,256.50 93.77,260.07 95.94,263.60 98.27,267.11 100.75,270.57 103.38,273.99 106.16,277.37 109.08,280.71 112.15,284.00 115.37,287.24 118.72,290.43 122.21,293.56 125.84,296.64 129.60,299.66 133.48,302.62 137.50,305.52 141.65,308.35 145.91,311.12 150.29,313.82 154.79,316.45 159.41,319.01 164.13,321.50 168.96,323.91 173.90,326.24 178.93,328.50 184.06,330.67 189.29,332.77 194.60,334.78 200.00,336.71 205.48,338.55 211.04,340.30 216.68,341.97 222.38,343.55 228.16,345.04 233.99,346.44 239.89,347.74 245.84,348.95 251.84,350.07 257.88,351.09 263.97,352.02 270.10,352.85 276.26,353.59 282.46,354.23 288.67,354.77 294.91,355.21 301.17,355.56 307.44,355.80 313.72,355.95 320.00,356.00 326.28,355.95 332.56,355.80 338.83,355.56 345.09,355.21 351.33,354.77 357.54,354.23 363.74,353.59 369.90,352.85 376.03,352.02 382.12,351.09 388.16,350.07 394.16,348.95 400.11,347.74 406.01,346.44 411.84,345.04 417.62,343.55 423.32,341.97 428.96,340.30 434.52,338.55 440.00,336.71 445.40,334.78 450.71,332.77 455.94,330.67 461.07,328.50 466.10,326.24 471.04,323.91 475.87,321.50 480.59,319.01 485.21,316.45 489.71,313.82 494.09,311.12 498.35,308.35 502.50,305.52 506.52,302.62 510.40,299.66 514.16,296.64 517.79,293.56 521.28,290.43 524.63,287.24 527.85,284.00 530.92,280.71 533.84,277.37 536.62,273.99 539.25,270.57 541.73,267.11 544.06,263.60 546.23,260.07 548.25,256.50 550.12,252.90 551.82,249.27 553.37,245.62 554.76,241.94 555.98,238.24 557.05,234.53 557.95,230.80 558.69,227.05 559.26,223.30 559.67,219.54 559.92,215.77 560.00,212.00"/>
+<polyline class="guide" points="128.00,212.00 320.00,68.00 512.00,212.00"/>
+<circle class="dot-closed" cx="128" cy="212" r="4"/>
+<text class="fig-label" x="118" y="203" text-anchor="end">F₁</text>
+<circle class="dot-closed" cx="512" cy="212" r="4"/>
+<text class="fig-label" x="522" y="231" text-anchor="start">F₂</text>
+<circle class="dot-closed" cx="320" cy="68" r="4"/>
+<text class="fig-label" x="330" y="56" text-anchor="start">P(0, 3)</text>
+</svg></div><figcaption>图 2　焦点 F<sub>1</sub>、F<sub>2</sub> 与轨迹上的一点 P。虚线为从 P 到两焦点的线段。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定型）</strong>：到两定点距离之和为 <math><mn>10</mn><mo>=</mo><mn>2</mn><mi>a</mi></math>，两焦点间距 <math><mn>2</mn><mi>c</mi><mo>=</mo><mn>8</mn></math>，故 <math><mi>a</mi><mo>=</mo><mn>5</mn></math>、<math><mi>c</mi><mo>=</mo><mn>4</mn></math>；<math><mi>a</mi><mo>&gt;</mo><mi>c</mi></math> 成立，是椭圆，焦点在 <math><mi>x</mi></math> 轴上。</p>
+<p><strong>第二步（定参、定向）</strong>：<math><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn><mo>−</mo><mn>16</mn><mo>=</mo><mn>9</mn></math>，所以</p>
+<div class="math-display"><math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>25</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>，</mo><mspace width="2em"/><mi>e</mi><mo>=</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>。</mo></math></div>
+<p><strong>第三步（回代验证）</strong>：记两个距离为 <math><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub></math>。已知 <math><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn></math>，而 <math><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mn>16</mn><mi>x</mi></math>，于是 <math><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn><mo>+</mo><mn>4</mn><mi>x</mi><mo>/</mo><mn>5</mn></math>；代入 <math><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>=</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></math> 化简，得到的正是上面的方程。反向再走一遍：标准式给出 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>x</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>≤</mo><mn>5</mn></math>，所以 <math><mn>5</mn><mo>±</mo><mn>4</mn><mi>x</mi><mo>/</mo><mn>5</mn></math> 均为正，代回距离平方知它们确实等于原来的两个距离，距离和确为 10。</p>
+<p><strong>收尾检验</strong>：短轴端点 <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> 到两焦点的距离都是 5（和为 10），与方程一致；另用三角参数生成一批椭圆点、逐个回代距离和，全部等于 10；离心率 <math><mi>e</mi><mo>=</mo><mn>4</mn><mo>/</mo><mn>5</mn></math> 在 <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> 内，与椭圆图形相符。✓</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-先确认有弦-再套韦达">4.1 先确认有弦，再套韦达</h3>
+<section class="blk blk-concept" id="blk-6" data-kind="concept" data-label="解题步骤：联立 + 韦达（五步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：联立 + 韦达（五步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「直线与曲线交于 <math><mi>A</mi></math>、<math><mi>B</mi></math> 两点」「求弦长」「求弦中点」「求三角形面积」。这类题的动作几乎固定：<strong>联立 → 判别式 → 韦达 → 组对称式</strong>，中间只夹一个「先确认真的有弦」。</p>
+<p><strong>第一步（设直线）</strong>：经过 <math><mo>(</mo><mi>h</mi><mo>,</mo><mn>0</mn><mo>)</mo></math> 的非水平直线可设为 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math>。<math><mi>m</mi><mo>=</mo><mn>0</mn></math> 表示竖直线，水平线另验。若用 <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></math> 覆盖非竖直线，再单独检查可能成立的竖直线。</p>
+<p><strong>第二步（联立消元，记住二次项系数）</strong>：把直线代进曲线，整理成 <math><mi>A</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></math>（或关于 <math><mi>y</mi></math> 的）。<strong>把 <math><mi>A</mi></math> 记下来</strong>：<math><mi>A</mi><mo>=</mo><mn>0</mn></math> 时应改解一次或常数方程。<math><mi>B</mi><mo>≠</mo><mn>0</mn></math> 时有一个交点；<math><mi>B</mi><mo>=</mo><mn>0</mn></math> 时用当前的常数等式判断，无矛盾时还需回原式核对。</p>
+<p><strong>第三步（判别式与「两不同实根」自检）</strong>：<math><mi mathvariant="normal">Δ</mi><mo>=</mo><msup><mi>B</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>A</mi><mi>C</mi><mo>&gt;</mo><mn>0</mn></math> 才是两个不同交点；<math><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0</mn></math> 相切（重根）；<math><mi mathvariant="normal">Δ</mi><mo>&lt;</mo><mn>0</mn></math> 无实交点。这一步同时给出参数的取值范围，后面所有结论都必须落在这个范围内。</p>
+<p><strong>第四步（韦达 + 对称式）</strong>：<math><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mi>A</mi></mrow></mfrac></math>、<math><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mi>A</mi></mrow></mfrac></math>，把目标量写成<strong>对称式</strong>：</p>
+<ul><li>中点：<math><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="0.278em"/><mfrac><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow></math>；</li><li>弦长：<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"/><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，其中 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><msqrt><mrow><mi mathvariant="normal">Δ</mi></mrow></msqrt></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac></math>（用 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math> 时改为 <math><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"/><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>）；</li><li>面积：底用弦长，高用「定点到弦所在直线的距离」。</li></ul>
+<p><strong>第五步（回代检验）</strong>：把参数代回第三步的范围；椭圆弦的中点在椭圆内部，双曲线按实交点与分支核验；弦长为正、面积非负；<math><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0</mn></math> 的边界要明确说明「此时是切线，不是弦」。</p>
+<p><strong>分岔判据</strong>：三个分支点，缺一个就出错——① 竖直线（第一步没预先处理就会漏）；② 直线平行或重合于双曲线渐近线时，二次项可能消失。例 4 的平移线有一个交点，渐近线本身没有交点；③ 二次项非零时，<math><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0</mn></math> 为相切。求弦须保证有两个不同的实交点，再用韦达组织对称式。</p>
+<p><strong>收尾检验</strong>：换一条路径复核（解出端点代回、或把椭圆缩放成圆后用几何关系算），至少核对一个端点或一次面积。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-7" data-kind="example" data-label="例 3（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>直线 <math><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>h</mi></math> 与椭圆 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mn>9</mn><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn><mo>=</mo><mn>1</mn></math> 相交。求有非退化弦 <math><mi>A</mi><mi>B</mi></math> 的 <math><mi>h</mi></math> 范围，并求弦中点、弦长与三角形 <math><mi>O</mi><mi>A</mi><mi>B</mi></math> 的面积，<math><mi>O</mi></math> 是原点。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-ellipse-chord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="例 3，直线 y＝x＋2 截椭圆所得弦 AB；粗实线为弦，虚线为直线延长和三角形辅助边。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-ellipse-chord{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-ellipse-chord text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-ellipse-chord .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-ellipse-chord .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-ellipse-chord .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-ellipse-chord .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-chord .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-chord .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-ellipse-chord .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-chord .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-chord .fig-label{font-size:15px}
+#fig-conic-ellipse-chord .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-ellipse-chord .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-ellipse-chord .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-ellipse-chord .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="356" x2="32" y2="20"/>
+<line class="grid-line" x1="80" y1="356" x2="80" y2="20"/>
+<line class="grid-line" x1="128" y1="356" x2="128" y2="20"/>
+<line class="grid-line" x1="176" y1="356" x2="176" y2="20"/>
+<line class="grid-line" x1="224" y1="356" x2="224" y2="20"/>
+<line class="grid-line" x1="272" y1="356" x2="272" y2="20"/>
+<line class="grid-line" x1="320" y1="356" x2="320" y2="20"/>
+<line class="grid-line" x1="368" y1="356" x2="368" y2="20"/>
+<line class="grid-line" x1="416" y1="356" x2="416" y2="20"/>
+<line class="grid-line" x1="464" y1="356" x2="464" y2="20"/>
+<line class="grid-line" x1="512" y1="356" x2="512" y2="20"/>
+<line class="grid-line" x1="560" y1="356" x2="560" y2="20"/>
+<line class="grid-line" x1="608" y1="356" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="356" x2="608" y2="356"/>
+<line class="grid-line" x1="32" y1="308" x2="608" y2="308"/>
+<line class="grid-line" x1="32" y1="260" x2="608" y2="260"/>
+<line class="grid-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="grid-line" x1="32" y1="164" x2="608" y2="164"/>
+<line class="grid-line" x1="32" y1="116" x2="608" y2="116"/>
+<line class="grid-line" x1="32" y1="68" x2="608" y2="68"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="axis-line" x1="320" y1="356" x2="320" y2="20"/>
+<text class="fig-label" x="604" y="204" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="464.00,212.00 463.95,209.49 463.80,206.98 463.56,204.47 463.21,201.97 462.77,199.47 462.23,196.98 461.59,194.51 460.85,192.04 460.02,189.59 459.09,187.15 458.07,184.73 456.95,182.33 455.74,179.95 454.44,177.60 453.04,175.26 451.55,172.95 449.97,170.67 448.30,168.42 446.55,166.19 444.71,164.00 442.78,161.84 440.77,159.71 438.67,157.63 436.50,155.57 434.24,153.56 431.91,151.59 429.50,149.65 427.01,147.76 424.45,145.92 421.82,144.12 419.12,142.36 416.35,140.66 413.52,139.00 410.62,137.39 407.66,135.84 404.64,134.33 401.56,132.88 398.43,131.49 395.24,130.15 392.00,128.86 388.71,127.63 385.37,126.46 381.99,125.35 378.57,124.30 375.11,123.31 371.60,122.38 368.07,121.51 364.50,120.70 360.90,119.95 357.27,119.27 353.62,118.65 349.94,118.10 346.24,117.61 342.53,117.18 338.80,116.82 335.05,116.53 331.30,116.30 327.54,116.13 323.77,116.03 320.00,116.00 316.23,116.03 312.46,116.13 308.70,116.30 304.95,116.53 301.20,116.82 297.47,117.18 293.76,117.61 290.06,118.10 286.38,118.65 282.73,119.27 279.10,119.95 275.50,120.70 271.93,121.51 268.40,122.38 264.89,123.31 261.43,124.30 258.01,125.35 254.63,126.46 251.29,127.63 248.00,128.86 244.76,130.15 241.57,131.49 238.44,132.88 235.36,134.33 232.34,135.84 229.38,137.39 226.48,139.00 223.65,140.66 220.88,142.36 218.18,144.12 215.55,145.92 212.99,147.76 210.50,149.65 208.09,151.59 205.76,153.56 203.50,155.57 201.33,157.63 199.23,159.71 197.22,161.84 195.29,164.00 193.45,166.19 191.70,168.42 190.03,170.67 188.45,172.95 186.96,175.26 185.56,177.60 184.26,179.95 183.05,182.33 181.93,184.73 180.91,187.15 179.98,189.59 179.15,192.04 178.41,194.51 177.77,196.98 177.23,199.47 176.79,201.97 176.44,204.47 176.20,206.98 176.05,209.49 176.00,212.00 176.05,214.51 176.20,217.02 176.44,219.53 176.79,222.03 177.23,224.53 177.77,227.02 178.41,229.49 179.15,231.96 179.98,234.41 180.91,236.85 181.93,239.27 183.05,241.67 184.26,244.05 185.56,246.40 186.96,248.74 188.45,251.05 190.03,253.33 191.70,255.58 193.45,257.81 195.29,260.00 197.22,262.16 199.23,264.29 201.33,266.37 203.50,268.43 205.76,270.44 208.09,272.41 210.50,274.35 212.99,276.24 215.55,278.08 218.18,279.88 220.88,281.64 223.65,283.34 226.48,285.00 229.38,286.61 232.34,288.16 235.36,289.67 238.44,291.12 241.57,292.51 244.76,293.85 248.00,295.14 251.29,296.37 254.63,297.54 258.01,298.65 261.43,299.70 264.89,300.69 268.40,301.62 271.93,302.49 275.50,303.30 279.10,304.05 282.73,304.73 286.38,305.35 290.06,305.90 293.76,306.39 297.47,306.82 301.20,307.18 304.95,307.47 308.70,307.70 312.46,307.87 316.23,307.97 320.00,308.00 323.77,307.97 327.54,307.87 331.30,307.70 335.05,307.47 338.80,307.18 342.53,306.82 346.24,306.39 349.94,305.90 353.62,305.35 357.27,304.73 360.90,304.05 364.50,303.30 368.07,302.49 371.60,301.62 375.11,300.69 378.57,299.70 381.99,298.65 385.37,297.54 388.71,296.37 392.00,295.14 395.24,293.85 398.43,292.51 401.56,291.12 404.64,289.67 407.66,288.16 410.62,286.61 413.52,285.00 416.35,283.34 419.12,281.64 421.82,279.88 424.45,278.08 427.01,276.24 429.50,274.35 431.91,272.41 434.24,270.44 436.50,268.43 438.67,266.37 440.77,264.29 442.78,262.16 444.71,260.00 446.55,257.81 448.30,255.58 449.97,253.33 451.55,251.05 453.04,248.74 454.44,246.40 455.74,244.05 456.95,241.67 458.07,239.27 459.09,236.85 460.02,234.41 460.85,231.96 461.59,229.49 462.23,227.02 462.77,224.53 463.21,222.03 463.56,219.53 463.80,217.02 463.95,214.51 464.00,212.00"/>
+<polyline class="guide" points="80.00,356.00 416.00,20.00"/>
+<polyline class="guide" points="187.08,248.92 320.00,212.00 320.00,116.00"/>
+<polyline class="chord" points="187.08,248.92 320.00,116.00"/>
+<circle class="dot-closed" cx="187.08" cy="248.92" r="4"/>
+<text class="fig-label" x="169.08" y="242.92" text-anchor="end">A</text>
+<circle class="dot-closed" cx="320" cy="116" r="4"/>
+<text class="fig-label" x="302" y="99" text-anchor="end">B</text>
+<circle class="dot-closed" cx="253.54" cy="182.46" r="4"/>
+<text class="fig-label" x="240.54" y="174.46" text-anchor="end">M</text>
+<circle class="dot-closed" cx="320" cy="212" r="4"/>
+<text class="fig-label" x="306" y="236" text-anchor="end">O</text>
+<text class="fig-label" x="416.8" y="54.56" text-anchor="start" fill="#3d3d3a" font-size="12">y = x + 2</text>
+</svg></div><figcaption>图 3　直线 y=x+2 截椭圆。粗实线为弦 AB，虚线为直线延长和三角形辅助边，M 为弦中点。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（设直线）</strong>：直线已给定为 <math><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>h</mi></math>，斜率存在且为 1，不存在「竖直线漏解」的问题；参数是纵截距 <math><mi>h</mi></math>。</p>
+<p><strong>第二步（联立消元）</strong>：代入 <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>，去分母整理得</p>
+<div class="math-display"><math display="block"><mn>13</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>18</mn><mi>h</mi><mi>x</mi><mo>+</mo><mn>9</mn><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>36</mn><mo>=</mo><mn>0</mn><mo>，</mo></math></div>
+<p>二次项系数 <math><mi>A</mi><mo>=</mo><mn>13</mn><mo>≠</mo><mn>0</mn></math>，可以放心用韦达。</p>
+<p><strong>第三步（判别式）</strong>：</p>
+<div class="math-display"><math display="block"><mi mathvariant="normal">Δ</mi><mo>=</mo><mo>(</mo><mn>18</mn><mi>h</mi><msup><mo>)</mo><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>13</mn><mo>(</mo><mn>9</mn><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>36</mn><mo>)</mo><mo>=</mo><mn>144</mn><mo>(</mo><mn>13</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup><mo>)</mo><mo>。</mo></math></div>
+<p>非退化弦要求两个不同交点，即 <math><mi mathvariant="normal">Δ</mi><mo>&gt;</mo><mn>0</mn></math>，故 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>&lt;</mo><msqrt><mrow><mn>13</mn></mrow></msqrt></math>；<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>13</mn></mrow></msqrt></math> 时相切（一个重根，不是弦）；<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>&gt;</mo><msqrt><mrow><mn>13</mn></mrow></msqrt></math> 无交点。</p>
+<p><strong>第四步（韦达 + 对称式）</strong>：<math><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mn>18</mn><mi>h</mi></mrow><mrow><mn>13</mn></mrow></mfrac></math>，中点的横坐标为 <math><mo>−</mo><mfrac><mrow><mn>9</mn><mi>h</mi></mrow><mrow><mn>13</mn></mrow></mfrac></math>，纵坐标由 <math><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>h</mi></math> 得 <math><mfrac><mrow><mn>4</mn><mi>h</mi></mrow><mrow><mn>13</mn></mrow></mfrac></math>。根差的绝对值 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><msqrt><mrow><mi mathvariant="normal">Δ</mi></mrow></msqrt></mrow><mrow><mn>13</mn></mrow></mfrac></math>；又因斜率为 1，纵坐标差与横坐标差相等，弦长</p>
+<div class="math-display"><math display="block"><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup></mrow></msqrt><mo>⋅</mo><mfrac><mrow><msqrt><mrow><mi mathvariant="normal">Δ</mi></mrow></msqrt></mrow><mrow><mn>13</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn><msqrt><mrow><mn>2</mn><mo>(</mo><mn>13</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup><mo>)</mo></mrow></msqrt></mrow><mrow><mn>13</mn></mrow></mfrac><mo>。</mo></math></div>
+<p>原点到弦所在直线 <math><mi>x</mi><mo>−</mo><mi>y</mi><mo>+</mo><mi>h</mi><mo>=</mo><mn>0</mn></math> 的距离为 <math><mfrac><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math>，故</p>
+<div class="math-display"><math display="block"><msub><mi>S</mi><mrow><mi>O</mi><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>⋅</mo><mfrac><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><msqrt><mrow><mn>13</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></mrow><mrow><mn>13</mn></mrow></mfrac><mo>。</mo></math></div>
+<p><strong>第五步（回代检验）</strong>：<math><mi>h</mi><mo>=</mo><mn>0</mn></math> 时 <math><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>1872</mn><mo>&gt;</mo><mn>0</mn></math>，弦仍存在，但直线过原点，<math><mi>O</mi></math> 落在弦上，面积为 0——三点退化，不是三角形；只有 <math><mi>h</mi><mo>≠</mo><mn>0</mn></math> 才围成非退化三角形。<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>h</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>13</mn></mrow></msqrt></math> 时 <math><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0</mn></math>，切线，不属于弦。</p>
+<p><strong>收尾检验</strong>：把坐标按各半轴缩放（<math><mi>x</mi><mo>=</mo><mn>3</mn><mi>u</mi></math>、<math><mi>y</mi><mo>=</mo><mn>2</mn><mi>v</mi></math>），椭圆变为单位圆，直线变为 <math><mo>−</mo><mn>3</mn><mi>u</mi><mo>+</mo><mn>2</mn><mi>v</mi><mo>=</mo><mi>h</mi></math>；用垂足和两条等长半弦恢复两个端点，代回弦两端，检验相切边界，并以坐标行列式独立复算面积，结果与上式一致。✓</p></div></div>
+</section>
+<h3 id="h7-4-2-点差给候选方向-实交点作最后核验">4.2 点差给候选方向，实交点作最后核验</h3>
+<section class="blk blk-concept" id="blk-8" data-kind="concept" data-label="解题步骤：中点弦的点差法（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：中点弦的点差法（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「以 <math><mi>M</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></math> 为中点的弦」「弦被某点平分」「求过某点且被它平分的弦」。看到「中点 + 弦」就用点差——比联立省一半计算，但它<strong>只给必要条件</strong>。</p>
+<p><strong>第一步（设两端点，各写一个方程）</strong>：设 <math><mi>A</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo>)</mo></math>、<math><mi>B</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo>)</mo></math> 都在曲线上，写出两个方程（例如同一条双曲线方程分别对下标 1、2 成立）。</p>
+<p><strong>第二步（相减得点差式）</strong>：两式相减、用平方差分解，代入 <math><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>u</mi></math>、<math><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>v</mi></math>、<math><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub></math>、<math><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub></math>，对于式 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></math> 的双曲线，得到</p>
+<div class="math-display"><math display="block"><mfrac><mrow><mi>u</mi><mspace width="0.167em"/><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>v</mi><mspace width="0.167em"/><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0</mn></math></div>
+<p>的关系。这条式子给的是<strong>斜率方向</strong>，不是端点。</p>
+<p><strong>第三步（解方向，绝不除以 <math><mi mathvariant="normal">Δ</mi><mi>x</mi></math>）</strong>：<math><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mn>0</mn></math> 就是竖直弦，这是最常见的实解，<strong>一除就丢</strong>；只有确认 <math><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>≠</mo><mn>0</mn></math> 时才写 <math><mi>k</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow></mfrac></math>。若点差式对任意方向恒成立（例如中点在原点），说明方向<strong>无法确定</strong>，必须另设方向参数 <math><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> 代入曲线求解。</p>
+<p><strong>第四步（回代验证实交点）</strong>：把候选直线代回曲线求 <math><mi mathvariant="normal">Δ</mi></math>：<math><mi mathvariant="normal">Δ</mi><mo>&gt;</mo><mn>0</mn></math> 才有两个实交点，且解出的两端点中点必须确实等于 <math><mi>M</mi></math>。这一步不是可选项——点差只是必要条件，<strong>实交点是最后裁决</strong>。</p>
+<p><strong>分岔判据</strong>：椭圆弦的中点在椭圆内部。双曲线的弦可在同一支上，也可跨两支。若题目限制同支，须分别核对两端的横坐标符号。例 4 中过原点的横轴弦就是跨两支的例子。</p>
+<p><strong>收尾检验</strong>：解出端点、算一次中点是否等于 <math><mi>M</mi></math>；用 <math><mi mathvariant="normal">Δ</mi></math> 的符号复核交点个数；「斜率不存在」的竖直弦要与点差式给出的方向一致。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-9" data-kind="example" data-label="例 4（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>双曲线为 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mn>9</mn><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn><mo>=</mo><mn>1</mn></math>。若一条非退化弦的中点为 <math><mi>M</mi><mo>=</mo><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>，求弦所在直线与两端点。将中点改为 <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 或原点时，还有这样的弦吗？</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-hyperbola-midpoint" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-label="例 4，左右两支双曲线；右支上的竖直弦 AB 以 M(4,0) 为中点。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-hyperbola-midpoint{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-hyperbola-midpoint text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-hyperbola-midpoint .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-hyperbola-midpoint .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-hyperbola-midpoint .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-hyperbola-midpoint .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-hyperbola-midpoint .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-hyperbola-midpoint .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-hyperbola-midpoint .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-hyperbola-midpoint .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-hyperbola-midpoint .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-hyperbola-midpoint .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-hyperbola-midpoint .fig-label{font-size:15px}
+#fig-conic-hyperbola-midpoint .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-hyperbola-midpoint .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-hyperbola-midpoint .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-hyperbola-midpoint .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="404" x2="32" y2="20"/>
+<line class="grid-line" x1="80" y1="404" x2="80" y2="20"/>
+<line class="grid-line" x1="128" y1="404" x2="128" y2="20"/>
+<line class="grid-line" x1="176" y1="404" x2="176" y2="20"/>
+<line class="grid-line" x1="224" y1="404" x2="224" y2="20"/>
+<line class="grid-line" x1="272" y1="404" x2="272" y2="20"/>
+<line class="grid-line" x1="320" y1="404" x2="320" y2="20"/>
+<line class="grid-line" x1="368" y1="404" x2="368" y2="20"/>
+<line class="grid-line" x1="416" y1="404" x2="416" y2="20"/>
+<line class="grid-line" x1="464" y1="404" x2="464" y2="20"/>
+<line class="grid-line" x1="512" y1="404" x2="512" y2="20"/>
+<line class="grid-line" x1="560" y1="404" x2="560" y2="20"/>
+<line class="grid-line" x1="608" y1="404" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="404" x2="608" y2="404"/>
+<line class="grid-line" x1="32" y1="356" x2="608" y2="356"/>
+<line class="grid-line" x1="32" y1="308" x2="608" y2="308"/>
+<line class="grid-line" x1="32" y1="260" x2="608" y2="260"/>
+<line class="grid-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="grid-line" x1="32" y1="164" x2="608" y2="164"/>
+<line class="grid-line" x1="32" y1="116" x2="608" y2="116"/>
+<line class="grid-line" x1="32" y1="68" x2="608" y2="68"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="axis-line" x1="320" y1="404" x2="320" y2="20"/>
+<text class="fig-label" x="604" y="204" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="33.50,377.12 35.99,375.20 38.47,373.28 40.94,371.36 43.40,369.44 45.85,367.52 48.30,365.60 50.74,363.68 53.17,361.76 55.59,359.84 58.00,357.92 60.40,356.00 62.79,354.08 65.17,352.16 67.54,350.24 69.90,348.32 72.25,346.40 74.59,344.48 76.92,342.56 79.23,340.64 81.53,338.72 83.82,336.80 86.10,334.88 88.36,332.96 90.61,331.04 92.84,329.12 95.06,327.20 97.27,325.28 99.46,323.36 101.63,321.44 103.79,319.52 105.93,317.60 108.05,315.68 110.15,313.76 112.24,311.84 114.31,309.92 116.35,308.00 118.38,306.08 120.38,304.16 122.37,302.24 124.33,300.32 126.27,298.40 128.18,296.48 130.07,294.56 131.94,292.64 133.78,290.72 135.59,288.80 137.38,286.88 139.13,284.96 140.86,283.04 142.56,281.12 144.23,279.20 145.86,277.28 147.46,275.36 149.03,273.44 150.57,271.52 152.07,269.60 153.53,267.68 154.96,265.76 156.35,263.84 157.69,261.92 159.00,260.00 160.27,258.08 161.50,256.16 162.68,254.24 163.81,252.32 164.91,250.40 165.95,248.48 166.95,246.56 167.90,244.64 168.81,242.72 169.66,240.80 170.46,238.88 171.21,236.96 171.91,235.04 172.56,233.12 173.15,231.20 173.69,229.28 174.17,227.36 174.60,225.44 174.97,223.52 175.28,221.60 175.54,219.68 175.74,217.76 175.88,215.84 175.97,213.92 176.00,212.00 175.97,210.08 175.88,208.16 175.74,206.24 175.54,204.32 175.28,202.40 174.97,200.48 174.60,198.56 174.17,196.64 173.69,194.72 173.15,192.80 172.56,190.88 171.91,188.96 171.21,187.04 170.46,185.12 169.66,183.20 168.81,181.28 167.90,179.36 166.95,177.44 165.95,175.52 164.91,173.60 163.81,171.68 162.68,169.76 161.50,167.84 160.27,165.92 159.00,164.00 157.69,162.08 156.35,160.16 154.96,158.24 153.53,156.32 152.07,154.40 150.57,152.48 149.03,150.56 147.46,148.64 145.86,146.72 144.23,144.80 142.56,142.88 140.86,140.96 139.13,139.04 137.38,137.12 135.59,135.20 133.78,133.28 131.94,131.36 130.07,129.44 128.18,127.52 126.27,125.60 124.33,123.68 122.37,121.76 120.38,119.84 118.38,117.92 116.35,116.00 114.31,114.08 112.24,112.16 110.15,110.24 108.05,108.32 105.93,106.40 103.79,104.48 101.63,102.56 99.46,100.64 97.27,98.72 95.06,96.80 92.84,94.88 90.61,92.96 88.36,91.04 86.10,89.12 83.82,87.20 81.53,85.28 79.23,83.36 76.92,81.44 74.59,79.52 72.25,77.60 69.90,75.68 67.54,73.76 65.17,71.84 62.79,69.92 60.40,68.00 58.00,66.08 55.59,64.16 53.17,62.24 50.74,60.32 48.30,58.40 45.85,56.48 43.40,54.56 40.94,52.64 38.47,50.72 35.99,48.80 33.50,46.88"/>
+<polyline class="curve" points="606.50,377.12 604.01,375.20 601.53,373.28 599.06,371.36 596.60,369.44 594.15,367.52 591.70,365.60 589.26,363.68 586.83,361.76 584.41,359.84 582.00,357.92 579.60,356.00 577.21,354.08 574.83,352.16 572.46,350.24 570.10,348.32 567.75,346.40 565.41,344.48 563.08,342.56 560.77,340.64 558.47,338.72 556.18,336.80 553.90,334.88 551.64,332.96 549.39,331.04 547.16,329.12 544.94,327.20 542.73,325.28 540.54,323.36 538.37,321.44 536.21,319.52 534.07,317.60 531.95,315.68 529.85,313.76 527.76,311.84 525.69,309.92 523.65,308.00 521.62,306.08 519.62,304.16 517.63,302.24 515.67,300.32 513.73,298.40 511.82,296.48 509.93,294.56 508.06,292.64 506.22,290.72 504.41,288.80 502.62,286.88 500.87,284.96 499.14,283.04 497.44,281.12 495.77,279.20 494.14,277.28 492.54,275.36 490.97,273.44 489.43,271.52 487.93,269.60 486.47,267.68 485.04,265.76 483.65,263.84 482.31,261.92 481.00,260.00 479.73,258.08 478.50,256.16 477.32,254.24 476.19,252.32 475.09,250.40 474.05,248.48 473.05,246.56 472.10,244.64 471.19,242.72 470.34,240.80 469.54,238.88 468.79,236.96 468.09,235.04 467.44,233.12 466.85,231.20 466.31,229.28 465.83,227.36 465.40,225.44 465.03,223.52 464.72,221.60 464.46,219.68 464.26,217.76 464.12,215.84 464.03,213.92 464.00,212.00 464.03,210.08 464.12,208.16 464.26,206.24 464.46,204.32 464.72,202.40 465.03,200.48 465.40,198.56 465.83,196.64 466.31,194.72 466.85,192.80 467.44,190.88 468.09,188.96 468.79,187.04 469.54,185.12 470.34,183.20 471.19,181.28 472.10,179.36 473.05,177.44 474.05,175.52 475.09,173.60 476.19,171.68 477.32,169.76 478.50,167.84 479.73,165.92 481.00,164.00 482.31,162.08 483.65,160.16 485.04,158.24 486.47,156.32 487.93,154.40 489.43,152.48 490.97,150.56 492.54,148.64 494.14,146.72 495.77,144.80 497.44,142.88 499.14,140.96 500.87,139.04 502.62,137.12 504.41,135.20 506.22,133.28 508.06,131.36 509.93,129.44 511.82,127.52 513.73,125.60 515.67,123.68 517.63,121.76 519.62,119.84 521.62,117.92 523.65,116.00 525.69,114.08 527.76,112.16 529.85,110.24 531.95,108.32 534.07,106.40 536.21,104.48 538.37,102.56 540.54,100.64 542.73,98.72 544.94,96.80 547.16,94.88 549.39,92.96 551.64,91.04 553.90,89.12 556.18,87.20 558.47,85.28 560.77,83.36 563.08,81.44 565.41,79.52 567.75,77.60 570.10,75.68 572.46,73.76 574.83,71.84 577.21,69.92 579.60,68.00 582.00,66.08 584.41,64.16 586.83,62.24 589.26,60.32 591.70,58.40 594.15,56.48 596.60,54.56 599.06,52.64 601.53,50.72 604.01,48.80 606.50,46.88"/>
+<polyline class="guide" points="512.00,404.00 512.00,20.00"/>
+<polyline class="chord" points="512.00,296.66 512.00,127.34"/>
+<circle class="dot-closed" cx="512" cy="296.66" r="4"/>
+<text class="fig-label" x="502" y="314.66" text-anchor="end">A</text>
+<circle class="dot-closed" cx="512" cy="127.34" r="4"/>
+<text class="fig-label" x="502" y="117.34" text-anchor="end">B</text>
+<circle class="dot-closed" cx="512" cy="212" r="4"/>
+<text class="fig-label" x="522" y="203" text-anchor="start">M(4, 0)</text>
+<text class="fig-label" x="500" y="33.44" text-anchor="end" fill="#3d3d3a" font-size="12">x = 4</text>
+</svg></div><figcaption>图 4　双曲线两支与直线 x=4。A、B 是右支上竖直弦的两端，M 为中点。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（设两端点）</strong>：设弦的两端为 <math><mi>A</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo>)</mo></math>、<math><mi>B</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo>)</mo></math>，同一条双曲线方程对它们分别成立。</p>
+<p><strong>第二步（相减得点差式）</strong>：两式相减，记中点为 <math><mi>M</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></math>、坐标差为 <math><mo>(</mo><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>)</mo></math>，平方差分解后得到</p>
+<div class="math-display"><math display="block"><mfrac><mrow><mi>u</mi><mspace width="0.167em"/><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><mrow><mn>9</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>v</mi><mspace width="0.167em"/><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>。</mo></math></div>
+<p><strong>第三步（解方向）</strong>：</p>
+<ul><li>对 <math><mi>M</mi><mo>=</mo><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>：<math><mi>u</mi><mo>=</mo><mn>4</mn></math>、<math><mi>v</mi><mo>=</mo><mn>0</mn></math>，点差式化为 <math><mfrac><mrow><mn>4</mn><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><mrow><mn>9</mn></mrow></mfrac><mo>=</mo><mn>0</mn></math>，只能有 <math><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mn>0</mn></math>——弦是竖直线 <math><mi>x</mi><mo>=</mo><mn>4</mn></math>；</li><li>对 <math><mi>M</mi><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>：候选同样是 <math><mi>x</mi><mo>=</mo><mn>2</mn></math>，但先别急着写答案（见第四步）；</li><li>对原点：点差式对任意方向恒成立，方向<strong>无法确定</strong>。改设过原点的方向 <math><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo></math>，代入双曲线得 <math><msup><mi>λ</mi><mn>2</mn></msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mn>1</mn></math>：括号内为正时有一对相反的实参数，给出以原点为中点的弦（如 <math><mi>x</mi></math> 轴、斜率 <math><mn>2</mn><mo>/</mo><mn>5</mn></math> 的直线）；为零或负时无实交点（竖直线与两条渐近线都不行）。</li></ul>
+<p><strong>第四步（回代验证实交点）</strong>：<math><mi>x</mi><mo>=</mo><mn>4</mn></math> 代回双曲线，得 <math><mfrac><mrow><mn>16</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>，即 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>28</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>，端点 <math><mo>(</mo><mn>4</mn><mo>,</mo><mo>±</mo><mn>2</mn><msqrt><mrow><mn>7</mn></mrow></msqrt><mo>/</mo><mn>3</mn><mo>)</mo></math>，中点确实是 <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>。而 <math><mi>x</mi><mo>=</mo><mn>2</mn></math> 代回得 <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>，即 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>&lt;</mo><mn>0</mn></math>，<strong>无实交点</strong>——候选方向存在、弦不存在，(2,0) 处没有这样的弦。</p>
+<p><strong>收尾检验</strong>：把候选线直接代回逐条检验（上面已做）；再取一条与渐近线平行但不重合的直线 <math><mi>y</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>2</mn></math>：消元后二次项消失，只剩 <math><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></math>，解得一个实交点 <math><mo>(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>，不能算非退化弦——这正是「二次项系数为 0」分支的实例。✓</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-10" data-kind="pitfall" data-label="点差漏解和增解">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">点差漏解和增解</span></div></header>
+<div class="blk-body"><p>不要把点差式直接除以 <math><mi mathvariant="normal">Δ</mi><mi>x</mi></math>。它可能为零，例 4 的实解正是竖直弦。点差是必要条件，还要将候选直线代回曲线，核对实交点及中点。</p></div>
+</section>
+<h2 id="h8-五-选读拓展">五、选读拓展</h2>
+<h3 id="h9-5-1-从直角条件推出定点">5.1 从直角条件推出定点</h3>
+<section class="blk blk-concept" id="blk-11" data-kind="concept" data-label="解题步骤：定点定值（主元恒等式四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：定点定值（主元恒等式四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「证明直线 <math><mi>A</mi><mi>B</mi></math> 恒过定点」「求某个量为定值」「是否存在定点，使……」。看到「恒」「都」「任意」，就说明答案与参数无关——要用<strong>主元恒等式</strong>，而不是先解出某个特殊位置再猜。</p>
+<p><strong>第一步（设参，选能保住竖直线的形式）</strong>：过定点的直线优先设 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math>（<math><mi>m</mi><mo>=</mo><mn>0</mn></math> 即竖直线，水平线另验）。抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math> 上的点可用纵坐标作参数，<math><mi>x</mi><mo>=</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mo>(</mo><mn>2</mn><mi>p</mi><mo>)</mo></math>。</p>
+<p><strong>第二步（联立、判别式、韦达）</strong>：消元得二次式，记下首项系数与判别式（它给出参数的可取范围），再用韦达把 <math><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></math>、<math><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub></math> 写成参数的表达式。</p>
+<p><strong>第三步（把几何条件翻译成对称式）</strong>：垂直 → 数量积为零；若求 <math><mi>O</mi><mi>A</mi></math>、<math><mi>O</mi><mi>B</mi></math> 两条直线的斜率之积，先查 <math><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>≠</mo><mn>0</mn></math>，再写 <math><mfrac><mrow><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub></mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></mfrac></math>；面积或长度 → 弦长与点到直线距离。所有量都必须只用 <math><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></math>、<math><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub></math> 表示——式子里一旦出现孤立的 <math><msub><mi>y</mi><mn>1</mn></msub></math> 或 <math><msub><mi>y</mi><mn>2</mn></msub></math>，说明还没化成对称式。</p>
+<p><strong>第四步（整理参数并验证定点）</strong>：设直线为 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math>。若整理后得到 <math><mi>h</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>m</mi><msub><mi>y</mi><mn>0</mn></msub></math>，则每条符合条件的直线都过 <math><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math>。解出多个分支时分别回查题设和参数范围。求定值时，应证明目标式在所有可行参数下都取同一数值。</p>
+<p><strong>分岔判据</strong>：形式上的候选往往不止一个（如例 5 的 <math><mi>h</mi><mo>=</mo><mn>0</mn></math> 与 <math><mi>h</mi><mo>=</mo><mn>8</mn></math>），必须逐个回到<strong>题设的几何约束</strong>筛——端点与定点重合（零向量、角无定义）、判别式为零（端点重合，不是弦）、水平线只交一个点，这些都不属于「弦」的集合。</p>
+<p><strong>收尾检验</strong>：取两个<strong>特殊参数值</strong>算出两条具体直线、求交验证定点唯一；再取一个一般参数验证条件确实成立（充分性）；最后扫一遍边界参数（相切、平行于渐近线）是否破坏结论。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-12" data-kind="example" data-label="例 5（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>x</mi></math> 的顶点为 <math><mi>O</mi><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>。一条直线与它交于两个不同点 <math><mi>A</mi><mo>,</mo><mi>B</mi></math>，且 <math><mi>O</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>B</mi></math> 构成直角在 <math><mi>O</mi></math> 的三角形。证明直线 <math><mi>A</mi><mi>B</mi></math> 恒过一个定点，求出定点并证明所有满足条件的弦都已找到。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-parabola-chord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" role="img" aria-label="例 5 的一条斜弦 AB。O 是顶点，OA 与 OB 垂直，弦穿过定点 K(8, 0)。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-parabola-chord{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-parabola-chord text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-parabola-chord .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-parabola-chord .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-parabola-chord .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-parabola-chord .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-chord .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-chord .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-parabola-chord .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-chord .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-chord .fig-label{font-size:15px}
+#fig-conic-parabola-chord .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-parabola-chord .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-parabola-chord .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-parabola-chord .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="596" x2="32" y2="20"/>
+<line class="grid-line" x1="62.32" y1="596" x2="62.32" y2="20"/>
+<line class="grid-line" x1="92.63" y1="596" x2="92.63" y2="20"/>
+<line class="grid-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<line class="grid-line" x1="153.26" y1="596" x2="153.26" y2="20"/>
+<line class="grid-line" x1="183.58" y1="596" x2="183.58" y2="20"/>
+<line class="grid-line" x1="213.89" y1="596" x2="213.89" y2="20"/>
+<line class="grid-line" x1="244.21" y1="596" x2="244.21" y2="20"/>
+<line class="grid-line" x1="274.53" y1="596" x2="274.53" y2="20"/>
+<line class="grid-line" x1="304.84" y1="596" x2="304.84" y2="20"/>
+<line class="grid-line" x1="335.16" y1="596" x2="335.16" y2="20"/>
+<line class="grid-line" x1="365.47" y1="596" x2="365.47" y2="20"/>
+<line class="grid-line" x1="395.79" y1="596" x2="395.79" y2="20"/>
+<line class="grid-line" x1="426.11" y1="596" x2="426.11" y2="20"/>
+<line class="grid-line" x1="456.42" y1="596" x2="456.42" y2="20"/>
+<line class="grid-line" x1="486.74" y1="596" x2="486.74" y2="20"/>
+<line class="grid-line" x1="517.05" y1="596" x2="517.05" y2="20"/>
+<line class="grid-line" x1="547.37" y1="596" x2="547.37" y2="20"/>
+<line class="grid-line" x1="577.68" y1="596" x2="577.68" y2="20"/>
+<line class="grid-line" x1="608" y1="596" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="596" x2="608" y2="596"/>
+<line class="grid-line" x1="32" y1="565.68" x2="608" y2="565.68"/>
+<line class="grid-line" x1="32" y1="535.37" x2="608" y2="535.37"/>
+<line class="grid-line" x1="32" y1="505.05" x2="608" y2="505.05"/>
+<line class="grid-line" x1="32" y1="474.74" x2="608" y2="474.74"/>
+<line class="grid-line" x1="32" y1="444.42" x2="608" y2="444.42"/>
+<line class="grid-line" x1="32" y1="414.11" x2="608" y2="414.11"/>
+<line class="grid-line" x1="32" y1="383.79" x2="608" y2="383.79"/>
+<line class="grid-line" x1="32" y1="353.47" x2="608" y2="353.47"/>
+<line class="grid-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="grid-line" x1="32" y1="292.84" x2="608" y2="292.84"/>
+<line class="grid-line" x1="32" y1="262.53" x2="608" y2="262.53"/>
+<line class="grid-line" x1="32" y1="232.21" x2="608" y2="232.21"/>
+<line class="grid-line" x1="32" y1="201.89" x2="608" y2="201.89"/>
+<line class="grid-line" x1="32" y1="171.58" x2="608" y2="171.58"/>
+<line class="grid-line" x1="32" y1="141.26" x2="608" y2="141.26"/>
+<line class="grid-line" x1="32" y1="110.95" x2="608" y2="110.95"/>
+<line class="grid-line" x1="32" y1="80.63" x2="608" y2="80.63"/>
+<line class="grid-line" x1="32" y1="50.32" x2="608" y2="50.32"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="axis-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<text class="fig-label" x="604" y="315.16" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="132.95" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="429.89,596.00 419.19,591.20 408.67,586.40 398.35,581.60 388.21,576.80 378.27,572.00 368.51,567.20 358.95,562.40 349.57,557.60 340.39,552.80 331.39,548.00 322.59,543.20 313.97,538.40 305.55,533.60 297.31,528.80 289.27,524.00 281.41,519.20 273.75,514.40 266.27,509.60 258.99,504.80 251.89,500.00 244.99,495.20 238.27,490.40 231.75,485.60 225.41,480.80 219.27,476.00 213.31,471.20 207.55,466.40 201.97,461.60 196.59,456.80 191.39,452.00 186.39,447.20 181.57,442.40 176.95,437.60 172.51,432.80 168.27,428.00 164.21,423.20 160.35,418.40 156.67,413.60 153.19,408.80 149.89,404.00 146.79,399.20 143.87,394.40 141.15,389.60 138.61,384.80 136.27,380.00 134.11,375.20 132.15,370.40 130.37,365.60 128.79,360.80 127.39,356.00 126.19,351.20 125.17,346.40 124.35,341.60 123.71,336.80 123.27,332.00 123.01,327.20 122.95,322.40 123.07,317.60 123.39,312.80 123.89,308.00 124.59,303.20 125.47,298.40 126.55,293.60 127.81,288.80 129.27,284.00 130.91,279.20 132.75,274.40 134.77,269.60 136.99,264.80 139.39,260.00 141.99,255.20 144.77,250.40 147.75,245.60 150.91,240.80 154.27,236.00 157.81,231.20 161.55,226.40 165.47,221.60 169.59,216.80 173.89,212.00 178.39,207.20 183.07,202.40 187.95,197.60 193.01,192.80 198.27,188.00 203.71,183.20 209.35,178.40 215.17,173.60 221.19,168.80 227.39,164.00 233.79,159.20 240.37,154.40 247.15,149.60 254.11,144.80 261.27,140.00 268.61,135.20 276.15,130.40 283.87,125.60 291.79,120.80 299.89,116.00 308.19,111.20 316.67,106.40 325.35,101.60 334.21,96.80 343.27,92.00 352.51,87.20 361.95,82.40 371.57,77.60 381.39,72.80 391.39,68.00 401.59,63.20 411.97,58.40 422.55,53.60 433.31,48.80 444.27,44.00 455.41,39.20 466.75,34.40 478.27,29.60 489.99,24.80 501.89,20.00"/>
+<polyline class="guide" points="311.95,537.26 122.95,323.16 434.16,48.43"/>
+<polyline class="chord" points="311.95,537.26 434.16,48.43"/>
+<polyline class="curve" points="131.98,333.39 142.20,324.36 133.17,314.13"/>
+<circle class="dot-closed" cx="311.95" cy="537.26" r="4"/>
+<text class="fig-label" x="329.95" y="525.26" text-anchor="start">A</text>
+<circle class="dot-closed" cx="434.16" cy="48.43" r="4"/>
+<text class="fig-label" x="454.16" y="60.43" text-anchor="start">B</text>
+<circle class="dot-closed" cx="122.95" cy="323.16" r="4"/>
+<text class="fig-label" x="109.95" y="342.16" text-anchor="end">O</text>
+<circle class="dot-closed" cx="365.47" cy="323.16" r="4"/>
+<text class="fig-label" x="380.47" y="341.16" text-anchor="start">K(8, 0)</text>
+</svg></div><figcaption>图 5　一条满足题意的弦 AB，虚线 OA 与 OB 在顶点 O 垂直，弦穿过定点 K(8, 0)。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（设参，选能保住竖直线的形式）</strong>：水平线 <math><mi>y</mi><mo>=</mo><mi>b</mi></math> 只能交抛物线一次。其余每条直线都可唯一写成 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math>，其中 <math><mi>h</mi></math> 是它与 <math><mi>x</mi></math> 轴交点的横坐标。这里 <math><mi>m</mi><mo>=</mo><mn>0</mn></math> 正好表示竖直线，依然包含在讨论中。参数这样选的另一个好处是：<strong>直线 <math><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>m</mi><mi>y</mi></math> 对任意 <math><mi>m</mi></math> 都过 <math><mo>(</mo><mi>h</mi><mo>,</mo><mn>0</mn><mo>)</mo></math></strong>，所以只要把 <math><mi>h</mi></math> 定下来，定点就自动到手，不必再解交点。</p>
+<p><strong>第二步（联立、判别式、韦达）</strong>：消去 <math><mi>x</mi></math> 后得到</p>
+<div class="math-display"><math display="block"><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>8</mn><mi>m</mi><mi>y</mi><mo>−</mo><mn>8</mn><mi>h</mi><mo>=</mo><mn>0</mn><mo>。</mo></math></div>
+<p>首项系数固定为 1。两个不同实交点等价于 <math><mn>64</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>32</mn><mi>h</mi><mo>&gt;</mo><mn>0</mn></math>。若 <math><mi>h</mi><mo>=</mo><mn>0</mn></math>，其中一个端点就是 <math><mi>O</mi></math>，向量为零，角无定义；若判别式为零，端点重合，也不在题设里。后续使用根积时要保留这些条件。</p>
+<p><strong>第三步（译成对称式）</strong>：令两个纵坐标为 <math><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub></math>。横坐标分别为 <math><msubsup><mi>y</mi><mn>1</mn><mn>2</mn></msubsup><mo>/</mo><mn>8</mn></math> 和 <math><msubsup><mi>y</mi><mn>2</mn><mn>2</mn></msubsup><mo>/</mo><mn>8</mn></math>。向量 <math><mover accent="true"><mrow><mi>O</mi><mi>A</mi></mrow><mo stretchy="true">→</mo></mover></math> 与 <math><mover accent="true"><mrow><mi>O</mi><mi>B</mi></mrow><mo stretchy="true">→</mo></mover></math> 均非零，用它们的数量积判定直角：</p>
+<p><span class="math-display"><math display="block"><mover accent="true"><mrow><mi>O</mi><mi>A</mi></mrow><mo stretchy="true">→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>O</mi><mi>B</mi></mrow><mo stretchy="true">→</mo></mover><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mn>64</mn></mrow></mfrac><mo>+</mo><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>。</mo></math></span></p>
+<p>用韦达式 <math><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>8</mn><mi>h</mi></math> 代入，得到</p>
+<div class="math-display"><math display="block"><mover accent="true"><mrow><mi>O</mi><mi>A</mi></mrow><mo stretchy="true">→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>O</mi><mi>B</mi></mrow><mo stretchy="true">→</mo></mover><mo>=</mo><mi>h</mi><mo>(</mo><mi>h</mi><mo>−</mo><mn>8</mn><mo>)</mo><mo>。</mo></math></div>
+<p>整条推导只用根积，没有用到某一根的显式表达，也没有除以 <math><mi>m</mi></math>——这正是它能同时覆盖竖直线与斜线的原因。</p>
+<p><strong>第四步（主元整理，读出定点）</strong>：把上式看成关于参数 <math><mi>h</mi></math> 的方程 <math><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>8</mn><mi>h</mi><mo>=</mo><mn>0</mn></math>，得到 <math><mi>h</mi><mo>=</mo><mn>0</mn></math> 与 <math><mi>h</mi><mo>=</mo><mn>8</mn></math> 两个候选。<math><mi>h</mi><mo>=</mo><mn>0</mn></math> 已在第二步因零向量排除，故 <math><mi>h</mi><mo>=</mo><mn>8</mn></math> 是必要条件，直线恒过 <math><mo>(</mo><mn>8</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>。</p>
+<p>反方向也成立，于是它是充要条件：任取实数 <math><mi>m</mi></math>、令 <math><mi>h</mi><mo>=</mo><mn>8</mn></math>，此时判别式为 <math><mn>64</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>256</mn><mo>&gt;</mo><mn>0</mn></math>，根积为 <math><mo>−</mo><mn>64</mn></math>，两根异号且均非零；端点互异、都不是 <math><mi>O</mi></math>，数量积代回恰为零，确实构成直角三角形。水平线过 <math><mo>(</mo><mn>8</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 时就是 <math><mi>x</mi></math> 轴，它只与抛物线交于一个点，故不属于弦的集合。</p>
+<p><strong>分岔判据</strong>：<math><mi>h</mi></math> 的符号决定弦的可达区间。当 <math><mi>h</mi><mo>&lt;</mo><mn>0</mn></math> 时，二次式能否产生两实根还取决于 <math><mi>m</mi></math>，例如 <math><mi>h</mi><mo>=</mo><mo>−</mo><mn>2</mn></math> 时 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>m</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>1</mn></math> 恰好相切、<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>m</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>&gt;</mo><mn>1</mn></math> 才有两个交点；即使有两个交点，<math><mi>h</mi><mo>(</mo><mi>h</mi><mo>−</mo><mn>8</mn><mo>)</mo></math> 也不为零。若 <math><mn>0</mn><mo>&lt;</mo><mi>h</mi><mo>&lt;</mo><mn>8</mn></math>，判别式为正而数量积为负，得到钝角；若 <math><mi>h</mi><mo>&gt;</mo><mn>8</mn></math>，数量积为正，得到锐角。<math><mi>h</mi><mo>=</mo><mn>8</mn></math> 两侧符号正好翻转，与定点位置一致。</p>
+<p><strong>收尾检验</strong>：定点唯一性可直接检验——取 <math><mi>m</mi><mo>=</mo><mn>0</mn></math> 和 <math><mi>m</mi><mo>=</mo><mn>1</mn></math>，得到两条不同直线 <math><mi>x</mi><mo>=</mo><mn>8</mn></math> 与 <math><mi>x</mi><mo>=</mo><mn>8</mn><mo>+</mo><mi>y</mi></math>，它们只有公共点 <math><mo>(</mo><mn>8</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>；竖直弦的端点为 <math><mo>(</mo><mn>8</mn><mo>,</mo><mn>8</mn><mo>)</mo></math>、<math><mo>(</mo><mn>8</mn><mo>,</mo><mo>−</mo><mn>8</mn><mo>)</mo></math>，直角两边的长度相同。再换一套参数复核：抛物线上的点可写成 <math><mo>(</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mn>4</mn><mi>t</mi><mo>)</mo></math>，取参数为 <math><mn>1</mn></math> 与 <math><mo>−</mo><mn>4</mn></math> 的两个点，得 <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo></math> 与 <math><mo>(</mo><mn>32</mn><mo>,</mo><mo>−</mo><mn>16</mn><mo>)</mo></math>，数量积为零，连线确实通过 <math><mo>(</mo><mn>8</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>。脚本对多组参数重复核对，并用竖直弦检查定点两侧的角度。✓</p></div></div>
+</section>
+<h3 id="h10-5-2-焦点三角形-三量互算">5.2 焦点三角形：三量互算</h3>
+<section class="blk blk-concept" id="blk-13" data-kind="concept" data-label="解题步骤：焦点三角形的三量互算（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：焦点三角形的三量互算（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「<math><mi>P</mi></math> 在椭圆（或双曲线）上」「<math><mo>∠</mo><msub><mi>F</mi><mn>1</mn></msub><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mi>θ</mi></math>」「求 <math><mo>△</mo><mi>P</mi><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub></math> 的面积 / 周长 / 两个焦半径之积 / 点 <math><mi>P</mi></math> 到焦点轴的距离 / 离心率」。一句话概括：<strong>顶角已知，问的都是焦半径家族的量</strong>——入口是定义式，不是坐标。</p>
+<p><strong>第一步（先摆定义式与底边）</strong>：椭圆 <math><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>a</mi></math>，双曲线 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>r</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>2</mn><mi>a</mi></math>，底边 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>2</mn><mi>c</mi></math>。把这三个量并成一行，后面的式子都从这里长出来。</p>
+<p><strong>第二步（余弦定理配定义式的平方，消去平方和）</strong>：余弦定理给 <math><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mn>4</mn><msup><mi>c</mi><mn>2</mn></msup></math>，定义式的平方给 <math><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><mo>±</mo><mn>2</mn><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup></math>。两式相减，<math><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup></math> 被消掉，只剩乘积：</p>
+<ul><li>椭圆 <math><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math>，双曲线 <math><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math>。</li></ul>
+<p>这一步是整块的核心——<strong>平方差只留 <math><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></math></strong>，所以不必解出 <math><msub><mi>r</mi><mn>1</mn></msub></math>、<math><msub><mi>r</mi><mn>2</mn></msub></math> 各自的值。</p>
+<p><strong>第三步（面积走两条口径）</strong>：① 以两条焦半径为边，<math><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></math>，代入第二步即椭圆 <math><msup><mi>b</mi><mn>2</mn></msup><mspace width="0.167em"/><mi mathvariant="normal">tan</mi><mspace width="0.167em"/><mfrac><mrow><mi>θ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>、双曲线 <math><msup><mi>b</mi><mn>2</mn></msup><mspace width="0.167em"/><mi mathvariant="normal">cot</mi><mspace width="0.167em"/><mfrac><mrow><mi>θ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>；② 以焦点轴为底，<math><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⋅</mo><mn>2</mn><mi>c</mi><mo>⋅</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mi>c</mi><mspace width="0.167em"/><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>。两条口径相等，「<math><mi>P</mi></math> 到焦点轴的距离」就直接解出来了。</p>
+<p><strong>分岔判据</strong>：① <math><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> 时 <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mn>0</mn></math>，式子最简，先做这一档；② 椭圆面积有上界 <math><mi>S</mi><mo>≤</mo><mi>b</mi><mi>c</mi></math>（短轴端点取到），双曲线面积 <math><msup><mi>b</mi><mn>2</mn></msup><mspace width="0.167em"/><mi mathvariant="normal">cot</mi><mspace width="0.167em"/><mfrac><mrow><mi>θ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 在 <math><mi>θ</mi><mo>→</mo><mn>0</mn></math> 时无上界、在 <math><mi>θ</mi><mo>→</mo><msup><mn>180</mn><mo>°</mo></msup></math> 时趋近 0，<strong>既没有正的最小值也没有有限的最大值</strong>；③ 双曲线要交代 <math><mi>P</mi></math> 在哪一支——它决定两个焦半径谁长，写「差的绝对值」时两支通用，写「差」时符号要与分支对齐。</p>
+<p><strong>收尾检验</strong>：把 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 代回曲线解 <math><msub><mi>x</mi><mi>P</mi></msub></math>，核对落在允许区间（椭圆 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>x</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>≤</mo><mi>a</mi></math>、双曲线 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>x</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>≥</mo><mi>a</mi></math>）——<strong>这一步不能省，否则会报出一个曲线外的假点</strong>；若题设为直角，再用以 <math><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub></math> 为直径的圆 <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></math> 复核；轴的顶点与两焦点共线，那里 <math><mi>θ</mi></math> 只能是 <math><mn>0</mn></math> 或 <math><msup><mn>180</mn><mo>°</mo></msup></math>，属于退化情形，必须排除。</p></div>
+</section>
+<p>同一套式子还能读出离心率：记 <math><mo>∠</mo><mi>P</mi><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mi>α</mi></math>、<math><mo>∠</mo><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mi>β</mi></math>，在 <math><mo>△</mo><mi>P</mi><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub></math> 中用正弦定理，<math><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub></math> 都与 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi><mo>,</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>α</mi></math> 成比例，代入定义式即得</p>
+<div class="math-display"><math display="block"><msub><mi>e</mi><mrow><mtext>椭</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></mrow><mrow><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>α</mi><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi></mrow></mfrac><mo>，</mo><mspace width="2em"/><msub><mi>e</mi><mrow><mtext>双</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi><mo>−</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>α</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>。</mo></math></div>
+<p>配套的端点口径也要记住：椭圆的焦半径落在 <math><mo>[</mo><mi>a</mi><mo>−</mo><mi>c</mi><mo>,</mo><mspace width="0.167em"/><mi>a</mi><mo>+</mo><mi>c</mi><mo>]</mo></math>，最大张角出现在短轴端点，此时面积取到上界 <math><mi>b</mi><mi>c</mi></math>；双曲线同支的近焦半径最小为 <math><mi>c</mi><mo>−</mo><mi>a</mi></math>、远焦半径最小为 <math><mi>c</mi><mo>+</mo><mi>a</mi></math>。求 <math><mi>e</mi></math> 的范围时，这些端点往往就是取等的位置。</p>
+<section class="blk blk-example has-sol" id="blk-14" data-kind="example" data-label="例 6（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>双曲线 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mn>9</mn><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mn>16</mn><mo>=</mo><mn>1</mn></math> 的焦点为 <math><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub></math>。点 <math><mi>P</mi></math> 在右支，且 <math><mo>∠</mo><msub><mi>F</mi><mn>1</mn></msub><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math>。求 <math><mi>P</mi></math> 到焦点轴的距离和三角形面积。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-hyperbola-focus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-label="例 6，双曲线上右支点 P 与两个焦点 F₁、F₂ 构成直角三角形。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-hyperbola-focus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-hyperbola-focus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-hyperbola-focus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-hyperbola-focus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-hyperbola-focus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-hyperbola-focus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-hyperbola-focus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-hyperbola-focus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-hyperbola-focus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-hyperbola-focus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-hyperbola-focus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-hyperbola-focus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-hyperbola-focus .fig-label{font-size:15px}
+#fig-conic-hyperbola-focus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-hyperbola-focus .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-hyperbola-focus .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-hyperbola-focus .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="54.15" y1="361" x2="54.15" y2="20"/>
+<line class="grid-line" x1="98.46" y1="361" x2="98.46" y2="20"/>
+<line class="grid-line" x1="142.77" y1="361" x2="142.77" y2="20"/>
+<line class="grid-line" x1="187.08" y1="361" x2="187.08" y2="20"/>
+<line class="grid-line" x1="231.38" y1="361" x2="231.38" y2="20"/>
+<line class="grid-line" x1="275.69" y1="361" x2="275.69" y2="20"/>
+<line class="grid-line" x1="320" y1="361" x2="320" y2="20"/>
+<line class="grid-line" x1="364.31" y1="361" x2="364.31" y2="20"/>
+<line class="grid-line" x1="408.62" y1="361" x2="408.62" y2="20"/>
+<line class="grid-line" x1="452.92" y1="361" x2="452.92" y2="20"/>
+<line class="grid-line" x1="497.23" y1="361" x2="497.23" y2="20"/>
+<line class="grid-line" x1="541.54" y1="361" x2="541.54" y2="20"/>
+<line class="grid-line" x1="585.85" y1="361" x2="585.85" y2="20"/>
+<line class="grid-line" x1="32" y1="352.14" x2="608" y2="352.14"/>
+<line class="grid-line" x1="32" y1="307.86" x2="608" y2="307.86"/>
+<line class="grid-line" x1="32" y1="263.57" x2="608" y2="263.57"/>
+<line class="grid-line" x1="32" y1="219.29" x2="608" y2="219.29"/>
+<line class="grid-line" x1="32" y1="175" x2="608" y2="175"/>
+<line class="grid-line" x1="32" y1="130.71" x2="608" y2="130.71"/>
+<line class="grid-line" x1="32" y1="86.43" x2="608" y2="86.43"/>
+<line class="grid-line" x1="32" y1="42.14" x2="608" y2="42.14"/>
+<line class="axis-line" x1="32" y1="219.29" x2="608" y2="219.29"/>
+<line class="axis-line" x1="320" y1="361" x2="320" y2="20"/>
+<text class="fig-label" x="604" y="211.29" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="149.78,361.00 150.91,358.56 152.03,356.13 153.15,353.69 154.24,351.26 155.33,348.82 156.40,346.39 157.46,343.95 158.51,341.51 159.54,339.08 160.55,336.64 161.55,334.21 162.54,331.77 163.51,329.34 164.47,326.90 165.41,324.46 166.34,322.03 167.25,319.59 168.14,317.16 169.01,314.72 169.87,312.29 170.71,309.85 171.54,307.41 172.34,304.98 173.13,302.54 173.90,300.11 174.64,297.67 175.37,295.24 176.09,292.80 176.78,290.36 177.45,287.93 178.10,285.49 178.73,283.06 179.33,280.62 179.92,278.19 180.49,275.75 181.03,273.31 181.55,270.88 182.05,268.44 182.53,266.01 182.99,263.57 183.42,261.14 183.83,258.70 184.21,256.26 184.57,253.83 184.91,251.39 185.23,248.96 185.52,246.52 185.78,244.09 186.02,241.65 186.24,239.21 186.43,236.78 186.60,234.34 186.74,231.91 186.86,229.47 186.95,227.04 187.02,224.60 187.06,222.16 187.08,219.73 187.07,217.29 187.04,214.86 186.98,212.42 186.89,209.99 186.79,207.55 186.65,205.11 186.49,202.68 186.31,200.24 186.10,197.81 185.87,195.37 185.61,192.94 185.33,190.50 185.03,188.06 184.70,185.63 184.35,183.19 183.97,180.76 183.57,178.32 183.15,175.89 182.70,173.45 182.23,171.01 181.74,168.58 181.22,166.14 180.69,163.71 180.13,161.27 179.55,158.84 178.95,156.40 178.33,153.96 177.68,151.53 177.02,149.09 176.34,146.66 175.64,144.22 174.91,141.79 174.17,139.35 173.41,136.91 172.63,134.48 171.83,132.04 171.01,129.61 170.18,127.17 169.33,124.74 168.46,122.30 167.57,119.86 166.67,117.43 165.75,114.99 164.82,112.56 163.86,110.12 162.90,107.69 161.92,105.25 160.92,102.81 159.91,100.38 158.88,97.94 157.84,95.51 156.79,93.07 155.72,90.64 154.64,88.20 153.55,85.76 152.44,83.33 151.32,80.89 150.19,78.46 149.05,76.02 147.89,73.59 146.72,71.15 145.55,68.71 144.36,66.28 143.16,63.84 141.95,61.41 140.73,58.97 139.49,56.54 138.25,54.10 137.00,51.66 135.74,49.23 134.47,46.79 133.19,44.36 131.90,41.92 130.60,39.49 129.30,37.05 127.98,34.61 126.66,32.18 125.33,29.74 123.99,27.31 122.64,24.87 121.29,22.44 119.92,20.00"/>
+<polyline class="curve" points="490.22,361.00 489.09,358.56 487.97,356.13 486.85,353.69 485.76,351.26 484.67,348.82 483.60,346.39 482.54,343.95 481.49,341.51 480.46,339.08 479.45,336.64 478.45,334.21 477.46,331.77 476.49,329.34 475.53,326.90 474.59,324.46 473.66,322.03 472.75,319.59 471.86,317.16 470.99,314.72 470.13,312.29 469.29,309.85 468.46,307.41 467.66,304.98 466.87,302.54 466.10,300.11 465.36,297.67 464.63,295.24 463.91,292.80 463.22,290.36 462.55,287.93 461.90,285.49 461.27,283.06 460.67,280.62 460.08,278.19 459.51,275.75 458.97,273.31 458.45,270.88 457.95,268.44 457.47,266.01 457.01,263.57 456.58,261.14 456.17,258.70 455.79,256.26 455.43,253.83 455.09,251.39 454.77,248.96 454.48,246.52 454.22,244.09 453.98,241.65 453.76,239.21 453.57,236.78 453.40,234.34 453.26,231.91 453.14,229.47 453.05,227.04 452.98,224.60 452.94,222.16 452.92,219.73 452.93,217.29 452.96,214.86 453.02,212.42 453.11,209.99 453.21,207.55 453.35,205.11 453.51,202.68 453.69,200.24 453.90,197.81 454.13,195.37 454.39,192.94 454.67,190.50 454.97,188.06 455.30,185.63 455.65,183.19 456.03,180.76 456.43,178.32 456.85,175.89 457.30,173.45 457.77,171.01 458.26,168.58 458.78,166.14 459.31,163.71 459.87,161.27 460.45,158.84 461.05,156.40 461.67,153.96 462.32,151.53 462.98,149.09 463.66,146.66 464.36,144.22 465.09,141.79 465.83,139.35 466.59,136.91 467.37,134.48 468.17,132.04 468.99,129.61 469.82,127.17 470.67,124.74 471.54,122.30 472.43,119.86 473.33,117.43 474.25,114.99 475.18,112.56 476.14,110.12 477.10,107.69 478.08,105.25 479.08,102.81 480.09,100.38 481.12,97.94 482.16,95.51 483.21,93.07 484.28,90.64 485.36,88.20 486.45,85.76 487.56,83.33 488.68,80.89 489.81,78.46 490.95,76.02 492.11,73.59 493.28,71.15 494.45,68.71 495.64,66.28 496.84,63.84 498.05,61.41 499.27,58.97 500.51,56.54 501.75,54.10 503.00,51.66 504.26,49.23 505.53,46.79 506.81,44.36 508.10,41.92 509.40,39.49 510.70,37.05 512.02,34.61 513.34,32.18 514.67,29.74 516.01,27.31 517.36,24.87 518.71,22.44 520.08,20.00"/>
+<polyline class="chord" points="98.46,219.29 490.22,77.57 541.54,219.29"/>
+<polyline class="guide" points="471.48,84.35 478.26,103.09 497.01,96.31"/>
+<circle class="dot-closed" cx="98.46" cy="219.29" r="4"/>
+<text class="fig-label" x="88.46" y="238.29" text-anchor="end">F₁</text>
+<circle class="dot-closed" cx="541.54" cy="219.29" r="4"/>
+<text class="fig-label" x="551.54" y="238.29" text-anchor="start">F₂</text>
+<circle class="dot-closed" cx="490.22" cy="77.57" r="4"/>
+<text class="fig-label" x="506.22" y="69.57" text-anchor="start">P</text>
+</svg></div><figcaption>图 6　P 在双曲线右支上，焦点 F<sub>1</sub>、F<sub>2</sub> 在横轴上。P 处的小方角标出题设的直角。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（摆定义式与底边）</strong>：<math><mi>a</mi><mo>=</mo><mn>3</mn></math>、<math><mi>b</mi><mo>=</mo><mn>4</mn></math>、<math><mi>c</mi><mo>=</mo><mn>5</mn></math>，故底边 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>2</mn><mi>c</mi><mo>=</mo><mn>10</mn></math>、离心率 <math><mi>e</mi><mo>=</mo><mn>5</mn><mo>/</mo><mn>3</mn></math>。右支上的点满足 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><msub><mi>F</mi><mn>1</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>−</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>6</mn></math>，记两条焦半径为 <math><mi>u</mi></math>、<math><mi>v</mi></math> 且 <math><mi>u</mi><mo>&gt;</mo><mi>v</mi></math>。</p>
+<p><strong>第二步（余弦定理配平方差）</strong>：<math><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> 时 <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mn>0</mn></math>，余弦定理化为 <math><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>100</mn></math>；定义式平方给 <math><mo>(</mo><mi>u</mi><mo>−</mo><mi>v</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>36</mn></math>。两式相减得 <math><mn>2</mn><mi>u</mi><mi>v</mi><mo>=</mo><mn>64</mn></math>，即 <math><mi>u</mi><mi>v</mi><mo>=</mo><mn>32</mn></math>。</p>
+<p><strong>第三步（两条面积口径）</strong>：以两条直角边为底和高，<math><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>u</mi><mi>v</mi><mo>=</mo><mn>16</mn></math>；再以焦点轴为底，<math><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⋅</mo><mn>10</mn><mo>⋅</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>5</mn><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，故 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>y</mi><mi>P</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>。</p>
+<p><strong>第四步（存在性核查）</strong>：把 <math><mi>y</mi><mo>=</mo><mo>±</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> 代回双曲线，得 <math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mrow><mo fence="true" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>256</mn></mrow><mrow><mn>400</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>369</mn></mrow><mrow><mn>25</mn></mrow></mfrac></math>，即 <math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>3</mn><msqrt><mrow><mn>41</mn></mrow></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac><mo>≈</mo><mn>3.84</mn><mo>&gt;</mo><mi>a</mi><mo>=</mo><mn>3</mn></math>，落在右支上；同时 <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>369</mn><mo>+</mo><mn>256</mn></mrow><mrow><mn>25</mn></mrow></mfrac><mo>=</mo><mn>25</mn><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></math>，直角成立。轴上顶点 <math><mo>(</mo><mo>±</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 与两焦点共线，成不了三角形，予以排除。</p>
+<p><strong>收尾检验</strong>：由 <math><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><msqrt><mrow><mn>100</mn><mo>+</mo><mn>64</mn></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><mrow><mn>41</mn></mrow></msqrt></math> 与 <math><mi>u</mi><mo>−</mo><mi>v</mi><mo>=</mo><mn>6</mn></math> 解出 <math><mi>u</mi><mo>=</mo><msqrt><mrow><mn>41</mn></mrow></msqrt><mo>+</mo><mn>3</mn></math>、<math><mi>v</mi><mo>=</mo><msqrt><mrow><mn>41</mn></mrow></msqrt><mo>−</mo><mn>3</mn></math>，乘积 <math><msup><msqrt><mrow><mn>41</mn></mrow></msqrt><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mn>32</mn></math> 与第二步一致；把这两个值与 <math><mi>P</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mn>3</mn><msqrt><mrow><mn>41</mn></mrow></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow></math> 到 <math><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub></math> 的欧氏距离逐一对照，两条口径互算通过。✓</p></div></div>
+</section>
+<h3 id="h11-5-3-抛物线的焦点弦-弦长-面积与定值">5.3 抛物线的焦点弦：弦长、面积与定值</h3>
+<section class="blk blk-concept" id="blk-15" data-kind="concept" data-label="解题步骤：抛物线焦点弦的四类结论（三步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：抛物线焦点弦的四类结论（三步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「过焦点的弦」「求 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>」「求 <math><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac></math>」「<math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></math> 的面积」「通径、最短弦」。看到「过焦点」，就不要再走一般弦的老路（设 <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></math> 再算判别式和韦达）——<strong>过焦点给出了两个端点之间的约束，弦长、面积与各项定值可以据此计算</strong>。</p>
+<p><strong>第一步（二选一挑参数）</strong>：只问长度、面积、倒数和的，用弦的<strong>倾斜角</strong> <math><mi>θ</mi></math>（从 <math><mi>x</mi></math> 轴正向转到向上的射线 <math><mi>F</mi><mi>A</mi></math>，故 <math><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>）；需要端点坐标（中点、定点、纵坐标关系）的，用<strong>纵坐标参数</strong>：<math><mi>A</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>p</mi></mrow></mfrac><mo>,</mo><mi>u</mi><mo fence="true" stretchy="true">)</mo></mrow></math>、<math><mi>B</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>p</mi></mrow></mfrac><mo>,</mo><mi>v</mi><mo fence="true" stretchy="true">)</mo></mrow></math>。两套参数都天然包含竖直线，不会再漏「斜率不存在」。</p>
+<p><strong>第二步（用「过焦点」这一条把参数关系定死）</strong>：</p>
+<ul><li>方向角口径：焦半径 <math><mi>r</mi><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 既等于到准线的距离 <math><msub><mi>x</mi><mi>A</mi></msub><mo>+</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>，而 <math><msub><mi>x</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>r</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></math>。因此 <math><mi>r</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>r</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></math>。端点 <math><mi>B</mi></math> 在反向射线上，同理可得</li></ul>
+<div class="math-display"><math display="block"><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac><mo>，</mo><mspace width="2em"/><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac><mo>；</mo></math></div>
+<ul><li>纵坐标口径：过焦点的水平线是 <math><mi>x</mi></math> 轴，只与抛物线交于顶点。其余直线均可写为 <math><mi>x</mi><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>m</mi><mi>y</mi></math>。代入 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math>，得</li></ul>
+<div class="math-display"><math display="block"><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>p</mi><mi>m</mi><mi>y</mi><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>，</mo><mspace width="2em"/><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>p</mi><mi>m</mi><mo>，</mo><mspace width="2em"/><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup><mo>。</mo></math></div>
+<p>判别式 <math><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup><mo>(</mo><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>，两个实根异号，焦点位于弦的两端之间。<strong><math><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup></math></strong> 不随 <math><mi>m</mi></math> 改变。</p>
+<p><strong>第三步（写出对称式，分清变量与定值）</strong>：记 <math><mi>L</mi><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>、<math><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>、<math><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，由第二步直接读出下表。纵坐标口径下先算 <math><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></math>、<math><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub></math>，再把 <math><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></math> 转成 <math><mfrac><mrow><mo>(</mo><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup></mrow></mfrac></math>——注意它同样是定值 <math><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></math>，不含 <math><mi>m</mi></math>。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>量（<math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>p</mi><mi>x</mi></math>，<math><mi>θ</mi></math> 为弦的倾斜角）</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td>弦长</td><td><math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>+</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>p</mi></mrow><mrow><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math>，最小值为通径 <math><mn>2</mn><mi>p</mi></math></td><td>两个焦半径相加</td></tr><tr><td>焦半径倒数和</td><td><math><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>p</mi></mrow></mfrac></math></td><td>两个焦半径公式</td></tr><tr><td>端点坐标积</td><td><math><msub><mi>y</mi><mi>A</mi></msub><msub><mi>y</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup></math>，<math><msub><mi>x</mi><mi>A</mi></msub><msub><mi>x</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td>联立后的韦达</td></tr><tr><td><math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></math> 面积</td><td><math><mi>S</mi><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math></td><td>底 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 乘高</td></tr></tbody></table></div>
+<p>抛物线固定后，焦半径的倒数和与两项端点坐标积不随弦的方向变化。弦长和面积仍由 <math><mi>θ</mi></math> 决定。</p>
+<p><strong>分岔判据</strong>：① <math><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> 对应通径，也就是 <math><mi>m</mi><mo>=</mo><mn>0</mn></math>，弦长最小，为 <math><mn>2</mn><mi>p</mi></math>。② 当倾斜角趋近 <math><mn>0</mn></math> 或 <math><msup><mn>180</mn><mo>°</mo></msup></math> 时，弦长趋于无穷；取到水平方向时，直线是 <math><mi>x</mi></math> 轴，只与抛物线交于顶点。③ 过焦点的非水平直线都有两个不同交点，过焦点不存在实切线。</p>
+<p><strong>收尾检验</strong>：至少用两条独立路径对账——<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>+</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 必须等于 <math><mfrac><mrow><mn>2</mn><mi>p</mi></mrow><mrow><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math>，倒数和必须等于 <math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>p</mi></mrow></mfrac></math>，面积再用 <math><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>⋅</mo><mi>d</mi><mo>(</mo><mi>O</mi><mo>,</mo><mi>A</mi><mi>B</mi><mo>)</mo></math> 算一遍。</p>
+<p>两条常见配问一并记住：以 <math><mi>A</mi><mi>B</mi></math> 为直径的圆与准线相切（圆心到准线的距离恰为半径）；以 <math><mi>A</mi><mi>F</mi></math>（或 <math><mi>B</mi><mi>F</mi></math>）为直径的圆与 <math><mi>y</mi></math> 轴相切（圆心横坐标恰为半径）。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-16" data-kind="example" data-label="例 7（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 7</span><span class="ex-tag">原创</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>x</mi></math> 的焦点为 <math><mi>F</mi></math>。过 <math><mi>F</mi></math> 的弦 <math><mi>A</mi><mi>B</mi></math> 与 <math><mi>x</mi></math> 轴正向成 <math><msup><mn>60</mn><mo>°</mo></msup></math>。求 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>、<math><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac></math>、<math><msub><mi>x</mi><mi>A</mi></msub><msub><mi>x</mi><mi>B</mi></msub></math> 与 <math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></math> 的面积；再说明 <math><mi>θ</mi></math> 取何值时 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 最小。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-conic-parabola-focus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" role="img" aria-label="例 7，过焦点 F 的弦 AB 与 x 轴成 60 度；虚线竖段为通径 CD，即弦长最小处。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-parabola-focus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-parabola-focus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-parabola-focus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-parabola-focus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-parabola-focus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-parabola-focus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-focus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-parabola-focus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-parabola-focus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-focus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-parabola-focus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-focus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-parabola-focus .fig-label{font-size:15px}
+#fig-conic-parabola-focus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-parabola-focus .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-parabola-focus .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-parabola-focus .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="596" x2="32" y2="20"/>
+<line class="grid-line" x1="62.32" y1="596" x2="62.32" y2="20"/>
+<line class="grid-line" x1="92.63" y1="596" x2="92.63" y2="20"/>
+<line class="grid-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<line class="grid-line" x1="153.26" y1="596" x2="153.26" y2="20"/>
+<line class="grid-line" x1="183.58" y1="596" x2="183.58" y2="20"/>
+<line class="grid-line" x1="213.89" y1="596" x2="213.89" y2="20"/>
+<line class="grid-line" x1="244.21" y1="596" x2="244.21" y2="20"/>
+<line class="grid-line" x1="274.53" y1="596" x2="274.53" y2="20"/>
+<line class="grid-line" x1="304.84" y1="596" x2="304.84" y2="20"/>
+<line class="grid-line" x1="335.16" y1="596" x2="335.16" y2="20"/>
+<line class="grid-line" x1="365.47" y1="596" x2="365.47" y2="20"/>
+<line class="grid-line" x1="395.79" y1="596" x2="395.79" y2="20"/>
+<line class="grid-line" x1="426.11" y1="596" x2="426.11" y2="20"/>
+<line class="grid-line" x1="456.42" y1="596" x2="456.42" y2="20"/>
+<line class="grid-line" x1="486.74" y1="596" x2="486.74" y2="20"/>
+<line class="grid-line" x1="517.05" y1="596" x2="517.05" y2="20"/>
+<line class="grid-line" x1="547.37" y1="596" x2="547.37" y2="20"/>
+<line class="grid-line" x1="577.68" y1="596" x2="577.68" y2="20"/>
+<line class="grid-line" x1="608" y1="596" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="596" x2="608" y2="596"/>
+<line class="grid-line" x1="32" y1="565.68" x2="608" y2="565.68"/>
+<line class="grid-line" x1="32" y1="535.37" x2="608" y2="535.37"/>
+<line class="grid-line" x1="32" y1="505.05" x2="608" y2="505.05"/>
+<line class="grid-line" x1="32" y1="474.74" x2="608" y2="474.74"/>
+<line class="grid-line" x1="32" y1="444.42" x2="608" y2="444.42"/>
+<line class="grid-line" x1="32" y1="414.11" x2="608" y2="414.11"/>
+<line class="grid-line" x1="32" y1="383.79" x2="608" y2="383.79"/>
+<line class="grid-line" x1="32" y1="353.47" x2="608" y2="353.47"/>
+<line class="grid-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="grid-line" x1="32" y1="292.84" x2="608" y2="292.84"/>
+<line class="grid-line" x1="32" y1="262.53" x2="608" y2="262.53"/>
+<line class="grid-line" x1="32" y1="232.21" x2="608" y2="232.21"/>
+<line class="grid-line" x1="32" y1="201.89" x2="608" y2="201.89"/>
+<line class="grid-line" x1="32" y1="171.58" x2="608" y2="171.58"/>
+<line class="grid-line" x1="32" y1="141.26" x2="608" y2="141.26"/>
+<line class="grid-line" x1="32" y1="110.95" x2="608" y2="110.95"/>
+<line class="grid-line" x1="32" y1="80.63" x2="608" y2="80.63"/>
+<line class="grid-line" x1="32" y1="50.32" x2="608" y2="50.32"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="323.16" x2="608" y2="323.16"/>
+<line class="axis-line" x1="122.95" y1="596" x2="122.95" y2="20"/>
+<text class="fig-label" x="604" y="315.16" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="132.95" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="429.89,596.00 421.85,592.40 413.91,588.80 406.08,585.20 398.35,581.60 390.73,578.00 383.22,574.40 375.81,570.80 368.51,567.20 361.32,563.60 354.24,560.00 347.26,556.40 340.39,552.80 333.63,549.20 326.97,545.60 320.42,542.00 313.97,538.40 307.64,534.80 301.41,531.20 295.29,527.60 289.27,524.00 283.36,520.40 277.56,516.80 271.86,513.20 266.27,509.60 260.79,506.00 255.42,502.40 250.15,498.80 244.99,495.20 239.94,491.60 234.99,488.00 230.15,484.40 225.41,480.80 220.79,477.20 216.27,473.60 211.86,470.00 207.55,466.40 203.35,462.80 199.26,459.20 195.27,455.60 191.39,452.00 187.62,448.40 183.96,444.80 180.40,441.20 176.95,437.60 173.61,434.00 170.37,430.40 167.24,426.80 164.21,423.20 161.30,419.60 158.49,416.00 155.79,412.40 153.19,408.80 150.70,405.20 148.32,401.60 146.04,398.00 143.87,394.40 141.81,390.80 139.86,387.20 138.01,383.60 136.27,380.00 134.64,376.40 133.11,372.80 131.69,369.20 130.37,365.60 129.17,362.00 128.07,358.40 127.08,354.80 126.19,351.20 125.41,347.60 124.74,344.00 124.17,340.40 123.71,336.80 123.36,333.20 123.12,329.60 122.98,326.00 122.95,322.40 123.03,318.80 123.21,315.20 123.50,311.60 123.89,308.00 124.40,304.40 125.01,300.80 125.73,297.20 126.55,293.60 127.48,290.00 128.52,286.40 129.66,282.80 130.91,279.20 132.27,275.60 133.74,272.00 135.31,268.40 136.99,264.80 138.78,261.20 140.67,257.60 142.67,254.00 144.77,250.40 146.99,246.80 149.31,243.20 151.74,239.60 154.27,236.00 156.91,232.40 159.66,228.80 162.51,225.20 165.47,221.60 168.54,218.00 171.72,214.40 175.00,210.80 178.39,207.20 181.89,203.60 185.49,200.00 189.20,196.40 193.01,192.80 196.94,189.20 200.97,185.60 205.11,182.00 209.35,178.40 213.70,174.80 218.16,171.20 222.72,167.60 227.39,164.00 232.17,160.40 237.06,156.80 242.05,153.20 247.15,149.60 252.36,146.00 257.67,142.40 263.09,138.80 268.61,135.20 274.25,131.60 279.99,128.00 285.84,124.40 291.79,120.80 297.85,117.20 304.02,113.60 310.29,110.00 316.67,106.40 323.16,102.80 329.76,99.20 336.46,95.60 343.27,92.00 350.19,88.40 357.21,84.80 364.34,81.20 371.57,77.60 378.92,74.00 386.37,70.40 393.93,66.80 401.59,63.20 409.36,59.60 417.24,56.00 425.22,52.40 433.31,48.80 441.51,45.20 449.82,41.60 458.23,38.00 466.75,34.40 475.38,30.80 484.11,27.20 492.95,23.60 501.89,20.00"/>
+<polyline class="curve-dashed" points="183.58,444.42 183.58,201.89"/>
+<polyline class="guide" points="122.95,323.16 304.84,113.12"/>
+<polyline class="guide" points="122.95,323.16 143.16,393.17"/>
+<polyline class="chord" points="304.84,113.12 143.16,393.17"/>
+<circle class="dot-closed" cx="304.84" cy="113.12" r="4"/>
+<text class="fig-label" x="292.84" y="107.12" text-anchor="end">A</text>
+<circle class="dot-closed" cx="143.16" cy="393.17" r="4"/>
+<text class="fig-label" x="131.16" y="411.17" text-anchor="end">B</text>
+<circle class="dot-closed" cx="183.58" cy="201.89" r="4"/>
+<text class="fig-label" x="173.58" y="201.89" text-anchor="end">C</text>
+<circle class="dot-closed" cx="183.58" cy="444.42" r="4"/>
+<text class="fig-label" x="173.58" y="460.42" text-anchor="end">D</text>
+<circle class="dot-closed" cx="183.58" cy="323.16" r="4"/>
+<text class="fig-label" x="173.58" y="309.16" text-anchor="end">F</text>
+<circle class="dot-closed" cx="122.95" cy="323.16" r="4"/>
+<text class="fig-label" x="109.95" y="342.16" text-anchor="end">O</text>
+<text class="fig-label" x="242.69" y="291.33" text-anchor="middle" fill="#3d3d3a" font-size="12">60°</text>
+</svg></div><figcaption>图 7　过焦点 F 的弦 AB 与 x 轴成 60°；虚竖线为通径 CD（θ = 90° 的弦）。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（挑参数）</strong>：由 <math><mn>2</mn><mi>p</mi><mo>=</mo><mn>8</mn></math> 得 <math><mi>p</mi><mo>=</mo><mn>4</mn></math>，焦点 <math><mi>F</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>。题目只问长度、倒数和、面积与端点积，方向角口径够用，取 <math><mi>θ</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>。</p>
+<p><strong>第二步（用过焦点定焦半径）</strong>：</p>
+<div class="math-display"><math display="block"><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>60</mn><mo>°</mo></msup></mrow></mfrac><mo>=</mo><mn>8</mn><mo>，</mo><mspace width="2em"/><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><msup><mn>60</mn><mo>°</mo></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>。</mo></math></div>
+<p><strong>第三步（写定值）</strong>：<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>8</mn><mo>+</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>32</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>；倒数和 <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>p</mi></mrow></mfrac></math>。端点坐标积走纵坐标口径：<math><msub><mi>y</mi><mi>A</mi></msub><msub><mi>y</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>16</mn></math>，于是</p>
+<div class="math-display"><math display="block"><msub><mi>x</mi><mi>A</mi></msub><msub><mi>x</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mi>y</mi><mi>A</mi></msub><msub><mi>y</mi><mi>B</mi></msub><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>256</mn></mrow><mrow><mn>64</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>。</mo></math></div>
+<p>原点到弦所在直线 <math><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>x</mi><mo>−</mo><mi>y</mi><mo>−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn></math> 的距离为 <math><mfrac><mrow><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></math>，故</p>
+<div class="math-display"><math display="block"><msub><mi>S</mi><mrow><mi>O</mi><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mn>32</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>⋅</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mfrac><mrow><mn>16</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><msup><mn>60</mn><mo>°</mo></msup></mrow></mfrac><mo>。</mo></math></div>
+<p><strong>收尾检验</strong>：弦的两端为 <math><mi>A</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></math>、<math><mi>B</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mo>−</mo><mfrac><mrow><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow></math>，代回 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>x</mi></math> 均成立（<math><mn>48</mn><mo>=</mo><mn>8</mn><mo>⋅</mo><mn>6</mn></math>、<math><mfrac><mrow><mn>16</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>8</mn><mo>⋅</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>）；用距离式直接算得 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>8</mn></math>、<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>，与第二步一致；面积再用行列式复核，<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mn>6</mn><mo>⋅</mo><mrow><mo fence="true" stretchy="true">(</mo><mo>−</mo><mfrac><mrow><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>⋅</mo><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>16</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></math>，两条路径相同。✓</p>
+<p><strong>最小的情形</strong>：<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>p</mi></mrow><mrow><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac></math> 的分母最大即 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mn>1</mn></math>，<math><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> 时为通径，<math><msub><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mrow><mi mathvariant="normal">min</mi></mrow></msub><mo>=</mo><mn>2</mn><mi>p</mi><mo>=</mo><mn>8</mn></math>；此时 <math><mi>m</mi><mo>=</mo><mn>0</mn></math>，纵坐标方程化为 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></math>，同样得到通径的两个端点 <math><mo>(</mo><mn>2</mn><mo>,</mo><mo>±</mo><mn>4</mn><mo>)</mo></math>。</p></div></div>
+</section>
+<h2 id="h12-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-17" data-kind="practice" data-label="本讲自测（S1–S5）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">本讲自测（S1–S5）</span></div></header>
+<div class="blk-body"><p><strong>S1（课内）</strong> 两圆半径为 5 和 2，圆心距依次为 0、2、3、5、7、8。分别指出交点个数。</p>
+<p><strong>S2（综合）</strong> 在<a href="#fig-conic-parabola-chord">图 5</a>的抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>x</mi></math> 上另画直线 <math><mi>y</mi><mo>=</mo><mn>3</mn></math>、<math><mi>x</mi><mo>=</mo><mn>2</mn></math>、<math><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></math>、<math><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>，分别判断交点个数，并指出其中哪条相切。</p>
+<p><strong>S3（综合）</strong> 求<a href="#fig-conic-ellipse-chord">图 3</a>的椭圆 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mn>9</mn><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn><mo>=</mo><mn>1</mn></math> 中以 <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> 为中点的非退化弦所在直线。</p>
+<p><strong>S4（拓展）</strong> 椭圆 <math><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mn>25</mn><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>/</mo><mn>9</mn><mo>=</mo><mn>1</mn></math> 的两焦点为 <math><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub></math>。点 <math><mi>P</mi></math> 在该椭圆上，且 <math><mo>∠</mo><msub><mi>F</mi><mn>1</mn></msub><mi>P</mi><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math>。求点 <math><mi>P</mi></math> 到焦点轴的距离与三角形面积，并核对实点存在。<a href="#fig-conic-ellipse-focus">图 2</a>可用来定位焦点；本题的 P 需重新确定。</p>
+<p><strong>S5（拓展）</strong> <a href="#fig-conic-parabola-focus">图 7</a>的抛物线 <math><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>x</mi></math> 的一条焦点弦长为 10，设 <math><mi>θ</mi></math> 为弦的倾斜角。求 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></math> 和所有可能的 <math><mi>θ</mi></math>（保留到 <math><msup><mn>0.1</mn><mo>°</mo></msup></math>）、<math><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>B</mi><mi>F</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></mrow></mfrac></math> 与 <math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></math> 的面积。</p>
+<details>
+<summary>自测答案</summary>
+<p><strong>S1</strong> 分别为 0、0、1、2、1、0。距离 3、7 分别是内切、外切边界；圆心重合时半径仍不同。</p>
+<p><strong>S2</strong> 分别为 1、2、1、0。<math><mi>y</mi><mo>=</mo><mn>3</mn></math> 只有一个交点 <math><mo>(</mo><mn>9</mn><mo>/</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo></math>，但代回是降次，且抛物线在此点的切线不水平。<math><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></math> 代回得 <math><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn></math>，在 <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo></math> 相切。</p>
+<p><strong>S3</strong> 点差法给出 <math><mn>4</mn><mi>x</mi><mo>+</mo><mn>9</mn><mi>y</mi><mo>=</mo><mn>13</mn></math>。把椭圆缩放为单位圆后，中点为 <math><mo>(</mo><mn>1</mn><mo>/</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo>)</mo></math>，在单位圆内部；候选方向与该点的半径方向垂直，故确有两交点，且中点正确。</p>
+<p><strong>S4</strong> 焦距 8，焦半径和 10。设两焦半径为 <math><mi>u</mi><mo>,</mo><mi>v</mi></math>，由 <math><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>64</mn></math>、<math><mo>(</mo><mi>u</mi><mo>+</mo><mi>v</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>100</mn></math>，得 <math><mi>u</mi><mi>v</mi><mo>=</mo><mn>18</mn></math>，面积为 9，到焦点轴的距离是 <math><mn>9</mn><mo>/</mo><mn>4</mn></math>。把 <math><mi>y</mi><mo>=</mo><mo>±</mo><mn>9</mn><mo>/</mo><mn>4</mn></math> 代入椭圆，解出 <math><mi>x</mi><mo>=</mo><mo>±</mo><mn>5</mn><msqrt><mrow><mn>7</mn></mrow></msqrt><mo>/</mo><mn>4</mn></math>，四点都在直径圆 <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></math> 上。</p>
+<p><strong>S5</strong> 由 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac><mo>=</mo><mn>10</mn></math> 得 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msqrt><mrow><mn>5</mn></mrow></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac></math>，设 <math><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mi mathvariant="normal">arcsin</mi><mspace width="0.167em"/><mfrac><mrow><mn>2</mn><msqrt><mrow><mn>5</mn></mrow></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac></math>，则 <math><mi>θ</mi><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub></math> 或 <math><msup><mn>180</mn><mo>°</mo></msup><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub></math>，约为 <math><msup><mn>63.4</mn><mo>°</mo></msup></math> 或 <math><msup><mn>116.6</mn><mo>°</mo></msup></math>；倒数和恒为 <math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>p</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>；面积 <math><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>θ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>/</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mn>4</mn><msqrt><mrow><mn>5</mn></mrow></msqrt></math>。核对：两条弦的斜率为 <math><mo>±</mo><mn>2</mn></math>。斜率为 2 时，弦端点的横坐标为 <math><mi>x</mi><mo>=</mo><mn>3</mn><mo>±</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math>，<math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>A</mi><mi>B</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>⋅</mo><mn>2</mn><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>=</mo><mn>10</mn></math>，两个焦半径分别为 <math><mn>5</mn><mo>+</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math> 与 <math><mn>5</mn><mo>−</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math>。另一条弦由它关于 <math><mi>x</mi></math> 轴对称得到，弦长、焦半径和三角形面积相同。</p>
+</details></div>
+</section>
+<h2 id="h13-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>来源 ID</th><th>口径与用途</th></tr></thead><tbody><tr><td>SRC-STD-MATH-2017</td><td>选择性必修平面解析几何，确定直线、圆和圆锥曲线的内容范围</td></tr><tr><td>SRC-TB-MATH-RJA-SELECT1</td><td>人教 A 版选择性必修第一册，配套目录与教材章节对照</td></tr><tr><td>SRC-CARD-MATH-LEGACY</td><td>math-46、math-48 至 math-53；用于直线、圆与圆锥曲线的基础方法</td></tr><tr><td>SRC-CARD-MATH-BISHUA</td><td>bishua-2027-m09-s02、k36（切线长与切点弦）、k38（离心率口径）、k39（焦点三角形三量）、k41（抛物线焦点弦定值）、m10-t16、m10-t17、k43（中点弦）、m10-t18、m10-t19、k44；用于联立、点差、定点定值与焦半径家族的方法参考</td></tr></tbody></table></div>
+<p>题干与配图为原创，印刷页码未核验。逐题独立核对见 <a href="../checks/math-M-12.md">M-12 复核表</a> 与 <a href="../checks/calc-M-12.mjs">calc-M-12</a>。七张图由 <a href="../scripts/figures-M-12.mjs">绘图脚本</a> 按正文的曲线与坐标生成。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/M-12-analytic-geometry.md</code> · 2026-12-09</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

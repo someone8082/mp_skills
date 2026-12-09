@@ -1,0 +1,43 @@
+<svg id="fig-p07-force-displacement" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" role="img" aria-label="力位移折线及其与横轴之间的三块有向面积" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p07-force-displacement{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p07-force-displacement text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p07-force-displacement .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p07-force-displacement .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p07-force-displacement .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p07-force-displacement .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-force-displacement .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p07-force-displacement .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p07-force-displacement .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-force-displacement .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p07-force-displacement .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-force-displacement .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p07-force-displacement .fig-label{font-size:12px}
+#fig-p07-force-displacement .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p07-force-displacement .energy-conserved{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:3 4}
+#fig-p07-force-displacement .track{fill:none;stroke:#504e49;stroke-width:1.4}
+</style>
+<polygon fill="#EEF2F7" points="49.00,156.61 49.00,44.92 250.47,156.61"/>
+<polygon fill="#f7efe9" points="250.47,156.61 451.94,212.45 451.94,156.61"/>
+<polygon fill="#f7efe9" points="451.94,156.61 451.94,212.45 552.67,212.45 552.67,156.61"/>
+<line class="axis-line" x1="49" x2="49" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="49" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">0</text>
+<line class="axis-line" x1="250.46788990825686" x2="250.46788990825686" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="250.46788990825686" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">2</text>
+<line class="axis-line" x1="451.93577981651373" x2="451.93577981651373" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="451.93577981651373" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">4</text>
+<line class="axis-line" x1="552.6697247706422" x2="552.6697247706422" y1="153.6103896103896" y2="159.6103896103896"/><text class="p07-label" x="552.6697247706422" y="174.6103896103896" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#3d3d3a">5</text>
+<line class="axis-line" x1="49" y1="156.61" x2="598" y2="156.61"/>
+<line class="axis-line" x1="49" y1="232" x2="49" y2="17"/>
+<text class="fig-label" x="594" y="148.61" text-anchor="end" fill="#504e49">x (m)</text>
+<text class="fig-label" x="59" y="29" fill="#504e49">Fₓ (N)</text>
+<text class="p07-label" x="41" y="48.92207792207793" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">8</text>
+<text class="p07-label" x="41" y="216.45454545454544" text-anchor="end" style="font-size:13px;font-weight:400;fill:#3d3d3a">−4</text>
+<line class="aux" x1="451.94" y1="156.61" x2="451.94" y2="212.45"/>
+<line class="aux" x1="552.67" y1="156.61" x2="552.67" y2="212.45"/>
+<polyline class="curve" points="49.00,44.92 250.47,156.61 451.94,212.45 552.67,212.45"/>
+<circle class="dot-closed" cx="49" cy="44.92" r="4"/>
+<circle class="dot-closed" cx="250.47" cy="156.61" r="4"/>
+<circle class="dot-closed" cx="451.94" cy="212.45" r="4"/>
+<circle class="dot-closed" cx="552.67" cy="212.45" r="4"/>
+<text class="p07-label" x="97.35229357798164" y="118.91558441558439" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#1B365D">正功</text>
+<text class="p07-label" x="419.7009174311927" y="177.55194805194805" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#8b4513">负功</text>
+<text class="p07-label" x="502.30275229357795" y="188.7207792207792" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#8b4513">负功</text>
+</svg>

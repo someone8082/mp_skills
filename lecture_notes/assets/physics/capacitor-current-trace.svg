@@ -1,0 +1,57 @@
+<svg id="fig-p10-capacitor-current-trace" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 272" role="img" aria-label="同一传感器以流入指定极板为正。充电电流从正5毫安降向零，放电从负5毫安升向零。横轴以秒标注，样点间隔1秒。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p10-capacitor-current-trace{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p10-capacitor-current-trace text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p10-capacitor-current-trace .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p10-capacitor-current-trace .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p10-capacitor-current-trace .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p10-capacitor-current-trace .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-capacitor-current-trace .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p10-capacitor-current-trace .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p10-capacitor-current-trace .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-capacitor-current-trace .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p10-capacitor-current-trace .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-capacitor-current-trace .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p10-capacitor-current-trace .fig-label{font-size:12px}
+#fig-p10-capacitor-current-trace .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p10-capacitor-current-trace .plate{stroke:#3d3d3a;stroke-width:3}
+#fig-p10-capacitor-current-trace .wire{stroke:#504e49;stroke-width:1.6;fill:none}
+#fig-p10-capacitor-current-trace .terminal{fill:#f5f4ed;stroke:#504e49;stroke-width:1.5}
+#fig-p10-capacitor-current-trace .time-guide{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:2 4}
+</style>
+<line class="axis-line" x1="62" y1="140" x2="592" y2="140"/>
+<line class="axis-line" x1="62" y1="252" x2="62" y2="28"/>
+<text class="fig-label" x="588" y="132" text-anchor="end" fill="#504e49"> </text>
+<text class="fig-label" x="72" y="40" fill="#504e49"> </text>
+<text x="75" y="23" text-anchor="start" style="font-size:17px;fill:#3d3d3a;font-weight:400">I (mA)</text>
+<text x="589" y="130" text-anchor="end" style="font-size:17px;fill:#3d3d3a;font-weight:400">t (s)</text>
+<text x="54" y="145" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">0</text>
+<line class="axis-line" x1="58" y1="240" x2="66" y2="240"/><text x="54" y="245" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">−5</text>
+<line class="axis-line" x1="58" y1="39.99999999999997" x2="66" y2="39.99999999999997"/><text x="54" y="44.99999999999997" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">5</text>
+<text x="154.49563699825478" y="266" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">1</text>
+<text x="246.9912739965096" y="266" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">2</text>
+<text x="339.4869109947644" y="266" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">3</text>
+<text x="431.9825479930192" y="266" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">4</text>
+<text x="524.478184991274" y="266" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">5</text>
+<line class="time-guide" x1="154.49563699825478" y1="145" x2="154.49563699825478" y2="248"/>
+<line class="time-guide" x1="246.9912739965096" y1="145" x2="246.9912739965096" y2="248"/>
+<line class="time-guide" x1="339.4869109947644" y1="145" x2="339.4869109947644" y2="248"/>
+<line class="time-guide" x1="431.9825479930192" y1="145" x2="431.9825479930192" y2="248"/>
+<line class="time-guide" x1="524.478184991274" y1="145" x2="524.478184991274" y2="248"/>
+<polyline class="curve" points="62,40 66.2,44.44 70.41,48.69 74.61,52.75 78.82,56.62 83.02,60.33 87.23,63.87 91.43,67.25 95.63,70.49 99.84,73.57 104.04,76.53 108.25,79.35 112.45,82.04 116.66,84.62 120.86,87.08 125.07,89.43 129.27,91.68 133.47,93.82 137.68,95.88 141.88,97.84 146.09,99.71 150.29,101.5 154.5,103.21 158.7,104.85 162.9,106.41 167.11,107.9 171.31,109.33 175.52,110.69 179.72,111.99 183.93,113.24 188.13,114.43 192.33,115.56 196.54,116.65 200.74,117.69 204.95,118.68 209.15,119.63 213.36,120.53 217.56,121.4 221.77,122.22 225.97,123.01 230.17,123.77 234.38,124.49 238.58,125.18 242.79,125.84 246.99,126.47 251.2,127.07 255.4,127.64 259.6,128.19 263.81,128.72 268.01,129.22 272.22,129.7 276.42,130.15 280.63,130.59 284.83,131.01 289.03,131.41 293.24,131.79 297.44,132.16 301.65,132.5 305.85,132.84 310.06,133.16 314.26,133.46 318.47,133.75 322.67,134.03 326.87,134.29 331.08,134.55 335.28,134.79 339.49,135.02 343.69,135.24 347.9,135.45 352.1,135.66 356.3,135.85 360.51,136.03 364.71,136.21 368.92,136.38 373.12,136.54 377.33,136.69 381.53,136.84 385.73,136.98 389.94,137.11 394.14,137.24 398.35,137.37 402.55,137.48 406.76,137.59 410.96,137.7 415.17,137.8 419.37,137.9 423.57,137.99 427.78,138.08 431.98,138.17 436.19,138.25 440.39,138.33 444.6,138.4 448.8,138.47 453,138.54 457.21,138.61 461.41,138.67 465.62,138.73 469.82,138.78 474.03,138.84 478.23,138.89 482.43,138.94 486.64,138.99 490.84,139.03 495.05,139.07 499.25,139.11 503.46,139.15 507.66,139.19 511.87,139.23 516.07,139.26 520.27,139.29 524.48,139.33"/>
+<polyline class="curve-warn" stroke-dasharray="7 4" points="62,240 66.2,235.56 70.41,231.31 74.61,227.25 78.82,223.38 83.02,219.67 87.23,216.13 91.43,212.75 95.63,209.51 99.84,206.43 104.04,203.47 108.25,200.65 112.45,197.96 116.66,195.38 120.86,192.92 125.07,190.57 129.27,188.32 133.47,186.18 137.68,184.12 141.88,182.16 146.09,180.29 150.29,178.5 154.5,176.79 158.7,175.15 162.9,173.59 167.11,172.1 171.31,170.67 175.52,169.31 179.72,168.01 183.93,166.76 188.13,165.57 192.33,164.44 196.54,163.35 200.74,162.31 204.95,161.32 209.15,160.37 213.36,159.47 217.56,158.6 221.77,157.78 225.97,156.99 230.17,156.23 234.38,155.51 238.58,154.82 242.79,154.16 246.99,153.53 251.2,152.93 255.4,152.36 259.6,151.81 263.81,151.28 268.01,150.78 272.22,150.3 276.42,149.85 280.63,149.41 284.83,148.99 289.03,148.59 293.24,148.21 297.44,147.84 301.65,147.5 305.85,147.16 310.06,146.84 314.26,146.54 318.47,146.25 322.67,145.97 326.87,145.71 331.08,145.45 335.28,145.21 339.49,144.98 343.69,144.76 347.9,144.55 352.1,144.34 356.3,144.15 360.51,143.97 364.71,143.79 368.92,143.62 373.12,143.46 377.33,143.31 381.53,143.16 385.73,143.02 389.94,142.89 394.14,142.76 398.35,142.63 402.55,142.52 406.76,142.41 410.96,142.3 415.17,142.2 419.37,142.1 423.57,142.01 427.78,141.92 431.98,141.83 436.19,141.75 440.39,141.67 444.6,141.6 448.8,141.53 453,141.46 457.21,141.39 461.41,141.33 465.62,141.27 469.82,141.22 474.03,141.16 478.23,141.11 482.43,141.06 486.64,141.01 490.84,140.97 495.05,140.93 499.25,140.89 503.46,140.85 507.66,140.81 511.87,140.77 516.07,140.74 520.27,140.71 524.48,140.67"/>
+<circle class="dot-closed" cx="62" cy="40" r="4"/>
+<circle class="dot-warn-open" cx="62" cy="240" r="4"/>
+<circle class="dot-closed" cx="154.5" cy="103.22" r="4"/>
+<circle class="dot-warn-open" cx="154.5" cy="176.78" r="4"/>
+<circle class="dot-closed" cx="246.99" cy="126.46" r="4"/>
+<circle class="dot-warn-open" cx="246.99" cy="153.54" r="4"/>
+<circle class="dot-closed" cx="339.49" cy="135.02" r="4"/>
+<circle class="dot-warn-open" cx="339.49" cy="144.98" r="4"/>
+<circle class="dot-closed" cx="431.98" cy="138.16" r="4"/>
+<circle class="dot-warn-open" cx="431.98" cy="141.84" r="4"/>
+<circle class="dot-closed" cx="524.48" cy="139.32" r="4"/>
+<circle class="dot-warn-open" cx="524.48" cy="140.68" r="4"/>
+<text x="265.49040139616056" y="94" text-anchor="start" style="font-size:17px;fill:#1B365D;font-weight:600">充电</text>
+<text x="265.49040139616056" y="183" text-anchor="start" style="font-size:17px;fill:#8b4513;font-weight:600">放电</text>
+</svg>

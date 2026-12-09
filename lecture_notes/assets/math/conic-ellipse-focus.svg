@@ -1,0 +1,76 @@
+<svg id="fig-conic-ellipse-focus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-label="例 2，椭圆的两个焦点 F₁、F₂ 与短轴端点 P；虚线段 PF₁、PF₂ 等长。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-conic-ellipse-focus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-conic-ellipse-focus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-conic-ellipse-focus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-conic-ellipse-focus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-conic-ellipse-focus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-conic-ellipse-focus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-focus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-conic-ellipse-focus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-conic-ellipse-focus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-focus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-conic-ellipse-focus .fig-label{font-size:15px}
+#fig-conic-ellipse-focus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-conic-ellipse-focus .guide{fill:none;stroke:#504e49;stroke-width:1.4;stroke-dasharray:6 4}
+#fig-conic-ellipse-focus .curve-dashed{fill:none;stroke:#1B365D;stroke-width:2;stroke-dasharray:8 4}
+#fig-conic-ellipse-focus .chord{fill:none;stroke:#141413;stroke-width:2.6}
+</style>
+<line class="grid-line" x1="32" y1="404" x2="32" y2="20"/>
+<line class="grid-line" x1="80" y1="404" x2="80" y2="20"/>
+<line class="grid-line" x1="128" y1="404" x2="128" y2="20"/>
+<line class="grid-line" x1="176" y1="404" x2="176" y2="20"/>
+<line class="grid-line" x1="224" y1="404" x2="224" y2="20"/>
+<line class="grid-line" x1="272" y1="404" x2="272" y2="20"/>
+<line class="grid-line" x1="320" y1="404" x2="320" y2="20"/>
+<line class="grid-line" x1="368" y1="404" x2="368" y2="20"/>
+<line class="grid-line" x1="416" y1="404" x2="416" y2="20"/>
+<line class="grid-line" x1="464" y1="404" x2="464" y2="20"/>
+<line class="grid-line" x1="512" y1="404" x2="512" y2="20"/>
+<line class="grid-line" x1="560" y1="404" x2="560" y2="20"/>
+<line class="grid-line" x1="608" y1="404" x2="608" y2="20"/>
+<line class="grid-line" x1="32" y1="404" x2="608" y2="404"/>
+<line class="grid-line" x1="32" y1="356" x2="608" y2="356"/>
+<line class="grid-line" x1="32" y1="308" x2="608" y2="308"/>
+<line class="grid-line" x1="32" y1="260" x2="608" y2="260"/>
+<line class="grid-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="grid-line" x1="32" y1="164" x2="608" y2="164"/>
+<line class="grid-line" x1="32" y1="116" x2="608" y2="116"/>
+<line class="grid-line" x1="32" y1="68" x2="608" y2="68"/>
+<line class="grid-line" x1="32" y1="20" x2="608" y2="20"/>
+<line class="axis-line" x1="32" y1="212" x2="608" y2="212"/>
+<line class="axis-line" x1="320" y1="404" x2="320" y2="20"/>
+<line class="axis-line" x1="32" y1="209" x2="32" y2="215"/>
+<text class="tick-label" x="32" y="226" text-anchor="middle">−6</text>
+<line class="axis-line" x1="128" y1="209" x2="128" y2="215"/>
+<text class="tick-label" x="128" y="226" text-anchor="middle">−4</text>
+<line class="axis-line" x1="224" y1="209" x2="224" y2="215"/>
+<text class="tick-label" x="224" y="226" text-anchor="middle">−2</text>
+<line class="axis-line" x1="416" y1="209" x2="416" y2="215"/>
+<text class="tick-label" x="416" y="226" text-anchor="middle">2</text>
+<line class="axis-line" x1="512" y1="209" x2="512" y2="215"/>
+<text class="tick-label" x="512" y="226" text-anchor="middle">4</text>
+<line class="axis-line" x1="608" y1="209" x2="608" y2="215"/>
+<text class="tick-label" x="608" y="226" text-anchor="middle">6</text>
+<line class="axis-line" x1="317" y1="404" x2="323" y2="404"/>
+<text class="tick-label" x="313" y="407.5" text-anchor="end">−4</text>
+<line class="axis-line" x1="317" y1="308" x2="323" y2="308"/>
+<text class="tick-label" x="313" y="311.5" text-anchor="end">−2</text>
+<line class="axis-line" x1="317" y1="116" x2="323" y2="116"/>
+<text class="tick-label" x="313" y="119.5" text-anchor="end">2</text>
+<line class="axis-line" x1="317" y1="20" x2="323" y2="20"/>
+<text class="tick-label" x="313" y="23.5" text-anchor="end">4</text>
+<text class="tick-label" x="313" y="226" text-anchor="end">0</text>
+<text class="fig-label" x="604" y="204" text-anchor="end" fill="#504e49">x</text>
+<text class="fig-label" x="330" y="32" fill="#504e49">y</text>
+<polyline class="curve" points="560.00,212.00 559.92,208.23 559.67,204.46 559.26,200.70 558.69,196.95 557.95,193.20 557.05,189.47 555.98,185.76 554.76,182.06 553.37,178.38 551.82,174.73 550.12,171.10 548.25,167.50 546.23,163.93 544.06,160.40 541.73,156.89 539.25,153.43 536.62,150.01 533.84,146.63 530.92,143.29 527.85,140.00 524.63,136.76 521.28,133.57 517.79,130.44 514.16,127.36 510.40,124.34 506.52,121.38 502.50,118.48 498.35,115.65 494.09,112.88 489.71,110.18 485.21,107.55 480.59,104.99 475.87,102.50 471.04,100.09 466.10,97.76 461.07,95.50 455.94,93.33 450.71,91.23 445.40,89.22 440.00,87.29 434.52,85.45 428.96,83.70 423.32,82.03 417.62,80.45 411.84,78.96 406.01,77.56 400.11,76.26 394.16,75.05 388.16,73.93 382.12,72.91 376.03,71.98 369.90,71.15 363.74,70.41 357.54,69.77 351.33,69.23 345.09,68.79 338.83,68.44 332.56,68.20 326.28,68.05 320.00,68.00 313.72,68.05 307.44,68.20 301.17,68.44 294.91,68.79 288.67,69.23 282.46,69.77 276.26,70.41 270.10,71.15 263.97,71.98 257.88,72.91 251.84,73.93 245.84,75.05 239.89,76.26 233.99,77.56 228.16,78.96 222.38,80.45 216.68,82.03 211.04,83.70 205.48,85.45 200.00,87.29 194.60,89.22 189.29,91.23 184.06,93.33 178.93,95.50 173.90,97.76 168.96,100.09 164.13,102.50 159.41,104.99 154.79,107.55 150.29,110.18 145.91,112.88 141.65,115.65 137.50,118.48 133.48,121.38 129.60,124.34 125.84,127.36 122.21,130.44 118.72,133.57 115.37,136.76 112.15,140.00 109.08,143.29 106.16,146.63 103.38,150.01 100.75,153.43 98.27,156.89 95.94,160.40 93.77,163.93 91.75,167.50 89.88,171.10 88.18,174.73 86.63,178.38 85.24,182.06 84.02,185.76 82.95,189.47 82.05,193.20 81.31,196.95 80.74,200.70 80.33,204.46 80.08,208.23 80.00,212.00 80.08,215.77 80.33,219.54 80.74,223.30 81.31,227.05 82.05,230.80 82.95,234.53 84.02,238.24 85.24,241.94 86.63,245.62 88.18,249.27 89.88,252.90 91.75,256.50 93.77,260.07 95.94,263.60 98.27,267.11 100.75,270.57 103.38,273.99 106.16,277.37 109.08,280.71 112.15,284.00 115.37,287.24 118.72,290.43 122.21,293.56 125.84,296.64 129.60,299.66 133.48,302.62 137.50,305.52 141.65,308.35 145.91,311.12 150.29,313.82 154.79,316.45 159.41,319.01 164.13,321.50 168.96,323.91 173.90,326.24 178.93,328.50 184.06,330.67 189.29,332.77 194.60,334.78 200.00,336.71 205.48,338.55 211.04,340.30 216.68,341.97 222.38,343.55 228.16,345.04 233.99,346.44 239.89,347.74 245.84,348.95 251.84,350.07 257.88,351.09 263.97,352.02 270.10,352.85 276.26,353.59 282.46,354.23 288.67,354.77 294.91,355.21 301.17,355.56 307.44,355.80 313.72,355.95 320.00,356.00 326.28,355.95 332.56,355.80 338.83,355.56 345.09,355.21 351.33,354.77 357.54,354.23 363.74,353.59 369.90,352.85 376.03,352.02 382.12,351.09 388.16,350.07 394.16,348.95 400.11,347.74 406.01,346.44 411.84,345.04 417.62,343.55 423.32,341.97 428.96,340.30 434.52,338.55 440.00,336.71 445.40,334.78 450.71,332.77 455.94,330.67 461.07,328.50 466.10,326.24 471.04,323.91 475.87,321.50 480.59,319.01 485.21,316.45 489.71,313.82 494.09,311.12 498.35,308.35 502.50,305.52 506.52,302.62 510.40,299.66 514.16,296.64 517.79,293.56 521.28,290.43 524.63,287.24 527.85,284.00 530.92,280.71 533.84,277.37 536.62,273.99 539.25,270.57 541.73,267.11 544.06,263.60 546.23,260.07 548.25,256.50 550.12,252.90 551.82,249.27 553.37,245.62 554.76,241.94 555.98,238.24 557.05,234.53 557.95,230.80 558.69,227.05 559.26,223.30 559.67,219.54 559.92,215.77 560.00,212.00"/>
+<polyline class="guide" points="128.00,212.00 320.00,68.00 512.00,212.00"/>
+<circle class="dot-closed" cx="128" cy="212" r="4"/>
+<text class="fig-label" x="118" y="203" text-anchor="end">F₁</text>
+<circle class="dot-closed" cx="512" cy="212" r="4"/>
+<text class="fig-label" x="522" y="231" text-anchor="start">F₂</text>
+<circle class="dot-closed" cx="320" cy="68" r="4"/>
+<text class="fig-label" x="330" y="56" text-anchor="start">P(0, 3)</text>
+</svg>

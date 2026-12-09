@@ -1,0 +1,42 @@
+<svg id="fig-p06-test-mass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 196" role="img" aria-label="在两次独立飞行中，质量 2 千克和 6 千克的探测器分别处于相同半径的圆轨道，向心加速度同为 g₀/4。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p06-test-mass{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p06-test-mass text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p06-test-mass .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p06-test-mass .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p06-test-mass .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p06-test-mass .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-test-mass .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-test-mass .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p06-test-mass .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-test-mass .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-test-mass .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-test-mass .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-test-mass .fig-label{font-size:17px}
+#fig-p06-test-mass .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p06-test-mass .guide{stroke:#6b6a64;stroke-width:1.2}
+#fig-p06-test-mass .dimension{stroke:#1B365D;stroke-width:1.4}
+#fig-p06-test-mass .orbit{fill:none;stroke:#504e49;stroke-width:1.5;stroke-dasharray:5 4}
+#fig-p06-test-mass .body{fill:#e5e3d8;stroke:#504e49;stroke-width:1.2}
+#fig-p06-test-mass .point{fill:#1B365D;stroke:#f5f4ed;stroke-width:1}
+#fig-p06-test-mass .arc-transfer{fill:none;stroke:#1B365D;stroke-width:3.1;stroke-linecap:round}
+</style>
+<circle class="orbit" cx="90" cy="102" r="52"/>
+<circle class="body" cx="90" cy="102" r="26"/>
+<circle class="point" cx="90" cy="102" r="3"/>
+<line class="arrow" x1="142" y1="102" x2="121" y2="102" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="121,102 129.22,105.67 129.22,98.33" fill="#1B365D"/>
+<circle class="point" cx="142" cy="102" r="4"/>
+<text class="fig-label" x="90" y="31" text-anchor="middle">2 kg</text>
+<text class="fig-label" x="159" y="87" text-anchor="middle">g₀/4</text>
+<text class="fig-label" x="90" y="182" text-anchor="middle">轨道半径 2R</text>
+<circle class="orbit" cx="286" cy="102" r="52"/>
+<circle class="body" cx="286" cy="102" r="26"/>
+<circle class="point" cx="286" cy="102" r="3"/>
+<line class="arrow" x1="338" y1="102" x2="317" y2="102" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="317,102 325.22,105.67 325.22,98.33" fill="#1B365D"/>
+<circle class="point" cx="338" cy="102" r="4"/>
+<text class="fig-label" x="286" y="31" text-anchor="middle">6 kg</text>
+<text class="fig-label" x="355" y="87" text-anchor="middle">g₀/4</text>
+<text class="fig-label" x="286" y="182" text-anchor="middle">轨道半径 2R</text>
+</svg>

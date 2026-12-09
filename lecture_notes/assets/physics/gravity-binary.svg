@@ -1,0 +1,38 @@
+<svg id="fig-p06-binary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 273" role="img" aria-label="A、B、P 构成等边三角形。质心 O 在 A、B 之间，A 的绕转半径是 B 的一半。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p06-binary{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p06-binary text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p06-binary .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p06-binary .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p06-binary .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p06-binary .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-binary .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-binary .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p06-binary .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-binary .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-binary .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-binary .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-binary .fig-label{font-size:17px}
+#fig-p06-binary .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p06-binary .guide{stroke:#6b6a64;stroke-width:1.2}
+#fig-p06-binary .dimension{stroke:#1B365D;stroke-width:1.4}
+#fig-p06-binary .orbit{fill:none;stroke:#504e49;stroke-width:1.5;stroke-dasharray:5 4}
+#fig-p06-binary .body{fill:#e5e3d8;stroke:#504e49;stroke-width:1.2}
+#fig-p06-binary .point{fill:#1B365D;stroke:#f5f4ed;stroke-width:1}
+#fig-p06-binary .arc-transfer{fill:none;stroke:#1B365D;stroke-width:3.1;stroke-linecap:round}
+</style>
+<line class="dimension" x1="92" y1="221" x2="292" y2="221"/>
+<line class="guide" x1="92" y1="221" x2="192" y2="47.795"/>
+<line class="guide" x1="292" y1="221" x2="192" y2="47.795"/>
+<line class="aux" x1="192" y1="47.795" x2="158.667" y2="221"/>
+<circle class="point" cx="92" cy="221" r="5"/>
+<circle class="point" cx="292" cy="221" r="5"/>
+<circle class="point" cx="158.667" cy="221" r="4"/>
+<circle class="point" cx="192" cy="47.795" r="4"/>
+<text class="fig-label" x="80" y="227" text-anchor="middle">A</text>
+<text class="fig-label" x="304" y="227" text-anchor="middle">B</text>
+<text class="fig-label" x="158.66666666666669" y="245" text-anchor="middle">O</text>
+<text class="fig-label" x="192" y="35.794919243112275" text-anchor="middle">P</text>
+<text class="fig-label" x="125.33333333333334" y="245" text-anchor="middle">rA</text>
+<text class="fig-label" x="225.33333333333334" y="245" text-anchor="middle">rB</text>
+</svg>

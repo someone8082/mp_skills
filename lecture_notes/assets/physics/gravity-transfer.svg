@@ -1,0 +1,39 @@
+<svg id="fig-p06-transfer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 238" role="img" aria-label="切向升轨示意：从右侧 A 沿椭圆上半弧到左侧 B。两圆同心，转移椭圆的右焦点在 O。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p06-transfer{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p06-transfer text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p06-transfer .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p06-transfer .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p06-transfer .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p06-transfer .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-transfer .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p06-transfer .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p06-transfer .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-transfer .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p06-transfer .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-transfer .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p06-transfer .fig-label{font-size:17px}
+#fig-p06-transfer .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p06-transfer .guide{stroke:#6b6a64;stroke-width:1.2}
+#fig-p06-transfer .dimension{stroke:#1B365D;stroke-width:1.4}
+#fig-p06-transfer .orbit{fill:none;stroke:#504e49;stroke-width:1.5;stroke-dasharray:5 4}
+#fig-p06-transfer .body{fill:#e5e3d8;stroke:#504e49;stroke-width:1.2}
+#fig-p06-transfer .point{fill:#1B365D;stroke:#f5f4ed;stroke-width:1}
+#fig-p06-transfer .arc-transfer{fill:none;stroke:#1B365D;stroke-width:3.1;stroke-linecap:round}
+</style>
+<circle class="orbit" cx="194" cy="117" r="96"/>
+<circle class="orbit" cx="194" cy="117" r="24"/>
+<path class="arc-transfer" d="M 218 117 A 60 48 0 0 0 98 117"/>
+<line class="arrow" x1="218" y1="117" x2="218" y2="89" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="218,89 214.33,97.22 221.67,97.22" fill="#1B365D"/>
+<line class="arrow" x1="98" y1="117" x2="98" y2="145" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="98,145 101.67,136.78 94.33,136.78" fill="#1B365D"/>
+<circle class="point" cx="218" cy="117" r="4"/>
+<circle class="point" cx="98" cy="117" r="4"/>
+<circle class="point" cx="194" cy="117" r="3"/>
+<text class="fig-label" x="78" y="121" text-anchor="middle">B</text>
+<text class="fig-label" x="236" y="134" text-anchor="middle">A</text>
+<text class="fig-label" x="194" y="159" text-anchor="middle">O</text>
+<text class="fig-label" x="160" y="55" text-anchor="middle">转移弧</text>
+<text class="fig-label" x="307" y="119" text-anchor="start">外圆</text>
+</svg>

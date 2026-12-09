@@ -1,0 +1,55 @@
+<svg id="fig-solid-dihedral" xmlns="http://www.w3.org/2000/svg" data-spatial-view="" viewBox="0 0 430 256" role="img" aria-label="棱长为 2 的正方体。底面对角线 BD 与 AC 相交于 M，三角形 BDA₁ 表示过 B、D、A₁ 的平面。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-solid-dihedral{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-solid-dihedral text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-solid-dihedral .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-solid-dihedral .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-solid-dihedral .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-solid-dihedral .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-dihedral .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-solid-dihedral .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-solid-dihedral .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-dihedral .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-solid-dihedral .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-dihedral .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-solid-dihedral .fig-label{font-size:12px}
+#fig-solid-dihedral .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-solid-dihedral .space-edge{fill:none;stroke:#3d3d3a;stroke-width:1.6}
+#fig-solid-dihedral .space-hidden{fill:none;stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-solid-dihedral .space-face{fill:#1B365D;fill-opacity:.09;stroke:#1B365D;stroke-width:1.6}
+#fig-solid-dihedral .space-face-contrast{fill:#8b4513;fill-opacity:.09;stroke:#8b4513;stroke-width:1.8;stroke-dasharray:8 4}
+#fig-solid-dihedral .space-key{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round}
+#fig-solid-dihedral .space-aux{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-dasharray:7 4}
+#fig-solid-dihedral .space-axis{fill:none;stroke:#8b4513;stroke-width:2.7;stroke-dasharray:2 4}
+#fig-solid-dihedral .space-label{font-size:20px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#f5f4ed;stroke-width:5px;stroke-linejoin:round}
+#fig-solid-dihedral .space-dot{fill:#3d3d3a}
+</style>
+<metadata>{"points":{"A":[0,0,0],"B":[2,0,0],"C":[2,2,0],"D":[0,2,0],"A₁":[0,0,2],"B₁":[2,0,2],"C₁":[2,2,2],"D₁":[0,2,2],"M":[1,1,0]},"paths":[{"points":["B","D","A₁"],"style":"face","closed":true},{"points":["A","B"],"style":"edge","faces":[[1,-1],[2,-1]]},{"points":["A","D"],"style":"edge","faces":[[0,-1],[2,-1]]},{"points":["A","A₁"],"style":"edge","faces":[[0,-1],[1,-1]]},{"points":["B","C"],"style":"edge","faces":[[0,1],[2,-1]]},{"points":["B","B₁"],"style":"edge","faces":[[0,1],[1,-1]]},{"points":["C","D"],"style":"edge","faces":[[1,1],[2,-1]]},{"points":["C","C₁"],"style":"edge","faces":[[0,1],[1,1]]},{"points":["D","D₁"],"style":"edge","faces":[[0,-1],[1,1]]},{"points":["A₁","B₁"],"style":"edge","faces":[[1,-1],[2,1]]},{"points":["A₁","D₁"],"style":"edge","faces":[[0,-1],[2,1]]},{"points":["B₁","C₁"],"style":"edge","faces":[[0,1],[2,1]]},{"points":["C₁","D₁"],"style":"edge","faces":[[1,1],[2,1]]},{"points":["B","D"],"style":"key"},{"points":["A","C"],"style":"aux"},{"points":["M","A₁"],"style":"aux"}],"labels":["A","A₁","B","D","M"],"center":[1,1,1],"origin":[215,128],"bounds":[430,256],"scale":57,"view":[-40,29]}</metadata>
+<polygon data-space-path="0" class="space-face" points="222.03,138.92 207.97,216.79 134.70,74.74"/>
+<polyline data-space-path="1" class="space-hidden" points="134.70,174.45 222.03,138.92"/>
+<polyline data-space-path="2" class="space-edge" points="134.70,174.45 207.97,216.79"/>
+<polyline data-space-path="3" class="space-edge" points="134.70,174.45 134.70,74.74"/>
+<polyline data-space-path="4" class="space-hidden" points="222.03,138.92 295.30,181.26"/>
+<polyline data-space-path="5" class="space-hidden" points="222.03,138.92 222.03,39.21"/>
+<polyline data-space-path="6" class="space-edge" points="295.30,181.26 207.97,216.79"/>
+<polyline data-space-path="7" class="space-edge" points="295.30,181.26 295.30,81.55"/>
+<polyline data-space-path="8" class="space-edge" points="207.97,216.79 207.97,117.08"/>
+<polyline data-space-path="9" class="space-edge" points="134.70,74.74 222.03,39.21"/>
+<polyline data-space-path="10" class="space-edge" points="134.70,74.74 207.97,117.08"/>
+<polyline data-space-path="11" class="space-edge" points="222.03,39.21 295.30,81.55"/>
+<polyline data-space-path="12" class="space-edge" points="295.30,81.55 207.97,117.08"/>
+<polyline data-space-path="13" class="space-key" points="222.03,138.92 207.97,216.79"/>
+<polyline data-space-path="14" class="space-aux" points="134.70,174.45 295.30,181.26"/>
+<polyline data-space-path="15" class="space-aux" points="215.00,177.85 134.70,74.74"/>
+<circle class="space-dot" data-space-dot="A" cx="134.70" cy="174.45" r="3"/>
+<text class="space-label" data-space-label="A" x="117.38" y="184.46">A</text>
+<circle class="space-dot" data-space-dot="A₁" cx="134.70" cy="74.74" r="3"/>
+<text class="space-label" data-space-label="A₁" x="115.09" y="78.71">A₁</text>
+<circle class="space-dot" data-space-dot="B" cx="222.03" cy="138.92" r="3"/>
+<text class="space-label" data-space-label="B" x="232.85" y="155.74">B</text>
+<circle class="space-dot" data-space-dot="D" cx="207.97" cy="216.79" r="3"/>
+<text class="space-label" data-space-label="D" x="206.40" y="236.72">D</text>
+<circle class="space-dot" data-space-dot="M" cx="215.00" cy="177.85" r="3"/>
+<text class="space-label" data-space-label="M" x="215.00" y="197.85">M</text>
+
+</svg>

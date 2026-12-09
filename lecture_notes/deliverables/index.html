@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分层讲义 · 总目录</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8;
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.8;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--brand);
+  letter-spacing:.2em;font-weight:600;margin:0 0 10px}
+.eyebrow .bar{width:18px;height:1px;background:var(--brand)}
+h1{font-size:1.7rem;line-height:1.35;font-weight:700;margin:0 0 8px}
+.lead{color:var(--ink-3);margin:0 0 20px}
+.lead b{color:var(--ink);font-weight:600}
+
+/* 筛选栏 */
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  padding:12px 14px;border:1px solid var(--rule-strong);border-radius:2px;
+  background:var(--parchment);margin-bottom:6px}
+.fgroup{display:flex;align-items:center;gap:4px}
+.flabel{font-size:.72rem;color:var(--ink-4);letter-spacing:.12em;margin-right:2px}
+.fbtn{background:none;border:1px solid transparent;border-radius:2px;cursor:pointer;
+  font-family:var(--serif);font-size:.82rem;color:var(--ink-2);padding:2px 9px}
+.fbtn:hover{border-color:var(--rule-strong)}
+.fbtn[aria-pressed="true"]{background:var(--brand-tint);color:var(--brand);
+  border-color:var(--brand);font-weight:600}
+.fsearch{flex:1;min-width:180px;display:flex;align-items:center;gap:6px}
+.finput{flex:1;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;padding:5px 10px}
+.finput::placeholder{color:var(--ink-4)}
+.finput:focus{outline:none;border-color:var(--brand)}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--ink-4);
+  border:1px solid var(--rule-strong);border-radius:2px;padding:0 5px;background:var(--parchment)}
+.count{font-size:.8rem;color:var(--ink-4);margin:8px 2px 26px}
+
+/* 主线卡片 */
+.group-title{display:flex;align-items:center;gap:10px;font-size:1.02rem;font-weight:700;
+  margin:30px 0 12px;scroll-margin-top:24px}
+.group-title .bar{width:16px;height:1px;background:var(--brand)}
+.track{background:var(--parchment);border:1px solid var(--rule);border-radius:2px;
+  padding:16px 20px 14px;margin-bottom:12px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04)}
+.t-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.t-id{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--brand);
+  letter-spacing:.06em}
+.t-title{font-weight:600;font-size:1.02rem}
+.t-head .spacer{flex:1}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:2px;white-space:nowrap;letter-spacing:.06em}
+.tag.st-done{background:var(--brand-tint);color:var(--brand);border:1px solid var(--brand)}
+.tag.st-doing{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.tag.st-todo{background:var(--ivory);color:var(--ink-4);border:1px solid var(--rule-strong)}
+.t-meta{font-size:.8rem;color:var(--ink-4);margin:4px 0 0}
+.t-goals{margin:8px 0 0;font-size:.9rem}
+.t-goals summary{cursor:pointer;color:var(--ink-3);font-size:.86rem;user-select:none}
+.t-goals summary:hover{color:var(--brand)}
+.t-goals ul{margin:8px 0 2px;padding-left:0;list-style:none}
+.t-goals li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--rule-soft);line-height:1.65}
+.t-goals .lname{flex:none;width:62px;color:var(--brand);font-size:.82rem;padding-top:2px}
+.t-goals .lgoal{flex:1;color:var(--ink-2)}
+.t-pre{font-size:.84rem;color:var(--ink-3);margin:8px 0 0}
+.t-pre a{color:var(--brand)}
+.t-pre .pre-todo{color:var(--ink-4)}
+.t-act{margin:10px 0 0;font-size:.92rem}
+.t-act a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand);padding-bottom:1px}
+.t-act a:hover{background:var(--brand-tint)}
+.t-act .t-none{color:var(--ink-4);font-size:.86rem}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule-strong);
+  font-size:.78rem;color:var(--ink-4)}
+footer code{font-family:var(--mono);font-size:.74rem}
+@media (max-width:560px){
+  .wrap{padding:30px 14px 56px}
+  .page-pad{padding:0}
+  .t-goals li{flex-direction:column;gap:2px}
+}
+@media print{
+  body{background:#fff}
+  .filters,.kbd{display:none}
+  .track{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 总目录</p>
+    <h1>高中数学与物理分层讲义主线总纲</h1>
+    <p class="lead">共 <b>31</b> 条主线，每条一个知识点四层进阶。当前 <b>已验证 22</b> · 编写中 0 · 未开始 9。</p>
+    <div class="filters" role="group" aria-label="筛选">
+      <div class="fgroup" id="fSubject">
+        <span class="flabel">学科</span>
+        <button class="fbtn" data-f="subject" data-v="all" aria-pressed="true" type="button">全部</button>
+        <button class="fbtn" data-f="subject" data-v="math" aria-pressed="false" type="button">数学</button>
+        <button class="fbtn" data-f="subject" data-v="physics" aria-pressed="false" type="button">物理</button>
+      </div>
+      <div class="fgroup" id="fStatus">
+        <span class="flabel">状态</span>
+        <button class="fbtn" data-f="status" data-v="all" aria-pressed="true" type="button">全部</button>
+        <button class="fbtn" data-f="status" data-v="done" aria-pressed="false" type="button">已验证</button>
+        <button class="fbtn" data-f="status" data-v="doing" aria-pressed="false" type="button">编写中</button>
+        <button class="fbtn" data-f="status" data-v="todo" aria-pressed="false" type="button">未开始</button>
+      </div>
+      <div class="fsearch">
+        <input class="finput" id="q" type="search" placeholder="搜主线编号、标题、知识点、先修…" autocomplete="off" aria-label="搜索主线">
+        <span class="kbd">/</span>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+  </header>
+  <main id="list">
+<h2 class="group-title" id="g-math"><span class="bar" aria-hidden="true"></span>数学主线（14 条）</h2>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-01 集合、逻辑与量词 必修·预备知识 批次2 数学 用列举法与区间写出解集，判断元素与集合、子集与真子集的关系。 完成交并补运算与 Venn 图判读，把自然语言条件翻成集合关系，判断充分必要条件。 含参集合先分空集、单点、区间三种情形，端点开闭双向核对。 构造新定义差集与三集合容斥的反例，说明结论失效的条件。">
+  <div class="t-head">
+    <span class="t-id">M-01</span>
+    <span class="t-title">集合、逻辑与量词</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·预备知识 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用列举法与区间写出解集，判断元素与集合、子集与真子集的关系。</span></li><li><span class="lname">课内基础</span><span class="lgoal">完成交并补运算与 Venn 图判读，把自然语言条件翻成集合关系，判断充分必要条件。</span></li><li><span class="lname">高考综合</span><span class="lgoal">含参集合先分空集、单点、区间三种情形，端点开闭双向核对。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">构造新定义差集与三集合容斥的反例，说明结论失效的条件。</span></li></ul></details>
+  
+  <p class="t-act"><a href="./M-01-sets-logic.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-02 不等式工具：一元二次、含参与基本不等式 必修·预备知识 批次2 数学 解一元二次不等式，并用对应抛物线的开口与零点解释解集。 含参二次不等式按判别式与两根大小分类，写出完整解集。 用基本不等式求最值，先验证一正二定三相等，指出取等条件不成立时的替代路径。 拆项配凑与多次使用不等式时，核对各次等号能否同时成立。 M-01">
+  <div class="t-head">
+    <span class="t-id">M-02</span>
+    <span class="t-title">不等式工具：一元二次、含参与基本不等式</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·预备知识 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">解一元二次不等式，并用对应抛物线的开口与零点解释解集。</span></li><li><span class="lname">课内基础</span><span class="lgoal">含参二次不等式按判别式与两根大小分类，写出完整解集。</span></li><li><span class="lname">高考综合</span><span class="lgoal">用基本不等式求最值，先验证一正二定三相等，指出取等条件不成立时的替代路径。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">拆项配凑与多次使用不等式时，核对各次等号能否同时成立。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-01-sets-logic.html">M-01</a></p>
+  <p class="t-act"><a href="./M-02-inequalities.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-03 函数概念与性质：定义域、单调、奇偶、对称、周期 必修·函数 批次2 数学 按分母、偶次根式、对数真数三条限制求定义域，判断两个函数是否同一函数，说出解析式的三种表示。 用定义法证明单调性与奇偶性，写出单调区间的规范表述。 抽象函数不等式先用单调性脱去 f，再与定义域取交集。 由对称性与周期性互相推出，判断两个性质能否共存及其约束。 M-02">
+  <div class="t-head">
+    <span class="t-id">M-03</span>
+    <span class="t-title">函数概念与性质：定义域、单调、奇偶、对称、周期</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·函数 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">按分母、偶次根式、对数真数三条限制求定义域，判断两个函数是否同一函数，说出解析式的三种表示。</span></li><li><span class="lname">课内基础</span><span class="lgoal">用定义法证明单调性与奇偶性，写出单调区间的规范表述。</span></li><li><span class="lname">高考综合</span><span class="lgoal">抽象函数不等式先用单调性脱去 f，再与定义域取交集。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">由对称性与周期性互相推出，判断两个性质能否共存及其约束。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-02-inequalities.html">M-02</a></p>
+  <p class="t-act"><a href="./M-03-function-properties.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-04 指数、对数、幂函数与比大小 必修·函数 批次2 数学 指数幂与根式互化，画出幂函数在不同指数下的图像轮廓。 使用对数运算律化简，写出指对函数的定义域、值域与过定点。 比大小先判同底、同指、可用中间量，再决定是否构造函数。 为比大小选择构造方式（取对数、作差、单调性），说明所选函数为何可用。 M-03">
+  <div class="t-head">
+    <span class="t-id">M-04</span>
+    <span class="t-title">指数、对数、幂函数与比大小</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·函数 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">指数幂与根式互化，画出幂函数在不同指数下的图像轮廓。</span></li><li><span class="lname">课内基础</span><span class="lgoal">使用对数运算律化简，写出指对函数的定义域、值域与过定点。</span></li><li><span class="lname">高考综合</span><span class="lgoal">比大小先判同底、同指、可用中间量，再决定是否构造函数。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">为比大小选择构造方式（取对数、作差、单调性），说明所选函数为何可用。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-03-function-properties.html">M-03</a></p>
+  <p class="t-act"><a href="./M-04-exp-log-power.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-05 分段函数的读图到跨段单调性与参数范围 必修·函数 批次1 数学 按分段点分别代入求值，读出每一段的表达式、端点归属与图像形状。 画出分段函数图像，写出值域，处理 f(f(a)) 型嵌套求值。 分段函数与方程、不等式结合时，逐段求解后按各段定义域筛选解。 每段都递增不等于整体递增：比较跨段两点，把跨段单调性转成参数不等式组，并给出反例。 M-03">
+  <div class="t-head">
+    <span class="t-id">M-05</span>
+    <span class="t-title">分段函数的读图到跨段单调性与参数范围</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·函数 · 批次 1 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">按分段点分别代入求值，读出每一段的表达式、端点归属与图像形状。</span></li><li><span class="lname">课内基础</span><span class="lgoal">画出分段函数图像，写出值域，处理 f(f(a)) 型嵌套求值。</span></li><li><span class="lname">高考综合</span><span class="lgoal">分段函数与方程、不等式结合时，逐段求解后按各段定义域筛选解。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">每段都递增不等于整体递增：比较跨段两点，把跨段单调性转成参数不等式组，并给出反例。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-03-function-properties.html">M-03</a></p>
+  <p class="t-act"><a href="./M-05-segment-function.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-06 导数与单调性、极值、零点 选择性必修·一元函数导数及其应用 批次1 数学 用求导公式与法则计算导数，写出曲线在某点的切线方程。 由导函数符号确定单调区间与极值，规范书写列表判断过程。 把零点个数问题转成极值与端点的比较，用图像确认结论。 隐零点问题：说明零点存在性、估计所在区间，并在不等式证明中回代消元。 M-05">
+  <div class="t-head">
+    <span class="t-id">M-06</span>
+    <span class="t-title">导数与单调性、极值、零点</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">选择性必修·一元函数导数及其应用 · 批次 1 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用求导公式与法则计算导数，写出曲线在某点的切线方程。</span></li><li><span class="lname">课内基础</span><span class="lgoal">由导函数符号确定单调区间与极值，规范书写列表判断过程。</span></li><li><span class="lname">高考综合</span><span class="lgoal">把零点个数问题转成极值与端点的比较，用图像确认结论。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">隐零点问题：说明零点存在性、估计所在区间，并在不等式证明中回代消元。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-05-segment-function.html">M-05</a></p>
+  <p class="t-act"><a href="./M-06-derivative-basics.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="todo" data-text="M-07 导数综合：恒成立、同构、放缩与双变量 选择性必修·一元函数导数及其应用 批次3 数学 建立切线与公切线的基本量关系，判断两条曲线能否相切。 把恒成立与存在性问题转成最值问题，写清取等与端点情形。 识别何时构造函数、何时同构，说明两种路径的判别信号。 放缩的合法性检验、双变量消元方向、极值点偏移的对称构造，并给出各自失效的反例。 M-06">
+  <div class="t-head">
+    <span class="t-id">M-07</span>
+    <span class="t-title">导数综合：恒成立、同构、放缩与双变量</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修·一元函数导数及其应用 · 批次 3 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">建立切线与公切线的基本量关系，判断两条曲线能否相切。</span></li><li><span class="lname">课内基础</span><span class="lgoal">把恒成立与存在性问题转成最值问题，写清取等与端点情形。</span></li><li><span class="lname">高考综合</span><span class="lgoal">识别何时构造函数、何时同构，说明两种路径的判别信号。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">放缩的合法性检验、双变量消元方向、极值点偏移的对称构造，并给出各自失效的反例。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-06-derivative-basics.html">M-06</a></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-08 三角函数与解三角形 必修·函数 / 必修·几何与代数 批次2 数学 用同角关系与诱导公式化简求值，画出单位圆定位各象限符号。 按四类入口选择和差倍半公式完成恒等变换；解三角形按边角路线选择，处理多三角形拼接。 由图像读相位、定单调区间、数交点个数，处理平移伸缩的顺序差异。 由图像与整段单调反求 ω 的取值范围；解三角形在定边或定角下求范围最值。 M-03">
+  <div class="t-head">
+    <span class="t-id">M-08</span>
+    <span class="t-title">三角函数与解三角形</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·函数 / 必修·几何与代数 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用同角关系与诱导公式化简求值，画出单位圆定位各象限符号。</span></li><li><span class="lname">课内基础</span><span class="lgoal">按四类入口选择和差倍半公式完成恒等变换；解三角形按边角路线选择，处理多三角形拼接。</span></li><li><span class="lname">高考综合</span><span class="lgoal">由图像读相位、定单调区间、数交点个数，处理平移伸缩的顺序差异。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">由图像与整段单调反求 ω 的取值范围；解三角形在定边或定角下求范围最值。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-03-function-properties.html">M-03</a></p>
+  <p class="t-act"><a href="./M-08-trig-triangle.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-09 平面向量与复数 必修·几何与代数 批次2 数学 完成向量加减、数乘与坐标运算，写出共线判定式；说出复数的实部虚部、共轭与模的含义。 计算数量积、投影向量、模与夹角，区分投影与投影向量。 在基底、坐标、投影、极化四种切入中选最省的一条，并说明理由。 用向量刻画三角形四心；复数轨迹区分定点圆与移动圆心，写出参数约束。 M-08">
+  <div class="t-head">
+    <span class="t-id">M-09</span>
+    <span class="t-title">平面向量与复数</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·几何与代数 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">完成向量加减、数乘与坐标运算，写出共线判定式；说出复数的实部虚部、共轭与模的含义。</span></li><li><span class="lname">课内基础</span><span class="lgoal">计算数量积、投影向量、模与夹角，区分投影与投影向量。</span></li><li><span class="lname">高考综合</span><span class="lgoal">在基底、坐标、投影、极化四种切入中选最省的一条，并说明理由。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">用向量刻画三角形四心；复数轨迹区分定点圆与移动圆心，写出参数约束。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-08-trig-triangle.html">M-08</a></p>
+  <p class="t-act"><a href="./M-09-vector-complex.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-10 数列：通项、求和与数列不等式 选择性必修·数列 批次2 数学 用等差等比的基本量公式求通项与前 n 项和。 处理前 n 项和的离散最值，判断 Sn 取最大时 n 的位置。 按差分、累加累乘、构造的判别信号选递推路径；按通项结构选求和方法，并说明为何其他方法不适用。 数列不等式先尝试精确求和，不能求和时做定向放缩并检验放缩方向；奇偶子列分支援引。 M-03">
+  <div class="t-head">
+    <span class="t-id">M-10</span>
+    <span class="t-title">数列：通项、求和与数列不等式</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">选择性必修·数列 · 批次 2 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用等差等比的基本量公式求通项与前 n 项和。</span></li><li><span class="lname">课内基础</span><span class="lgoal">处理前 n 项和的离散最值，判断 Sn 取最大时 n 的位置。</span></li><li><span class="lname">高考综合</span><span class="lgoal">按差分、累加累乘、构造的判别信号选递推路径；按通项结构选求和方法，并说明为何其他方法不适用。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">数列不等式先尝试精确求和，不能求和时做定向放缩并检验放缩方向；奇偶子列分支援引。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-03-function-properties.html">M-03</a></p>
+  <p class="t-act"><a href="./M-10-sequences.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-11 立体几何：位置关系、空间角距、球与截面 必修·立体几何初步 / 选择性必修·空间向量与立体几何 批次1 数学 由三视图或直观图还原几何体，计算表面积与体积。 按判定与性质定理链条证明平行、垂直关系，写明每一步依据；用基本事实判断点线面的相对位置。 空间角与距离用几何法与向量法各解一次，互校结果并解释差异来源。 外接球与内切球的球心定位、截面与翻折中的不变量，说明建系失效时的替代做法。 M-09">
+  <div class="t-head">
+    <span class="t-id">M-11</span>
+    <span class="t-title">立体几何：位置关系、空间角距、球与截面</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修·立体几何初步 / 选择性必修·空间向量与立体几何 · 批次 1 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">由三视图或直观图还原几何体，计算表面积与体积。</span></li><li><span class="lname">课内基础</span><span class="lgoal">按判定与性质定理链条证明平行、垂直关系，写明每一步依据；用基本事实判断点线面的相对位置。</span></li><li><span class="lname">高考综合</span><span class="lgoal">空间角与距离用几何法与向量法各解一次，互校结果并解释差异来源。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">外接球与内切球的球心定位、截面与翻折中的不变量，说明建系失效时的替代做法。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-09-vector-complex.html">M-09</a></p>
+  <p class="t-act"><a href="./M-11-solid-geometry.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="done" data-text="M-12 解析几何：直线圆与圆锥曲线 选择性必修·直线和圆的方程 / 圆锥曲线与方程 批次1 数学 写出直线方程的五种形式与圆的方程，由条件选形式并排除退化情形。 判断直线与圆、圆与圆的位置关系，求弦长与切线。 联立圆锥曲线与直线，用韦达定理处理中点、弦长、面积，先判判别式。 定点定值与存在性问题用设而不求建立参数恒等式；离心率与焦点三角形的几何转化；给出斜率不存在的补证路径。 M-11">
+  <div class="t-head">
+    <span class="t-id">M-12</span>
+    <span class="t-title">解析几何：直线圆与圆锥曲线</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">选择性必修·直线和圆的方程 / 圆锥曲线与方程 · 批次 1 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">写出直线方程的五种形式与圆的方程，由条件选形式并排除退化情形。</span></li><li><span class="lname">课内基础</span><span class="lgoal">判断直线与圆、圆与圆的位置关系，求弦长与切线。</span></li><li><span class="lname">高考综合</span><span class="lgoal">联立圆锥曲线与直线，用韦达定理处理中点、弦长、面积，先判判别式。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">定点定值与存在性问题用设而不求建立参数恒等式；离心率与焦点三角形的几何转化；给出斜率不存在的补证路径。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./M-11-solid-geometry.html">M-11</a></p>
+  <p class="t-act"><a href="./M-12-analytic-geometry.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="math" data-bucket="todo" data-text="M-13 计数原理与二项式定理 选择性必修·计数原理 批次3 数学 区分分类加法与分步乘法，先判有序无序再动笔。 有受限元素或位置时先安排最受限者，二项式通项定位指定项。 相邻成块、不相邻插空、分组分配三类模型互译，辨清组标签与同容量块。 用赋值法求系数和，区分二项式系数最大项与实际系数最大项。">
+  <div class="t-head">
+    <span class="t-id">M-13</span>
+    <span class="t-title">计数原理与二项式定理</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修·计数原理 · 批次 3 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">区分分类加法与分步乘法，先判有序无序再动笔。</span></li><li><span class="lname">课内基础</span><span class="lgoal">有受限元素或位置时先安排最受限者，二项式通项定位指定项。</span></li><li><span class="lname">高考综合</span><span class="lgoal">相邻成块、不相邻插空、分组分配三类模型互译，辨清组标签与同容量块。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">用赋值法求系数和，区分二项式系数最大项与实际系数最大项。</span></li></ul></details>
+  
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="math" data-bucket="todo" data-text="M-14 概率与统计：样本空间、分布与决策 必修·概率与统计 / 选择性必修·概率与统计 批次3 数学 写出样本空间，区分互斥、对立、独立与古典概型。 条件概率先缩小样本空间，再用全概率或贝叶斯公式。 列分布列算期望方差，用决策值比较方案；按独立性、放回规则选分布类型；读抽样设计与回归列联表，区分统计口径。 概率建模后的优化与递推；首次成功类问题用尾事件处理提前终止。 M-13">
+  <div class="t-head">
+    <span class="t-id">M-14</span>
+    <span class="t-title">概率与统计：样本空间、分布与决策</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">必修·概率与统计 / 选择性必修·概率与统计 · 批次 3 · 数学</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">写出样本空间，区分互斥、对立、独立与古典概型。</span></li><li><span class="lname">课内基础</span><span class="lgoal">条件概率先缩小样本空间，再用全概率或贝叶斯公式。</span></li><li><span class="lname">高考综合</span><span class="lgoal">列分布列算期望方差，用决策值比较方案；按独立性、放回规则选分布类型；读抽样设计与回归列联表，区分统计口径。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">概率建模后的优化与递推；首次成功类问题用尾事件处理提前终止。</span></li></ul></details>
+  <p class="t-pre">先修：<span class="pre-todo">M-13（未开始）</span></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<h2 class="group-title" id="g-physics"><span class="bar" aria-hidden="true"></span>物理主线（17 条）</h2>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-01 运动的描述与图像 必修1·机械运动与物理模型 批次2 物理 区分位移与路程、平均速度与瞬时速度，正确选取参考系。 用匀变速公式解分段运动，处理刹车类问题的有效时段。 读 v-t 与 x-t 图的斜率、面积、交点，把图像转成运动过程描述。 追及相遇先定有效时段再找根，判断相遇次数与临界间距。">
+  <div class="t-head">
+    <span class="t-id">P-01</span>
+    <span class="t-title">运动的描述与图像</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修1·机械运动与物理模型 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">区分位移与路程、平均速度与瞬时速度，正确选取参考系。</span></li><li><span class="lname">课内基础</span><span class="lgoal">用匀变速公式解分段运动，处理刹车类问题的有效时段。</span></li><li><span class="lname">高考综合</span><span class="lgoal">读 v-t 与 x-t 图的斜率、面积、交点，把图像转成运动过程描述。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">追及相遇先定有效时段再找根，判断相遇次数与临界间距。</span></li></ul></details>
+  
+  <p class="t-act"><a href="./P-01-kinematics-graphs.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-02 摩擦方向到动态平衡与临界 必修1·相互作用与运动规律 批次1 物理 画出重力、弹力、摩擦力，按接触面相对运动趋势判断摩擦方向。 共点力平衡用正交分解或矢量三角形求解，写清各力的来源。 动态平衡用图解法或三角形相似，判断哪些量单调变化、哪个位置取极值。 临界与极值：摩擦角、绳断、缓慢到临界的判据，并说明静摩擦上限未知时的处理。 P-01">
+  <div class="t-head">
+    <span class="t-id">P-02</span>
+    <span class="t-title">摩擦方向到动态平衡与临界</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修1·相互作用与运动规律 · 批次 1 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">画出重力、弹力、摩擦力，按接触面相对运动趋势判断摩擦方向。</span></li><li><span class="lname">课内基础</span><span class="lgoal">共点力平衡用正交分解或矢量三角形求解，写清各力的来源。</span></li><li><span class="lname">高考综合</span><span class="lgoal">动态平衡用图解法或三角形相似，判断哪些量单调变化、哪个位置取极值。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">临界与极值：摩擦角、绳断、缓慢到临界的判据，并说明静摩擦上限未知时的处理。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-01-kinematics-graphs.html">P-01</a></p>
+  <p class="t-act"><a href="./P-02-friction-balance.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-03 牛顿定律与连接体 必修1·相互作用与运动规律 批次2 物理 对单物体列牛顿第二定律方程，区分合力与某个外力。 整体法与隔离法互译，处理超重失重；区分绳、杆、弹簧的瞬时加速度差异。 多物体系统的内力外力划分，先判是否有相同加速度。 用三大观点（力、能、动量）的选用判据解释同一题的两种解法差异。 P-02">
+  <div class="t-head">
+    <span class="t-id">P-03</span>
+    <span class="t-title">牛顿定律与连接体</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修1·相互作用与运动规律 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">对单物体列牛顿第二定律方程，区分合力与某个外力。</span></li><li><span class="lname">课内基础</span><span class="lgoal">整体法与隔离法互译，处理超重失重；区分绳、杆、弹簧的瞬时加速度差异。</span></li><li><span class="lname">高考综合</span><span class="lgoal">多物体系统的内力外力划分，先判是否有相同加速度。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">用三大观点（力、能、动量）的选用判据解释同一题的两种解法差异。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-02-friction-balance.html">P-02</a></p>
+  <p class="t-act"><a href="./P-03-newton-systems.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-04 传送带共速前后的模型切换到板块相对滑动 必修1·相互作用与运动规律 批次1 物理 判断物块与传送带的相对运动方向，写出共速前的滑动摩擦力。 分段列运动学方程求共速时刻与位移，水平与倾斜传送带分别处理。 共速后先算维持带速所需静摩擦，再与最大静摩擦比较；只给动摩擦因数时不得自行补设最大静摩擦等于滑动摩擦。 板块模型用相对位移定划痕与生热，先判哪个事件先发生；推广到子弹打木块与滑块曲面的能量分配。 P-03">
+  <div class="t-head">
+    <span class="t-id">P-04</span>
+    <span class="t-title">传送带共速前后的模型切换到板块相对滑动</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修1·相互作用与运动规律 · 批次 1 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">判断物块与传送带的相对运动方向，写出共速前的滑动摩擦力。</span></li><li><span class="lname">课内基础</span><span class="lgoal">分段列运动学方程求共速时刻与位移，水平与倾斜传送带分别处理。</span></li><li><span class="lname">高考综合</span><span class="lgoal">共速后先算维持带速所需静摩擦，再与最大静摩擦比较；只给动摩擦因数时不得自行补设最大静摩擦等于滑动摩擦。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">板块模型用相对位移定划痕与生热，先判哪个事件先发生；推广到子弹打木块与滑块曲面的能量分配。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-03-newton-systems.html">P-03</a></p>
+  <p class="t-act"><a href="./P-04-friction-belt.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-05 曲线运动：运动合成、抛体与圆周临界 必修2·曲线运动与万有引力定律 批次2 物理 把实际速度分解到绳或杆方向，写出约束速度关系。 平抛运动分解为水平匀速与竖直自由落体，求落点与轨迹。 圆周运动用径向合力提供向心力，判绳、杆、轨道三类脱离条件。 平抛接圆周的衔接点速度传递，斜面与圆弧边界的多解筛选。 P-03">
+  <div class="t-head">
+    <span class="t-id">P-05</span>
+    <span class="t-title">曲线运动：运动合成、抛体与圆周临界</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修2·曲线运动与万有引力定律 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">把实际速度分解到绳或杆方向，写出约束速度关系。</span></li><li><span class="lname">课内基础</span><span class="lgoal">平抛运动分解为水平匀速与竖直自由落体，求落点与轨迹。</span></li><li><span class="lname">高考综合</span><span class="lgoal">圆周运动用径向合力提供向心力，判绳、杆、轨道三类脱离条件。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">平抛接圆周的衔接点速度传递，斜面与圆弧边界的多解筛选。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-03-newton-systems.html">P-03</a></p>
+  <p class="t-act"><a href="./P-05-curve-motion.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-06 万有引力与航天 必修2·曲线运动与万有引力定律 批次3 物理 用万有引力提供向心力写出圆轨道的基本关系。 由轨道半径与周期求中心天体质量，区分三个宇宙速度的适用对象。 变轨问题比较两次点火前后的速度与能量，说明追及需要改变轨道周期。 双星系统的共同质心与质量比；同一轨道上不同质量卫星的运动一致性。 P-05">
+  <div class="t-head">
+    <span class="t-id">P-06</span>
+    <span class="t-title">万有引力与航天</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修2·曲线运动与万有引力定律 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用万有引力提供向心力写出圆轨道的基本关系。</span></li><li><span class="lname">课内基础</span><span class="lgoal">由轨道半径与周期求中心天体质量，区分三个宇宙速度的适用对象。</span></li><li><span class="lname">高考综合</span><span class="lgoal">变轨问题比较两次点火前后的速度与能量，说明追及需要改变轨道周期。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">双星系统的共同质心与质量比；同一轨道上不同质量卫星的运动一致性。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-05-curve-motion.html">P-05</a></p>
+  <p class="t-act"><a href="./P-06-gravity-orbits.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-07 功与能：机车启动到机械能守恒 必修2·机械能及其守恒定律 批次2 物理 计算恒力做功与瞬时功率，判断力做正功还是负功。 用动能定理处理多过程，写清初末状态与各力做功。 机械能守恒先验证条件，再处理弹簧弹性势能与摩擦生热。 E-x 与 E-t 图像的斜率与面积含义；动力学与能量观点在同一题的结果互校。 P-03">
+  <div class="t-head">
+    <span class="t-id">P-07</span>
+    <span class="t-title">功与能：机车启动到机械能守恒</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修2·机械能及其守恒定律 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">计算恒力做功与瞬时功率，判断力做正功还是负功。</span></li><li><span class="lname">课内基础</span><span class="lgoal">用动能定理处理多过程，写清初末状态与各力做功。</span></li><li><span class="lname">高考综合</span><span class="lgoal">机械能守恒先验证条件，再处理弹簧弹性势能与摩擦生热。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">E-x 与 E-t 图像的斜率与面积含义；动力学与能量观点在同一题的结果互校。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-03-newton-systems.html">P-03</a></p>
+  <p class="t-act"><a href="./P-07-work-energy.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-08 动量：冲量、碰撞与反冲 选择性必修1·动量与动量守恒定律 批次3 物理 计算冲量与动量变化，用动量定理解释缓冲。 动量守恒的成立条件与方向性，碰撞后速度分离性校核。 完全弹性、非弹性、完全非弹性的能量差与恢复系数。 多阶段过程中动量与能量联立，判断哪一段动量守恒、哪一段机械能守恒。 P-07">
+  <div class="t-head">
+    <span class="t-id">P-08</span>
+    <span class="t-title">动量：冲量、碰撞与反冲</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">选择性必修1·动量与动量守恒定律 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">计算冲量与动量变化，用动量定理解释缓冲。</span></li><li><span class="lname">课内基础</span><span class="lgoal">动量守恒的成立条件与方向性，碰撞后速度分离性校核。</span></li><li><span class="lname">高考综合</span><span class="lgoal">完全弹性、非弹性、完全非弹性的能量差与恢复系数。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">多阶段过程中动量与能量联立，判断哪一段动量守恒、哪一段机械能守恒。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-07-work-energy.html">P-07</a></p>
+  <p class="t-act"><a href="./P-08-momentum-collisions.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-09 机械振动与机械波 选择性必修1·机械振动与机械波 批次3 物理 写出简谐运动的振幅、周期、频率与相位，用单摆周期公式估算。 区分波形图与振动图，由波形图读波长、由振动图读周期。 传播方向未知时的多解性，干涉加强与减弱的条件判定。 共振与受迫振动的能量输入，阻尼对频率与振幅的影响。 P-05">
+  <div class="t-head">
+    <span class="t-id">P-09</span>
+    <span class="t-title">机械振动与机械波</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">选择性必修1·机械振动与机械波 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">写出简谐运动的振幅、周期、频率与相位，用单摆周期公式估算。</span></li><li><span class="lname">课内基础</span><span class="lgoal">区分波形图与振动图，由波形图读波长、由振动图读周期。</span></li><li><span class="lname">高考综合</span><span class="lgoal">传播方向未知时的多解性，干涉加强与减弱的条件判定。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">共振与受迫振动的能量输入，阻尼对频率与振幅的影响。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-05-curve-motion.html">P-05</a></p>
+  <p class="t-act"><a href="./P-09-oscillation-waves.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-10 静电场：场强、电势、电容器与带电粒子 必修3·静电场 批次2 物理 用点电荷场强公式与叠加求合场强，判断库仑力方向。 由电场线判断电势高低与电势能变化，计算电场力做功。 平行板电容器固定 U 与固定 Q 两类动态分析，写清哪个量不变。 带电粒子在电场中分段运动，加速与偏转衔接处用能量与运动学互校。 P-03">
+  <div class="t-head">
+    <span class="t-id">P-10</span>
+    <span class="t-title">静电场：场强、电势、电容器与带电粒子</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修3·静电场 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用点电荷场强公式与叠加求合场强，判断库仑力方向。</span></li><li><span class="lname">课内基础</span><span class="lgoal">由电场线判断电势高低与电势能变化，计算电场力做功。</span></li><li><span class="lname">高考综合</span><span class="lgoal">平行板电容器固定 U 与固定 Q 两类动态分析，写清哪个量不变。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">带电粒子在电场中分段运动，加速与偏转衔接处用能量与运动学互校。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-03-newton-systems.html">P-03</a></p>
+  <p class="t-act"><a href="./P-10-electrostatics.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="done" data-text="P-11 恒定电流与电路分析 必修3·电路及其应用 批次2 物理 用闭合电路欧姆定律算端电压与输出功率。 识别串并联拓扑，用等势点法化简，判断断路与短路故障。 伏安法内外接选择与分压限流接法，分析系统误差方向。 含容电路稳定后无电流，动态分析中先判总电阻变化再逐级推。 P-10">
+  <div class="t-head">
+    <span class="t-id">P-11</span>
+    <span class="t-title">恒定电流与电路分析</span>
+    <span class="spacer"></span>
+    <span class="tag st-done">已验证</span>
+  </div>
+  <p class="t-meta">必修3·电路及其应用 · 批次 2 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用闭合电路欧姆定律算端电压与输出功率。</span></li><li><span class="lname">课内基础</span><span class="lgoal">识别串并联拓扑，用等势点法化简，判断断路与短路故障。</span></li><li><span class="lname">高考综合</span><span class="lgoal">伏安法内外接选择与分压限流接法，分析系统误差方向。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">含容电路稳定后无电流，动态分析中先判总电阻变化再逐级推。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-10-electrostatics.html">P-10</a></p>
+  <p class="t-act"><a href="./P-11-dc-circuits.html">阅读本讲 →</a></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-12 磁场：安培力、有界磁场与复合场 选择性必修2·磁场 批次3 物理 用左手定则判安培力与洛伦兹力方向，取有效长度算安培力。 由速度方向与洛伦兹力找圆心定半径，算圆周运动时间。 有界磁场用放缩圆与旋转圆找临界轨迹，确定最早出射条件。 组合场与叠加场的分段衔接，边界处速度连续；粒子仪器的速度选择与偏转条件。 P-10">
+  <div class="t-head">
+    <span class="t-id">P-12</span>
+    <span class="t-title">磁场：安培力、有界磁场与复合场</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修2·磁场 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用左手定则判安培力与洛伦兹力方向，取有效长度算安培力。</span></li><li><span class="lname">课内基础</span><span class="lgoal">由速度方向与洛伦兹力找圆心定半径，算圆周运动时间。</span></li><li><span class="lname">高考综合</span><span class="lgoal">有界磁场用放缩圆与旋转圆找临界轨迹，确定最早出射条件。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">组合场与叠加场的分段衔接，边界处速度连续；粒子仪器的速度选择与偏转条件。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-10-electrostatics.html">P-10</a></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-13 电磁感应：楞次定律到导轨滑杆 选择性必修2·电磁感应及其应用 批次3 物理 跟踪有符号磁通，用楞次定律判断感应电流方向。 用磁通变化率求电动势，按切割几何与开关状态分段。 线框进出磁场分阶段算功与热，画出等效电路与 i-t 图像；自感与互感的作用时段判断。 导轨滑杆的终端速度、临界条件与能量闭合，按目标量选牛顿、能量或动量定理。 P-12 P-11">
+  <div class="t-head">
+    <span class="t-id">P-13</span>
+    <span class="t-title">电磁感应：楞次定律到导轨滑杆</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修2·电磁感应及其应用 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">跟踪有符号磁通，用楞次定律判断感应电流方向。</span></li><li><span class="lname">课内基础</span><span class="lgoal">用磁通变化率求电动势，按切割几何与开关状态分段。</span></li><li><span class="lname">高考综合</span><span class="lgoal">线框进出磁场分阶段算功与热，画出等效电路与 i-t 图像；自感与互感的作用时段判断。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">导轨滑杆的终端速度、临界条件与能量闭合，按目标量选牛顿、能量或动量定理。</span></li></ul></details>
+  <p class="t-pre">先修：<span class="pre-todo">P-12（未开始）</span>、<a href="./P-11-dc-circuits.html">P-11</a></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-14 交变电流与变压器 选择性必修2·电磁振荡与电磁波 / 传感器 批次3 物理 区分瞬时值、峰值、有效值，按定义算正弦量的有效值。 理想变压器按匝数比推电压电流，远距离输电分回路记功率账。 传感器用标定曲线找阈值，判断测量范围与线性区。 LC 振荡的相位与能量转换，共振频率与外源频率匹配条件。 P-13">
+  <div class="t-head">
+    <span class="t-id">P-14</span>
+    <span class="t-title">交变电流与变压器</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修2·电磁振荡与电磁波 / 传感器 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">区分瞬时值、峰值、有效值，按定义算正弦量的有效值。</span></li><li><span class="lname">课内基础</span><span class="lgoal">理想变压器按匝数比推电压电流，远距离输电分回路记功率账。</span></li><li><span class="lname">高考综合</span><span class="lgoal">传感器用标定曲线找阈值，判断测量范围与线性区。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">LC 振荡的相位与能量转换，共振频率与外源频率匹配条件。</span></li></ul></details>
+  <p class="t-pre">先修：<span class="pre-todo">P-13（未开始）</span></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-15 热学：分子动理论、气体定律与第一定律 选择性必修3·固体液体和气体 / 热力学定律 批次3 物理 由微观量估算分子数与分子直径，判断内能变化方向。 列气体初末状态，按活塞或液柱约束选实验定律。 p-V 图上做功看面积，第一定律各项符号统一。 多过程循环的效率与净功计算，说明不可逆过程的方向性。 P-03">
+  <div class="t-head">
+    <span class="t-id">P-15</span>
+    <span class="t-title">热学：分子动理论、气体定律与第一定律</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修3·固体液体和气体 / 热力学定律 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">由微观量估算分子数与分子直径，判断内能变化方向。</span></li><li><span class="lname">课内基础</span><span class="lgoal">列气体初末状态，按活塞或液柱约束选实验定律。</span></li><li><span class="lname">高考综合</span><span class="lgoal">p-V 图上做功看面积，第一定律各项符号统一。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">多过程循环的效率与净功计算，说明不可逆过程的方向性。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-03-newton-systems.html">P-03</a></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-16 光学：折射全反射与光的波动性 选择性必修1·光及其应用 批次3 物理 用折射定律算折射角，写出全反射的临界角条件。 多界面光路逐面判断，处理视深与平行玻璃砖侧移。 从装置差异区分干涉、衍射与偏振，判断条纹间距变化。 测折射率与双缝波长的误差来源，说明近轴条件失效时的偏差。 P-09">
+  <div class="t-head">
+    <span class="t-id">P-16</span>
+    <span class="t-title">光学：折射全反射与光的波动性</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修1·光及其应用 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">用折射定律算折射角，写出全反射的临界角条件。</span></li><li><span class="lname">课内基础</span><span class="lgoal">多界面光路逐面判断，处理视深与平行玻璃砖侧移。</span></li><li><span class="lname">高考综合</span><span class="lgoal">从装置差异区分干涉、衍射与偏振，判断条纹间距变化。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">测折射率与双缝波长的误差来源，说明近轴条件失效时的偏差。</span></li></ul></details>
+  <p class="t-pre">先修：<a href="./P-09-oscillation-waves.html">P-09</a></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+<section class="track" data-subject="physics" data-bucket="todo" data-text="P-17 近代物理：光电效应、能级与核反应 选择性必修3·原子与原子核 / 波粒二象性 批次3 物理 写光电效应方程，由遏止电压图读逸出功与普朗克常量。 用能级差算跃迁光子频率与谱线条数。 配平核反应方程，用半衰期算剩余量与衰变次数。 由动量求德布罗意波长，说明宏观物体波动性不可观测的原因。 P-16">
+  <div class="t-head">
+    <span class="t-id">P-17</span>
+    <span class="t-title">近代物理：光电效应、能级与核反应</span>
+    <span class="spacer"></span>
+    <span class="tag st-todo">未开始</span>
+  </div>
+  <p class="t-meta">选择性必修3·原子与原子核 / 波粒二象性 · 批次 3 · 物理</p>
+  <details class="t-goals"><summary>四层目标摘要</summary><ul><li><span class="lname">前置补习</span><span class="lgoal">写光电效应方程，由遏止电压图读逸出功与普朗克常量。</span></li><li><span class="lname">课内基础</span><span class="lgoal">用能级差算跃迁光子频率与谱线条数。</span></li><li><span class="lname">高考综合</span><span class="lgoal">配平核反应方程，用半衰期算剩余量与衰变次数。</span></li><li><span class="lname">选读拓展</span><span class="lgoal">由动量求德布罗意波长，说明宏观物体波动性不可观测的原因。</span></li></ul></details>
+  <p class="t-pre">先修：<span class="pre-todo">P-16（未开始）</span></p>
+  <p class="t-act"><span class="t-none">未开始，暂无成品</span></p>
+</section>
+  </main>
+  <footer>
+    <p>总目录由 <code>node lecture_notes/scripts/build.mjs</code> 自动生成（数据源 <code>docs/handout/outline.json</code> + <code>state/progress.json</code>），不要手改。成品讲义见同目录各 HTML；状态以 <code>state/progress.json</code> 为准。</p>
+    <p>2026-12-09</p>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var state = { subject: 'all', status: 'all', q: '' };
+  var tracks = Array.prototype.slice.call(document.querySelectorAll('.track'));
+  var groupTitles = Array.prototype.slice.call(document.querySelectorAll('.group-title'));
+  var count = document.getElementById('count');
+  var input = document.getElementById('q');
+
+  function visible(el) { return el.style.display !== 'none'; }
+  function apply() {
+    var n = 0;
+    tracks.forEach(function (t) {
+      var ok = (state.subject === 'all' || t.dataset.subject === state.subject)
+        && (state.status === 'all' || t.dataset.bucket === state.status)
+        && (!state.q || t.dataset.text.toLowerCase().indexOf(state.q) !== -1);
+      t.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    groupTitles.forEach(function (g) {
+      var subj = g.id === 'g-math' ? 'math' : 'physics';
+      var any = tracks.some(function (t) {
+        return t.dataset.subject === subj && visible(t);
+      });
+      g.style.display = any ? '' : 'none';
+    });
+    count.textContent = '显示 ' + n + ' / ' + tracks.length + ' 条主线';
+  }
+  document.querySelectorAll('.fbtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.f;
+      state[key] = btn.dataset.v;
+      document.querySelectorAll('.fbtn[data-f="' + key + '"]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      apply();
+    });
+  });
+  input.addEventListener('input', function () {
+    state.q = input.value.trim().toLowerCase();
+    apply();
+  });
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+    } else if (e.key === 'Escape' && document.activeElement === input) {
+      input.value = '';
+      state.q = '';
+      apply();
+      input.blur();
+    }
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

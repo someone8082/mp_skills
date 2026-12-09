@@ -1,0 +1,72 @@
+<svg id="fig-p03-connected" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" role="img" aria-label="例 3 两类连接体示意图：左为水平推 A、B 共同加速 3 米每二次方秒、内力 15 牛；右为定滑轮连接体加速度异向但大小均为 4、绳拉力 12 牛" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p03-connected{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p03-connected text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p03-connected .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p03-connected .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p03-connected .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p03-connected .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-connected .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p03-connected .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p03-connected .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-connected .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p03-connected .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-connected .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p03-connected .fig-label{font-size:12px}
+#fig-p03-connected .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p03-connected .panel-title{font-size:12px;font-weight:600;fill:#141413}
+#fig-p03-connected .sub-note{font-size:11px;fill:#6b6a64}
+</style>
+<text class="panel-title" x="165" y="22" text-anchor="middle">左：共加速度连接体（水平推）</text>
+<line x1="24" y1="186" x2="310" y2="186" stroke="#6b6a64" stroke-width="1.4"/>
+<line x1="34.21" y1="186" x2="34.21" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="54.64" y1="186" x2="54.64" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="75.07" y1="186" x2="75.07" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="95.5" y1="186" x2="95.5" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="115.93" y1="186" x2="115.93" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="136.36" y1="186" x2="136.36" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="156.79" y1="186" x2="156.79" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="177.21" y1="186" x2="177.21" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="197.64" y1="186" x2="197.64" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="218.07" y1="186" x2="218.07" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="238.5" y1="186" x2="238.5" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="258.93" y1="186" x2="258.93" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="279.36" y1="186" x2="279.36" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<line x1="299.79" y1="186" x2="299.79" y2="193" stroke="#6b6a64" stroke-width="1"/>
+<rect x="102" y="142" width="56" height="44" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="130" y="168" text-anchor="middle" fill="#3d3d3a">A (2kg)</text>
+<rect x="158" y="142" width="72" height="44" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="194" y="168" text-anchor="middle" fill="#3d3d3a">B (3kg)</text>
+<line class="arrow" x1="44" y1="164" x2="100" y2="164" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="100,164 91.78,160.33 91.78,167.67" fill="#1B365D"/>
+<text class="fig-label" x="54" y="150" fill="#1B365D" font-size="11" text-anchor="start">F = 25 N</text>
+<line class="arrow" x1="120" y1="96" x2="210" y2="96" stroke="#1B365D" stroke-width="1.5"/>
+<polygon points="210,96 201.78,92.33 201.78,99.67" fill="#1B365D"/>
+<text class="fig-label" x="165" y="86" fill="#1B365D" font-size="11" text-anchor="middle">a = 3 m/s²（共向）</text>
+<line x1="158" y1="140" x2="158" y2="124" stroke="#8b4513" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text class="fig-label" x="158" y="118" text-anchor="middle" fill="#8b4513" font-size="11">内力 NAB = 15 N</text>
+<text class="sub-note" x="165" y="232" text-anchor="middle">粗糙地面 μ = 0.2（fA = 4 N，fB = 6 N）</text>
+<text class="sub-note" x="165" y="252" text-anchor="middle">整体求 a → 隔离 B 求内力 NAB</text>
+<line x1="336" y1="30" x2="336" y2="262" stroke="#d8d4c4" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="panel-title" x="506" y="22" text-anchor="middle">右：定滑轮连接体（加速度异向）</text>
+<rect x="376" y="118" width="180" height="12" fill="#e8e6dc" stroke="#504e49" stroke-width="1.2"/>
+<line x1="556" y1="118" x2="556" y2="255" stroke="#504e49" stroke-width="1.2"/>
+<line x1="556" y1="118" x2="564" y2="110" stroke="#504e49" stroke-width="1.6"/>
+<circle cx="564" cy="110" r="14" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.5"/>
+<circle cx="564" cy="110" r="2.5" fill="#3d3d3a"/>
+<rect x="415" y="78" width="66" height="40" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="448" y="102" text-anchor="middle" fill="#3d3d3a">A (3kg)</text>
+<rect x="553" y="181" width="50" height="38" rx="2" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1.4"/>
+<text class="fig-label" x="578" y="204" text-anchor="middle" fill="#3d3d3a">B (2kg)</text>
+<line x1="481" y1="96" x2="564" y2="96" stroke="#1B365D" stroke-width="1.6"/>
+<line x1="578" y1="110" x2="578" y2="181" stroke="#1B365D" stroke-width="1.6"/>
+<text class="fig-label" x="518" y="88" text-anchor="middle" fill="#1B365D" font-size="11">T = 12 N</text>
+<line class="arrow" x1="420" y1="62" x2="484" y2="62" stroke="#1B365D" stroke-width="1.5"/>
+<polygon points="484,62 475.78,58.33 475.78,65.67" fill="#1B365D"/>
+<text class="fig-label" x="452" y="52" fill="#1B365D" font-size="11" text-anchor="middle">aA = 4 m/s² →</text>
+<line class="arrow" x1="618" y1="174" x2="618" y2="224" stroke="#8b4513" stroke-width="1.5"/>
+<polygon points="618,224 621.67,215.78 614.33,215.78" fill="#8b4513"/>
+<text class="fig-label" x="624" y="206" fill="#8b4513" font-size="11" text-anchor="start">aB = 4 ↓</text>
+<text class="sub-note" x="462" y="156" text-anchor="middle">光滑桌面（T = mAa）</text>
+<text class="sub-note" x="462" y="246" text-anchor="middle">B 失重：T = 12 N &lt; mBg = 20 N</text>
+</svg>
