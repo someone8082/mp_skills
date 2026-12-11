@@ -1,0 +1,44 @@
+<svg id="fig-ac-transformer-test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 269" role="img" aria-label="图 2：左右交流电压表分别跨接原绕组和副绕组的端口，电阻接在副边。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-ac-transformer-test{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-ac-transformer-test text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-ac-transformer-test .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-ac-transformer-test .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-ac-transformer-test .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-ac-transformer-test .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-ac-transformer-test .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-ac-transformer-test .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-ac-transformer-test .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-ac-transformer-test .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-ac-transformer-test .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-ac-transformer-test .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-ac-transformer-test .fig-label{font-size:12px}
+#fig-ac-transformer-test .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-ac-transformer-test .wire{fill:none;stroke:#3d3d3a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#fig-ac-transformer-test .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2}
+#fig-ac-transformer-test .core{fill:none;stroke:#6b6a64;stroke-width:2.3}
+#fig-ac-transformer-test .node{fill:#3d3d3a}
+</style>
+<text x="134" y="27" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">原绕组 300 匝</text>
+<text x="373" y="27" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">副绕组 150 匝</text>
+<path class="wire" d="M 50 128 V 57 H 208 V 90 M 50 160 V 227 H 208 V 186"/>
+<path class="wire" d="M 136 57 V 128 M 136 160 V 227"/>
+<path class="wire" d="M 302 90 V 57 H 460 V 127 M 302 186 V 227 H 460 V 161"/>
+<path class="wire" d="M 375 57 V 128 M 375 160 V 227"/>
+<path class="wire" d="M 208 90 q 29 12 0 24 q 29 12 0 24 q 29 12 0 24 q 29 12 0 24"/>
+<path class="wire" d="M 302 90 q -29 12 0 24 q -29 12 0 24 q -29 12 0 24 q -29 12 0 24"/>
+<path class="core" d="M 246 92 V 184 M 263 92 V 184"/>
+<circle class="part" cx="50" cy="144" r="15"/>
+<path class="wire" d="M 41 144 q 4 -7 9 0 t 9 0"/>
+<circle class="part" cx="136" cy="144" r="15"/>
+<text x="136" y="149" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">V₁</text>
+<circle class="part" cx="375" cy="144" r="15"/>
+<text x="375" y="149" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">V₂</text>
+<rect class="part" x="452.5" y="127" width="15" height="34"/>
+<circle class="node" cx="136" cy="57" r="3.6"/>
+<circle class="node" cx="136" cy="227" r="3.6"/>
+<circle class="node" cx="375" cy="57" r="3.6"/>
+<circle class="node" cx="375" cy="227" r="3.6"/>
+<text x="50" y="250" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">低压交流源</text>
+<text x="460" y="250" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">待比较负载</text>
+</svg>

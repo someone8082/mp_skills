@@ -1,0 +1,93 @@
+<svg id="fig-probability-sample-space" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 294" role="img" aria-label="五行五列对应五个标签，非对角的二十个位置是有效有序样本点。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-probability-sample-space{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-probability-sample-space text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-probability-sample-space .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-probability-sample-space .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-probability-sample-space .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-probability-sample-space .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-sample-space .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-sample-space .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-probability-sample-space .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-sample-space .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-sample-space .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-sample-space .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-sample-space .fig-label{font-size:12px}
+#fig-probability-sample-space .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-probability-sample-space .grid{stroke:#d8d4c4;stroke-width:1}
+#fig-probability-sample-space .stroke{stroke:#504e49;stroke-width:1.5}
+#fig-probability-sample-space .strong{stroke:#1B365D;stroke-width:2.4}
+#fig-probability-sample-space .dashed{fill:none;stroke:#504e49;stroke-width:1.7;stroke-dasharray:5 4}
+#fig-probability-sample-space .solid{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+#fig-probability-sample-space .faint{fill:#e8e6dc;stroke:#d8d4c4;stroke-width:1}
+#fig-probability-sample-space .box{fill:#faf9f5;stroke:#504e49;stroke-width:1.4}
+#fig-probability-sample-space .open{fill:#faf9f5;stroke:#141413;stroke-width:1.4;stroke-dasharray:4 3}
+#fig-probability-sample-space .point{fill:#1B365D;stroke:#faf9f5;stroke-width:1.4}
+</style>
+<text class="fig-label" x="327" y="27" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">次张标签</text>
+<text class="fig-label" x="96" y="164" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">首张标签</text>
+<text class="fig-label" x="143" y="91" text-anchor="middle" fill="#3d3d3a" font-size="16">R₁</text>
+<text class="fig-label" x="199" y="55" text-anchor="middle" fill="#3d3d3a" font-size="16">R₁</text>
+<rect class="faint" x="167" y="68" width="64" height="36" rx="0"/>
+<line class="stroke" x1="191" y1="86" x2="207" y2="86"/>
+<rect class="box" x="231" y="68" width="64" height="36" rx="0"/>
+<circle class="solid" cx="263" cy="86" r="4.5"/>
+<rect class="box" x="295" y="68" width="64" height="36" rx="0"/>
+<circle class="solid" cx="327" cy="86" r="4.5"/>
+<rect class="box" x="359" y="68" width="64" height="36" rx="0"/>
+<circle class="solid" cx="391" cy="86" r="4.5"/>
+<rect class="box" x="423" y="68" width="64" height="36" rx="0"/>
+<circle class="solid" cx="455" cy="86" r="4.5"/>
+<text class="fig-label" x="143" y="127" text-anchor="middle" fill="#3d3d3a" font-size="16">R₂</text>
+<text class="fig-label" x="263" y="55" text-anchor="middle" fill="#3d3d3a" font-size="16">R₂</text>
+<rect class="box" x="167" y="104" width="64" height="36" rx="0"/>
+<circle class="solid" cx="199" cy="122" r="4.5"/>
+<rect class="faint" x="231" y="104" width="64" height="36" rx="0"/>
+<line class="stroke" x1="255" y1="122" x2="271" y2="122"/>
+<rect class="box" x="295" y="104" width="64" height="36" rx="0"/>
+<circle class="solid" cx="327" cy="122" r="4.5"/>
+<rect class="box" x="359" y="104" width="64" height="36" rx="0"/>
+<circle class="solid" cx="391" cy="122" r="4.5"/>
+<rect class="box" x="423" y="104" width="64" height="36" rx="0"/>
+<circle class="solid" cx="455" cy="122" r="4.5"/>
+<text class="fig-label" x="143" y="163" text-anchor="middle" fill="#3d3d3a" font-size="16">R₃</text>
+<text class="fig-label" x="327" y="55" text-anchor="middle" fill="#3d3d3a" font-size="16">R₃</text>
+<rect class="box" x="167" y="140" width="64" height="36" rx="0"/>
+<circle class="solid" cx="199" cy="158" r="4.5"/>
+<rect class="box" x="231" y="140" width="64" height="36" rx="0"/>
+<circle class="solid" cx="263" cy="158" r="4.5"/>
+<rect class="faint" x="295" y="140" width="64" height="36" rx="0"/>
+<line class="stroke" x1="319" y1="158" x2="335" y2="158"/>
+<rect class="box" x="359" y="140" width="64" height="36" rx="0"/>
+<circle class="solid" cx="391" cy="158" r="4.5"/>
+<rect class="box" x="423" y="140" width="64" height="36" rx="0"/>
+<circle class="solid" cx="455" cy="158" r="4.5"/>
+<text class="fig-label" x="143" y="199" text-anchor="middle" fill="#3d3d3a" font-size="16">B₁</text>
+<text class="fig-label" x="391" y="55" text-anchor="middle" fill="#3d3d3a" font-size="16">B₁</text>
+<rect class="box" x="167" y="176" width="64" height="36" rx="0"/>
+<circle class="solid" cx="199" cy="194" r="4.5"/>
+<rect class="box" x="231" y="176" width="64" height="36" rx="0"/>
+<circle class="solid" cx="263" cy="194" r="4.5"/>
+<rect class="box" x="295" y="176" width="64" height="36" rx="0"/>
+<circle class="solid" cx="327" cy="194" r="4.5"/>
+<rect class="faint" x="359" y="176" width="64" height="36" rx="0"/>
+<line class="stroke" x1="383" y1="194" x2="399" y2="194"/>
+<rect class="box" x="423" y="176" width="64" height="36" rx="0"/>
+<circle class="solid" cx="455" cy="194" r="4.5"/>
+<text class="fig-label" x="143" y="235" text-anchor="middle" fill="#3d3d3a" font-size="16">B₂</text>
+<text class="fig-label" x="455" y="55" text-anchor="middle" fill="#3d3d3a" font-size="16">B₂</text>
+<rect class="box" x="167" y="212" width="64" height="36" rx="0"/>
+<circle class="solid" cx="199" cy="230" r="4.5"/>
+<rect class="box" x="231" y="212" width="64" height="36" rx="0"/>
+<circle class="solid" cx="263" cy="230" r="4.5"/>
+<rect class="box" x="295" y="212" width="64" height="36" rx="0"/>
+<circle class="solid" cx="327" cy="230" r="4.5"/>
+<rect class="box" x="359" y="212" width="64" height="36" rx="0"/>
+<circle class="solid" cx="391" cy="230" r="4.5"/>
+<rect class="faint" x="423" y="212" width="64" height="36" rx="0"/>
+<line class="stroke" x1="447" y1="230" x2="463" y2="230"/>
+<circle class="solid" cx="209" cy="274" r="4.5"/>
+<text class="fig-label" x="225" y="279" text-anchor="start" fill="#3d3d3a" font-size="16">有效有序对</text>
+<line class="stroke" x1="338" y1="274" x2="354" y2="274"/>
+<text class="fig-label" x="369" y="279" text-anchor="start" fill="#3d3d3a" font-size="16">同一张不可重领</text>
+</svg>

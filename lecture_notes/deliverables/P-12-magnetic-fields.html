@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-12 磁场：安培力、有界磁场与复合场</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-12 磁场</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-07-derivative-advanced.html">M-07 · M-07 导数综合</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option><option value="./M-13-counting-binomial.html">M-13 · M-13 计数原理与二项式定理</option><option value="./M-14-probability-statistics.html">M-14 · M-14 概率与统计</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option><option value="./P-12-magnetic-fields.html" selected>P-12 · P-12 磁场</option><option value="./P-13-electromagnetic-induction.html">P-13 · P-13 电磁感应</option><option value="./P-14-ac-transformers.html">P-14 · P-14 交变电流与变压器</option><option value="./P-15-thermal-physics.html">P-15 · P-15 热学</option><option value="./P-16-optics.html">P-16 · P-16 光学</option><option value="./P-17-modern-physics.html">P-17 · P-17 近代物理</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-先取场内的有效长度">3.1 先取场内的有效长度</a></li><li><a class="lv3" href="#h4-3-2-找圆心-转动方向和实际圆心角">3.2 找圆心、转动方向和实际圆心角</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-定方向-放缩圆">4.1 定方向，放缩圆</a></li><li><a class="lv3" href="#h7-4-2-定半径-旋转入射方向">4.2 定半径，旋转入射方向</a></li><li><a class="lv3" href="#h8-4-3-圆形有界磁场与磁聚焦">4.3 圆形有界磁场与磁聚焦</a></li><li><a class="lv2" href="#h9-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h10-5-1-速度选择与磁分析">5.1 速度选择与磁分析</a></li><li><a class="lv3" href="#h11-5-2-多区段按事件顺序衔接">5.2 多区段按事件顺序衔接</a></li><li><a class="lv3" href="#h12-5-3-重力-电场与磁场叠加场中的匀速圆周运动">5.3 重力、电场与磁场叠加场中的匀速圆周运动</a></li><li><a class="lv2" href="#h13-六-自测">六、自测</a></li><li><a class="lv2" href="#h14-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-12 磁场：安培力、有界磁场与复合场</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-12</td></tr><tr><td>学科 / 模块</td><td>物理 · 选择性必修第二册</td></tr><tr><td>教材对照</td><td>人教版（2019）第一章「安培力与洛伦兹力」第 1–4 节，印刷页码未核验</td></tr><tr><td>先修</td><td><a href="P-10-electrostatics.html">P-10 静电场</a>的带电粒子分段运动；<a href="P-05-curve-motion.html">P-05 曲线运动</a>的向心加速度</td></tr><tr><td>建议课时</td><td>3 课时，依次读磁力与圆弧、边界临界、粒子仪器与分段</td></tr><tr><td>版本</td><td>v1.1 · 2026-12-11（增补 §4.3 圆形有界磁场磁聚焦与例 7、图 6，§5.3 重力+电+磁叠加场圆周运动与例 8、图 7 及本讲边界）</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h9-五-选读拓展">五、选读拓展</a></li><li><a href="#h13-六-自测">六、自测</a></li><li><a href="#h14-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>判场向、安培力和两种电荷的洛伦兹力方向</td><td>D1–D4</td></tr><tr><td>课内基础</td><td>用有效长度求安培力，从入口状态找圆心、圆弧和驻留时间</td><td>例 1、例 2、S1、S2</td></tr><tr><td>高考综合</td><td>比较直线与圆形边界事件，用放缩圆、旋转圆与磁聚焦求临界</td><td>例 3、例 4、例 7、S3</td></tr><tr><td>选读拓展</td><td>用方向条件选速、读质谱，处理分区场衔接与重力+电+磁叠加场圆周运动</td><td>例 5、例 6、例 8、S4</td></tr></tbody></table></div>
+<div class="note-editorial"><p><strong>本讲不做什么</strong>：不展开毕奥–萨伐尔定律积分求任意载流导线磁场；不做三维非匀强磁场（如磁瓶）的定量轨迹推导；不涉及相对论速度下的回旋加速器同步相稳原理与霍尔效应的微观散射机制。</p></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<p>以下纸面向右为 <math><mo>+</mo><mi>x</mi></math>、向上为 <math><mo>+</mo><mi>y</mi></math>、向外为 <math><mo>+</mo><mi>z</mi></math>。磁感线在任一点的切线方向给出磁场方向。直导线的磁场方向可用右手螺旋定则判断；多源磁场在同一点按矢量相加。安培力用常规电流方向；静止电荷在纯磁场中不受磁力。移动电荷满足</p>
+<div class="math-display"><math display="block"><mover accent="true"><mrow><mi>F</mi></mrow><mo stretchy="false">→</mo></mover><mo>=</mo><mi>q</mi><mover accent="true"><mrow><mi>v</mi></mrow><mo stretchy="false">→</mo></mover><mo>×</mo><mover accent="true"><mrow><mi>B</mi></mrow><mo stretchy="false">→</mo></mover><mo>。</mo></math></div>
+<p>用左手定则时，磁场的垂直分量指向手心，四指沿正电荷运动方向或常规电流方向，拇指给出受力。负电荷按正电荷结果反向。速度与磁场平行或反平行时磁力为零。</p>
+<section class="blk blk-practice" id="blk-0" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 向右的直导线长 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>m</mtext></math>，通向右的 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>A</mtext></math> 电流。匀强磁场 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>T</mtext></math> 向纸内，求安培力。</li><li><strong>D2</strong> 电荷向上运动，磁场向纸外。正、负电荷各受何方向的磁力？把速度改为向纸外后呢？</li><li><strong>D3</strong> 某粒子 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>/</mo><mi>m</mi><mo>=</mo><mn>8.0</mn><mspace width="0.278em"/><mtext>C/kg</mtext></math>，以 <math><mn>6.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 垂直进入 <math><mn>0.50</mn><mspace width="0.278em"/><mtext>T</mtext></math> 匀强磁场，且仅受磁力。求半径与角速度大小。</li><li><strong>D4</strong> 正粒子水平向右。磁场向纸外，电场向上。<math><mi>E</mi><mo>=</mo><mn>30</mn><mspace width="0.278em"/><mtext>V/m</mtext></math>，<math><mi>B</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>T</mtext></math>，求无偏转速率。若电场改为向下，还能沿原方向直行吗？</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：<math><mn>0.12</mn><mspace width="0.278em"/><mtext>N</mtext></math>，向上。<strong>缺口信号</strong>：只说正负方向，未说明用电流还是电子漂移方向。</li><li>D2：正电荷向右、负电荷向左，改为平行入射以后磁力为零。<strong>缺口信号</strong>：方向相同时，先用正电荷判方向，再为负电荷反向。</li><li>D3：<math><mn>1.5</mn><mspace width="0.278em"/><mtext>m</mtext></math>、<math><mn>4.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。用 <math><mi>ω</mi><mi>r</mi></math> 还原入射速率。<strong>缺口信号</strong>：若半径与速率无关，从径向方程先解出半径，再求角速度。</li><li>D4：<math><mn>60</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。电场改向后两个力同向，沿原方向无正速率解。<strong>缺口信号</strong>：若两问都套 <math><mi>E</mi><mo>/</mo><mi>B</mi></math>，先画两个力的方向再列平衡。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-先取场内的有效长度">3.1 先取场内的有效长度</h3>
+<p>匀强磁场内，通过同一稳恒电流的连续导线可以分段求力。每小段的力同该段的有向长度成线性关系，相加后只需场内的起点与终点。若有几段互不连通地处在场内，应分别取有向位移。场强随位置变化时需分段用各处的场强。依据教材 §1.1 和方法卡 p11-ampere。</p>
+<section class="blk blk-concept" id="blk-1" data-kind="concept" data-label="解题步骤：弯线的安培力">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：弯线的安培力</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：有折线导线、只有部分落在场内或有闭合回路。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（标场内起止）</strong> 标常规电流方向、匀强场边界及各段有向长度。 2. <strong>第二步（投影求力）</strong> 对场内长度取垂直于磁场的投影，计算各段的力或先加有效长度。 3. <strong>第三步（判力方向）</strong> 用左手定则判方向，再分清合力与力矩。</li><li><strong>分岔判据</strong>：整圈在同一匀强场中，有效长度为零；各段仍可能受力并有力矩。</li><li><strong>收尾检验</strong>：厘米换米，平行段安培力为零，逐段求力须与合力一致。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-2" data-kind="example" data-label="例 1：由折线端点还原受力（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-sub">：由折线端点还原受力（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>匀强场 <math><mi>B</mi><mo>=</mo><mn>0.40</mn><mspace width="0.278em"/><mtext>T</mtext></math> 向上。细导线在场内从 A 先向右走 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 到 C，再向上走 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>cm</mtext></math> 到 D。同一 <math><mn>3.0</mn><mspace width="0.278em"/><mtext>A</mtext></math> 电流依次经过 A、C、D，返回支路远离磁场。求该段导线的合安培力。若改为整个 A–C–D–A 三角线圈均在这同一磁场中，合力怎样变化？</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-effective-length" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" role="img" aria-label="电流从 A 到 C 再到 D，磁场向上，竖直段不受安培力。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-effective-length{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-effective-length text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-effective-length .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-effective-length .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-effective-length .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-effective-length .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-effective-length .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-effective-length .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-effective-length .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-effective-length .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-effective-length .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-effective-length .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-effective-length .fig-label{font-size:12px}
+#fig-p12-effective-length .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="arrow" x1="170" y1="232" x2="290" y2="232" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290,232 282.7,228.74 282.7,235.26" fill="#1B365D"/>
+<line class="arrow" x1="290" y1="232" x2="290" y2="72" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290,72 286.74,79.3 293.26,79.3" fill="#1B365D"/>
+<line x1="170" y1="232" x2="290" y2="72" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="170" cy="232" r="4" fill="#1B365D"/>
+<circle cx="290" cy="232" r="4" fill="#1B365D"/>
+<circle cx="290" cy="72" r="4" fill="#1B365D"/>
+<text x="154" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">A</text>
+<text x="299" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">C</text>
+<text x="303" y="68" text-anchor="start" style="font-size:17px;fill:#3d3d3a">D</text>
+<text x="211" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">3.0 cm</text>
+<text x="313" y="156" text-anchor="start" style="font-size:17px;fill:#3d3d3a">4.0 cm</text>
+<line class="arrow" x1="464" y1="160" x2="464" y2="80" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="464,80 460.74,87.3 467.26,87.3" fill="#504e49"/>
+<text x="446" y="186" text-anchor="start" style="font-size:17px;fill:#3d3d3a">磁场 B 向上</text>
+</svg></div><figcaption>图 1：电流从 A 经 C 到 D，竖段与磁场平行</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（标场内起止）</strong> 整段的有效长度矢量从 A 指到 D，水平分量向右，长度 <math><mn>0.030</mn><mspace width="0.278em"/><mtext>m</mtext></math>。</p>
+<p><strong>第二步（投影求力）</strong> 磁场沿竖直方向，只留水平有效分量，得 <math><mn>0.036</mn><mspace width="0.278em"/><mtext>N</mtext></math>。</p>
+<p><strong>第三步（判力方向）</strong> 右向电流、上向磁场给出纸外的力。闭合线圈再计入 D 到 A，该边的水平分量各向相反，力相消，合力为零。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>分别计算时，AC 给出 <math><mn>0.036</mn><mspace width="0.278em"/><mtext>N</mtext></math> 向外，CD 受力为零，DA 的水平分量给出等大的纸内力。磁电式电表利用线圈在磁场中受到的力矩偏转，合力为零仍可产生转动。线圈的几何与场分布会影响偏转和电流之间的关系。</p></div></div>
+</section>
+<h3 id="h4-3-2-找圆心-转动方向和实际圆心角">3.2 找圆心、转动方向和实际圆心角</h3>
+<p>在单一匀强磁场中，只受磁力且速度始终垂直于磁场时，磁力不做功，粒子速率恒定。非相对论模型中，<math><mi>r</mi><mo>=</mo><mi>m</mi><mi>v</mi><mo>/</mo><mo>(</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>)</mo></math>，<math><mi>ω</mi><mo>=</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>/</mo><mi>m</mi></math>，周期 <math><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>/</mo><mi>ω</mi></math>。若速度有平行分量，该分量恒定，垂直分运动为圆，合轨迹可能是螺旋线。</p>
+<section class="blk blk-concept" id="blk-3" data-kind="concept" data-label="解题步骤：有边界的磁场圆弧">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：有边界的磁场圆弧</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：入射点与边界已知，需要首次出界点、速度或时间。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（判磁力和圆心）</strong> 从入口沿入射磁力方向走一个半径，即为圆心。 2. <strong>第二步（筛选边界与弧）</strong> 找各边候选交点，以规定转向从初态向前扫描。 3. <strong>第三步（求速度和时间）</strong> 速度沿走到的圆弧切线，时间为实际转角除以角速度。</li><li><strong>分岔判据</strong>：相同弦长可以对应长弧或短弧。电荷换号后须重判转向。</li><li><strong>收尾检验</strong>：实际弧段全在有效场区，出射速度指向外侧；根须与运动方向一致。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-4" data-kind="example" data-label="例 2：同一边界为什么走长弧（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-sub">：同一边界为什么走长弧（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>匀强磁场占据 <math><mi>y</mi><mo>&gt;</mo><mn>0</mn></math>，方向垂直纸面向内。正粒子从原点以与 <math><mo>+</mo><mi>x</mi></math> 成 <math><msup><mn>30</mn><mo>°</mo></msup></math> 的方向入射，速度仰向上方。同一模型的速率为 <math><mn>5.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，角速度大小为 <math><mn>5.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。忽略其他力。求首次回到边界的位置、驻留时间与出射方向。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-half-plane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 314" role="img" aria-label="正粒子从 O 逆时针沿上半平面内长弧到达左侧边界。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-half-plane{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-half-plane text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-half-plane .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-half-plane .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-half-plane .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-half-plane .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-half-plane .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-half-plane .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-half-plane .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-half-plane .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-half-plane .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-half-plane .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-half-plane .fig-label{font-size:12px}
+#fig-p12-half-plane .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="78" y1="272" x2="557" y2="272" stroke="#3d3d3a" stroke-width="1.5"/>
+<polyline points="352,272 356.552,269.226 360.966,266.238 365.234,263.043 369.344,259.649 373.289,256.063 377.058,252.294 380.644,248.35 384.038,244.239 387.233,239.972 390.22,235.557 392.995,231.005 395.55,226.327 397.879,221.532 399.977,216.631 401.84,211.637 403.463,206.559 404.843,201.41 405.976,196.201 406.86,190.944 407.493,185.651 407.873,180.334 408,175.005 407.873,169.676 407.493,164.359 406.86,159.066 405.976,153.809 404.843,148.6 403.463,143.451 401.84,138.374 399.977,133.379 397.879,128.479 395.55,123.684 392.995,119.005 390.22,114.453 387.233,110.039 384.038,105.771 380.644,101.661 377.058,97.716 373.289,93.947 369.344,90.361 365.234,86.967 360.966,83.773 356.552,80.785 352,78.01 347.321,75.456 342.526,73.126 337.626,71.028 332.632,69.165 327.554,67.542 322.405,66.162 317.196,65.029 311.939,64.145 306.646,63.512 301.329,63.132 296,63.005 290.671,63.132 285.354,63.512 280.061,64.145 274.804,65.029 269.595,66.162 264.446,67.542 259.368,69.165 254.374,71.028 249.474,73.126 244.679,75.456 240,78.01 235.448,80.785 231.034,83.773 226.766,86.967 222.656,90.361 218.711,93.947 214.942,97.716 211.356,101.661 207.962,105.771 204.767,110.039 201.78,114.453 199.005,119.005 196.45,123.684 194.121,128.479 192.023,133.379 190.16,138.374 188.537,143.451 187.157,148.6 186.024,153.809 185.14,159.066 184.507,164.359 184.127,169.676 184,175.005 184.127,180.334 184.507,185.651 185.14,190.944 186.024,196.201 187.157,201.41 188.537,206.559 190.16,211.637 192.023,216.631 194.121,221.532 196.45,226.327 199.005,231.005 201.78,235.557 204.767,239.972 207.962,244.239 211.356,248.35 214.942,252.294 218.711,256.063 222.656,259.649 226.766,263.043 231.034,266.238 235.448,269.226 240,272" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<line x1="352" y1="272" x2="296" y2="175.005" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line class="arrow" x1="352" y1="272" x2="410.24" y2="238.4" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="410.24,238.4 402.28,239.22 405.54,244.88" fill="#1B365D"/>
+<line class="arrow" x1="240" y1="272" x2="290.4" y2="300" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290.4,300 285.6,293.6 282.43,299.3" fill="#1B365D"/>
+<circle cx="352" cy="272" r="4" fill="#1B365D"/>
+<circle cx="240" cy="272" r="4" fill="#1B365D"/>
+<circle cx="296" cy="175.005" r="4" fill="#1B365D"/>
+<text x="360" y="296" text-anchor="start" style="font-size:17px;fill:#3d3d3a">O</text>
+<text x="205" y="297" text-anchor="start" style="font-size:17px;fill:#3d3d3a">出射点</text>
+<text x="306" y="187" text-anchor="start" style="font-size:17px;fill:#3d3d3a">圆心</text>
+<text x="442" y="58" text-anchor="start" style="font-size:17px;fill:#3d3d3a">磁场向纸内</text>
+</svg></div><figcaption>图 2：正粒子逆时针走长弧，先回到左侧边界</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（判磁力和圆心）</strong> 磁力在入射切线的左侧，圆半径 <math><mn>1.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>。圆心坐标是 <math><mo>(</mo><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo>,</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>/</mo><mn>2</mn><mo>)</mo></math>，用米计。</p>
+<p><strong>第二步（筛选边界与弧）</strong> 圆和边界的两个交点横坐标分别是 <math><mn>0</mn><mo>,</mo><mo>−</mo><mn>1.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>。两点间小圆心角为 <math><msup><mn>60</mn><mo>°</mo></msup></math>，但入射时粒子逆时针向上走，边界下方的短弧不可用。</p>
+<p><strong>第三步（求速度和时间）</strong> 实际转过 <math><msup><mn>300</mn><mo>°</mo></msup></math>，得 <math><mi>t</mi><mo>=</mo><mi>π</mi><mo>/</mo><mn>3</mn><mspace width="0.278em"/><mtext>s</mtext></math>。返回边界时速度朝右下，与正横轴成 <math><msup><mn>30</mn><mo>°</mo></msup></math> 的下倾角。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>将速度方向从 <math><msup><mn>30</mn><mo>°</mo></msup></math> 逆时针转到 <math><msup><mn>330</mn><mo>°</mo></msup></math>，得到右下的方向。圆的下侧短弧通过 <math><mi>y</mi><mo>&lt;</mo><mn>0</mn></math>，不能作为这一段的运动轨迹。</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-定方向-放缩圆">4.1 定方向，放缩圆</h3>
+<p>固定入射点、方向、电荷和磁场时，改变速率只会按同一法向移动圆心并改变半径。先以相切确定能到达边界的阈值，再检查切点处是否真正离开。</p>
+<section class="blk blk-concept" id="blk-5" data-kind="concept" data-label="解题步骤：平行边界的放缩">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：平行边界的放缩</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：固定入射方向，速度变化，问能否穿过对边及临界值。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（写轨迹分量）</strong> 由磁力确定朝哪侧弯曲，以转角写横向进深。 2. <strong>第二步（先达性后事件）</strong> 求最大进深，与条带宽比较。 3. <strong>第三步（保留首交）</strong> 达到对边时取最小正转角，并查边界处法向速度。</li><li><strong>分岔判据</strong>：到达与穿过的等号可不同；相切时沿圆运动的后续点可能仍在场内。</li><li><strong>收尾检验</strong>：时长和切线从同一首交点读出，阈值两侧分别代回。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-6" data-kind="example" data-label="例 3：触到右边界和穿越右边界（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-sub">：触到右边界和穿越右边界（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>向纸外的匀强磁场占据 <math><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1.20</mn><mspace width="0.278em"/><mtext>m</mtext></math>，纵向无限。本题规定相切时把场内轨迹延拓至切点后，只有进入对侧才算穿越。正粒子从原点沿 <math><mo>+</mo><mi>x</mi></math> 入射，角速度大小恒为 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。分别考虑 <math><mn>4.0</mn></math>、<math><mn>4.8</mn></math> 和 <math><mn>8.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，判是否穿过右边界。若能穿越，求首次位置与时长。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-scaled-arcs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 354" role="img" aria-label="同一条带中，半径 1.0 米回返，1.2 米相切，2.0 米首次穿越。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-scaled-arcs{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-scaled-arcs text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-scaled-arcs .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-scaled-arcs .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-scaled-arcs .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-scaled-arcs .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-scaled-arcs .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-scaled-arcs .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-scaled-arcs .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-scaled-arcs .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-scaled-arcs .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-scaled-arcs .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-scaled-arcs .fig-label{font-size:12px}
+#fig-p12-scaled-arcs .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="120" y1="31" x2="120" y2="343" stroke="#3d3d3a" stroke-width="1.5"/>
+<line x1="254.4" y1="31" x2="254.4" y2="343" stroke="#3d3d3a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="120,57 123.198,57.046 126.394,57.183 129.584,57.411 132.767,57.73 135.939,58.14 139.098,58.64 142.242,59.231 145.368,59.911 148.472,60.68 151.554,61.537 154.61,62.482 157.638,63.513 160.634,64.631 163.598,65.834 166.526,67.121 169.417,68.491 172.267,69.944 175.074,71.476 177.837,73.089 180.552,74.78 183.218,76.547 185.832,78.39 188.393,80.307 190.897,82.296 193.344,84.356 195.732,86.485 198.057,88.681 200.319,90.943 202.515,93.268 204.644,95.656 206.704,98.103 208.693,100.607 210.61,103.168 212.453,105.782 214.22,108.448 215.911,111.163 217.524,113.926 219.056,116.733 220.509,119.583 221.879,122.474 223.166,125.402 224.369,128.366 225.487,131.362 226.518,134.39 227.463,137.446 228.32,140.528 229.089,143.632 229.769,146.758 230.36,149.902 230.86,153.061 231.27,156.233 231.589,159.416 231.817,162.606 231.954,165.802 232,169 231.954,172.198 231.817,175.394 231.589,178.584 231.27,181.767 230.86,184.939 230.36,188.098 229.769,191.242 229.089,194.368 228.32,197.472 227.463,200.554 226.518,203.61 225.487,206.638 224.369,209.634 223.166,212.598 221.879,215.526 220.509,218.417 219.056,221.267 217.524,224.074 215.911,226.837 214.22,229.552 212.453,232.218 210.61,234.832 208.693,237.393 206.704,239.897 204.644,242.344 202.515,244.732 200.319,247.057 198.057,249.319 195.732,251.515 193.344,253.644 190.897,255.704 188.393,257.693 185.832,259.61 183.218,261.453 180.552,263.22 177.837,264.911 175.074,266.524 172.267,268.056 169.417,269.509 166.526,270.879 163.598,272.166 160.634,273.369 157.638,274.487 154.61,275.518 151.554,276.463 148.472,277.32 145.368,278.089 142.242,278.769 139.098,279.36 135.939,279.86 132.767,280.27 129.584,280.589 126.394,280.817 123.198,280.954 120,281" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="120,57 123.838,57.055 127.673,57.219 131.501,57.493 135.32,57.876 139.127,58.368 142.918,58.968 146.691,59.677 150.441,60.493 154.167,61.415 157.865,62.444 161.532,63.578 165.165,64.816 168.761,66.157 172.318,67.601 175.832,69.145 179.3,70.79 182.72,72.532 186.089,74.372 189.404,76.307 192.662,78.336 195.861,80.457 198.998,82.668 202.071,84.968 205.077,87.355 208.013,89.827 210.878,92.382 213.668,95.017 216.383,97.732 219.018,100.522 221.573,103.387 224.045,106.323 226.432,109.329 228.732,112.402 230.943,115.539 233.064,118.738 235.093,121.996 237.028,125.311 238.868,128.68 240.61,132.1 242.255,135.568 243.799,139.082 245.243,142.639 246.584,146.235 247.822,149.868 248.956,153.535 249.985,157.233 250.907,160.959 251.723,164.709 252.432,168.482 253.032,172.273 253.524,176.08 253.907,179.899 254.181,183.727 254.345,187.562 254.4,191.4 254.345,195.238 254.181,199.073 253.907,202.901 253.524,206.72 253.032,210.527 252.432,214.318 251.723,218.091 250.907,221.841 249.985,225.567 248.956,229.265 247.822,232.932 246.584,236.565 245.243,240.161 243.799,243.718 242.255,247.232 240.61,250.7 238.868,254.12 237.028,257.489 235.093,260.804 233.064,264.062 230.943,267.261 228.732,270.398 226.432,273.471 224.045,276.477 221.573,279.413 219.018,282.278 216.383,285.068 213.668,287.783 210.878,290.418 208.013,292.973 205.077,295.445 202.071,297.832 198.998,300.132 195.861,302.343 192.662,304.464 189.404,306.493 186.089,308.428 182.72,310.268 179.3,312.01 175.832,313.655 172.318,315.199 168.761,316.643 165.165,317.984 161.532,319.222 157.865,320.356 154.167,321.385 150.441,322.307 146.691,323.123 142.918,323.832 139.127,324.432 135.32,324.924 131.501,325.307 127.673,325.581 123.838,325.745 120,325.8" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<polyline points="120,57 121.31,57.004 122.621,57.015 123.931,57.034 125.241,57.061 126.551,57.096 127.861,57.138 129.17,57.188 130.479,57.245 131.788,57.31 133.097,57.383 134.404,57.464 135.712,57.552 137.019,57.647 138.325,57.751 139.631,57.862 140.936,57.981 142.24,58.107 143.544,58.241 144.846,58.382 146.148,58.531 147.449,58.688 148.749,58.853 150.048,59.025 151.346,59.204 152.643,59.391 153.939,59.586 155.234,59.788 156.527,59.998 157.82,60.216 159.111,60.441 160.4,60.673 161.688,60.913 162.975,61.161 164.26,61.416 165.544,61.679 166.827,61.949 168.107,62.227 169.386,62.512 170.663,62.805 171.939,63.105 173.213,63.412 174.485,63.727 175.755,64.05 177.023,64.38 178.289,64.717 179.554,65.062 180.816,65.414 182.076,65.773 183.334,66.14 184.59,66.514 185.843,66.896 187.095,67.285 188.344,67.681 189.591,68.084 190.835,68.495 192.077,68.913 193.316,69.338 194.553,69.771 195.788,70.211 197.02,70.657 198.249,71.112 199.475,71.573 200.699,72.041 201.92,72.517 203.138,73 204.354,73.49 205.566,73.987 206.776,74.491 207.982,75.002 209.186,75.52 210.386,76.046 211.584,76.578 212.778,77.117 213.969,77.663 215.157,78.217 216.342,78.777 217.523,79.344 218.701,79.918 219.876,80.499 221.047,81.086 222.215,81.681 223.379,82.282 224.54,82.89 225.697,83.505 226.85,84.127 228,84.755 229.147,85.391 230.289,86.032 231.428,86.681 232.563,87.336 233.694,87.998 234.821,88.666 235.944,89.341 237.063,90.023 238.178,90.711 239.289,91.406 240.396,92.107 241.499,92.814 242.598,93.528 243.693,94.249 244.783,94.975 245.869,95.709 246.951,96.448 248.029,97.194 249.102,97.946 250.17,98.704 251.234,99.469 252.294,100.24 253.349,101.017 254.4,101.8" fill="none" stroke="#1B365D" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="120" cy="57" r="4" fill="#1B365D"/>
+<circle cx="254.4" cy="191.4" r="4" fill="#8b4513"/>
+<circle cx="254.4" cy="101.8" r="4" fill="#1B365D"/>
+<text x="98" y="24" text-anchor="start" style="font-size:17px;fill:#3d3d3a">入口</text>
+<text x="272" y="107" text-anchor="start" style="font-size:17px;fill:#3d3d3a">8.0 m/s · 穿越</text>
+<text x="272" y="196" text-anchor="start" style="font-size:17px;fill:#8b4513">4.8 m/s · 相切</text>
+<text x="18" y="305" text-anchor="start" style="font-size:17px;fill:#3d3d3a">4.0 m/s · 回返</text>
+<text x="275" y="270" text-anchor="start" style="font-size:17px;fill:#3d3d3a">右边界 x = 1.20 m</text>
+</svg></div><figcaption>图 3：固定入口与速度方向，三种半径分别对应回返、相切与穿越</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（写轨迹分量）</strong> 磁力初始朝下，顺时针转角用 <math><mi>β</mi></math> 表示，<math><mi>r</mi><mo>=</mo><mi>v</mi><mo>/</mo><mi>ω</mi></math>。在场内有</p>
+<div class="math-display"><math display="block"><mi>x</mi><mo>=</mo><mi>r</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi><mo>,</mo><mspace width="2em"/><mi>y</mi><mo>=</mo><mo>−</mo><mi>r</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>β</mi><mo>)</mo><mo>。</mo></math></div>
+<p><strong>第二步（先达性后事件）</strong> 最大进深为 <math><mi>r</mi></math>。三种速度对应半径 <math><mn>1.0</mn></math>、<math><mn>1.2</mn></math>、<math><mn>2.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>。第一种到不了右边界，第二种恰触到但回到场内。</p>
+<p><strong>第三步（保留首交）</strong> 第三种首次到右边界的角满足 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi><mo>=</mo><mn>0.60</mn></math>，取 <math><mn>0</mn><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mi>π</mi><mo>/</mo><mn>2</mn></math> 的根。此刻 <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>β</mi><mo>=</mo><mn>0.80</mn></math>，所以纵坐标 <math><mo>−</mo><mn>0.40</mn><mspace width="0.278em"/><mtext>m</mtext></math>，时间约 <math><mn>0.161</mn><mspace width="0.278em"/><mtext>s</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>将点 <math><mo>(</mo><mn>1.2</mn><mo>,</mo><mo>−</mo><mn>0.4</mn><mo>)</mo></math> 代入半径为 2、圆心在 <math><mo>(</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>)</mo></math> 的圆，距离平方为 4。速度的横分量为 <math><mn>6.4</mn><mspace width="0.278em"/><mtext>m/s</mtext><mo>&gt;</mo><mn>0</mn></math>。临界的横向速度为零，横向坐标达到局部最大，下一小段朝左。</p></div></div>
+</section>
+<h3 id="h7-4-2-定半径-旋转入射方向">4.2 定半径，旋转入射方向</h3>
+<p>保持速率和磁场不变时，旋转入射方向相当于沿以入口为中心的圆移动轨迹圆心。几何最大进深只用于排除不可达情形，仍须检查该点在首次出界以前能否走到。</p>
+<section class="blk blk-concept" id="blk-7" data-kind="concept" data-label="解题步骤：有限入射角下筛选首交">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：有限入射角下筛选首交</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给定速率与入射角区间，要求可穿越的角或最早事件。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（把圆心参数化）</strong> 明确角从哪条射线量起，以入射速度和磁力确定圆心坐标。 2. <strong>第二步（比较最大进深）</strong> 用圆心横坐标加半径给最右点，求能穿越的角区间。 3. <strong>第三步（筛转角和时刻）</strong> 从入口沿实际转向求第一次正角的解，核对途中是否先撞另一边界。</li><li><strong>分岔判据</strong>：候选角落在限制区间外时舍去；相切时法向速度为零，要判其后的方向。</li><li><strong>收尾检验</strong>：角的允许区间和等号都回代，计算时间时用弧度。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-8" data-kind="example" data-label="例 4：角度受限时的旋转圆（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-sub">：角度受限时的旋转圆（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>条带在 <math><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1.70</mn><mspace width="0.278em"/><mtext>m</mtext></math>，磁场向纸内。正粒子从原点入射，速度方向从 <math><mo>−</mo><mi>y</mi></math> 朝 <math><mo>+</mo><mi>x</mi></math> 偏转角 <math><mi>α</mi></math>，允许区间是 <math><mo>[</mo><msup><mn>30</mn><mo>°</mo></msup><mo>,</mo><msup><mn>60</mn><mo>°</mo></msup><mo>]</mo></math>。圆半径固定为 <math><mn>1.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>，角速度大小 <math><mn>5.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>。求可穿过右边界的角范围，再求 <math><mi>α</mi><mo>=</mo><msup><mn>30</mn><mo>°</mo></msup></math> 时首次穿越的时间。相切处理同例 3。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-rotated-arcs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" role="img" aria-label="三十度方向的固定半径轨迹穿越右边界；六十度方向的最大进深小于条带宽度。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-rotated-arcs{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-rotated-arcs text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-rotated-arcs .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-rotated-arcs .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-rotated-arcs .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-rotated-arcs .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-rotated-arcs .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-rotated-arcs .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-rotated-arcs .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-rotated-arcs .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-rotated-arcs .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-rotated-arcs .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-rotated-arcs .fig-label{font-size:12px}
+#fig-p12-rotated-arcs .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="81" y1="36" x2="81" y2="322" stroke="#3d3d3a" stroke-width="1.5"/>
+<line x1="438" y1="36" x2="438" y2="322" stroke="#3d3d3a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="81,211 82.972,214.344 85.005,217.651 87.1,220.919 89.254,224.149 91.468,227.338 93.74,230.485 96.07,233.59 98.457,236.652 100.9,239.669 103.399,242.64 105.952,245.564 108.558,248.441 111.218,251.269 113.929,254.047 116.691,256.775 119.503,259.451 122.364,262.075 125.273,264.646 128.229,267.162 131.231,269.623 134.278,272.028 137.369,274.377 140.503,276.668 143.679,278.901 146.896,281.074 150.152,283.188 153.446,285.241 156.778,287.233 160.146,289.163 163.55,291.031 166.987,292.835 170.457,294.575 173.959,296.251 177.491,297.862 181.052,299.408 184.641,300.887 188.257,302.3 191.898,303.645 195.564,304.923 199.252,306.133 202.963,307.275 206.693,308.348 210.443,309.352 214.211,310.286 217.996,311.151 221.796,311.945 225.61,312.669 229.436,313.322 233.274,313.905 237.123,314.416 240.98,314.856 244.844,315.225 248.715,315.523 252.59,315.748 256.469,315.903 260.35,315.985 264.232,315.996 268.114,315.934 271.994,315.802 275.87,315.597 279.742,315.321 283.609,314.973 287.468,314.554 291.319,314.063 295.16,313.502 298.99,312.869 302.808,312.166 306.612,311.393 310.402,310.549 314.175,309.635 317.93,308.652 321.667,307.6 325.383,306.478 329.078,305.288 332.751,304.03 336.4,302.705 340.023,301.312 343.62,299.852 347.19,298.326 350.731,296.735 354.241,295.078 357.721,293.356 361.168,291.571 364.581,289.722 367.96,287.811 371.303,285.837 374.609,283.802 377.876,281.706 381.104,279.55 384.292,277.334 387.439,275.061 390.543,272.729 393.603,270.34 396.618,267.896 399.588,265.395 402.511,262.841 405.386,260.233 408.213,257.572 410.99,254.859 413.716,252.096 416.391,249.282 419.014,246.42 421.583,243.509 424.097,240.552 426.557,237.549 428.961,234.5 431.308,231.408 433.597,228.273 435.828,225.096 438,221.879" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="81,211 84.482,212.966 88,214.866 91.554,216.698 95.142,218.462 98.763,220.157 102.416,221.784 106.098,223.34 109.81,224.826 113.55,226.241 117.316,227.585 121.106,228.857 124.921,230.056 128.757,231.182 132.614,232.236 136.491,233.215 140.385,234.121 144.296,234.952 148.222,235.709 152.162,236.39 156.114,236.997 160.077,237.528 164.049,237.984 168.029,238.364 172.016,238.669 176.008,238.897 180.003,239.049 184.001,239.125 187.999,239.125 191.997,239.049 195.992,238.897 199.984,238.669 203.971,238.364 207.951,237.984 211.923,237.528 215.886,236.997 219.838,236.39 223.778,235.709 227.704,234.952 231.615,234.121 235.509,233.215 239.386,232.236 243.243,231.182 247.079,230.056 250.894,228.857 254.684,227.585 258.45,226.241 262.19,224.826 265.902,223.34 269.584,221.784 273.237,220.157 276.858,218.462 280.446,216.698 284,214.866 287.518,212.966 291,211 294.443,208.968 297.848,206.871 301.211,204.709 304.533,202.484 307.812,200.196 311.047,197.845 314.236,195.434 317.379,192.963 320.474,190.432 323.521,187.842 326.517,185.195 329.463,182.492 332.357,179.732 335.198,176.919 337.984,174.051 340.716,171.131 343.391,168.16 346.009,165.138 348.57,162.067 351.071,158.948 353.513,155.782 355.894,152.57 358.213,149.313 360.47,146.012 362.663,142.669 364.793,139.285 366.858,135.861 368.857,132.399 370.79,128.898 372.655,125.362 374.454,121.791 376.184,118.186 377.845,114.549 379.436,110.881 380.957,107.184 382.408,103.458 383.787,99.705 385.095,95.927 386.331,92.124 387.494,88.299 388.583,84.452 389.6,80.585 390.543,76.699 391.411,72.796 392.205,68.877 392.924,64.944 393.569,60.998 394.138,57.041 394.631,53.073 395.049,49.096 395.391,45.113 395.658,41.123 395.848,37.13 395.962,33.133 396,29.135" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="81" cy="211" r="4" fill="#1B365D"/>
+<circle cx="438" cy="221.879" r="4" fill="#1B365D"/>
+<circle cx="396" cy="29.135" r="4" fill="#8b4513"/>
+<text x="64" y="203" text-anchor="start" style="font-size:17px;fill:#3d3d3a">O</text>
+<text x="460" y="127" text-anchor="start" style="font-size:17px;fill:#3d3d3a">30° · 穿越</text>
+<text x="267" y="43" text-anchor="start" style="font-size:17px;fill:#8b4513">60° · 最右点</text>
+<text x="453" y="307" text-anchor="start" style="font-size:17px;fill:#3d3d3a">x = 1.70 m</text>
+</svg></div><figcaption>图 4：固定半径，两个入射方向对应不同圆心，比较轨迹最右点</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（把圆心参数化）</strong> 速度分量的符号为右、下，磁力指向右、上。圆心坐标为 <math><mo>(</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>α</mi><mo>,</mo><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>α</mi><mo>)</mo></math>，长度用米。</p>
+<p><strong>第二步（比较最大进深）</strong> 入口之后先往右走，最大进深为 <math><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>α</mi></math>。严格大于 <math><mn>1.70</mn></math> 才能穿越。因此</p>
+<div class="math-display"><math display="block"><msup><mn>30</mn><mo>°</mo></msup><mo>≤</mo><mi>α</mi><mo>&lt;</mo><mi mathvariant="normal">arccos</mi><mo>(</mo><mn>0.70</mn><mo>)</mo><mo>≈</mo><msup><mn>45.57</mn><mo>°</mo></msup><mo>。</mo></math></div>
+<p><strong>第三步（筛转角和时刻）</strong> 转过 <math><mi>β</mi></math> 后，横坐标为 <math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>α</mi><mo>−</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo>)</mo></math>。从入射到最右点，它一直增大，故途中不会先返回左边界。<math><mi>α</mi><mo>=</mo><msup><mn>30</mn><mo>°</mo></msup></math> 时，取 <math><mi>α</mi><mo>+</mo><mi>β</mi></math> 在 <math><mo>(</mo><mi>α</mi><mo>,</mo><mi>π</mi><mo>)</mo></math> 的唯一根，约得 <math><mi>t</mi><mo>=</mo><mn>0.407</mn><mspace width="0.278em"/><mtext>s</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p><math><msup><mn>30</mn><mo>°</mo></msup></math> 时最右点约 <math><mn>1.866</mn><mspace width="0.278em"/><mtext>m</mtext></math>，而 <math><msup><mn>60</mn><mo>°</mo></msup></math> 时只有 <math><mn>1.50</mn><mspace width="0.278em"/><mtext>m</mtext></math>。在临界角处首交就是圆的最右点，横向速度为零，下一刻再次向左。</p></div></div>
+</section>
+<h3 id="h8-4-3-圆形有界磁场与磁聚焦">4.3 圆形有界磁场与磁聚焦</h3>
+<p>当匀强磁场边界是半径为 <math><mi>R</mi></math> 的圆时，粒子入射与出射点连线是磁场圆的一条弦（同时也是轨迹圆的一条弦），两圆心连线必垂直平分该弦。特别地，当轨迹半径恰好等于磁场半径（<math><mi>r</mi><mo>=</mo><mi>R</mi></math>）时，入射点、磁场圆心、轨迹圆心与出射点构成菱形，所有同方向入射的平行粒子束将汇聚于边界上的同一个点（<strong>磁聚焦</strong>）；反向看，从边界同一点沿各方向射入的粒子均沿同一方向平行射出（<strong>磁发散</strong>）。</p>
+<section class="blk blk-concept" id="blk-9" data-kind="concept" data-label="解题步骤：圆形有界磁场的弦长与磁聚焦">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：圆形有界磁场的弦长与磁聚焦</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：半径 <math><mi>R</mi></math> 的圆形匀强磁场、平行束入射、汇聚于同一点、或问最大偏转角与最长滞留时间。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（比 <math><mi>r</mi></math> 与 <math><mi>R</mi></math> 定构型）</strong> 计算轨迹半径 <math><mi>r</mi><mo>=</mo><mi>m</mi><mi>v</mi><mo>/</mo><mo>(</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>)</mo></math> 并与磁场半径 <math><mi>R</mi></math> 对比；若 <math><mi>r</mi><mo>=</mo><mi>R</mi></math> 直接利用菱形对称定位公共聚焦点。 2. <strong>第二步（用双圆弦长定偏转角）</strong> 由径向入射（对准圆心）推出「径向入必径向出」，<math><mi mathvariant="normal">tan</mi><mo>(</mo><mi>θ</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>R</mi><mo>/</mo><mi>r</mi></math>；一般平行或发散入射用弦长 <math><mi>L</mi><mo>=</mo><mn>2</mn><mi>r</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mo>(</mo><mi>θ</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>≤</mo><mn>2</mn><mi>R</mi></math> 锁最大偏转角。 3. <strong>第三步（求时间与出射方向）</strong> 滞留时间 <math><mi>t</mi><mo>=</mo><mi>θ</mi><mo>/</mo><mi>ω</mi></math>，出射速度方向由初速度按转向旋转 <math><mi>θ</mi></math> 得到。</li><li><strong>分岔判据</strong>：<math><mi>r</mi><mo>=</mo><mi>R</mi></math> 是平行束严格聚焦于边界单点的充要条件（忽略粒子相互作用）；当 <math><mi>r</mi><mo>&gt;</mo><mi>R</mi></math> 时，弦长上限为磁场直径 <math><mn>2</mn><mi>R</mi></math>，最大偏转角由 <math><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mi>θ</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub><mo>/</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>R</mi><mo>/</mo><mi>r</mi></math> 决定，轨迹偏转角随 <math><mi>r</mi></math> 增大而减小。</li><li><strong>收尾检验</strong>：核对出射点确落在磁场圆周 <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup></math> 上，检验 <math><mi>r</mi><mo>=</mo><mi>R</mi></math> 沿直径入射时恰转过 <math><msup><mn>90</mn><mo>°</mo></msup></math>。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-10" data-kind="example" data-label="例 7：圆形磁场中的磁聚焦与 $r&gt;R$ 对照（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 7</span><span class="ex-sub">：圆形磁场中的磁聚焦与 <math><mi>r</mi><mo>&gt;</mo><mi>R</mi></math> 对照（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>半径 <math><mi>R</mi><mo>=</mo><mn>0.20</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的圆形匀强磁场圆心在原点 <math><mi>O</mi></math>，磁场垂直纸面向里。同种正粒子束以相同速率沿 <math><mo>+</mo><mi>x</mi></math> 方向从左半圆边界的不同位置射入磁场，回旋角速度大小恒为 <math><mi>ω</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>，忽略重力。</p>
+<p>（1）当粒子速率满足轨道半径 <math><mi>r</mi><mo>=</mo><mi>R</mi></math> 时，证明所有平行入射粒子均从磁场最高点 <math><mi>Q</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo>)</mo></math> 射出；并分别求沿直径入射（<math><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mo>−</mo><mi>R</mi><mo>,</mo><mn>0</mn><mo>)</mo></math>）与从下半圆 <math><mi>ϕ</mi><mo>=</mo><mo>−</mo><msup><mn>30</mn><mo>°</mo></msup></math> 处（<math><msub><mi>P</mi><mn>2</mn></msub><mo>(</mo><mo>−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>,</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>)</mo></math>）入射的两粒子在场内的滞留时间。</p>
+<p>（2）若保持磁场不变，将沿直径入射的粒子速率增大至使 <math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>R</mi></math>，求其偏转角，说明它是否仍经过 <math><mi>Q</mi></math> 点。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-circular-focus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 324" role="img" aria-label="圆形匀强磁场中 r=R 时两条平行入射轨迹均汇聚于最高点 Q，而 r=√3 R 时偏转 60° 从右侧出界。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-circular-focus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-circular-focus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-circular-focus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-circular-focus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-circular-focus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-circular-focus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-circular-focus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-circular-focus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-circular-focus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-circular-focus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-circular-focus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-circular-focus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-circular-focus .fig-label{font-size:12px}
+#fig-p12-circular-focus .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<circle cx="280" cy="178" r="112" fill="#EEF2F7" stroke="#504e49" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line class="arrow" x1="95.2" y1="178" x2="168" y2="178" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="168,178 160.7,174.74 160.7,181.26" fill="#1B365D"/>
+<line class="arrow" x1="95.2" y1="234" x2="183.01" y2="234" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="183.01,234 175.7,230.74 175.7,237.26" fill="#1B365D"/>
+<polyline points="168,178 169.599,177.989 171.198,177.954 172.797,177.897 174.394,177.817 175.99,177.715 177.584,177.589 179.177,177.441 180.767,177.27 182.355,177.076 183.939,176.86 185.521,176.621 187.098,176.36 188.672,176.076 190.242,175.769 191.807,175.44 193.368,175.089 194.923,174.716 196.472,174.32 198.016,173.903 199.554,173.463 201.085,173.002 202.61,172.518 204.127,172.013 205.638,171.487 207.14,170.938 208.634,170.369 210.121,169.778 211.598,169.166 213.067,168.533 214.526,167.879 215.977,167.204 217.417,166.509 218.847,165.793 220.267,165.056 221.676,164.3 223.074,163.524 224.461,162.727 225.837,161.911 227.2,161.075 228.552,160.22 229.891,159.346 231.218,158.453 232.531,157.541 233.832,156.61 235.119,155.661 236.393,154.693 237.652,153.707 238.897,152.704 240.128,151.683 241.344,150.644 242.546,149.588 243.732,148.515 244.902,147.425 246.057,146.319 247.196,145.196 248.319,144.057 249.425,142.902 250.515,141.732 251.588,140.546 252.644,139.344 253.683,138.128 254.704,136.897 255.707,135.652 256.693,134.393 257.661,133.119 258.61,131.832 259.541,130.531 260.453,129.218 261.346,127.891 262.22,126.552 263.075,125.2 263.911,123.837 264.727,122.461 265.524,121.074 266.3,119.676 267.056,118.267 267.793,116.847 268.509,115.417 269.204,113.977 269.879,112.526 270.533,111.067 271.166,109.598 271.778,108.121 272.369,106.634 272.938,105.14 273.487,103.638 274.013,102.127 274.518,100.61 275.002,99.085 275.463,97.554 275.903,96.016 276.32,94.472 276.716,92.923 277.089,91.368 277.44,89.807 277.769,88.242 278.076,86.672 278.36,85.098 278.621,83.521 278.86,81.939 279.076,80.355 279.27,78.767 279.441,77.177 279.589,75.584 279.715,73.99 279.817,72.394 279.897,70.797 279.954,69.198 279.989,67.599 280,66" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="183.005,234 185.138,233.98 187.269,233.919 189.399,233.817 191.527,233.675 193.651,233.493 195.772,233.27 197.888,233.007 199.999,232.703 202.104,232.36 204.201,231.976 206.291,231.553 208.373,231.089 210.445,230.587 212.508,230.044 214.559,229.463 216.599,228.843 218.628,228.184 220.643,227.487 222.644,226.751 224.631,225.977 226.603,225.166 228.56,224.317 230.499,223.431 232.422,222.509 234.327,221.55 236.213,220.554 238.079,219.524 239.926,218.457 241.752,217.356 243.557,216.22 245.34,215.05 247.1,213.847 248.837,212.61 250.55,211.34 252.239,210.038 253.903,208.704 255.54,207.338 257.152,205.942 258.737,204.515 260.294,203.058 261.823,201.572 263.324,200.057 264.795,198.514 266.237,196.943 267.649,195.344 269.03,193.72 270.38,192.069 271.698,190.393 272.984,188.692 274.238,186.966 275.458,185.218 276.645,183.446 277.798,181.652 278.916,179.837 280,178 281.049,176.143 282.062,174.267 283.039,172.371 283.98,170.458 284.884,168.526 285.751,166.578 286.581,164.614 287.374,162.634 288.129,160.64 288.845,158.632 289.523,156.61 290.163,154.576 290.764,152.53 291.326,150.472 291.848,148.405 292.331,146.328 292.774,144.242 293.178,142.148 293.542,140.047 293.865,137.939 294.149,135.826 294.392,133.707 294.594,131.584 294.757,129.458 294.878,127.329 294.959,125.198 295,123.066 295,120.934 294.959,118.802 294.878,116.671 294.757,114.542 294.594,112.416 294.392,110.293 294.149,108.174 293.865,106.061 293.542,103.953 293.178,101.852 292.774,99.758 292.331,97.672 291.848,95.595 291.326,93.528 290.764,91.47 290.163,89.424 289.523,87.39 288.845,85.368 288.129,83.36 287.374,81.366 286.581,79.386 285.751,77.422 284.884,75.474 283.98,73.542 283.039,71.629 282.062,69.733 281.049,67.857 280,66" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="168,178 169.847,177.991 171.693,177.965 173.54,177.921 175.385,177.859 177.23,177.78 179.075,177.684 180.918,177.569 182.76,177.438 184.601,177.288 186.44,177.122 188.277,176.937 190.113,176.736 191.947,176.516 193.778,176.28 195.608,176.025 197.434,175.754 199.258,175.465 201.08,175.159 202.898,174.835 204.713,174.494 206.525,174.136 208.333,173.761 210.137,173.368 211.938,172.959 213.735,172.532 215.527,172.088 217.316,171.627 219.1,171.149 220.879,170.654 222.653,170.142 224.423,169.613 226.187,169.068 227.946,168.505 229.7,167.926 231.448,167.331 233.19,166.718 234.927,166.09 236.657,165.444 238.381,164.782 240.099,164.104 241.81,163.41 243.514,162.699 245.212,161.972 246.903,161.229 248.586,160.47 250.262,159.694 251.931,158.903 253.592,158.096 255.246,157.274 256.891,156.435 258.529,155.581 260.158,154.712 261.779,153.827 263.391,152.926 264.995,152.01 266.59,151.079 268.176,150.133 269.753,149.172 271.32,148.196 272.879,147.205 274.428,146.199 275.967,145.178 277.496,144.143 279.016,143.094 280.525,142.03 282.024,140.951 283.513,139.859 284.992,138.752 286.459,137.631 287.916,136.497 289.363,135.348 290.798,134.186 292.222,133.01 293.635,131.821 295.036,130.618 296.426,129.402 297.804,128.173 299.171,126.93 300.526,125.675 301.868,124.407 303.199,123.126 304.517,121.833 305.823,120.527 307.116,119.209 308.397,117.879 309.665,116.536 310.92,115.181 312.162,113.815 313.392,112.436 314.608,111.047 315.81,109.645 317,108.232 318.175,106.808 319.338,105.373 320.486,103.927 321.621,102.47 322.742,101.002 323.848,99.523 324.941,98.035 326.019,96.535 327.083,95.026 328.133,93.506 329.168,91.977 330.189,90.438 331.195,88.889 332.186,87.331 333.162,85.763 334.123,84.186 335.069,82.6 336,81.005" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="280" y1="178" x2="280" y2="66" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="280" cy="178" r="4" fill="#504e49"/>
+<circle cx="168" cy="178" r="4" fill="#1B365D"/>
+<circle cx="183.005" cy="234" r="4" fill="#1B365D"/>
+<circle cx="280" cy="66" r="4" fill="#1B365D"/>
+<circle cx="336" cy="81.005" r="4" fill="#8b4513"/>
+<text x="288" y="196" text-anchor="start" style="font-size:17px;fill:#3d3d3a">O</text>
+<text x="272" y="54" text-anchor="end" style="font-size:17px;fill:#1B365D">聚焦点 Q(0, R)</text>
+<text x="156" y="168" text-anchor="end" style="font-size:17px;fill:#1B365D">P₁（沿直径）</text>
+<text x="173.0051547761429" y="256" text-anchor="end" style="font-size:17px;fill:#1B365D">P₂（φ=−30°）</text>
+<text x="346" y="85.00515477614287" text-anchor="start" style="font-size:17px;fill:#8b4513">r=√3 R（偏转 60°）</text>
+<text x="454" y="46" text-anchor="start" style="font-size:17px;fill:#3d3d3a">磁场 B 向纸内</text>
+<text x="454" y="294" text-anchor="middle" style="font-size:17px;fill:#1B365D">r = R 时平行束过同一点 Q</text>
+</svg></div><figcaption>图 6：圆形磁场中 r=R 时两条平行入射轨迹均汇聚于最高点 Q，而 r=√3 R 时偏转 60° 从右侧出界</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（比 <math><mi>r</mi></math> 与 <math><mi>R</mi></math> 定构型）</strong> （1）速度沿 <math><mo>+</mo><mi>x</mi></math>、磁场向里，洛伦兹力竖直向上（<math><mo>+</mo><mi>y</mi></math>）。任一入射点 <math><mi>P</mi><mo>(</mo><mo>−</mo><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>,</mo><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>)</mo></math> 对应的轨迹圆心为 <math><mi>O</mi><mo>′</mo><mo>(</mo><mo>−</mo><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>,</mo><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>ϕ</mi><mo>+</mo><mi>R</mi><mo>)</mo></math>。计算 <math><mi>O</mi><mo>′</mo></math> 到磁场最高点 <math><mi>Q</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo>)</mo></math> 的距离平方：</p>
+<div class="math-display"><math display="block"><msup><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>O</mi><mo>′</mo><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mspace width="0.167em"/><msup><mi mathvariant="normal">cos</mi><mn>2</mn></msup><mspace width="0.167em"/><mi>ϕ</mi><mo>+</mo><mo>(</mo><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>ϕ</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></math></div>
+<p>故无论入射角 <math><mi>ϕ</mi></math> 如何，轨迹圆必过 <math><mi>Q</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo>)</mo></math>（几何上四边形 <math><mi>O</mi><mi>P</mi><mi>O</mi><mo>′</mo><mi>Q</mi></math> 四边皆为 <math><mi>R</mi></math> 的菱形）。</p>
+<p><strong>第二步（用双圆弦长定偏转角）</strong> （1）<math><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mo>−</mo><mi>R</mi><mo>,</mo><mn>0</mn><mo>)</mo></math> 对应的轨迹圆心在 <math><mo>(</mo><mo>−</mo><mi>R</mi><mo>,</mo><mi>R</mi><mo>)</mo></math>，从 <math><msub><mi>P</mi><mn>1</mn></msub></math> 逆时针至 <math><mi>Q</mi></math> 转过 <math><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup><mo>=</mo><mi>π</mi><mo>/</mo><mn>2</mn></math>；<math><msub><mi>P</mi><mn>2</mn></msub><mo>(</mo><mo>−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>,</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>)</mo></math> 对应的圆心在 <math><mo>(</mo><mo>−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>,</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>R</mi><mo>)</mo></math>，初末半径向量分别指 <math><mo>−</mo><mi>π</mi><mo>/</mo><mn>2</mn></math> 与 <math><mo>+</mo><mi>π</mi><mo>/</mo><mn>6</mn></math>，故转角 <math><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mo>/</mo><mn>3</mn><mo>=</mo><msup><mn>120</mn><mo>°</mo></msup></math>。（2）<math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>R</mi></math> 且沿直径（对准圆心 <math><mi>O</mi></math>）入射，轨迹必沿径向射出，满足 <math><mi mathvariant="normal">tan</mi><mo>(</mo><mi>θ</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>R</mi><mo>/</mo><mi>r</mi><mo>=</mo><mn>1</mn><mo>/</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></math>，得偏转角 <math><mi>θ</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>。</p>
+<p><strong>第三步（求时间与出射方向）</strong> （1）两粒子滞留时间分别为 <math><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><mi>π</mi><mo>/</mo><mn>20</mn><mo>≈</mo><mn>0.157</mn><mspace width="0.278em"/><mtext>s</mtext></math> 与 <math><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mi>π</mi><mo>/</mo><mn>15</mn><mo>≈</mo><mn>0.209</mn><mspace width="0.278em"/><mtext>s</mtext></math>，前者竖直向上出射，后者向左上与 <math><mo>+</mo><mi>x</mi></math> 成 <math><msup><mn>120</mn><mo>°</mo></msup></math> 出射。（2）偏转 <math><msup><mn>60</mn><mo>°</mo></msup></math> 后出射点移至第一象限圆弧上，不再经过最高点 <math><mi>Q</mi></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>将 <math><mi>r</mi><mo>=</mo><mi>R</mi></math> 与 <math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>R</mi></math> 代入径向公式 <math><mi mathvariant="normal">tan</mi><mo>(</mo><mi>θ</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>R</mi><mo>/</mo><mi>r</mi></math>，分别给出 <math><msup><mn>90</mn><mo>°</mo></msup></math> 与 <math><msup><mn>60</mn><mo>°</mo></msup></math>。因为 <math><msub><mi>t</mi><mn>2</mn></msub><mo>&gt;</mo><msub><mi>t</mi><mn>1</mn></msub></math>，尽管 <math><msub><mi>P</mi><mn>1</mn></msub><mo>,</mo><msub><mi>P</mi><mn>2</mn></msub></math> 汇聚于同一点 <math><mi>Q</mi></math>，但不同入射位置对应的弧长与滞留时间并不相等。</p></div></div>
+</section>
+<h2 id="h9-五-选读拓展">五、选读拓展</h2>
+<h3 id="h10-5-1-速度选择与磁分析">5.1 速度选择与磁分析</h3>
+<p>交叉场中的直线匀速条件为 <math><mover accent="true"><mrow><mi>E</mi></mrow><mo stretchy="false">→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>v</mi></mrow><mo stretchy="false">→</mo></mover><mo>×</mo><mover accent="true"><mrow><mi>B</mi></mrow><mo stretchy="false">→</mo></mover><mo>=</mo><mover accent="true"><mrow><mn>0</mn></mrow><mo stretchy="false">→</mo></mover></math>（非零电荷且无其他力）。在题设给出三者互相垂直且方向合适时，速率才取 <math><mi>E</mi><mo>/</mo><mi>B</mi></math>。有速度平行于磁场的分量时，仅用这个比值无法确定总速率。选择器之后，质谱分析用半径给出质荷比。理想回旋加速器中，磁场半圆的驻留时间为 <math><mi>π</mi><mi>m</mi><mo>/</mo><mo>(</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>)</mo></math>，缝隙电场须在相邻穿缝之间换向。非相对论、磁场匀强且穿缝用时可忽略时，才可沿用与速率无关的半周期。</p>
+<section class="blk blk-concept" id="blk-11" data-kind="concept" data-label="解题步骤：先选速再由半径反推">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：先选速再由半径反推</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给交叉场、狭缝与磁分析区，要求选出直行速度或分别落点。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（先查方向）</strong> 逐项判断电力和磁力，令合力为零。 2. <strong>第二步（分区求半径）</strong> 离开选速场后只按分析场和进入速度计算半径。 3. <strong>第三步（读真实落点）</strong> 看探测屏对应弦长还是半径，保留电荷正负产生的弯向。</li><li><strong>分岔判据</strong>：当两力同向时，无正速率的直行解；只有质荷比可确定时，不能单凭落点分别反推质量与电荷量。</li><li><strong>收尾检验</strong>：磁分析阶段的速率恒定，换号只改变本题的弯曲方向。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-12" data-kind="example" data-label="例 5：同速粒子在屏上分开（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-sub">：同速粒子在屏上分开（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>理想选速区中，电场 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width="0.278em"/><mtext>V/m</mtext></math> 向上，磁场 <math><mn>0.10</mn><mspace width="0.278em"/><mtext>T</mtext></math> 向纸外，入射束沿 <math><mo>+</mo><mi>x</mi></math>。直行粒子从分析区边界垂直入射。分析区为该边界右侧半平面，磁场 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>T</mtext></math> 向纸外、无电场。两种正粒子的质荷比分别为 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></math> 和 <math><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><mspace width="0.278em"/><mtext>kg/C</mtext></math>。求共同选速及各粒子第一次在边界上的返回位置，求两落点间距。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-mass-analysis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 331" role="img" aria-label="狭缝右侧是分析场，两支粒子走半圆，分别在入口下方四毫米与八毫米返回。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-mass-analysis{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-mass-analysis text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-mass-analysis .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-mass-analysis .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-mass-analysis .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-mass-analysis .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-mass-analysis .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-mass-analysis .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-mass-analysis .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-mass-analysis .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-mass-analysis .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-mass-analysis .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-mass-analysis .fig-label{font-size:12px}
+#fig-p12-mass-analysis .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="294" y1="31" x2="294" y2="309" stroke="#3d3d3a" stroke-width="1.5"/>
+<line class="arrow" x1="79" y1="66" x2="294" y2="66" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="294,66 286.7,62.74 286.7,69.26" fill="#1B365D"/>
+<polyline points="294,66 295.599,66.023 297.197,66.091 298.792,66.205 300.384,66.365 301.97,66.57 303.549,66.82 305.121,67.115 306.684,67.455 308.236,67.84 309.777,68.268 311.305,68.741 312.819,69.257 314.317,69.816 315.799,70.417 317.263,71.061 318.708,71.746 320.133,72.472 321.537,73.238 322.918,74.044 324.276,74.89 325.609,75.774 326.916,76.695 328.196,77.653 329.449,78.648 330.672,79.678 331.866,80.742 333.029,81.841 334.159,82.971 335.258,84.134 336.322,85.328 337.352,86.551 338.347,87.804 339.305,89.084 340.226,90.391 341.11,91.724 341.956,93.082 342.762,94.463 343.528,95.867 344.254,97.292 344.939,98.737 345.583,100.201 346.184,101.683 346.743,103.181 347.259,104.695 347.732,106.223 348.16,107.764 348.545,109.316 348.885,110.879 349.18,112.451 349.43,114.03 349.635,115.616 349.795,117.208 349.909,118.803 349.977,120.401 350,122 349.977,123.599 349.909,125.197 349.795,126.792 349.635,128.384 349.43,129.97 349.18,131.549 348.885,133.121 348.545,134.684 348.16,136.236 347.732,137.777 347.259,139.305 346.743,140.819 346.184,142.317 345.583,143.799 344.939,145.263 344.254,146.708 343.528,148.133 342.762,149.537 341.956,150.918 341.11,152.276 340.226,153.609 339.305,154.916 338.347,156.196 337.352,157.449 336.322,158.672 335.258,159.866 334.159,161.029 333.029,162.159 331.866,163.258 330.672,164.322 329.449,165.352 328.196,166.347 326.916,167.305 325.609,168.226 324.276,169.11 322.918,169.956 321.537,170.762 320.133,171.528 318.708,172.254 317.263,172.939 315.799,173.583 314.317,174.184 312.819,174.743 311.305,175.259 309.777,175.732 308.236,176.16 306.684,176.545 305.121,176.885 303.549,177.18 301.97,177.43 300.384,177.635 298.792,177.795 297.197,177.909 295.599,177.977 294,178" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="294,66 297.198,66.046 300.394,66.183 303.584,66.411 306.767,66.73 309.939,67.14 313.098,67.64 316.242,68.231 319.368,68.911 322.472,69.68 325.554,70.537 328.61,71.482 331.638,72.513 334.634,73.631 337.598,74.834 340.526,76.121 343.417,77.491 346.267,78.944 349.074,80.476 351.837,82.089 354.552,83.78 357.218,85.547 359.832,87.39 362.393,89.307 364.897,91.296 367.344,93.356 369.732,95.485 372.057,97.681 374.319,99.943 376.515,102.268 378.644,104.656 380.704,107.103 382.693,109.607 384.61,112.168 386.453,114.782 388.22,117.448 389.911,120.163 391.524,122.926 393.056,125.733 394.509,128.583 395.879,131.474 397.166,134.402 398.369,137.366 399.487,140.362 400.518,143.39 401.463,146.446 402.32,149.528 403.089,152.632 403.769,155.758 404.36,158.902 404.86,162.061 405.27,165.233 405.589,168.416 405.817,171.606 405.954,174.802 406,178 405.954,181.198 405.817,184.394 405.589,187.584 405.27,190.767 404.86,193.939 404.36,197.098 403.769,200.242 403.089,203.368 402.32,206.472 401.463,209.554 400.518,212.61 399.487,215.638 398.369,218.634 397.166,221.598 395.879,224.526 394.509,227.417 393.056,230.267 391.524,233.074 389.911,235.837 388.22,238.552 386.453,241.218 384.61,243.832 382.693,246.393 380.704,248.897 378.644,251.344 376.515,253.732 374.319,256.057 372.057,258.319 369.732,260.515 367.344,262.644 364.897,264.704 362.393,266.693 359.832,268.61 357.218,270.453 354.552,272.22 351.837,273.911 349.074,275.524 346.267,277.056 343.417,278.509 340.526,279.879 337.598,281.166 334.634,282.369 331.638,283.487 328.61,284.518 325.554,285.463 322.472,286.32 319.368,287.089 316.242,287.769 313.098,288.36 309.939,288.86 306.767,289.27 303.584,289.589 300.394,289.817 297.198,289.954 294,290" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="294" cy="66" r="4" fill="#1B365D"/>
+<circle cx="294" cy="178" r="4" fill="#1B365D"/>
+<circle cx="294" cy="290" r="4" fill="#8b4513"/>
+<text x="84" y="49" text-anchor="start" style="font-size:17px;fill:#3d3d3a">选速后的直行束</text>
+<text x="417" y="50" text-anchor="start" style="font-size:17px;fill:#3d3d3a">分析磁场向纸外</text>
+<text x="218" y="183" text-anchor="start" style="font-size:17px;fill:#3d3d3a">4.0 mm</text>
+<text x="218" y="295" text-anchor="start" style="font-size:17px;fill:#8b4513">8.0 mm</text>
+</svg></div><figcaption>图 5：直行束进入同一分析磁场，两条半圆在边界上给出不同落点</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（先查方向）</strong> 电力向上、磁力向下，可用大小相等。选速为 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p>
+<p><strong>第二步（分区求半径）</strong> 用分析场强 <math><mn>0.20</mn><mspace width="0.278em"/><mtext>T</mtext></math> 代入，半径分别为 <math><mn>2.0</mn></math>、<math><mn>4.0</mn><mspace width="0.278em"/><mtext>mm</mtext></math>。磁力朝下，两圆的圆心在入口下方。</p>
+<p><strong>第三步（读真实落点）</strong> 从原入口量起，两种粒子的返回点各在下方 <math><mn>4.0</mn></math>、<math><mn>8.0</mn><mspace width="0.278em"/><mtext>mm</mtext></math>，所以相距 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>mm</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>以半圆弧长除以选速，两种驻留时间分别为 <math><mn>0.314</mn></math>、<math><mn>0.628</mn><mspace width="0.278em"/><mi>μ</mi><mtext>s</mtext></math>，也等于各自分析场周期的一半。若只交换粒子电荷的正负并保持 <math><mi>m</mi><mo>/</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，选速不变，返回点改在入口上方。</p></div></div>
+</section>
+<h3 id="h11-5-2-多区段按事件顺序衔接">5.2 多区段按事件顺序衔接</h3>
+<p>在理想分区模型中，若界面没有冲量，位置与速度在界面连续，加速度可随场的改变而变化。磁力始终垂直于速度、电力可能做功。跨过一个区段之前必须先检查掉头、到达侧壁等事件。</p>
+<section class="blk blk-concept" id="blk-13" data-kind="concept" data-label="解题步骤：加速、转弯与反向减速">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：加速、转弯与反向减速</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：粒子依次经过电场、磁场和另一个电场，要求能否出场。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（找进入磁场的速度）</strong> 用电场力功确定速率和方向。 2. <strong>第二步（找第一磁场界面）</strong> 用圆心、转角与实际边界确定离开磁区的位置和切线速度。 3. <strong>第三步（检查减速事件）</strong> 比较停止距离与目标边界距离，判断穿出、临界触及或提前折返。</li><li><strong>分岔判据</strong>：目标点动能为负代表假设轨迹不可达。恒定逆向电力下，零速点之后将折返。</li><li><strong>收尾检验</strong>：相邻区段的共用状态取同一坐标系，磁段不计磁力功。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-14" data-kind="example" data-label="例 6：磁场转向以后还能穿出吗（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-sub">：磁场转向以后还能穿出吗（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>正粒子的比荷是 <math><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.278em"/><mtext>C/kg</mtext></math>。由静止经 <math><mn>18</mn><mspace width="0.278em"/><mtext>V</mtext></math> 的加速电势降后，从原点沿 <math><mo>+</mo><mi>x</mi></math> 进入向纸外的 <math><mn>0.30</mn><mspace width="0.278em"/><mtext>T</mtext></math> 匀强磁场。磁区取 <math><mo>{</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>0.020</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>0</mn><mo>}</mo></math>，该初态从其左上角朝区内弯入。到达 <math><mi>y</mi><mo>=</mo><mo>−</mo><mn>0.020</mn><mspace width="0.278em"/><mtext>m</mtext></math> 后进入向上的匀强电场，<math><mi>E</mi><mo>=</mo><mn>900</mn><mspace width="0.278em"/><mtext>V/m</mtext></math>，下方还有 <math><mn>0.012</mn><mspace width="0.278em"/><mtext>m</mtext></math> 的电场厚度。忽略重力、边缘场与界面冲量，分区为理想模型。求磁区的首次出射状态以及能否穿出下方电场。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（找进入磁场的速度）</strong> 电势能的减少量全变为动能，<math><mi>v</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mo>(</mo><mi>q</mi><mo>/</mo><mi>m</mi><mo>)</mo><mi>U</mi></mrow></msqrt><mo>=</mo><mn>6000</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，向右。</p>
+<p><strong>第二步（找第一磁场界面）</strong> 磁轨道半径 <math><mn>0.020</mn><mspace width="0.278em"/><mtext>m</mtext></math>，圆心在入口正下方。顺时针走四分之一圈前始终有 <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>、<math><mi>y</mi><mo>&lt;</mo><mn>0</mn></math>，先在 <math><mo>(</mo><mn>0.020</mn><mo>,</mo><mo>−</mo><mn>0.020</mn><mo>)</mo><mspace width="0.278em"/><mtext>m</mtext></math> 碰下边界，速度转为竖直向下。</p>
+<p><strong>第三步（检查减速事件）</strong> 电场力向上，减速大小为 <math><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。停止距离 <math><mn>0.020</mn><mspace width="0.278em"/><mtext>m</mtext></math> 大于场区厚度，能穿出。出场向下，速度大小为 <math><msqrt><mrow><mn>1.44</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math>，约 <math><mn>3.79</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width="0.278em"/><mtext>m/s</mtext></math>。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>单位质量的入射动能为 <math><mn>1.80</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup><mspace width="0.278em"/><mtext>J/kg</mtext></math>。末段单位质量的电场力功为 <math><mo>−</mo><mn>1.08</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup><mspace width="0.278em"/><mtext>J/kg</mtext></math>，余量为 <math><mn>7.2</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.278em"/><mtext>J/kg</mtext></math>，与运动学结果相同。</p></div></div>
+</section>
+<h3 id="h12-5-3-重力-电场与磁场叠加场中的匀速圆周运动">5.3 重力、电场与磁场叠加场中的匀速圆周运动</h3>
+<p>带电微粒在重力场、匀强电场与匀强磁场同时共存的空间（叠加场）中运动时，若要维持<strong>匀速圆周运动</strong>，恒定外力（重力与电场力）的合力必须为零，仅由垂直于速度的洛伦兹力充当向心力。一旦撤去电场或打破平衡，微粒将做复杂的非圆周曲线运动（摆线），此时应优先利用<strong>洛伦兹力不做功</strong>直接列动能定理求速率，并用方向分析判定可达性。</p>
+<section class="blk blk-concept" id="blk-15" data-kind="concept" data-label="解题步骤：叠加场先判恒力抵消，变场用动能定理">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：叠加场先判恒力抵消，变场用动能定理</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：带电微粒（明确不可忽略重力）、同时存在匀强电场与匀强磁场、「做匀速圆周运动」或「某处突然撤去电场」。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（先消恒定外力）</strong> 由「匀速圆周 <math><mo>⇒</mo></math> 恒力合力为零」得 <math><mi>q</mi><mover accent="true"><mrow><mi>E</mi></mrow><mo stretchy="false">→</mo></mover><mo>+</mo><mi>m</mi><mover accent="true"><mrow><mi>g</mi></mrow><mo stretchy="false">→</mo></mover><mo>=</mo><mover accent="true"><mrow><mn>0</mn></mrow><mo stretchy="false">→</mo></mover></math>，定出电场方向与大小 <math><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi><mo>/</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>。 2. <strong>第二步（按洛伦兹力定圆周）</strong> 由 <math><mi>r</mi><mo>=</mo><mi>m</mi><mi>v</mi><mo>/</mo><mo>(</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>)</mo></math>、<math><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>m</mi><mo>/</mo><mo>(</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mi>B</mi><mo>)</mo></math> 和左手定则定圆心、转向及特征点速度。 3. <strong>第三步（撤场后切动能定理）</strong> 撤去电场后轨迹不再是圆，利用洛伦兹力永不做功，以 <math><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><msub><mi>W</mi><mi>G</mi></msub></math> 直接求任意高度速率，并检初加速度方向或配速分解判可达性。</li><li><strong>分岔判据</strong>：若题设中 <math><mi>q</mi><mover accent="true"><mrow><mi>E</mi></mrow><mo stretchy="false">→</mo></mover><mo>+</mo><mi>m</mi><mover accent="true"><mrow><mi>g</mi></mrow><mo stretchy="false">→</mo></mover><mo>≠</mo><mover accent="true"><mrow><mn>0</mn></mrow><mo stretchy="false">→</mo></mover></math>，则不可能在纯叠加场中做匀速圆周运动（只可能做匀速直线或配速摆线）；不可把「圆弧最高点速度」与「无磁场竖直圆周」混为一谈。</li><li><strong>收尾检验</strong>：核对电荷正负决定的电场方向（正电荷须电场向上平衡重力，负电荷须电场向下）；验证撤场后速率只依赖高度差而与磁场大小无关（前提是能到达该高度）。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-16" data-kind="example" data-label="例 8：叠加场匀速圆周与最高点撤去电场后的速率（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 8</span><span class="ex-sub">：叠加场匀速圆周与最高点撤去电场后的速率（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>竖直平面内同时存在竖直向上的匀强电场 <math><mi>E</mi></math> 与垂直纸面向里的匀强磁场 <math><mi>B</mi><mo>=</mo><mn>0.50</mn><mspace width="0.278em"/><mtext>T</mtext></math>，取 <math><mi>g</mi><mo>=</mo><mn>10</mn><mspace width="0.278em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math>。一带正电微粒质量 <math><mi>m</mi><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mspace width="0.278em"/><mtext>kg</mtext></math>、电荷量 <math><mi>q</mi><mo>=</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mspace width="0.278em"/><mtext>C</mtext></math>。</p>
+<p>（1）若微粒在竖直平面内做匀速圆周运动，求 <math><mi>E</mi></math> 的大小；若微粒从最低点 <math><mi>A</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 以 <math><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 水平向右出发，求轨道半径 <math><mi>r</mi></math>、圆心坐标以及最高点 <math><mi>C</mi></math> 的位置和速度。</p>
+<p>（2）若微粒到达最高点 <math><mi>C</mi></math> 的瞬间撤去电场（保留重力与磁场），判断微粒能否到达 <math><mi>y</mi><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m</mtext></math> 高度；若能到达，求该处的速率。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-p12-superposed-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 306" role="img" aria-label="左面板为 qE 与 mg 平衡受力图；右面板为半径 2 米的竖直圆轨迹及最高点 C 撤去电场后的下偏轨迹。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-superposed-circle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-superposed-circle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-superposed-circle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-superposed-circle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-superposed-circle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-superposed-circle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-superposed-circle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-superposed-circle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-superposed-circle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-superposed-circle .fig-label{font-size:12px}
+#fig-p12-superposed-circle .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="224" y1="18" x2="224" y2="290" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="112" y="28" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">受力平衡（qE = mg）</text>
+<text x="456" y="28" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">竖直面轨迹（r = 2.0 m）</text>
+<circle cx="106" cy="162" r="4" fill="#1B365D"/>
+<line class="arrow" x1="106" y1="162" x2="106" y2="82" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="106,82 102.74,89.3 109.26,89.3" fill="#1B365D"/>
+<line class="arrow" x1="106" y1="162" x2="106" y2="242" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="106,242 109.26,234.7 102.74,234.7" fill="#504e49"/>
+<line class="arrow" x1="106" y1="162" x2="170" y2="162" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="170,162 162.7,158.74 162.7,165.26" fill="#8b4513"/>
+<text x="118" y="96" text-anchor="start" style="font-size:14px;fill:#1B365D">qE（向上）</text>
+<text x="118" y="242" text-anchor="start" style="font-size:14px;fill:#3d3d3a">mg（向下）</text>
+<text x="174" y="150" text-anchor="start" style="font-size:14px;fill:#8b4513">qvB</text>
+<text x="112" y="276" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">合力仅为洛伦兹力</text>
+<line x1="242" y1="168" x2="592" y2="168" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="468,258 473.138,257.853 478.259,257.413 483.347,256.682 488.385,255.661 493.356,254.354 498.244,252.766 503.034,250.901 507.71,248.766 512.256,246.367 516.658,243.713 520.901,240.812 524.971,237.673 528.856,234.307 532.542,230.724 536.017,226.937 539.271,222.958 542.292,218.8 545.071,214.476 547.599,210 549.867,205.387 551.868,200.653 553.595,195.812 555.043,190.88 556.207,185.873 557.084,180.808 557.67,175.702 557.963,170.57 557.963,165.43 557.67,160.298 557.084,155.192 556.207,150.127 555.043,145.12 553.595,140.188 551.868,135.347 549.867,130.613 547.599,126 545.071,121.524 542.292,117.2 539.271,113.042 536.017,109.063 532.542,105.276 528.856,101.693 524.971,98.327 520.901,95.188 516.658,92.287 512.256,89.633 507.71,87.234 503.034,85.099 498.244,83.234 493.356,81.646 488.385,80.339 483.347,79.318 478.259,78.587 473.138,78.147 468,78 462.862,78.147 457.741,78.587 452.653,79.318 447.615,80.339 442.644,81.646 437.756,83.234 432.966,85.099 428.29,87.234 423.744,89.633 419.342,92.287 415.099,95.188 411.029,98.327 407.144,101.693 403.458,105.276 399.983,109.063 396.729,113.042 393.708,117.2 390.929,121.524 388.401,126 386.133,130.613 384.132,135.347 382.405,140.188 380.957,145.12 379.793,150.127 378.916,155.192 378.33,160.298 378.037,165.43 378.037,170.57 378.33,175.702 378.916,180.808 379.793,185.873 380.957,190.88 382.405,195.812 384.132,200.653 386.133,205.387 388.401,210 390.929,214.476 393.708,218.8 396.729,222.958 399.983,226.937 403.458,230.724 407.144,234.307 411.029,237.673 415.099,240.812 419.342,243.713 423.744,246.367 428.29,248.766 432.966,250.901 437.756,252.766 442.644,254.354 447.615,255.661 452.653,256.682 457.741,257.413 462.862,257.853 468,258" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="468,78 467.521,78.008 467.042,78.031 466.563,78.069 466.084,78.122 465.606,78.191 465.128,78.276 464.65,78.375 464.173,78.49 463.697,78.62 463.222,78.765 462.747,78.926 462.273,79.102 461.8,79.293 461.329,79.5 460.858,79.721 460.388,79.958 459.92,80.211 459.454,80.478 458.988,80.761 458.525,81.059 458.063,81.372 457.602,81.7 457.144,82.044 456.687,82.403 456.232,82.777 455.779,83.166 455.329,83.57 454.88,83.99 454.434,84.425 453.99,84.874 453.549,85.339 453.11,85.819 452.674,86.314 452.24,86.824 451.81,87.349 451.382,87.89 450.956,88.445 450.534,89.015 450.115,89.6 449.7,90.201 449.287,90.816 448.878,91.446 448.472,92.091 448.069,92.751 447.671,93.426 447.275,94.116 446.884,94.82 446.496,95.54 446.112,96.274 445.732,97.023 445.356,97.787 444.985,98.565 444.617,99.359 444.254,100.167 443.895,100.989 443.54,101.827 443.19,102.679 442.845,103.545 442.504,104.426 442.168,105.322 441.836,106.232 441.51,107.157 441.188,108.096 440.872,109.05 440.561,110.018 440.255,111.001 439.954,111.997 439.658,113.009 439.368,114.034 439.084,115.074 438.805,116.128 438.531,117.196 438.264,118.279 438.002,119.376 437.746,120.487 437.496,121.611 437.252,122.75 437.014,123.903 436.782,125.071 436.557,126.252 436.338,127.446 436.125,128.655 435.919,129.878 435.719,131.115 435.526,132.365 435.34,133.629 435.16,134.907 434.987,136.199 434.821,137.504 434.663,138.823 434.511,140.155 434.366,141.501 434.229,142.861 434.098,144.234 433.976,145.62 433.86,147.02 433.752,148.433 433.652,149.859 433.559,151.299 433.474,152.752 433.397,154.218 433.327,155.697 433.266,157.19 433.212,158.695 433.167,160.214 433.129,161.745 433.1,163.29 433.079,164.847 433.066,166.417 433.062,168" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line class="arrow" x1="468" y1="258" x2="513" y2="258" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="513,258 505.7,254.74 505.7,261.26" fill="#1B365D"/>
+<line class="arrow" x1="468" y1="78" x2="423" y2="78" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="423,78 430.3,81.26 430.3,74.74" fill="#1B365D"/>
+<circle cx="468" cy="258" r="4" fill="#1B365D"/>
+<circle cx="468" cy="78" r="4" fill="#1B365D"/>
+<circle cx="468" cy="168" r="4" fill="#504e49"/>
+<circle cx="433.062" cy="168" r="4" fill="#8b4513"/>
+<text x="478" y="280" text-anchor="start" style="font-size:14px;fill:#1B365D">A(0, 0)  v₀=2 m/s</text>
+<text x="478" y="68" text-anchor="start" style="font-size:14px;fill:#1B365D">C(0, 4) 撤去 E</text>
+<text x="468" y="190" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">圆心 (0, 2)</text>
+<text x="358" y="188" text-anchor="end" style="font-size:14px;fill:#8b4513">y = 2.0 m</text>
+<text x="358" y="206" text-anchor="end" style="font-size:14px;fill:#8b4513">v ≈ 6.63 m/s</text>
+<line x1="362" y1="183" x2="428.062" y2="171" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg></div><figcaption>图 7：左面板为 qE 与 mg 平衡受力图；右面板为半径 2.0 m 的竖直面匀速圆周及最高点 C 撤去电场后的下偏轨迹</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（先消恒定外力）</strong> 微粒做匀速圆周运动，恒定重力与电场力必平衡：<math><mi>q</mi><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>，故</p>
+<div class="math-display"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>×</mo><mn>10</mn></mrow><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>5.0</mn><mspace width="0.278em"/><mtext>V/m</mtext></math></div>
+<p><strong>第二步（按洛伦兹力定圆周）</strong> 比荷 <math><mi>q</mi><mo>/</mo><mi>m</mi><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>C/kg</mtext></math>。在 <math><mi>A</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 处速度向右、磁场向里，洛伦兹力竖直向上，粒子沿逆时针运动。轨道半径 <math><mi>r</mi><mo>=</mo><mi>m</mi><msub><mi>v</mi><mn>0</mn></msub><mo>/</mo><mo>(</mo><mi>q</mi><mi>B</mi><mo>)</mo><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>，圆心在 <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>2.0</mn><mo>)</mo><mspace width="0.278em"/><mtext>m</mtext></math>，周期 <math><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mspace width="0.278em"/><mtext>s</mtext></math>。最高点在 <math><mi>C</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>4.0</mn><mo>)</mo><mspace width="0.278em"/><mtext>m</mtext></math>，速度大小仍为 <math><mn>2.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，方向水平向左（<math><mo>−</mo><mi>x</mi></math>）。</p>
+<p><strong>第三步（撤场后切动能定理）</strong> 撤去电场瞬间，在 <math><mi>C</mi></math> 点速度向左、磁场向里，洛伦兹力竖直向下，与重力同向，合加速度向下，微粒向下偏转。用配速法分解：需水平向右漂移速度 <math><msub><mi>v</mi><mi>d</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>/</mo><mo>(</mo><mi>q</mi><mi>B</mi><mo>)</mo><mo>=</mo><mn>10</mn><mspace width="0.278em"/><mtext>m/s</mtext></math> 平衡重力，相对漂移系的初速大小为 <math><mn>12</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，回旋直径达 <math><mn>24</mn><mspace width="0.278em"/><mtext>m</mtext></math>，故微粒必定穿过 <math><mi>y</mi><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>。下落过程中洛伦兹力不做功，由动能定理：</p>
+<div class="math-display"><math display="block"><mi>v</mi><mo>=</mo><msqrt><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mn>2.0</mn><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>2.0</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>44</mn></mrow></msqrt><mo>≈</mo><mn>6.63</mn><mspace width="0.278em"/><mtext>m/s</mtext></math></div></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>独立用四阶龙格–库塔数值积分撤场后的运动方程 <math><msub><mi>a</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mi>ω</mi><msub><mi>v</mi><mi>y</mi></msub></math>、<math><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi><mo>+</mo><mi>ω</mi><msub><mi>v</mi><mi>x</mi></msub></math>（其中 <math><mi>ω</mi><mo>=</mo><mi>q</mi><mi>B</mi><mo>/</mo><mi>m</mi><mo>=</mo><mn>1.0</mn><mspace width="0.278em"/><mtext>rad/s</mtext></math>），微粒在 <math><mi>t</mi><mo>≈</mo><mn>0.586</mn><mspace width="0.278em"/><mtext>s</mtext></math> 穿过 <math><mi>y</mi><mo>=</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>，实测速率与 <math><msqrt><mrow><mn>44</mn></mrow></msqrt><mspace width="0.278em"/><mtext>m/s</mtext></math> 吻合至四位有效数字。</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-17" data-kind="pitfall" data-label="易错对照">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-warn"><thead><tr><th>易错做法</th><th>可以回代的检验</th></tr></thead><tbody><tr><td>把整条折线长度代入 <math><mi>B</mi><mi>I</mi><mi>L</mi></math></td><td>先看场内各段的有向长度和垂直于场的投影</td></tr><tr><td>圆和边界一相交就记录为出射</td><td>按走过的方向找首个正转角，再验边界法向速度</td></tr><tr><td>电、磁场共存就用 <math><mi>v</mi><mo>=</mo><mi>E</mi><mo>/</mo><mi>B</mi></math></td><td>分别画出两力，检查抵消条件与平行分速度</td></tr><tr><td>磁场改变速度就给它记功</td><td>磁力与瞬时位移垂直，速率变化来自其他力</td></tr></tbody></table></div></div>
+</section>
+<h2 id="h13-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-18" data-kind="practice" data-label="自测（S1–S4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">自测（S1–S4）</span></div></header>
+<div class="blk-body"><ul><li><strong>S1</strong> 例 1 的折线和电流不变，把磁场由向上改为向右。求合安培力。</li><li><strong>S2</strong> 例 2 中只把电荷改为等量负电荷，求首次回到边界的横坐标和时长。</li><li><strong>S3</strong> 例 3 中取 <math><mi>v</mi><mo>=</mo><mn>6.0</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>，求粒子穿过右边界时的纵坐标及速度的横分量。</li><li><strong>S4</strong> 例 6 的末段电场厚度增为 <math><mn>0.030</mn><mspace width="0.278em"/><mtext>m</mtext></math>，求从上边界向下走过的最大距离，并判断随后方向。</li></ul>
+<details>
+<summary>自测参考答案</summary>
+<ul><li>S1：AC 平行于磁场，CD 垂直。合力 <math><mn>0.048</mn><mspace width="0.278em"/><mtext>N</mtext></math> 向纸内。</li><li>S2：圆心在初速度切线的右下侧，沿短弧经过 <math><msup><mn>60</mn><mo>°</mo></msup></math>，返回点横坐标 <math><mo>+</mo><mn>1.0</mn><mspace width="0.278em"/><mtext>m</mtext></math>，时长 <math><mi>π</mi><mo>/</mo><mn>15</mn><mspace width="0.278em"/><mtext>s</mtext></math>。</li><li>S3：<math><mi>r</mi><mo>=</mo><mn>1.5</mn><mspace width="0.278em"/><mtext>m</mtext></math>，在首交点 <math><mi mathvariant="normal">sin</mi><mspace width="0.167em"/><mi>β</mi><mo>=</mo><mn>0.80</mn></math>、<math><mi mathvariant="normal">cos</mi><mspace width="0.167em"/><mi>β</mi><mo>=</mo><mn>0.60</mn></math>。纵坐标 <math><mo>−</mo><mn>0.60</mn><mspace width="0.278em"/><mtext>m</mtext></math>，横分量 <math><mn>3.6</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。</li><li>S4：达到停止距离 <math><mn>0.020</mn><mspace width="0.278em"/><mtext>m</mtext></math> 后向上折返，未触及下方边界。</li></ul>
+</details></div>
+</section>
+<h2 id="h14-七-来源与复核">七、来源与复核</h2>
+<p>课标与教材见 <code>SRC-STD-PHYS-2017</code>、<code>SRC-TB-PHYS-RJ-2019-SEL2</code>；模型参照 p11 三张必刷题卡和配套物理课件 physics-10.1–10.5。与 <code>SRC-CN-TAXONOMY-2026-11-27</code> 的逐项对照、例题复算和图形核验见 <a href="../checks/physics-P-12.md">P-12 复核记录</a>。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-12-magnetic-fields.md</code> · 2026-12-11</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg id="fig-counting-block-gaps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 213" role="img" aria-label="相邻的 A、B 合作一块，和另外四件一起排。另一行先放 D、E、F，圆形虚线标出四个可用空隙。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-counting-block-gaps{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-counting-block-gaps text{font-family:STSong,SimSun,Georgia,serif;font-size:21px;fill:#3d3d3a}
+#fig-counting-block-gaps .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-counting-block-gaps .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-counting-block-gaps .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-counting-block-gaps .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-block-gaps .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-block-gaps .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-counting-block-gaps .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-block-gaps .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-block-gaps .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-block-gaps .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-block-gaps .fig-label{font-size:12px}
+#fig-counting-block-gaps .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-counting-block-gaps .small{font-size:18px}
+#fig-counting-block-gaps .strong{fill:#1B365D;font-weight:700}
+#fig-counting-block-gaps .rule{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-counting-block-gaps .open{fill:none;stroke:#6b6a64;stroke-width:1.5}
+#fig-counting-block-gaps .marked{fill:#EEF2F7;stroke:#1B365D;stroke-width:2}
+#fig-counting-block-gaps .gap{fill:#faf9f5;stroke:#1B365D;stroke-width:1.6;stroke-dasharray:3 2}
+#fig-counting-block-gaps .bar{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.2}
+#fig-counting-block-gaps .peak{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+</style>
+<text x="220" y="28" text-anchor="middle" class="strong">成块：AB 与其余四件一起排</text>
+<rect x="45.5" y="40" width="55" height="38" rx="4" class="marked"/>
+<text x="73" y="68" text-anchor="middle" class="strong">AB</text>
+<rect x="118.5" y="40" width="55" height="38" rx="4" class="open"/>
+<text x="146" y="68" text-anchor="middle" class="">C</text>
+<rect x="191.5" y="40" width="55" height="38" rx="4" class="open"/>
+<text x="219" y="68" text-anchor="middle" class="">D</text>
+<rect x="264.5" y="40" width="55" height="38" rx="4" class="open"/>
+<text x="292" y="68" text-anchor="middle" class="">E</text>
+<rect x="337.5" y="40" width="55" height="38" rx="4" class="open"/>
+<text x="365" y="68" text-anchor="middle" class="">F</text>
+<line x1="32" y1="97" x2="408" y2="97" class="rule"/>
+<text x="220" y="126" text-anchor="middle" class="strong">插空：先排底座，连同两端数空隙</text>
+<rect x="71" y="142" width="40" height="38" rx="4" class="open"/>
+<text x="91" y="170" text-anchor="middle" class="">D</text>
+<rect x="200" y="142" width="40" height="38" rx="4" class="open"/>
+<text x="220" y="170" text-anchor="middle" class="">E</text>
+<rect x="329" y="142" width="40" height="38" rx="4" class="open"/>
+<text x="349" y="170" text-anchor="middle" class="">F</text>
+<circle cx="27" cy="162" r="11" class="gap"/>
+<circle cx="155" cy="162" r="11" class="gap"/>
+<circle cx="284" cy="162" r="11" class="gap"/>
+<circle cx="413" cy="162" r="11" class="gap"/>
+<text x="220" y="204" text-anchor="middle" class="small">四个空隙，各至多插入一件</text>
+</svg>

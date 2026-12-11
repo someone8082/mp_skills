@@ -1,0 +1,36 @@
+<svg id="fig-modern-decay-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 148" role="img" aria-label="两次 α 和两次 β⁻ 的一条符号衰变链。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-decay-chain{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-decay-chain text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-decay-chain .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-decay-chain .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-decay-chain .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-decay-chain .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-chain .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-chain .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-decay-chain .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-chain .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-chain .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-chain .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-chain .fig-label{font-size:12px}
+#fig-modern-decay-chain .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<text class="fig-label" x="48" y="32.27" text-anchor="start" fill="#3d3d3a" font-size="12">核素 (A, Z)</text>
+<text class="fig-label" x="48" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(224, 90)</text>
+<text class="fig-label" x="154.21" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(220, 88)</text>
+<text class="fig-label" x="260.42" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 86)</text>
+<text class="fig-label" x="366.63" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 87)</text>
+<text class="fig-label" x="472.84" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 88)</text>
+<line class="arrow" x1="76.38" y1="83.33" x2="125.83" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="125.83,83.33 117.61,79.66 117.61,87" fill="#1B365D"/>
+<text class="fig-label" x="101.11" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">α</text>
+<line class="arrow" x1="182.59" y1="83.33" x2="232.04" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="232.04,83.33 223.82,79.66 223.82,87" fill="#1B365D"/>
+<text class="fig-label" x="207.32" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">α</text>
+<line class="arrow" x1="288.8" y1="83.33" x2="338.25" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="338.25,83.33 330.03,79.66 330.03,87" fill="#1B365D"/>
+<text class="fig-label" x="313.53" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">β⁻</text>
+<line class="arrow" x1="395.01" y1="83.33" x2="444.46" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="444.46,83.33 436.24,79.66 436.24,87" fill="#1B365D"/>
+<text class="fig-label" x="419.73" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">β⁻</text>
+</svg>

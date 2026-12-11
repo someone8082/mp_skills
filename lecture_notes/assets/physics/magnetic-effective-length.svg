@@ -1,0 +1,34 @@
+<svg id="fig-p12-effective-length" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" role="img" aria-label="电流从 A 到 C 再到 D，磁场向上，竖直段不受安培力。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-effective-length{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-effective-length text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-effective-length .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-effective-length .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-effective-length .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-effective-length .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-effective-length .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-effective-length .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-effective-length .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-effective-length .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-effective-length .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-effective-length .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-effective-length .fig-label{font-size:12px}
+#fig-p12-effective-length .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="arrow" x1="170" y1="232" x2="290" y2="232" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290,232 282.7,228.74 282.7,235.26" fill="#1B365D"/>
+<line class="arrow" x1="290" y1="232" x2="290" y2="72" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290,72 286.74,79.3 293.26,79.3" fill="#1B365D"/>
+<line x1="170" y1="232" x2="290" y2="72" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="170" cy="232" r="4" fill="#1B365D"/>
+<circle cx="290" cy="232" r="4" fill="#1B365D"/>
+<circle cx="290" cy="72" r="4" fill="#1B365D"/>
+<text x="154" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">A</text>
+<text x="299" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">C</text>
+<text x="303" y="68" text-anchor="start" style="font-size:17px;fill:#3d3d3a">D</text>
+<text x="211" y="258" text-anchor="start" style="font-size:17px;fill:#3d3d3a">3.0 cm</text>
+<text x="313" y="156" text-anchor="start" style="font-size:17px;fill:#3d3d3a">4.0 cm</text>
+<line class="arrow" x1="464" y1="160" x2="464" y2="80" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="464,80 460.74,87.3 467.26,87.3" fill="#504e49"/>
+<text x="446" y="186" text-anchor="start" style="font-size:17px;fill:#3d3d3a">磁场 B 向上</text>
+</svg>

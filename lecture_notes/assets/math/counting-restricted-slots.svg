@@ -1,0 +1,58 @@
+<svg id="fig-counting-restricted-slots" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216" role="img" aria-label="个位先定为零、二、八。千位选项数分别为四、三、三，百位均有三种，十位均有两种。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-counting-restricted-slots{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-counting-restricted-slots text{font-family:STSong,SimSun,Georgia,serif;font-size:21px;fill:#3d3d3a}
+#fig-counting-restricted-slots .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-counting-restricted-slots .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-counting-restricted-slots .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-counting-restricted-slots .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-restricted-slots .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-restricted-slots .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-counting-restricted-slots .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-restricted-slots .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-restricted-slots .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-restricted-slots .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-restricted-slots .fig-label{font-size:12px}
+#fig-counting-restricted-slots .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-counting-restricted-slots .small{font-size:18px}
+#fig-counting-restricted-slots .strong{fill:#1B365D;font-weight:700}
+#fig-counting-restricted-slots .rule{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-counting-restricted-slots .open{fill:none;stroke:#6b6a64;stroke-width:1.5}
+#fig-counting-restricted-slots .marked{fill:#EEF2F7;stroke:#1B365D;stroke-width:2}
+#fig-counting-restricted-slots .gap{fill:#faf9f5;stroke:#1B365D;stroke-width:1.6;stroke-dasharray:3 2}
+#fig-counting-restricted-slots .bar{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.2}
+#fig-counting-restricted-slots .peak{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+</style>
+<text x="64" y="27" text-anchor="middle" class="">千位</text>
+<text x="151" y="27" text-anchor="middle" class="">百位</text>
+<text x="231" y="27" text-anchor="middle" class="">十位</text>
+<text x="307" y="27" text-anchor="middle" class="">个位</text>
+<text x="396" y="27" text-anchor="middle" class="">总数</text>
+<rect x="34" y="46" width="60" height="38" rx="4" class="marked"/>
+<text x="64" y="74" text-anchor="middle" class="strong">4 种</text>
+<rect x="121" y="46" width="60" height="38" rx="4" class="open"/>
+<text x="151" y="74" text-anchor="middle" class="">3 种</text>
+<rect x="201" y="46" width="60" height="38" rx="4" class="open"/>
+<text x="231" y="74" text-anchor="middle" class="">2 种</text>
+<rect x="286.5" y="46" width="41" height="38" rx="4" class="marked"/>
+<text x="307" y="74" text-anchor="middle" class="strong">0</text>
+<text x="396" y="74" text-anchor="middle" class="strong">24</text>
+<rect x="34" y="101" width="60" height="38" rx="4" class="marked"/>
+<text x="64" y="129" text-anchor="middle" class="strong">3 种</text>
+<rect x="121" y="101" width="60" height="38" rx="4" class="open"/>
+<text x="151" y="129" text-anchor="middle" class="">3 种</text>
+<rect x="201" y="101" width="60" height="38" rx="4" class="open"/>
+<text x="231" y="129" text-anchor="middle" class="">2 种</text>
+<rect x="286.5" y="101" width="41" height="38" rx="4" class="marked"/>
+<text x="307" y="129" text-anchor="middle" class="strong">2</text>
+<text x="396" y="129" text-anchor="middle" class="strong">18</text>
+<rect x="34" y="156" width="60" height="38" rx="4" class="marked"/>
+<text x="64" y="184" text-anchor="middle" class="strong">3 种</text>
+<rect x="121" y="156" width="60" height="38" rx="4" class="open"/>
+<text x="151" y="184" text-anchor="middle" class="">3 种</text>
+<rect x="201" y="156" width="60" height="38" rx="4" class="open"/>
+<text x="231" y="184" text-anchor="middle" class="">2 种</text>
+<rect x="286.5" y="156" width="41" height="38" rx="4" class="marked"/>
+<text x="307" y="184" text-anchor="middle" class="strong">8</text>
+<text x="396" y="184" text-anchor="middle" class="strong">18</text>
+</svg>

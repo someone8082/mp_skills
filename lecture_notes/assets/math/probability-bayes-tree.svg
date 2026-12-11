@@ -1,0 +1,59 @@
+<svg id="fig-probability-bayes-tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 332" role="img" aria-label="从抽一份档案分三条流水线，分别再分成告警和无告警两条路径。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-probability-bayes-tree{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-probability-bayes-tree text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-probability-bayes-tree .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-probability-bayes-tree .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-probability-bayes-tree .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-probability-bayes-tree .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-bayes-tree .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-bayes-tree .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-probability-bayes-tree .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-bayes-tree .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-bayes-tree .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-bayes-tree .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-bayes-tree .fig-label{font-size:12px}
+#fig-probability-bayes-tree .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-probability-bayes-tree .grid{stroke:#d8d4c4;stroke-width:1}
+#fig-probability-bayes-tree .stroke{stroke:#504e49;stroke-width:1.5}
+#fig-probability-bayes-tree .strong{stroke:#1B365D;stroke-width:2.4}
+#fig-probability-bayes-tree .dashed{fill:none;stroke:#504e49;stroke-width:1.7;stroke-dasharray:5 4}
+#fig-probability-bayes-tree .solid{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+#fig-probability-bayes-tree .faint{fill:#e8e6dc;stroke:#d8d4c4;stroke-width:1}
+#fig-probability-bayes-tree .box{fill:#faf9f5;stroke:#504e49;stroke-width:1.4}
+#fig-probability-bayes-tree .open{fill:#faf9f5;stroke:#141413;stroke-width:1.4;stroke-dasharray:4 3}
+#fig-probability-bayes-tree .point{fill:#1B365D;stroke:#faf9f5;stroke-width:1.4}
+</style>
+<text class="fig-label" x="57" y="171" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">抽一份</text>
+<circle class="solid" cx="91" cy="166" r="4"/>
+<line class="stroke" x1="91" y1="166" x2="245" y2="62"/>
+<text class="fig-label" x="181" y="88" text-anchor="middle" fill="#3d3d3a" font-size="16">0.50</text>
+<rect class="box" x="245" y="44" width="73" height="36" rx="3"/>
+<text class="fig-label" x="281.5" y="67" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">甲线</text>
+<line class="strong" x1="318" y1="62" x2="508" y2="31"/>
+<text class="fig-label" x="417" y="35.95" text-anchor="middle" fill="#3d3d3a" font-size="16">0.02</text>
+<text class="fig-label" x="558" y="36" text-anchor="middle" fill="#3d3d3a" font-size="16">告警</text>
+<line class="dashed" x1="318" y1="62" x2="508" y2="93"/>
+<text class="fig-label" x="417" y="95.05" text-anchor="middle" fill="#3d3d3a" font-size="16">0.98</text>
+<text class="fig-label" x="558" y="98" text-anchor="middle" fill="#3d3d3a" font-size="16">无告警</text>
+<line class="stroke" x1="91" y1="166" x2="245" y2="166"/>
+<text class="fig-label" x="181" y="154" text-anchor="middle" fill="#3d3d3a" font-size="16">0.30</text>
+<rect class="box" x="245" y="148" width="73" height="36" rx="3"/>
+<text class="fig-label" x="281.5" y="171" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">乙线</text>
+<line class="strong" x1="318" y1="166" x2="508" y2="135"/>
+<text class="fig-label" x="417" y="139.95" text-anchor="middle" fill="#3d3d3a" font-size="16">0.10</text>
+<text class="fig-label" x="558" y="140" text-anchor="middle" fill="#3d3d3a" font-size="16">告警</text>
+<line class="dashed" x1="318" y1="166" x2="508" y2="197"/>
+<text class="fig-label" x="417" y="199.05" text-anchor="middle" fill="#3d3d3a" font-size="16">0.90</text>
+<text class="fig-label" x="558" y="202" text-anchor="middle" fill="#3d3d3a" font-size="16">无告警</text>
+<line class="stroke" x1="91" y1="166" x2="245" y2="270"/>
+<text class="fig-label" x="181" y="261" text-anchor="middle" fill="#3d3d3a" font-size="16">0.20</text>
+<rect class="box" x="245" y="252" width="73" height="36" rx="3"/>
+<text class="fig-label" x="281.5" y="275" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">丙线</text>
+<line class="strong" x1="318" y1="270" x2="508" y2="239"/>
+<text class="fig-label" x="417" y="243.95" text-anchor="middle" fill="#3d3d3a" font-size="16">0.25</text>
+<text class="fig-label" x="558" y="244" text-anchor="middle" fill="#3d3d3a" font-size="16">告警</text>
+<line class="dashed" x1="318" y1="270" x2="508" y2="301"/>
+<text class="fig-label" x="417" y="303.05" text-anchor="middle" fill="#3d3d3a" font-size="16">0.75</text>
+<text class="fig-label" x="558" y="306" text-anchor="middle" fill="#3d3d3a" font-size="16">无告警</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg id="fig-statistics-regression" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 294" role="img" aria-label="五个练习时数与得分的散点，实线是带截距的最小二乘线，虚线是三小时观测点的残差。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-statistics-regression{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-statistics-regression text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-statistics-regression .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-statistics-regression .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-statistics-regression .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-statistics-regression .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-statistics-regression .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-statistics-regression .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-statistics-regression .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-statistics-regression .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-statistics-regression .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-statistics-regression .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-statistics-regression .fig-label{font-size:12px}
+#fig-statistics-regression .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-statistics-regression .grid{stroke:#d8d4c4;stroke-width:1}
+#fig-statistics-regression .stroke{stroke:#504e49;stroke-width:1.5}
+#fig-statistics-regression .strong{stroke:#1B365D;stroke-width:2.4}
+#fig-statistics-regression .dashed{fill:none;stroke:#504e49;stroke-width:1.7;stroke-dasharray:5 4}
+#fig-statistics-regression .solid{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+#fig-statistics-regression .faint{fill:#e8e6dc;stroke:#d8d4c4;stroke-width:1}
+#fig-statistics-regression .box{fill:#faf9f5;stroke:#504e49;stroke-width:1.4}
+#fig-statistics-regression .open{fill:#faf9f5;stroke:#141413;stroke-width:1.4;stroke-dasharray:4 3}
+#fig-statistics-regression .point{fill:#1B365D;stroke:#faf9f5;stroke-width:1.4}
+</style>
+<text class="fig-label" x="100" y="26" text-anchor="start" fill="#3d3d3a" font-size="16" font-weight="600">得分（分）</text>
+<line class="stroke" x1="100" y1="244" x2="527" y2="244"/>
+<text class="fig-label" x="88" y="249" text-anchor="end" fill="#3d3d3a" font-size="16">4</text>
+<line class="grid" x1="100" y1="199.11111111111111" x2="527" y2="199.11111111111111"/>
+<text class="fig-label" x="88" y="204.11" text-anchor="end" fill="#3d3d3a" font-size="16">6</text>
+<line class="grid" x1="100" y1="154.22222222222223" x2="527" y2="154.22222222222223"/>
+<text class="fig-label" x="88" y="159.22" text-anchor="end" fill="#3d3d3a" font-size="16">8</text>
+<line class="grid" x1="100" y1="109.33333333333334" x2="527" y2="109.33333333333334"/>
+<text class="fig-label" x="88" y="114.33" text-anchor="end" fill="#3d3d3a" font-size="16">10</text>
+<line class="grid" x1="100" y1="64.44444444444446" x2="527" y2="64.44444444444446"/>
+<text class="fig-label" x="88" y="69.44" text-anchor="end" fill="#3d3d3a" font-size="16">12</text>
+<line class="stroke" x1="100" y1="244" x2="100" y2="42"/>
+<line class="stroke" x1="141.86274509803923" y1="244" x2="141.86274509803923" y2="249"/>
+<text class="fig-label" x="141.86" y="268" text-anchor="middle" fill="#3d3d3a" font-size="16">1</text>
+<line class="stroke" x1="225.58823529411765" y1="244" x2="225.58823529411765" y2="249"/>
+<text class="fig-label" x="225.59" y="268" text-anchor="middle" fill="#3d3d3a" font-size="16">2</text>
+<line class="stroke" x1="309.31372549019613" y1="244" x2="309.31372549019613" y2="249"/>
+<text class="fig-label" x="309.31" y="268" text-anchor="middle" fill="#3d3d3a" font-size="16">3</text>
+<line class="stroke" x1="393.03921568627453" y1="244" x2="393.03921568627453" y2="249"/>
+<text class="fig-label" x="393.04" y="268" text-anchor="middle" fill="#3d3d3a" font-size="16">4</text>
+<line class="stroke" x1="476.764705882353" y1="244" x2="476.764705882353" y2="249"/>
+<text class="fig-label" x="476.76" y="268" text-anchor="middle" fill="#3d3d3a" font-size="16">5</text>
+<line class="strong" x1="141.86274509803923" y1="230.53333333333333" x2="476.764705882353" y2="77.9111111111111"/>
+<line class="dashed" x1="309.31372549019613" y1="199.11111111111111" x2="309.31372549019613" y2="154.22222222222223"/>
+<circle class="dot-closed" cx="141.86" cy="221.56" r="4"/>
+<circle class="dot-closed" cx="225.59" cy="176.67" r="4"/>
+<circle class="dot-closed" cx="309.31" cy="199.11" r="4"/>
+<circle class="dot-closed" cx="393.04" cy="109.33" r="4"/>
+<circle class="dot-closed" cx="476.76" cy="64.44" r="4"/>
+<text class="fig-label" x="325.31" y="181.16" text-anchor="start" fill="#3d3d3a" font-size="16">残差</text>
+<text class="fig-label" x="527" y="283" text-anchor="end" fill="#3d3d3a" font-size="16" font-weight="600">练习时数（小时）</text>
+</svg>

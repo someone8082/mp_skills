@@ -1,0 +1,55 @@
+<svg id="fig-p13-switching-coil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 283" role="img" aria-label="左侧电源支路开关断开，右侧线圈支路与中间指示灯形成回路。瞬时电流在线圈向下、在灯向上，大小均为三安。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p13-switching-coil{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p13-switching-coil text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p13-switching-coil .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p13-switching-coil .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p13-switching-coil .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p13-switching-coil .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p13-switching-coil .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-switching-coil .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-switching-coil .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-switching-coil .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-switching-coil .fig-label{font-size:12px}
+#fig-p13-switching-coil .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p13-switching-coil .wire{fill:none;stroke:#3d3d3a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .axis{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p13-switching-coil .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2}
+#fig-p13-switching-coil .field{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-p13-switching-coil .fieldMark{fill:none;stroke:#6b6a64;stroke-width:1.35}
+#fig-p13-switching-coil .main{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .dash{fill:none;stroke:#6b6a64;stroke-width:1.6;stroke-dasharray:5 4}
+#fig-p13-switching-coil .node{fill:#3d3d3a}
+#fig-p13-switching-coil .endpoint{fill:#1B365D}
+#fig-p13-switching-coil .flow{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .force{fill:none;stroke:#8b4513;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-coil .outline{fill:none;stroke:#1B365D;stroke-width:2.6}
+</style>
+<path d="M74 68H369V112M369 148V165M369 199V229H74V172M74 142V117" class="wire"/>
+<line x1="74" y1="68" x2="74" y2="82" class="wire"/>
+<circle cx="74" cy="82" r="3.6" class="node"/>
+<circle cx="74" cy="117" r="3.6" class="node"/>
+<line x1="74" y1="117" x2="92" y2="93" class="wire"/>
+<line x1="74" y1="172" x2="74" y2="162" class="wire"/>
+<line x1="74" y1="142" x2="74" y2="151" class="wire"/>
+<line x1="55" y1="151" x2="93" y2="151" class="wire"/>
+<line x1="62" y1="162" x2="86" y2="162" class="wire"/>
+<text x="32" y="164" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">6 V</text>
+<path d="M225 68V126M225 172V229" class="wire"/>
+<circle cx="225" cy="149" r="23" class="part"/>
+<path d="M213 137L237 161M237 137L213 161" class="wire"/>
+<text x="178" y="145" text-anchor="end" style="font-size:19px;fill:#3d3d3a;font-weight:400">6 Ω 灯</text>
+<path d="M369 112 q20 3 0 9 q20 3 0 9 q20 3 0 9 q20 3 0 9" class="wire"/>
+<rect x="359" y="165" width="20" height="34" class="part"/>
+<text x="399" y="134" text-anchor="start" style="font-size:19px;fill:#3d3d3a;font-weight:400">L</text>
+<text x="399" y="189" text-anchor="start" style="font-size:19px;fill:#3d3d3a;font-weight:400">2 Ω</text>
+<path d="M266 185L266 116M261 124.66025403784438L266 116L271 124.66025403784438" class="flow"/>
+<path d="M449 111L449 186M454 177.3397459621556L449 186L444 177.3397459621556" class="flow"/>
+<text x="258" y="209" text-anchor="middle" style="font-size:18px;fill:#1B365D;font-weight:400">3 A</text>
+<text x="446" y="209" text-anchor="middle" style="font-size:18px;fill:#1B365D;font-weight:400">3 A</text>
+<circle cx="225" cy="68" r="3.6" class="node"/>
+<circle cx="225" cy="229" r="3.6" class="node"/>
+<text x="221" y="269" text-anchor="middle" style="font-size:20px;fill:#1B365D;font-weight:400">断开后，灯支路电流向上</text>
+</svg>

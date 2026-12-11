@@ -1,0 +1,49 @@
+<svg id="fig-p12-superposed-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 306" role="img" aria-label="左面板为 qE 与 mg 平衡受力图；右面板为半径 2 米的竖直圆轨迹及最高点 C 撤去电场后的下偏轨迹。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-superposed-circle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-superposed-circle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-superposed-circle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-superposed-circle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-superposed-circle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-superposed-circle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-superposed-circle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-superposed-circle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-superposed-circle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-superposed-circle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-superposed-circle .fig-label{font-size:12px}
+#fig-p12-superposed-circle .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="224" y1="18" x2="224" y2="290" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="112" y="28" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">受力平衡（qE = mg）</text>
+<text x="456" y="28" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">竖直面轨迹（r = 2.0 m）</text>
+<circle cx="106" cy="162" r="4" fill="#1B365D"/>
+<line class="arrow" x1="106" y1="162" x2="106" y2="82" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="106,82 102.74,89.3 109.26,89.3" fill="#1B365D"/>
+<line class="arrow" x1="106" y1="162" x2="106" y2="242" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="106,242 109.26,234.7 102.74,234.7" fill="#504e49"/>
+<line class="arrow" x1="106" y1="162" x2="170" y2="162" stroke="#8b4513" stroke-width="1.8"/>
+<polygon points="170,162 162.7,158.74 162.7,165.26" fill="#8b4513"/>
+<text x="118" y="96" text-anchor="start" style="font-size:14px;fill:#1B365D">qE（向上）</text>
+<text x="118" y="242" text-anchor="start" style="font-size:14px;fill:#3d3d3a">mg（向下）</text>
+<text x="174" y="150" text-anchor="start" style="font-size:14px;fill:#8b4513">qvB</text>
+<text x="112" y="276" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">合力仅为洛伦兹力</text>
+<line x1="242" y1="168" x2="592" y2="168" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="468,258 473.138,257.853 478.259,257.413 483.347,256.682 488.385,255.661 493.356,254.354 498.244,252.766 503.034,250.901 507.71,248.766 512.256,246.367 516.658,243.713 520.901,240.812 524.971,237.673 528.856,234.307 532.542,230.724 536.017,226.937 539.271,222.958 542.292,218.8 545.071,214.476 547.599,210 549.867,205.387 551.868,200.653 553.595,195.812 555.043,190.88 556.207,185.873 557.084,180.808 557.67,175.702 557.963,170.57 557.963,165.43 557.67,160.298 557.084,155.192 556.207,150.127 555.043,145.12 553.595,140.188 551.868,135.347 549.867,130.613 547.599,126 545.071,121.524 542.292,117.2 539.271,113.042 536.017,109.063 532.542,105.276 528.856,101.693 524.971,98.327 520.901,95.188 516.658,92.287 512.256,89.633 507.71,87.234 503.034,85.099 498.244,83.234 493.356,81.646 488.385,80.339 483.347,79.318 478.259,78.587 473.138,78.147 468,78 462.862,78.147 457.741,78.587 452.653,79.318 447.615,80.339 442.644,81.646 437.756,83.234 432.966,85.099 428.29,87.234 423.744,89.633 419.342,92.287 415.099,95.188 411.029,98.327 407.144,101.693 403.458,105.276 399.983,109.063 396.729,113.042 393.708,117.2 390.929,121.524 388.401,126 386.133,130.613 384.132,135.347 382.405,140.188 380.957,145.12 379.793,150.127 378.916,155.192 378.33,160.298 378.037,165.43 378.037,170.57 378.33,175.702 378.916,180.808 379.793,185.873 380.957,190.88 382.405,195.812 384.132,200.653 386.133,205.387 388.401,210 390.929,214.476 393.708,218.8 396.729,222.958 399.983,226.937 403.458,230.724 407.144,234.307 411.029,237.673 415.099,240.812 419.342,243.713 423.744,246.367 428.29,248.766 432.966,250.901 437.756,252.766 442.644,254.354 447.615,255.661 452.653,256.682 457.741,257.413 462.862,257.853 468,258" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<polyline points="468,78 467.521,78.008 467.042,78.031 466.563,78.069 466.084,78.122 465.606,78.191 465.128,78.276 464.65,78.375 464.173,78.49 463.697,78.62 463.222,78.765 462.747,78.926 462.273,79.102 461.8,79.293 461.329,79.5 460.858,79.721 460.388,79.958 459.92,80.211 459.454,80.478 458.988,80.761 458.525,81.059 458.063,81.372 457.602,81.7 457.144,82.044 456.687,82.403 456.232,82.777 455.779,83.166 455.329,83.57 454.88,83.99 454.434,84.425 453.99,84.874 453.549,85.339 453.11,85.819 452.674,86.314 452.24,86.824 451.81,87.349 451.382,87.89 450.956,88.445 450.534,89.015 450.115,89.6 449.7,90.201 449.287,90.816 448.878,91.446 448.472,92.091 448.069,92.751 447.671,93.426 447.275,94.116 446.884,94.82 446.496,95.54 446.112,96.274 445.732,97.023 445.356,97.787 444.985,98.565 444.617,99.359 444.254,100.167 443.895,100.989 443.54,101.827 443.19,102.679 442.845,103.545 442.504,104.426 442.168,105.322 441.836,106.232 441.51,107.157 441.188,108.096 440.872,109.05 440.561,110.018 440.255,111.001 439.954,111.997 439.658,113.009 439.368,114.034 439.084,115.074 438.805,116.128 438.531,117.196 438.264,118.279 438.002,119.376 437.746,120.487 437.496,121.611 437.252,122.75 437.014,123.903 436.782,125.071 436.557,126.252 436.338,127.446 436.125,128.655 435.919,129.878 435.719,131.115 435.526,132.365 435.34,133.629 435.16,134.907 434.987,136.199 434.821,137.504 434.663,138.823 434.511,140.155 434.366,141.501 434.229,142.861 434.098,144.234 433.976,145.62 433.86,147.02 433.752,148.433 433.652,149.859 433.559,151.299 433.474,152.752 433.397,154.218 433.327,155.697 433.266,157.19 433.212,158.695 433.167,160.214 433.129,161.745 433.1,163.29 433.079,164.847 433.066,166.417 433.062,168" fill="none" stroke="#8b4513" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line class="arrow" x1="468" y1="258" x2="513" y2="258" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="513,258 505.7,254.74 505.7,261.26" fill="#1B365D"/>
+<line class="arrow" x1="468" y1="78" x2="423" y2="78" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="423,78 430.3,81.26 430.3,74.74" fill="#1B365D"/>
+<circle cx="468" cy="258" r="4" fill="#1B365D"/>
+<circle cx="468" cy="78" r="4" fill="#1B365D"/>
+<circle cx="468" cy="168" r="4" fill="#504e49"/>
+<circle cx="433.062" cy="168" r="4" fill="#8b4513"/>
+<text x="478" y="280" text-anchor="start" style="font-size:14px;fill:#1B365D">A(0, 0)  v₀=2 m/s</text>
+<text x="478" y="68" text-anchor="start" style="font-size:14px;fill:#1B365D">C(0, 4) 撤去 E</text>
+<text x="468" y="190" text-anchor="middle" style="font-size:14px;fill:#3d3d3a">圆心 (0, 2)</text>
+<text x="358" y="188" text-anchor="end" style="font-size:14px;fill:#8b4513">y = 2.0 m</text>
+<text x="358" y="206" text-anchor="end" style="font-size:14px;fill:#8b4513">v ≈ 6.63 m/s</text>
+<line x1="362" y1="183" x2="428.062" y2="171" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>

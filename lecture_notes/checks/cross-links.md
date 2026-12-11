@@ -140,3 +140,45 @@ M-09 从 [M-08 的余弦、余弦定理与三角形面积](../deliverables/M-08-
 对照 [cn-math-taxonomy v2026.11.27](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27)，P-10 覆盖必修第三册第九、十章的 `cnp_h053–066`，14 个节点和 33 条入边。P-11 覆盖第十一、十二章的 `cnp_h067–082`，16 个节点和 48 条入边。两讲之间的四条图谱边是电荷 → 电源和电流（硬）、场强 → 电源和电流（软）、电势差 → 电功和电功率（硬）、电势差 → 电动势（硬）。教材定位与方法卡见 [章节映射](../sources/chapter-map.md)。
 
 验收对账确认批次 2 的 13 讲全部通过，工作区共 22 讲已验证。全量门禁 925 项通过、0 失败，23 个 HTML 文件的 717 条站内链接和锚点通过检查。44 份教师和学生 PDF 共 640 页，均为 A4。P-10 两版为 13／12 页，P-11 为 15／12 页，四份新 PDF 各有五张图，诊断、例题和自测的答案遮蔽抽查通过。
+
+## 批次 3 第 1 组互链与图谱回归（2026-12-10）
+
+| 讲义 | 总纲直接先修与正文链接 | 固定版图谱锚点与直接入边 |
+| --- | --- | --- |
+| [M-07](../deliverables/M-07-derivative-advanced.html) | [M-06](../deliverables/M-06-derivative-basics.html) | cnm_h215–229，15 个专题节点，21 条入边（17 硬、4 软，6 条跨专题） |
+| [M-13](../deliverables/M-13-counting-binomial.html) | 无直接先修 | cnm_h230–242，13 个专题节点，16 条入边（13 硬、3 软，2 条跨专题） |
+| [M-14](../deliverables/M-14-probability-statistics.html) | [M-13](../deliverables/M-13-counting-binomial.html) | 必修 h123–143、选必 h244–270；h271 按相邻活动核对，48 个专题节点，76 条入边（67 硬、9 软，23 条跨专题） |
+
+M-06 的导数符号与极值方法接入 M-07 的多根与参数范围，公切线仍另核截距。M-13 的组合数与二项式定理分别经图谱硬边接入 M-14 的超几何分布与二项分布。M-14 回用 M-01 的事件交并及 M-10 的递推，停止模型按到达率加权。M-13 的帕斯卡三角和 M-14 的建模活动列为关联条目。
+
+图谱以 [cn-math-taxonomy v2026.11.27（4ca1854）](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27) 对照。入边按目标节点统计，包含组内及前置学段，讲次直接先修按总纲及正文对账。
+
+全量门禁 1047/0，798 条站内链接及锚点通过，重导 50 份 A4 PDF（共 721 页）。本组三讲逐一核对诊断、例题、自测答案遮蔽及五张图注。
+
+## 批次 3 第 2 组互链与图谱回归（2026-12-10）
+
+| 讲义 | 总纲直接先修与正文链接 | 固定版图谱锚点与直接入边 |
+| --- | --- | --- |
+| [P-12](../deliverables/P-12-magnetic-fields.html) | [P-10](../deliverables/P-10-electrostatics.html) | cnp_h118–123，6 个专题节点，19 条入边（11 硬、8 软，13 条跨专题） |
+| [P-13](../deliverables/P-13-electromagnetic-induction.html) | [P-12](../deliverables/P-12-magnetic-fields.html)、[P-11](../deliverables/P-11-dc-circuits.html) | cnp_h124–130，7 个专题节点，27 条入边（15 硬、12 软，17 条跨专题） |
+| [P-14](../deliverables/P-14-ac-transformers.html) | [P-13](../deliverables/P-13-electromagnetic-induction.html) | cnp_h131–143，13 个专题节点，46 条入边（24 硬、22 软，34 条跨专题） |
+
+P-10 的场力和 P-05 的径向运动接入 P-12 有界轨迹。P-12 的磁场方向及 P-11 的电路关系接入 P-13，并分别检查磁通变化、回路开闭和运动电动势。P-14 用 P-13 的法拉第定律引入相位，用 P-11 的功率口径分别计算送端、受端与负载端。
+
+图谱以 [cn-math-taxonomy v2026.11.27（4ca1854）](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27) 对照。入边按目标节点统计，包含组内及前置学段，讲次直接先修按总纲及正文对账。
+
+全量门禁 1169/0，884 条站内链接及锚点通过，重导 56 份 A4 PDF（共 794 页）。本组三讲逐一核对诊断、例题、自测答案遮蔽及五张图注。
+
+## 批次 3 第 3 组互链与图谱回归（2026-12-11）
+
+| 讲义 | 总纲直接先修与正文链接 | 固定版图谱锚点与直接入边 |
+| --- | --- | --- |
+| [P-15](../deliverables/P-15-thermal-physics.html) | [P-03](../deliverables/P-03-newton-systems.html)、[P-07](../deliverables/P-07-work-energy.html) | cnp_h144–162，19 个专题节点，52 条入边 |
+| [P-16](../deliverables/P-16-optics.html) | [P-09](../deliverables/P-09-oscillation-waves.html) | cnp_h110–117，8 个专题节点，21 条入边（8 硬、13 软） |
+| [P-17](../deliverables/P-17-modern-physics.html) | [P-16](../deliverables/P-16-optics.html)、[M-04](../deliverables/M-04-exp-log-power.html)；半衰期期望另回看 [M-14](../deliverables/M-14-probability-statistics.html) | cnp_h163–177，15 个专题节点，45 条入边 |
+
+P-15 复用 P-03 的受力与平衡、P-07 的功与能，分别落到活塞受力、p–V 有向面积和第一定律；热力学循环不向 P-16 传递前置。P-16 以 P-09 的频率、波长、干涉和衍射为直接入口，折射与全反射按界面法线重新建模。P-17 继承 P-16 的光频率与波动，继承 M-04 的指数衰减口径；计数过程的总体期望与 M-14 的概率语言相容，但个体衰变仍保持随机性。
+
+图谱均以 [cn-math-taxonomy v2026.11.27（4ca1854）](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27) 为固定对照。P-15、P-16、P-17 的节点范围、硬／软先修和题型定位分别记录在 [physics-P-15](physics-P-15.md)、[physics-P-16](physics-P-16.md)、[physics-P-17](physics-P-17.md)；本组例题、数据与插图均为原创重写。
+
+本组三讲单讲门禁分别为 79/0、84/0、81/0；三讲各有 5 张图，教师／学生 PDF 页数分别为 16/12、13/10、12/10。逐一核对诊断、例题、自测答案遮蔽、图注定位及 P-17 半衰期图的小时／次·分钟坐标单位。

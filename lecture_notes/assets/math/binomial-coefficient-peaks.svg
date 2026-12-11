@@ -1,0 +1,68 @@
+<svg id="fig-binomial-coefficient-peaks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 337" role="img" aria-label="二项式系数在 r 为二和三时达到十；实际系数在 r 为一和二时达到二千五百六十。两行纵尺度分别设定。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-binomial-coefficient-peaks{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-binomial-coefficient-peaks text{font-family:STSong,SimSun,Georgia,serif;font-size:21px;fill:#3d3d3a}
+#fig-binomial-coefficient-peaks .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-binomial-coefficient-peaks .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-binomial-coefficient-peaks .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-binomial-coefficient-peaks .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-binomial-coefficient-peaks .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-binomial-coefficient-peaks .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-binomial-coefficient-peaks .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-binomial-coefficient-peaks .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-binomial-coefficient-peaks .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-binomial-coefficient-peaks .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-binomial-coefficient-peaks .fig-label{font-size:12px}
+#fig-binomial-coefficient-peaks .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-binomial-coefficient-peaks .small{font-size:18px}
+#fig-binomial-coefficient-peaks .strong{fill:#1B365D;font-weight:700}
+#fig-binomial-coefficient-peaks .rule{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-binomial-coefficient-peaks .open{fill:none;stroke:#6b6a64;stroke-width:1.5}
+#fig-binomial-coefficient-peaks .marked{fill:#EEF2F7;stroke:#1B365D;stroke-width:2}
+#fig-binomial-coefficient-peaks .gap{fill:#faf9f5;stroke:#1B365D;stroke-width:1.6;stroke-dasharray:3 2}
+#fig-binomial-coefficient-peaks .bar{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.2}
+#fig-binomial-coefficient-peaks .peak{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+</style>
+<text x="220" y="25" text-anchor="middle" class="strong">二项式系数</text>
+<line x1="29" y1="129" x2="411" y2="129" class="rule"/>
+<rect x="38" y="123" width="36" height="6" class="bar"/>
+<text x="56" y="116" text-anchor="middle" class="small">1</text>
+<text x="56" y="152" text-anchor="middle" class="small">0</text>
+<rect x="103" y="100" width="36" height="29" class="bar"/>
+<text x="121" y="93" text-anchor="middle" class="small">5</text>
+<text x="121" y="152" text-anchor="middle" class="small">1</text>
+<rect x="168" y="71" width="36" height="58" class="peak"/>
+<text x="186" y="64" text-anchor="middle" class="small">10</text>
+<text x="186" y="152" text-anchor="middle" class="small">2</text>
+<rect x="233" y="71" width="36" height="58" class="peak"/>
+<text x="251" y="64" text-anchor="middle" class="small">10</text>
+<text x="251" y="152" text-anchor="middle" class="small">3</text>
+<rect x="298" y="100" width="36" height="29" class="bar"/>
+<text x="316" y="93" text-anchor="middle" class="small">5</text>
+<text x="316" y="152" text-anchor="middle" class="small">4</text>
+<rect x="363" y="123" width="36" height="6" class="bar"/>
+<text x="381" y="116" text-anchor="middle" class="small">1</text>
+<text x="381" y="152" text-anchor="middle" class="small">5</text>
+<text x="425" y="152" text-anchor="middle" class="small">r</text>
+<text x="220" y="193" text-anchor="middle" class="strong">实际系数（另用纵尺度）</text>
+<line x1="29" y1="297" x2="411" y2="297" class="rule"/>
+<rect x="38" y="274" width="36" height="23" class="bar"/>
+<text x="56" y="267" text-anchor="middle" class="small">1024</text>
+<text x="56" y="320" text-anchor="middle" class="small">0</text>
+<rect x="103" y="239" width="36" height="58" class="peak"/>
+<text x="121" y="232" text-anchor="middle" class="small">2560</text>
+<text x="121" y="320" text-anchor="middle" class="small">1</text>
+<rect x="168" y="239" width="36" height="58" class="peak"/>
+<text x="186" y="232" text-anchor="middle" class="small">2560</text>
+<text x="186" y="320" text-anchor="middle" class="small">2</text>
+<rect x="233" y="268" width="36" height="29" class="bar"/>
+<text x="251" y="261" text-anchor="middle" class="small">1280</text>
+<text x="251" y="320" text-anchor="middle" class="small">3</text>
+<rect x="298" y="290" width="36" height="7" class="bar"/>
+<text x="316" y="283" text-anchor="middle" class="small">320</text>
+<text x="316" y="320" text-anchor="middle" class="small">4</text>
+<rect x="363" y="295" width="36" height="2" class="bar"/>
+<text x="381" y="288" text-anchor="middle" class="small">32</text>
+<text x="381" y="320" text-anchor="middle" class="small">5</text>
+<text x="425" y="320" text-anchor="middle" class="small">r</text>
+</svg>

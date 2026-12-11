@@ -2,7 +2,7 @@
 
 面向高中数学和物理的学习工具：用教材方法卡约束解题过程，为不同 AI 生成提示词，需要时再制作交互图解。覆盖有图和无图的知识点，强调适用条件、关键推导和实际验算。教师和开发者也可以安装 `solver-lab`，在本地调用计算内核生成题解和课件。
 
-[打开数理图解](https://solver-lab-mobile-20261106-8082.wwk58317.chatgpt.site) · [分层讲义（22 讲已验证）](lecture_notes/README.md) · [网页提示词导航](solver-lab/prompts/README.md) · [必刷题方法卡索引](docs/study/bishua-2027-index.md) · [Agent 安装与使用](solver-lab/references/agent-workflow.md)
+[打开数理图解](https://solver-lab-mobile-20261106-8082.wwk58317.chatgpt.site) · [分层讲义（31 讲全量已验证）](lecture_notes/README.md) · [离线 A4 PDF 下载（Release）](https://github.com/someone8082/mp_skills/releases/tag/v2026.12.11) · [网页提示词导航](solver-lab/prompts/README.md) · [必刷题方法卡索引](docs/study/bishua-2027-index.md) · [Agent 安装与使用](solver-lab/references/agent-workflow.md)
 
 ![数理图解使用流程：输入原题，匹配含前提、步骤、易错点与出处的方法卡，复制提示词到 AI 对话，解题并复核；需要时将 HTML 或 JSON 粘回网页运行图解](docs/images/learning-workflow.png)
 
@@ -84,10 +84,10 @@ node solver-lab/scripts/study.mjs --query "列联表独立性检验" --collectio
 
 `lecture_notes/` 收录面向高中数学与物理的四层分层讲义体系，每讲按 **前置补习 → 课内基础 → 高考综合 → 选读拓展** 组织，配套结构化四要素解题步骤（SOP）、原创例题与自测、同源参数化 Kami SVG 配图与独立数值复算脚本。成品编译为**零依赖单文件 HTML**（内置构建期 MathML 公式、刷题模式、全文检索与 320–1440 px 自适应排版），并支持一键导出教师版／学生版 A4 PDF。
 
-当前已完成 **22 / 31 讲**（批次 1 与批次 2 全部收官，全量门禁 925 项通过、0 失败）：
+当前已完成 **31 / 31 讲全量收官**（三个批次全部已验证，33 个独立复算脚本与四档视口浏览器门禁全绿，并提供 **62 份离线 A4 PDF 共 881 页**于 [GitHub Release v2026.12.11](https://github.com/someone8082/mp_skills/releases/tag/v2026.12.11) 直接下载）：
 
-- **数学（11 讲）**：`M-01` 集合与逻辑、`M-02` 不等式工具、`M-03` 函数性质、`M-04` 指对幂与比大小、`M-05` 分段函数、`M-06` 导数基础、`M-08` 三角与解三角形、`M-09` 平面向量与复数、`M-10` 数列、`M-11` 立体几何、`M-12` 解析几何（后续批次 3：`M-07`、`M-13`、`M-14`）。
-- **物理（11 讲）**：`P-01` 运动描述与图像、`P-02` 摩擦与动态平衡、`P-03` 牛顿定律与连接体、`P-04` 传送带与板块、`P-05` 曲线运动、`P-06` 万有引力与航天、`P-07` 功与能、`P-08` 动量与碰撞、`P-09` 机械振动与波、`P-10` 静电场、`P-11` 恒定电流与电路分析（后续批次 3：`P-12～P-17`）。
+- **数学（14 / 14 讲）**：`M-01` 集合与逻辑、`M-02` 不等式工具、`M-03` 函数性质、`M-04` 指对幂与比大小、`M-05` 分段函数、`M-06` 导数基础、`M-07` 导数综合、`M-08` 三角与解三角形、`M-09` 平面向量与复数、`M-10` 数列、`M-11` 立体几何、`M-12` 解析几何、`M-13` 计数原理与二项式定理、`M-14` 概率与统计。
+- **物理（17 / 17 讲）**：`P-01` 运动描述与图像、`P-02` 摩擦与动态平衡、`P-03` 牛顿定律与连接体、`P-04` 传送带与板块、`P-05` 曲线运动、`P-06` 万有引力与航天、`P-07` 功与能、`P-08` 动量与碰撞、`P-09` 机械振动与波、`P-10` 静电场、`P-11` 恒定电流与电路分析、`P-12` 磁场与带电粒子、`P-13` 电磁感应、`P-14` 交变电流与变压器、`P-15` 热学、`P-16` 光学、`P-17` 近代物理。
 
 常用入口与命令：
 
@@ -97,7 +97,7 @@ node lecture_notes/scripts/verify.mjs              # 静态 + 四档视口浏览
 node lecture_notes/scripts/export-pdf.mjs          # 导出教师版 A4 PDF（加 --student 导出隐藏答案学生版）
 ```
 
-[讲义使用与构建说明](lecture_notes/README.md) · [讲义总目录 HTML](lecture_notes/deliverables/index.html) · [31 讲四层主线总纲](docs/handout/outline.json) · [进度台账](lecture_notes/state/progress.json) · [整批复核与外部图谱交叉审核](lecture_notes/checks/corpus-review-2026-12-07.md) · [跨讲互链台账](lecture_notes/checks/cross-links.md)
+[讲义使用与构建说明](lecture_notes/README.md) · [讲义总目录 HTML](lecture_notes/deliverables/index.html) · [离线 A4 PDF（62 份）](https://github.com/someone8082/mp_skills/releases/tag/v2026.12.11) · [31 讲四层主线总纲](docs/handout/outline.json) · [进度台账](lecture_notes/state/progress.json) · [31 讲整批复核记录](lecture_notes/checks/corpus-review-2026-12-11.md) · [跨讲互链台账](lecture_notes/checks/cross-links.md)
 
 ## 使用边界与开发资料
 

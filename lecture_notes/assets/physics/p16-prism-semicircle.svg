@@ -1,0 +1,66 @@
+<svg id="fig-p16-prism-semicircle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 268" role="img" aria-label="左面板为等腰直角三棱镜斜边全反射与浸液折射对比；右面板为半圆柱玻璃砖垂直直径入射时 d=6 cm 折射与 d=8 cm 全反射对比。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p16-prism-semicircle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p16-prism-semicircle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p16-prism-semicircle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p16-prism-semicircle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p16-prism-semicircle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p16-prism-semicircle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-prism-semicircle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-prism-semicircle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p16-prism-semicircle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-prism-semicircle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-prism-semicircle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-prism-semicircle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-prism-semicircle .fig-label{font-size:12px}
+#fig-p16-prism-semicircle .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p16-prism-semicircle .glass{fill:#EEF2F7}
+#fig-p16-prism-semicircle .interface{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p16-prism-semicircle .fringe{fill:none;stroke:#1B365D;stroke-width:5}
+#fig-p16-prism-semicircle .measure{fill:none;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-prism-semicircle .point{fill:#1B365D}
+#fig-p16-prism-semicircle .alternative{fill:none;stroke:#8b4513;stroke-width:1.6;stroke-dasharray:4 4}
+</style>
+<text x="150" y="24" text-anchor="middle" style="font-size:13px;font-weight:700">等腰直角三棱镜（n=1.50）</text>
+<text x="462" y="24" text-anchor="middle" style="font-size:13px;font-weight:700">半圆柱玻璃砖（R=10 cm, n=1.50）</text>
+<line class="aux" x1="306" y1="16" x2="306" y2="254"/>
+<polygon class="glass" points="66.00,72.00 66.00,222.00 216.00,222.00"/>
+<polygon class="interface" points="66.00,72.00 66.00,222.00 216.00,222.00"/>
+<polyline class="aux" points="121.20,166.80 163.63,124.37"/>
+<line class="arrow" x1="24" y1="147" x2="141" y2="147" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="141,147 133.7,143.74 133.7,150.26" fill="#1B365D"/>
+<line class="arrow" x1="141" y1="147" x2="141" y2="254" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="141,254 144.26,246.7 137.74,246.7" fill="#1B365D"/>
+<polyline class="alternative" points="141.00,147.00 202.17,165.83"/>
+<circle class="point" cx="141" cy="147" r="3.6"/>
+<text x="56" y="74" text-anchor="end" style="font-size:13px;font-weight:600">A</text>
+<text x="56" y="226" text-anchor="end" style="font-size:13px;font-weight:600">B</text>
+<text x="224" y="226" text-anchor="start" style="font-size:13px;font-weight:600">C</text>
+<text x="122" y="138" text-anchor="end" style="font-size:12px">45°</text>
+<text x="206" y="108" text-anchor="start" style="font-size:11.5px;fill:#8b4513">浸液 n=1.20</text>
+<text x="206" y="124" text-anchor="start" style="font-size:11.5px;fill:#8b4513">折射 r′≈62.1°</text>
+<text x="154" y="252" text-anchor="start" style="font-size:11.5px;fill:#1B365D">空气中全反射</text>
+<path class="glass" d="M 342 212 A 120 120 0 0 1 582 212 Z"/>
+<path class="interface" d="M 342 212 A 120 120 0 0 1 582 212 Z"/>
+<circle class="point" cx="462" cy="212" r="3.6"/>
+<text x="462" y="230" text-anchor="middle" style="font-size:12px;font-weight:600">O</text>
+<text x="336" y="217" text-anchor="end" style="font-size:12px">M</text>
+<text x="588" y="217" text-anchor="start" style="font-size:12px">N</text>
+<polyline class="aux" points="462.00,212.00 369.60,88.80"/>
+<line class="arrow" x1="390" y1="254" x2="390" y2="116" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="390,116 386.74,123.3 393.26,123.3" fill="#1B365D"/>
+<line class="arrow" x1="390" y1="116" x2="414.76" y2="68.01" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="414.76,68.01 408.51,73.01 414.31,76" fill="#1B365D"/>
+<circle class="point" cx="390" cy="116" r="3.6"/>
+<text x="382" y="250" text-anchor="end" style="font-size:11.5px;fill:#1B365D">d=6 cm</text>
+<text x="352" y="64" text-anchor="start" style="font-size:11.5px;fill:#1B365D">折射出射</text>
+<polyline class="aux" points="462.00,212.00 558.00,140.00"/>
+<line class="arrow" x1="558" y1="254" x2="558" y2="140" stroke="#8b4513" stroke-width="2.1"/>
+<polygon points="558,140 554.74,147.3 561.26,147.3" fill="#8b4513"/>
+<line class="arrow" x1="558" y1="140" x2="492.72" y2="120.96" stroke="#8b4513" stroke-width="2.1"/>
+<polygon points="492.72,120.96 498.82,126.14 500.65,119.87" fill="#8b4513"/>
+<circle class="point" cx="558" cy="140" r="3.6"/>
+<text x="566" y="250" text-anchor="start" style="font-size:11.5px;fill:#8b4513">d=8 cm</text>
+<text x="530" y="96" text-anchor="start" style="font-size:11.5px;fill:#8b4513">全反射</text>
+<text x="462" y="252" text-anchor="middle" style="font-size:11px;fill:#504e49">临界偏心距 ≈ 6.67 cm</text>
+</svg>

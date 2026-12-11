@@ -25,7 +25,7 @@
 | [docs/demos/](demos/) / [docs/images/](images/) | README引用的演示和截图 |
 | [docs/validation/](validation/) | 发布时的实际验证范围与限制 |
 | [docs/handout/](handout/) | 高中数理 31 讲四层分层讲义主线总纲、扩展路线、资料索引与物理必刷题方法卡 |
-| [lecture_notes/](../lecture_notes/README.md) | 22 讲已验证分层讲义源码、同源 SVG、独立复算脚本、单文件 HTML 成品与 A4 PDF 导出流水线 |
+| [lecture_notes/](../lecture_notes/README.md) | 31 讲全量已验证分层讲义源码、同源 SVG、独立复算脚本、单文件 HTML 成品与 A4 PDF 导出流水线 |
 | [scripts/validate-handout-outline.mjs](../scripts/validate-handout-outline.mjs) | 讲义总纲方法卡与先修拓扑校验器 |
 
 在克隆后的仓库根目录执行：

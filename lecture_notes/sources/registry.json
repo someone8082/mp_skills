@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-11",
   "convention": "locator 记具体卡号、节号、页码或幻灯片序号；未核验的字段写 null 并在 note 说明，不以推测填充。license 只写实际核验过的条款，未核验标 unknown。",
   "sources": [
     {
@@ -99,8 +99,8 @@
       "edition": "2019 年版教材配套",
       "accessed": "2026-12-04",
       "url": "https://www.pep.com.cn/xw/zt/xkzt/gsazy/gsabx2/",
-      "locator": "第六章「平面向量及其应用」、第七章「复数」、第八章「立体几何初步」",
-      "use": "核对 M-09、M-11 章节归属",
+      "locator": "第六章「平面向量及其应用」、第七章「复数」、第八章「立体几何初步」；第九章「统计」、第十章「概率」",
+      "use": "核对 M-09、M-11 章节归属和 M-14 的必修概率统计",
       "license": "官方配套介绍页，仅作定位，配套素材未用于成品",
       "print_page": null,
       "note": "未核验纸质教材印刷页码。M-09 章名另据人教社 A 版教材培训目录 https://www.pep.com.cn/xw/zt/px/2019/shuxue/（2026-12-07 查阅）。"
@@ -125,11 +125,11 @@
       "edition": "2019 年版",
       "accessed": "2026-12-07",
       "url": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A06/202203/W020220318610109798820.pdf#page=70",
-      "locator": "第四章「数列」",
-      "use": "核对 M-10 的章节归属",
+      "locator": "第四章「数列」；第五章「一元函数的导数及其应用」",
+      "use": "核对 M-07、M-10 的章节归属",
       "license": "官方课例目录，仅作章节定位",
       "print_page": null,
-      "note": "目录 PDF 页码为链接定位，教材印刷页码未核验。"
+      "note": "M-07 另核教育部 2024 年基础教育精品课目录（https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A06/202506/W020250625697282575780.pdf#page=402）。目录 PDF 页码为链接定位，教材印刷页码未核验。"
     },
     {
       "id": "SRC-TB-PHYS-RJ-2019",
@@ -174,10 +174,81 @@
       "edition": "2019 年版",
       "accessed": "2026-12-08",
       "url": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/346c3c04-1663-472c-849e-ff876dcf293f.pkg/pdf.pdf#page=4",
-      "locator": "第一章 动量守恒定律、第二章 机械振动、第三章 机械波",
-      "use": "通过国家中小学智慧教育平台的教材目录索引核对 P-08 和 P-09 的节点与实验",
+      "locator": "第一章 动量守恒定律、第二章 机械振动、第三章 机械波、第四章 光",
+      "use": "通过国家中小学智慧教育平台的教材目录索引核对 P-08 和 P-09 的节点与实验以及 P-16 的折射与波动光学",
       "license": "教材，仅作定位",
       "print_page": null
+    },
+    {
+      "id": "SRC-TB-MATH-RJA-SELECT3",
+      "title": "人教 A 版高中数学选择性必修第三册配套数字资源",
+      "publisher": "人民教育出版社",
+      "edition": "2019 年版",
+      "accessed": "2026-12-09",
+      "url": "https://www.pep.com.cn/xw/zt/xkzt/gsazy/gsaxbx3/",
+      "locator": "选择性必修第三册 第六章 计数原理；第七章「随机变量及其分布」、第八章「成对数据的统计分析」",
+      "use": "核对 M-13 的计数与二项式定理章节及 M-14 的概率统计章节",
+      "license": "教材与公开配套目录，仅作章节定位",
+      "print_page": null,
+      "note": "第六章目录亦见 2024 年基础教育精品课传课目录，上线页码与教材印刷页码分开记录。"
+    },
+    {
+      "id": "SRC-MATERIAL-MATH-20261103",
+      "title": "数学复习资料提取文本",
+      "publisher": "项目内",
+      "edition": "2026-11-03 提取",
+      "accessed": "2026-12-09",
+      "path": "../output/material-learning-20261103/math.txt",
+      "locator": "第 56–58 讲",
+      "use": "M-14 方法与母题位置对照",
+      "license": "项目工作资料，仅核对归类，不引用正文及题图"
+    },
+    {
+      "id": "SRC-OPENINTRO-AHSS4",
+      "title": "Advanced High School Statistics",
+      "publisher": "OpenIntro",
+      "edition": "第 4 版",
+      "accessed": "2026-12-09",
+      "url": "https://www.openintro.org/book/ahss/",
+      "locator": "抽样、分布、独立性检验及回归章节",
+      "use": "M-14 统计术语与选读定位",
+      "license": "仅链接，未将文字和题图用于成品"
+    },
+    {
+      "id": "SRC-TB-PHYS-RJ-2019-SEL2",
+      "title": "普通高中教科书·物理选择性必修第二册（公开目录定位）",
+      "publisher": "人民教育出版社",
+      "edition": "2019 年版",
+      "accessed": "2026-12-09",
+      "url": "https://www.renjiaoshe.com/jiaocai/2062.html",
+      "locator": "第一章「安培力与洛伦兹力」；第二章「电磁感应」；第三章「交变电流」、第四章「电磁振荡与电磁波」、第五章「传感器」",
+      "use": "核对 P-12 磁场章节；另对照教育部教学课例目录及 P-13 感应现象、定律及应用及 P-14 交变电流与后续概念",
+      "license": "教材与公开配套目录，仅作章节定位",
+      "print_page": null,
+      "note": "教育部课例目录 https://www.moe.gov.cn/jyb_xwgk/s5743/s5744/202304/W020230420309231498801.pdf#page=55；印刷页码未核验。"
+    },
+    {
+      "id": "SRC-TB-PHYS-RJ-2019-SEL3",
+      "title": "普通高中教科书·物理选择性必修第三册",
+      "publisher": "人民教育出版社",
+      "edition": "2019 年版",
+      "accessed": "2026-12-09",
+      "url": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/2109c25c-2e52-4da3-8ab3-18cbe632ec11.pkg/pdf.pdf#page=4",
+      "locator": "选择性必修第三册 第一章 分子动理论、第二章 气体、固体和液体、第三章 热力学定律；第四章「原子结构和波粒二象性」、第五章「原子核」",
+      "use": "核对 P-15 热学章节及 P-17 近代物理章节",
+      "license": "教材与公开配套目录，仅作章节定位",
+      "print_page": null
+    },
+    {
+      "id": "SRC-PHET-GAS-PROPERTIES",
+      "title": "Gas Properties",
+      "publisher": "PhET Interactive Simulations, University of Colorado Boulder",
+      "edition": "HTML5 在线版",
+      "accessed": "2026-12-09",
+      "url": "https://phet.colorado.edu/zh_CN/simulations/gas-properties",
+      "locator": "粒子数量、体积、压强和温度模拟",
+      "use": "P-15 可选模拟入口",
+      "license": "仅引用官方模拟入口"
     },
     {
       "id": "SRC-CN-TAXONOMY-2026-11-27",
@@ -186,7 +257,7 @@
       "edition": "v2026.11.27（4ca1854）",
       "accessed": "2026-12-08",
       "url": "https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27",
-      "locator": "data/topics.json、data/dependencies.json、data/questions/physics.json",
+      "locator": "data/topics.json、data/dependencies.json、题目索引及 data/questions/physics.json",
       "use": "按高中节点对照覆盖范围和先修关系，抽查相关题型",
       "license": "CC BY-NC 4.0；保留来源链接，正文与题目独立编写"
     },

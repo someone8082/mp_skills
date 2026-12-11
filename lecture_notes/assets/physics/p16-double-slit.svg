@@ -1,0 +1,59 @@
+<svg id="fig-p16-double-slit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 236" role="img" aria-label="双缝到屏的光路示意。第 2 到第 8 条亮纹累计六个间隔，读数差 14.40 毫米。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p16-double-slit{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p16-double-slit text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p16-double-slit .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p16-double-slit .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p16-double-slit .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p16-double-slit .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-double-slit .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-double-slit .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p16-double-slit .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-double-slit .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-double-slit .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-double-slit .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-double-slit .fig-label{font-size:12px}
+#fig-p16-double-slit .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p16-double-slit .glass{fill:#EEF2F7}
+#fig-p16-double-slit .interface{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p16-double-slit .fringe{fill:none;stroke:#1B365D;stroke-width:5}
+#fig-p16-double-slit .measure{fill:none;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-double-slit .point{fill:#1B365D}
+#fig-p16-double-slit .alternative{fill:none;stroke:#8b4513;stroke-width:1.6;stroke-dasharray:4 4}
+</style>
+<text x="102" y="35" text-anchor="middle" style="font-size:15px">双缝</text>
+<text x="229" y="35" text-anchor="middle" style="font-size:15px">屏</text>
+<text x="414" y="35" text-anchor="middle" style="font-size:15px">同侧亮纹（近轴）</text>
+<polyline class="interface" points="102.00,45.00 102.00,74.00"/>
+<polyline class="interface" points="102.00,98.00 102.00,128.00"/>
+<polyline class="interface" points="102.00,153.00 102.00,177.00"/>
+<polyline class="interface" points="229.00,52.00 229.00,170.00"/>
+<line class="arrow" x1="27" y1="85" x2="102" y2="86" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="102,86 94.74,82.64 94.65,89.16" fill="#1B365D"/>
+<line class="arrow" x1="27" y1="142" x2="102" y2="141" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="102,141 94.65,137.84 94.74,144.36" fill="#1B365D"/>
+<line class="arrow" x1="102" y1="86" x2="229" y2="108" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="229,108 222.36,103.54 221.25,109.97" fill="#1B365D"/>
+<line class="arrow" x1="102" y1="141" x2="229" y2="108" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="229,108 221.11,106.68 222.75,112.99" fill="#1B365D"/>
+<polyline class="measure" points="102.00,195.00 229.00,195.00"/>
+<polyline class="measure" points="102.00,189.00 102.00,201.00"/>
+<polyline class="measure" points="229.00,189.00 229.00,201.00"/>
+<text x="165" y="220" text-anchor="middle" style="font-size:15px">屏距 1.25 m</text>
+<polyline class="aux" points="264.00,47.00 264.00,207.00"/>
+<polyline class="fringe" points="306.00,81.00 306.00,138.00"/>
+<polyline class="fringe" points="342.00,81.00 342.00,138.00"/>
+<polyline class="fringe" points="378.00,81.00 378.00,138.00"/>
+<polyline class="fringe" points="414.00,81.00 414.00,138.00"/>
+<polyline class="fringe" points="450.00,81.00 450.00,138.00"/>
+<polyline class="fringe" points="486.00,81.00 486.00,138.00"/>
+<polyline class="fringe" points="522.00,81.00 522.00,138.00"/>
+<text x="306" y="67" text-anchor="middle" style="font-size:15px">第 2 条</text>
+<text x="522" y="67" text-anchor="middle" style="font-size:15px">第 8 条</text>
+<polyline class="measure" points="306.00,159.00 522.00,159.00"/>
+<polyline class="measure" points="306.00,151.00 306.00,166.00"/>
+<polyline class="measure" points="522.00,151.00 522.00,166.00"/>
+<text x="306" y="189" text-anchor="middle" style="font-size:15px">3.20 mm</text>
+<text x="522" y="189" text-anchor="middle" style="font-size:15px">17.60 mm</text>
+<text x="414" y="219" text-anchor="middle" style="font-size:15px">六个间隔</text>
+</svg>

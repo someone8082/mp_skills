@@ -1,0 +1,48 @@
+<svg id="fig-ac-transmission" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 278" role="img" aria-label="图 3：两台变压器之间输电，一个串联回路包含两根各 1 欧姆的导线。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-ac-transmission{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-ac-transmission text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-ac-transmission .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-ac-transmission .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-ac-transmission .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-ac-transmission .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-ac-transmission .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-ac-transmission .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-ac-transmission .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-ac-transmission .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-ac-transmission .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-ac-transmission .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-ac-transmission .fig-label{font-size:12px}
+#fig-ac-transmission .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-ac-transmission .wire{fill:none;stroke:#3d3d3a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#fig-ac-transmission .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2}
+#fig-ac-transmission .core{fill:none;stroke:#6b6a64;stroke-width:2.3}
+#fig-ac-transmission .node{fill:#3d3d3a}
+</style>
+<text x="123" y="28" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">升压 1:2</text>
+<text x="387" y="28" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:600">降压 2:1</text>
+<path class="wire" d="M 44 139 V 90 H 102 V 110 M 44 171 V 229 H 102 V 206"/>
+<path class="wire" d="M 102 110 q 16 12 0 24 q 16 12 0 24 q 16 12 0 24 q 16 12 0 24"/>
+<path class="wire" d="M 149 110 q -16 12 0 24 q -16 12 0 24 q -16 12 0 24 q -16 12 0 24"/>
+<path class="core" d="M 121 110 V 206 M 130 110 V 206"/>
+<path class="wire" d="M 149 110 V 90 H 239 M 271 90 H 361 V 110"/>
+<path class="wire" d="M 149 206 V 229 H 239 M 271 229 H 361 V 206"/>
+<rect class="part" x="239" y="82.5" width="32" height="15"/>
+<rect class="part" x="239" y="221.5" width="32" height="15"/>
+<path class="wire" d="M 361 110 q 16 12 0 24 q 16 12 0 24 q 16 12 0 24 q 16 12 0 24"/>
+<path class="wire" d="M 408 110 q -16 12 0 24 q -16 12 0 24 q -16 12 0 24 q -16 12 0 24"/>
+<path class="core" d="M 380 110 V 206 M 389 110 V 206"/>
+<path class="wire" d="M 408 110 V 90 H 467 V 139 M 408 206 V 229 H 467 V 171"/>
+<rect class="part" x="459.5" y="139" width="15" height="32"/>
+<circle class="part" cx="44" cy="155" r="15"/>
+<path class="wire" d="M 35 155 q 4 -7 9 0 t 9 0"/>
+<text x="44" y="259" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">6.0 V 输入</text>
+<text x="467" y="259" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">2.5 Ω 负载</text>
+<line class="arrow" x1="171" y1="70" x2="222" y2="70" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="222,70 213.78,66.33 213.78,73.67" fill="#1B365D"/>
+<text class="fig-label" x="207" y="60" fill="#1B365D" font-size="15" text-anchor="start">I线</text>
+<text x="255" y="76" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">1.0 Ω</text>
+<text x="255" y="253" text-anchor="middle" style="font-size:15px;fill:#3d3d3a;font-weight:400">1.0 Ω</text>
+<text x="169" y="163" text-anchor="start" style="font-size:15px;fill:#3d3d3a;font-weight:400">送端 Uₛ</text>
+<text x="341" y="163" text-anchor="end" style="font-size:15px;fill:#3d3d3a;font-weight:400">受端 Uᵣ</text>
+</svg>

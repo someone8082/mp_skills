@@ -1,0 +1,37 @@
+<svg id="fig-counting-choice-tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 189" role="img" aria-label="节目单按音频段数分支。两段音频有三组，音频和短片各一段有十二组。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-counting-choice-tree{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-counting-choice-tree text{font-family:STSong,SimSun,Georgia,serif;font-size:21px;fill:#3d3d3a}
+#fig-counting-choice-tree .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-counting-choice-tree .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-counting-choice-tree .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-counting-choice-tree .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-choice-tree .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-counting-choice-tree .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-counting-choice-tree .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-choice-tree .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-counting-choice-tree .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-choice-tree .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-counting-choice-tree .fig-label{font-size:12px}
+#fig-counting-choice-tree .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-counting-choice-tree .small{font-size:18px}
+#fig-counting-choice-tree .strong{fill:#1B365D;font-weight:700}
+#fig-counting-choice-tree .rule{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-counting-choice-tree .open{fill:none;stroke:#6b6a64;stroke-width:1.5}
+#fig-counting-choice-tree .marked{fill:#EEF2F7;stroke:#1B365D;stroke-width:2}
+#fig-counting-choice-tree .gap{fill:#faf9f5;stroke:#1B365D;stroke-width:1.6;stroke-dasharray:3 2}
+#fig-counting-choice-tree .bar{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.2}
+#fig-counting-choice-tree .peak{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+</style>
+<text x="220" y="28" text-anchor="middle" class="strong">至少一段音频</text>
+<line x1="220" y1="39" x2="220" y2="56" class="rule"/>
+<line x1="116" y1="56" x2="324" y2="56" class="rule"/>
+<line x1="116" y1="56" x2="116" y2="74" class="rule"/>
+<text x="116" y="108" text-anchor="middle" class="">两段音频</text>
+<text x="116" y="139" text-anchor="middle" class="strong">3 组</text>
+<line x1="324" y1="56" x2="324" y2="74" class="rule"/>
+<text x="324" y="108" text-anchor="middle" class="">音频与短片各一段</text>
+<text x="324" y="139" text-anchor="middle" class="strong">3 × 4 = 12 组</text>
+<line x1="54" y1="155" x2="386" y2="155" class="rule"/>
+<text x="220" y="179" text-anchor="middle" class="strong">合计 15 组</text>
+</svg>

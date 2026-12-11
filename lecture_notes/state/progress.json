@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-11",
   "convention": "status 取「未开始 / 编写中 / 待复核 / 已验证 / 受阻」；证据路径相对 lecture_notes/。",
   "knowledgePoints": [
     {
@@ -192,6 +192,38 @@
       ]
     },
     {
+      "id": "M-07",
+      "subject": "math",
+      "title": "导数综合：恒成立、同构、放缩与双变量",
+      "curriculum": "选择性必修·一元函数导数及其应用",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-09。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 73/0。A4 PDF 教师版 14 页、学生版 9 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-07-derivative-advanced.md",
+        "deliverable": "deliverables/M-07-derivative-advanced.html",
+        "assets": [
+          "assets/math/deriv-adv-common-tangent.svg",
+          "assets/math/deriv-adv-quantifiers.svg",
+          "assets/math/deriv-adv-isomorphism.svg",
+          "assets/math/deriv-adv-feasible-product.svg",
+          "assets/math/deriv-adv-extrema-shift.svg"
+        ],
+        "check": "checks/math-M-07.md",
+        "calc": "checks/calc-M-07.mjs",
+        "figures": "scripts/figures-M-07.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
       "id": "M-08",
       "subject": "math",
       "title": "三角函数与解三角形",
@@ -352,6 +384,70 @@
       "next": [
         "教材印刷页码核验",
         "学生试读"
+      ]
+    },
+    {
+      "id": "M-13",
+      "subject": "math",
+      "title": "计数原理与二项式定理",
+      "curriculum": "选择性必修·计数原理",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-09。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 78/0。A4 PDF 教师版 13 页、学生版 10 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-13-counting-binomial.md",
+        "deliverable": "deliverables/M-13-counting-binomial.html",
+        "assets": [
+          "assets/math/counting-choice-tree.svg",
+          "assets/math/counting-restricted-slots.svg",
+          "assets/math/counting-block-gaps.svg",
+          "assets/math/binomial-exponent-track.svg",
+          "assets/math/binomial-coefficient-peaks.svg"
+        ],
+        "check": "checks/math-M-13.md",
+        "calc": "checks/calc-M-13.mjs",
+        "figures": "scripts/figures-M-13.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "M-14",
+      "subject": "math",
+      "title": "概率与统计：样本空间、分布与决策",
+      "curriculum": "必修·概率与统计 / 选择性必修·概率与统计",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10（2026-12-11 修正图 4 归位至例 5）。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 79/0。A4 PDF 教师版 18 页、学生版 16 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/math/M-14-probability-statistics.md",
+        "deliverable": "deliverables/M-14-probability-statistics.html",
+        "assets": [
+          "assets/math/probability-sample-space.svg",
+          "assets/math/probability-bayes-tree.svg",
+          "assets/math/probability-distributions.svg",
+          "assets/math/statistics-regression.svg",
+          "assets/math/probability-stop.svg"
+        ],
+        "check": "checks/math-M-14.md",
+        "calc": "checks/calc-M-14.mjs",
+        "figures": "scripts/figures-M-14.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
       ]
     },
     {
@@ -703,10 +799,205 @@
         "核对教材印刷页码",
         "收集学生试读反馈"
       ]
+    },
+    {
+      "id": "P-12",
+      "subject": "physics",
+      "title": "磁场：安培力、有界磁场与复合场",
+      "curriculum": "选择性必修2·磁场",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10（2026-12-11 v1.1 升级：新增 §4.3 圆形有界磁场磁聚焦与例 7、图 6，§5.3 重力+电+磁叠加场圆周运动与例 8、图 7，补齐本讲边界与 RK4 数值积分复算）。八道原创例题、八套四要素解题步骤、四道诊断、四道自测、7 张同源图。A4 PDF 教师版 16 页、学生版 12 页。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-12-magnetic-fields.md",
+        "deliverable": "deliverables/P-12-magnetic-fields.html",
+        "assets": [
+          "assets/physics/magnetic-effective-length.svg",
+          "assets/physics/magnetic-half-plane.svg",
+          "assets/physics/magnetic-scaled-arcs.svg",
+          "assets/physics/magnetic-rotated-arcs.svg",
+          "assets/physics/magnetic-mass-analysis.svg",
+          "assets/physics/magnetic-circular-focus.svg",
+          "assets/physics/magnetic-superposed-circle.svg"
+        ],
+        "check": "checks/physics-P-12.md",
+        "calc": "checks/calc-P-12.mjs",
+        "figures": "scripts/figures-P-12.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-13",
+      "subject": "physics",
+      "title": "电磁感应：楞次定律到导轨滑杆",
+      "curriculum": "选择性必修2·电磁感应及其应用",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 81/0。A4 PDF 教师版 14 页、学生版 11 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-13-electromagnetic-induction.md",
+        "deliverable": "deliverables/P-13-electromagnetic-induction.html",
+        "assets": [
+          "assets/physics/p13-signed-flux.svg",
+          "assets/physics/p13-switching-rail.svg",
+          "assets/physics/p13-finite-loop.svg",
+          "assets/physics/p13-switching-coil.svg",
+          "assets/physics/p13-rail-terminal.svg"
+        ],
+        "check": "checks/physics-P-13.md",
+        "calc": "checks/calc-P-13.mjs",
+        "figures": "scripts/figures-P-13.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-14",
+      "subject": "physics",
+      "title": "交变电流与变压器",
+      "curriculum": "选择性必修2·电磁振荡与电磁波 / 传感器",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 78/0。A4 PDF 教师版 15 页、学生版 11 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-14-ac-transformers.md",
+        "deliverable": "deliverables/P-14-ac-transformers.html",
+        "assets": [
+          "assets/physics/ac-coil-phase.svg",
+          "assets/physics/ac-transformer-test.svg",
+          "assets/physics/ac-transmission.svg",
+          "assets/physics/ac-sensor-calibration.svg",
+          "assets/physics/ac-lc-phase.svg"
+        ],
+        "check": "checks/physics-P-14.md",
+        "calc": "checks/calc-P-14.mjs",
+        "figures": "scripts/figures-P-14.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-15",
+      "subject": "physics",
+      "title": "热学：分子动理论、气体定律与第一定律",
+      "curriculum": "选择性必修3·固体液体和气体 / 热力学定律",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10。按同版图谱核对课程节点与先修。六道原创例题、六套四要素解题步骤、四道诊断、四道自测、5 张同源图。独立复算通过。单讲门禁 79/0。A4 PDF 教师版 16 页、学生版 12 页，抽查学生版解答隐藏。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-15-thermal-physics.md",
+        "deliverable": "deliverables/P-15-thermal-physics.html",
+        "assets": [
+          "assets/physics/thermal-oil-film.svg",
+          "assets/physics/thermal-piston-stop.svg",
+          "assets/physics/thermal-gas-apparatus.svg",
+          "assets/physics/thermal-two-paths.svg",
+          "assets/physics/thermal-cycle.svg"
+        ],
+        "check": "checks/physics-P-15.md",
+        "calc": "checks/calc-P-15.mjs",
+        "figures": "scripts/figures-P-15.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-16",
+      "subject": "physics",
+      "title": "光学：折射全反射与光的波动性",
+      "curriculum": "选择性必修1·光及其应用",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10（2026-12-11 v1.1 升级：新增 §4.4 三棱镜与半圆柱玻璃砖全反射临界、例 7、双面板图 6 及本讲边界）。七道原创例题、七套四要素解题步骤、四道诊断、四道自测、6 张同源图。独立复算通过。A4 PDF 教师版 15 页、学生版 12 页。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-16-optics.md",
+        "deliverable": "deliverables/P-16-optics.html",
+        "assets": [
+          "assets/physics/p16-critical-angle.svg",
+          "assets/physics/p16-apparent-depth.svg",
+          "assets/physics/p16-parallel-slab.svg",
+          "assets/physics/p16-double-slit.svg",
+          "assets/physics/p16-pin-method.svg",
+          "assets/physics/p16-prism-semicircle.svg"
+        ],
+        "check": "checks/physics-P-16.md",
+        "calc": "checks/calc-P-16.mjs",
+        "figures": "scripts/figures-P-16.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
+    },
+    {
+      "id": "P-17",
+      "subject": "physics",
+      "title": "近代物理：光电效应、能级与核反应",
+      "curriculum": "选择性必修3·原子与原子核 / 波粒二象性",
+      "layers": [
+        "前置补习",
+        "课内基础",
+        "高考综合",
+        "选读拓展"
+      ],
+      "status": "已验证",
+      "note": "2026-12-10（2026-12-11 v1.1 升级：双面板图 1 含光电管 I–U 曲线与 h=6.60×10⁻³⁴、重绘图 2 补齐 6 条向下跃迁箭头、补氢原子电离与光子/电子碰撞激发辨析、例 5 升级 D–T 质量亏损与比结合能双口径审计及逆反应实验室系动量门槛，补齐本讲边界）。calc-P-17.mjs 56 条断言通过。A4 PDF 教师版 15 页、学生版 11 页。",
+      "artifacts": {
+        "manuscript": "manuscript/physics/P-17-modern-physics.md",
+        "deliverable": "deliverables/P-17-modern-physics.html",
+        "assets": [
+          "assets/physics/modern-stopping-voltage.svg",
+          "assets/physics/modern-energy-levels.svg",
+          "assets/physics/modern-decay-chain.svg",
+          "assets/physics/modern-decay-background.svg",
+          "assets/physics/modern-matter-waves.svg"
+        ],
+        "check": "checks/physics-P-17.md",
+        "calc": "checks/calc-P-17.mjs",
+        "figures": "scripts/figures-P-17.mjs"
+      },
+      "next": [
+        "核对教材印刷页码",
+        "收集学生试读反馈"
+      ]
     }
   ],
   "batch": {
-    "plan": "批次号沿用总纲。P-10 静电场与 P-11 恒定电流按先修顺序收官批次 2。done 统计全部已验证讲次，remaining 只列批次 2 未完成项。",
+    "plan": "三个批次全部收官（31/31 讲已验证，数学 14 讲 + 物理 17 讲）。done 统计全部已验证讲次，remaining 为空。",
     "done": [
       "M-01",
       "M-02",
@@ -714,11 +1005,14 @@
       "M-04",
       "M-05",
       "M-06",
+      "M-07",
       "M-08",
       "M-09",
       "M-10",
       "M-11",
       "M-12",
+      "M-13",
+      "M-14",
       "P-01",
       "P-02",
       "P-03",
@@ -729,7 +1023,13 @@
       "P-08",
       "P-09",
       "P-10",
-      "P-11"
+      "P-11",
+      "P-12",
+      "P-13",
+      "P-14",
+      "P-15",
+      "P-16",
+      "P-17"
     ],
     "remaining": []
   },
@@ -889,6 +1189,16 @@
         "教材印刷页码未核验",
         "未做学生试读"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "by": "31 讲收官整批复核与 P1/P2 全面升级",
+      "found": "P1：M-14 图 4 误插例 4 题干、verify.mjs 缺 tmp/ 建目录；P2：P-17 深度偏单薄且图 2 缺跃迁箭头、P-16/P-12 缺三棱镜/半圆柱与磁聚焦/叠加场圆周、批次 3 缺边界段、P-14/M-07 标题及 11 讲正文裸露 SRC-* 与 chapter-map/EOL 体例漂移。",
+      "fixed": "P1 修复已于 125afe8 落盘；本轮完成 P-17/P-16/P-12 v1.1 升级（含 3 张新增 SVG 与图 1/图 2 重绘）、批次 3 全 9 讲边界段、标题/公式/SRC-*/chapter-map/EOL 全库体例统一，重导受影响 15 讲 30 份 PDF（全套 62 份 PDF 合计 881 页），详见 checks/corpus-review-2026-12-11.md。",
+      "residual": [
+        "教材印刷页码未核验",
+        "未做学生试读"
+      ]
     }
   ],
   "design": {
@@ -908,13 +1218,13 @@
     "verify": {
       "command": "node lecture_notes/scripts/verify.mjs",
       "checks": "静态（脚本语法/:::残留/语义块/锚点链接/SVG #fig-* 隔离与违规色/公式错误/目标表题号对账）+ 浏览器（桌面1440/平板900 探针；真实 320/390px 用 CDP Emulation.setDeviceMetricsOverride；桌面档新增配图文字门禁：每处 <text> 的屏幕矩形须落在画布内且两两不重叠）+ calc-*.mjs 复算聚合 + progress/outline 对账",
-      "baseline": "批次 2 收官全量门禁 925 项通过、0 失败（22 讲）。另核对 23 个 HTML 文件的 717 条站内链接及锚点。"
+      "baseline": "31 讲收官全量 Chrome 门禁 1287 项通过、0 失败（覆盖 31 讲四档视口与 33 个复算脚本）。"
     },
     "exportPdf": {
       "command": "node lecture_notes/scripts/export-pdf.mjs [--student] [--paper-tint] [ID...]",
       "output": "deliverables/pdf/（gitignore，按需构建）",
       "validation": "检查 A4 尺寸、页数、图注、学生版答案遮蔽，重点页查看灰度配图和公式",
-      "baseline": "批次 2 收官共 22 讲、44 份师生 PDF，合计 640 页，全部为 A4。P-10、P-11 的两版均保留五张图，诊断、例题和自测答案遮蔽抽查通过。"
+      "baseline": "31 讲收官共 62 份师生 A4 PDF，合计 881 页，全部为 A4，376 条教师版答案探针在学生版均未泄漏。"
     },
     "indexPage": {
       "command": "随 build.mjs 全量构建自动生成 deliverables/index.html",

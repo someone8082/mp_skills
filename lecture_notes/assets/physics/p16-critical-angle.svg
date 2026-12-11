@@ -1,0 +1,49 @@
+<svg id="fig-p16-critical-angle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 247" role="img" aria-label="材料到空气的三种光路。入射角正弦为 0.50、0.625、0.70，分别可折射、临界、全反射。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p16-critical-angle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p16-critical-angle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p16-critical-angle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p16-critical-angle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p16-critical-angle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p16-critical-angle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-critical-angle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-critical-angle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p16-critical-angle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-critical-angle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-critical-angle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-critical-angle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-critical-angle .fig-label{font-size:12px}
+#fig-p16-critical-angle .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p16-critical-angle .glass{fill:#EEF2F7}
+#fig-p16-critical-angle .interface{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p16-critical-angle .fringe{fill:none;stroke:#1B365D;stroke-width:5}
+#fig-p16-critical-angle .measure{fill:none;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-critical-angle .point{fill:#1B365D}
+#fig-p16-critical-angle .alternative{fill:none;stroke:#8b4513;stroke-width:1.6;stroke-dasharray:4 4}
+</style>
+<rect class="glass" x="26" y="115" width="518" height="93"/>
+<polyline class="interface" points="26.00,115.00 544.00,115.00"/>
+<text x="30" y="30" text-anchor="start" style="font-size:15px">空气</text>
+<text x="30" y="204" text-anchor="start" style="font-size:15px">材料  n=1.60</text>
+<polyline class="aux" points="104.00,49.00 104.00,177.00"/>
+<line class="arrow" x1="65.32" y1="182" x2="104" y2="115" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="104,115 97.52,119.7 103.17,122.96" fill="#1B365D"/>
+<line class="arrow" x1="104" y1="115" x2="166.67" y2="68" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="166.67,68 158.87,69.77 162.78,74.99" fill="#1B365D"/>
+<circle class="point" cx="104" cy="115" r="3.6"/>
+<text x="104" y="231" text-anchor="middle" style="font-size:15px">sin i=0.50　折射</text>
+<polyline class="aux" points="279.00,49.00 279.00,177.00"/>
+<line class="arrow" x1="225.36" y1="182" x2="279" y2="115" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="279,115 271.89,118.66 276.98,122.74" fill="#1B365D"/>
+<line class="arrow" x1="279" y1="115" x2="351" y2="115" stroke="#8b4513" stroke-width="2.1"/>
+<polygon points="351,115 343.7,111.74 343.7,118.26" fill="#8b4513"/>
+<circle class="point" cx="279" cy="115" r="3.6"/>
+<text x="279" y="231" text-anchor="middle" style="font-size:15px">sin i=0.625　临界</text>
+<polyline class="aux" points="453.00,49.00 453.00,177.00"/>
+<line class="arrow" x1="387.33" y1="182" x2="453" y2="115" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="453,115 445.56,117.93 450.22,122.5" fill="#1B365D"/>
+<line class="arrow" x1="453" y1="115" x2="518.67" y2="182" stroke="#8b4513" stroke-width="2.1"/>
+<polygon points="518.67,182 515.89,174.5 511.23,179.07" fill="#8b4513"/>
+<circle class="point" cx="453" cy="115" r="3.6"/>
+<text x="453" y="231" text-anchor="middle" style="font-size:15px">sin i=0.70　全反射</text>
+</svg>

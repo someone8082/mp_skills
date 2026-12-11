@@ -1,0 +1,32 @@
+<svg id="fig-p12-half-plane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 314" role="img" aria-label="正粒子从 O 逆时针沿上半平面内长弧到达左侧边界。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p12-half-plane{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p12-half-plane text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p12-half-plane .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p12-half-plane .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p12-half-plane .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p12-half-plane .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-half-plane .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p12-half-plane .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p12-half-plane .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-half-plane .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p12-half-plane .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-half-plane .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p12-half-plane .fig-label{font-size:12px}
+#fig-p12-half-plane .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line x1="78" y1="272" x2="557" y2="272" stroke="#3d3d3a" stroke-width="1.5"/>
+<polyline points="352,272 356.552,269.226 360.966,266.238 365.234,263.043 369.344,259.649 373.289,256.063 377.058,252.294 380.644,248.35 384.038,244.239 387.233,239.972 390.22,235.557 392.995,231.005 395.55,226.327 397.879,221.532 399.977,216.631 401.84,211.637 403.463,206.559 404.843,201.41 405.976,196.201 406.86,190.944 407.493,185.651 407.873,180.334 408,175.005 407.873,169.676 407.493,164.359 406.86,159.066 405.976,153.809 404.843,148.6 403.463,143.451 401.84,138.374 399.977,133.379 397.879,128.479 395.55,123.684 392.995,119.005 390.22,114.453 387.233,110.039 384.038,105.771 380.644,101.661 377.058,97.716 373.289,93.947 369.344,90.361 365.234,86.967 360.966,83.773 356.552,80.785 352,78.01 347.321,75.456 342.526,73.126 337.626,71.028 332.632,69.165 327.554,67.542 322.405,66.162 317.196,65.029 311.939,64.145 306.646,63.512 301.329,63.132 296,63.005 290.671,63.132 285.354,63.512 280.061,64.145 274.804,65.029 269.595,66.162 264.446,67.542 259.368,69.165 254.374,71.028 249.474,73.126 244.679,75.456 240,78.01 235.448,80.785 231.034,83.773 226.766,86.967 222.656,90.361 218.711,93.947 214.942,97.716 211.356,101.661 207.962,105.771 204.767,110.039 201.78,114.453 199.005,119.005 196.45,123.684 194.121,128.479 192.023,133.379 190.16,138.374 188.537,143.451 187.157,148.6 186.024,153.809 185.14,159.066 184.507,164.359 184.127,169.676 184,175.005 184.127,180.334 184.507,185.651 185.14,190.944 186.024,196.201 187.157,201.41 188.537,206.559 190.16,211.637 192.023,216.631 194.121,221.532 196.45,226.327 199.005,231.005 201.78,235.557 204.767,239.972 207.962,244.239 211.356,248.35 214.942,252.294 218.711,256.063 222.656,259.649 226.766,263.043 231.034,266.238 235.448,269.226 240,272" fill="none" stroke="#1B365D" stroke-width="2.6"/>
+<line x1="352" y1="272" x2="296" y2="175.005" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line class="arrow" x1="352" y1="272" x2="410.24" y2="238.4" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="410.24,238.4 402.28,239.22 405.54,244.88" fill="#1B365D"/>
+<line class="arrow" x1="240" y1="272" x2="290.4" y2="300" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="290.4,300 285.6,293.6 282.43,299.3" fill="#1B365D"/>
+<circle cx="352" cy="272" r="4" fill="#1B365D"/>
+<circle cx="240" cy="272" r="4" fill="#1B365D"/>
+<circle cx="296" cy="175.005" r="4" fill="#1B365D"/>
+<text x="360" y="296" text-anchor="start" style="font-size:17px;fill:#3d3d3a">O</text>
+<text x="205" y="297" text-anchor="start" style="font-size:17px;fill:#3d3d3a">出射点</text>
+<text x="306" y="187" text-anchor="start" style="font-size:17px;fill:#3d3d3a">圆心</text>
+<text x="442" y="58" text-anchor="start" style="font-size:17px;fill:#3d3d3a">磁场向纸内</text>
+</svg>

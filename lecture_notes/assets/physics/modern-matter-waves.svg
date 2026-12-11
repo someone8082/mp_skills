@@ -1,0 +1,29 @@
+<svg id="fig-modern-matter-waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 174" role="img" aria-label="按以米为单位的对数尺度标出小球、电子与晶面间距。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-matter-waves{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-matter-waves text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-matter-waves .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-matter-waves .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-matter-waves .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-matter-waves .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-matter-waves .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-matter-waves .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-matter-waves .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-matter-waves .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-matter-waves .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-matter-waves .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-matter-waves .fig-label{font-size:12px}
+#fig-modern-matter-waves .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="aux" x1="48" y1="79" x2="478" y2="79"/>
+<text class="fig-label" x="48" y="31.8" text-anchor="start" fill="#3d3d3a" font-size="12">以米为单位的对数横轴</text>
+<line class="aux" x1="72.97" y1="79" x2="72.97" y2="88.83"/>
+<circle class="dot-closed" cx="72.97" cy="88.83" r="4"/>
+<text class="fig-label" x="72.97" y="118.33" text-anchor="start" fill="#3d3d3a" font-size="12">小球 1.66×10⁻²⁸ m</text>
+<line class="aux" x1="438.87" y1="79" x2="438.87" y2="88.83"/>
+<circle class="dot-closed" cx="438.87" cy="88.83" r="4"/>
+<text class="fig-label" x="438.87" y="118.33" text-anchor="end" fill="#3d3d3a" font-size="12">电子 1.23×10⁻¹⁰ m</text>
+<line class="aux" x1="443.21" y1="79" x2="443.21" y2="55.4"/>
+<circle class="dot-open" cx="443.21" cy="55.4" r="4"/>
+<text class="fig-label" x="443.21" y="31.8" text-anchor="end" fill="#3d3d3a" font-size="12">晶面间距 2.0×10⁻¹⁰ m</text>
+</svg>

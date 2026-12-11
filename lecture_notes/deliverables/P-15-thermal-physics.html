@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-15 热学：分子动理论、气体定律与第一定律</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-15 热学</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-07-derivative-advanced.html">M-07 · M-07 导数综合</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option><option value="./M-13-counting-binomial.html">M-13 · M-13 计数原理与二项式定理</option><option value="./M-14-probability-statistics.html">M-14 · M-14 概率与统计</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option><option value="./P-12-magnetic-fields.html">P-12 · P-12 磁场</option><option value="./P-13-electromagnetic-induction.html">P-13 · P-13 电磁感应</option><option value="./P-14-ac-transformers.html">P-14 · P-14 交变电流与变压器</option><option value="./P-15-thermal-physics.html" selected>P-15 · P-15 热学</option><option value="./P-16-optics.html">P-16 · P-16 光学</option><option value="./P-17-modern-physics.html">P-17 · P-17 近代物理</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-油膜法把宏观体积折算成厚度">3.1 油膜法把宏观体积折算成厚度</a></li><li><a class="lv3" href="#h4-3-2-活塞和液柱先给压强-再给状态方程">3.2 活塞和液柱先给压强，再给状态方程</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-等温实验发现死体积">4.1 等温实验发现死体积</a></li><li><a class="lv3" href="#h7-4-2-同一对状态-两条路的功与热可以不同">4.2 同一对状态，两条路的功与热可以不同</a></li><li><a class="lv3" href="#h8-4-3-没有过程曲线时-用量到的功推进状态">4.3 没有过程曲线时，用量到的功推进状态</a></li><li><a class="lv2" href="#h9-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h10-5-1-先算循环功热-再过第二定律">5.1 先算循环功热，再过第二定律</a></li><li><a class="lv2" href="#h11-六-自测">六、自测</a></li><li><a class="lv2" href="#h12-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-15 热学：分子动理论、气体定律与第一定律</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-15</td></tr><tr><td>学科 / 模块</td><td>物理 · 选择性必修 3 热学</td></tr><tr><td>教材对照</td><td>人教版选择性必修第三册第 1 章分子动理论、第 2 章气体、固体和液体、第 3 章热力学定律；印刷页码未核验</td></tr><tr><td>先修</td><td><a href="P-03-newton-systems.html">P-03 牛顿定律与连接体</a> 的受力与平衡，<a href="P-07-work-energy.html">P-07 功与能</a> 的力做功与能量核对</td></tr><tr><td>建议课时</td><td>4 课时，依次学习微观估算、气体状态和测量、过程能量、热力学循环</td></tr><tr><td>版本</td><td>v1.0 · 2026-12-09</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h9-五-选读拓展">五、选读拓展</a></li><li><a href="#h11-六-自测">六、自测</a></li><li><a href="#h12-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>换算温标、体积与压强，用温度及功热描述内能</td><td>D1–D4</td></tr><tr><td>课内基础</td><td>用油膜估分子尺度与数目；按受力求实际气压，再逐状态选择气体定律</td><td>例 1、例 2，S1</td></tr><tr><td>高考综合</td><td>修正死体积；由有向面积、温度和第一定律建立分阶段能量账</td><td>例 3–5，S2、S3</td></tr><tr><td>选读拓展</td><td>算循环净功和效率，检验热量传递与第二定律是否相容</td><td>例 6，S4</td></tr></tbody></table></div>
+<div class="note-editorial"><p><strong>本讲不做什么</strong>：不展开麦克斯韦速率分布函数与范德瓦耳斯实际气体状态方程的定量计算；不做绝热过程 <math><mi>p</mi><msup><mi>V</mi><mi>γ</mi></msup><mo>=</mo><mtext>常数</mtext></math> 的微积分推导；不涉及湿度、相图与饱和汽压的深入热力学相变计算。</p></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<section class="blk blk-concept" id="blk-0" data-kind="concept" data-label="把微观机制和宏观状态分开">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">把微观机制和宏观状态分开</span></div></header>
+<div class="blk-body"><ul><li><strong>微观运动</strong>　扩散是物质成分在热运动中相互渗透；布朗运动中显微镜观察的是悬浮微粒，周围大量分子瞬时碰撞不均使微粒不规则运动。气体压强来自分子与器壁交换动量。单位体积内分子更多，或分子平均碰撞作用增强，都可能使压强增大。</li><li><strong>温度与速率</strong>　取热力学温度 <math><mi>T</mi></math>，单位 K，摄氏温度数值 <math><mi>t</mi></math> 转成 K 时用 <math><mi>T</mi><mo>=</mo><mi>t</mi><mo>+</mo><mn>273.15</mn></math>。理想气体平衡时，升高温度会增大分子平均平动动能；同一种气体的速率分布通常展宽并向高速方向移动，总面积仍为 1。速率分布横轴给速率，某区间下的面积给这个速率范围的比例。单个分子速率会随碰撞改变，升温判断针对分布和平均值。</li><li><strong>势能与内能</strong>　一对分子在常见简化模型中，当间距小于平衡距离 <math><msub><mi>r</mi><mn>0</mn></msub></math> 时合力呈斥力，大于 <math><msub><mi>r</mi><mn>0</mn></msub></math> 的有效作用范围内呈引力，从任一侧靠近 <math><msub><mi>r</mi><mn>0</mn></msub></math> 时分子势能降低。两侧的初末点跨过 <math><msub><mi>r</mi><mn>0</mn></msub></math> 时，需比较初、末势能。宏观内能还取决于物质的量及微观相互作用。对于固定物质的量和组成的理想气体，内能由温度决定；实际物体还应考虑物态等信息。</li><li><strong>物态概览</strong>　晶体具有长程有序结构，给定压强下纯晶体有确定熔点；某些单晶的性质随方向而异，多晶整体可近似各向同性。非晶体常在一段温区软化。液晶兼有流动性和取向有序。表面张力沿液面切向且垂直选取的液面分界线；毛细管中的升降取决于液体与管壁能否浸润。</li></ul></div>
+</section>
+<section class="blk blk-practice" id="blk-1" data-kind="practice" data-label="前置诊断（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（原创）</span></div></header>
+<div class="blk-body"><p><strong>D1</strong> 将 <math><mo>−</mo><mn>23.15</mn></math> ℃ 换算为热力学温度，将 2.5 mL 换算为 m³。</p>
+<p><strong>D2</strong> 一支开口 U 形水柱计右端通大气，右液面比左液面低 0.10 m。左端与待测气体相接。水的密度为 1,000 kg/m³，<math><mi>g</mi><mo>=</mo><mn>10</mn></math> m/s²，大气压 100 kPa。求气体绝对压强。</p>
+<p><strong>D3</strong> 一定量单原子理想气体的 <math><mi>p</mi><mi>V</mi></math> 从 150 J 升到 160 J。温度、平均平动动能和内能各怎样变化？给出内能变化量。</p>
+<p><strong>D4</strong> 某封闭系统吸热记正，系统对外做功记正。某过程放热 70 J、外界对其做功 40 J。求内能变化。</p>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：250 K，<math><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> m³。<strong>缺口信号</strong>应检查是否把 mL 和 L 的立方长度换算混在一起。</li><li>D2：沿左界面向下 0.10 m 至右界面的高度，压强增加 1 kPa。左侧气体绝对压强为 99 kPa。<strong>缺口信号</strong>应核对静液压方向和大气基准。</li><li>D3：固定物质的量时，<math><mi>p</mi><mi>V</mi></math> 上升说明温度升高，平均平动动能增加。单原子理想气体 <math><mi>U</mi><mo>=</mo><mn>3</mn><mi>p</mi><mi>V</mi><mo>/</mo><mn>2</mn></math>，内能增加 15 J。<strong>缺口信号</strong>应核对物质的量和气体组成。</li><li>D4：<math><mi>Q</mi><mo>=</mo><mo>−</mo><mn>70</mn></math> J，<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>40</mn></math> J，所以 <math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mo>−</mo><mn>30</mn></math> J。<strong>缺口信号</strong>应先统一两种做功的记号。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-油膜法把宏观体积折算成厚度">3.1 油膜法把宏观体积折算成厚度</h3>
+<section class="blk blk-concept" id="blk-2" data-kind="concept" data-label="解题步骤：从液滴到分子尺度与数目（三步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：从液滴到分子尺度与数目（三步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「油酸溶液」「测滴数」「面积」「密度与摩尔质量」「误差范围」。体积分数指纯油酸体积占所配溶液总体积的比例。</p>
+<p><strong>固定步骤</strong>：第一步（还原一滴纯油量），若 <math><msub><mi>V</mi><mn>0</mn></msub></math> 的溶液滴出 <math><mi>N</mi></math> 滴、体积分数为 <math><mi>c</mi></math>，则一滴含纯油 <math><msub><mi>V</mi><mrow><mi mathvariant="normal">oil</mi></mrow></msub><mo>=</mo><mi>c</mi><msub><mi>V</mi><mn>0</mn></msub><mo>/</mo><mi>N</mi></math>，需 <math><mi>N</mi><mo>&gt;</mo><mn>0</mn></math>。第二步（估面积、求厚度），将油膜视作在液面铺满的一层分子，按整格与折算格得到面积 <math><mi>S</mi><mo>&gt;</mo><mn>0</mn></math>，以 <math><mi>d</mi><mo>≈</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">oil</mi></mrow></msub><mo>/</mo><mi>S</mi></math> 估尺度。第三步（用物质的量算分子数），纯油质量 <math><mi>m</mi><mo>=</mo><mi>ρ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">oil</mi></mrow></msub></math>，以摩尔质量 <math><mi>M</mi></math> 求 <math><mi>n</mi><mo>=</mo><mi>m</mi><mo>/</mo><mi>M</mi></math>，分子数约 <math><mi>n</mi><msub><mi>N</mi><mi>A</mi></msub></math>。</p>
+<p><strong>分岔判据</strong>：若给的是质量分数，改用质量和密度换算。溶剂应充分挥发、纯油保留，液面油膜应充分铺开且近似单分子层。纯油团聚、重叠或损失都会削弱模型。若只给面积上下界且纯油体积视为固定，面积较大给较小的尺度估计。</p>
+<p><strong>收尾检验</strong>：体积除以面积得到长度；油膜给的是分子尺度近似，与分子取向和分子层模型有关。报告数据误差所能支持的有效数字。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-3" data-kind="example" data-label="例 1：用方格和液滴估算油酸分子（原创，L1）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-sub">：用方格和液滴估算油酸分子（原创，L1）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>某课堂模拟用体积分数 <math><mn>1</mn><mo>/</mo><mn>1000</mn></math> 的油酸溶液，1.20 mL 共滴出 60 滴。取一滴滴到有示踪粉的水面，待溶剂挥发后获得近似单层的油膜。读图记录为 110 个完整方格和 30 个约占一半的边缘方格，每格面积 1.0 cm²，面积估计可偏离 5 cm²。把溶液体积和浓度作为给定值。给定纯油酸密度 890 kg/m³、摩尔质量 0.282 kg/mol，取 <math><msub><mi>N</mi><mi>A</mi></msub><mo>=</mo><mn>6.02</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>23</mn></mrow></msup></math> mol<sup>−1</sup>。估算油酸分子尺度、由面积误差给出的尺度范围和一滴中的油酸分子数。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-thermal-oil-film" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 248" role="img" aria-label="侧视图示一滴油酸溶液落到水面，俯视图以网格框住不规则油膜。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-oil-film{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-oil-film text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-oil-film .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-oil-film .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-oil-film .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-oil-film .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-oil-film .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-oil-film .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-oil-film .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-oil-film .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-oil-film .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-oil-film .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-oil-film .fig-label{font-size:12px}
+#fig-thermal-oil-film .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-oil-film .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-oil-film .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-oil-film .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-oil-film .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-oil-film .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-oil-film .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-oil-film .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-oil-film .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-oil-film .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<text class="fig-label" x="153" y="29" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">水面侧视</text>
+<text class="fig-label" x="445" y="29" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">方格俯视</text>
+<path class="stroke" d="M53 149 L62 194 H241 L251 149"/>
+<line class="strong" x1="57" y1="165" x2="247" y2="165"/>
+<path class="outline" d="M137 48 L175 48 175 71 162 87 162 105 150 105 150 87 137 71 Z"/>
+<path class="layer" d="M156 113 Q169 130 156 137 Q143 130 156 113 Z"/>
+<path class="film" d="M123 165 Q154 157 189 165 Q156 174 123 165 Z"/>
+<text class="fig-label" x="174" y="221" text-anchor="middle" fill="#3d3d3a" font-size="16">水面上形成油膜</text>
+<text class="fig-label" x="87" y="110" text-anchor="middle" fill="#3d3d3a" font-size="16">一滴溶液</text>
+<rect class="outline" x="340" y="52" width="210" height="140" rx="0"/>
+<path class="film" d="M369 133 C358 112 382 72 422 76 C451 59 472 86 495 82 C522 87 528 118 511 134 C522 154 478 173 452 164 C422 180 382 158 369 133 Z"/>
+<line class="grid" x1="375" y1="52" x2="375" y2="192"/>
+<line class="grid" x1="410" y1="52" x2="410" y2="192"/>
+<line class="grid" x1="445" y1="52" x2="445" y2="192"/>
+<line class="grid" x1="480" y1="52" x2="480" y2="192"/>
+<line class="grid" x1="515" y1="52" x2="515" y2="192"/>
+<line class="grid" x1="340" y1="87" x2="550" y2="87"/>
+<line class="grid" x1="340" y1="122" x2="550" y2="122"/>
+<line class="grid" x1="340" y1="157" x2="550" y2="157"/>
+<path class="strong" d="M369 133 C358 112 382 72 422 76 C451 59 472 86 495 82 C522 87 528 118 511 134 C522 154 478 173 452 164 C422 180 382 158 369 133 Z"/>
+<text class="fig-label" x="445" y="221" text-anchor="middle" fill="#3d3d3a" font-size="16">边界穿过的方格按占比折算</text>
+</svg></div><figcaption>图 1：油酸溶液滴到水面，俯视时按透明方格估膜面积。右侧仅示意整格与边缘格的读法，计数以题设记录为准。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（还原一滴纯油量）</strong> 每滴溶液是 <math><mn>0.020</mn></math> mL。乘体积分数，一滴的纯油量是 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></math> mL，即 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></math> m³。</p>
+<p><strong>第二步（估面积、求厚度）</strong> 折算面积是 <math><mn>110</mn><mo>+</mo><mn>30</mn><mo>/</mo><mn>2</mn><mo>=</mo><mn>125</mn></math> cm²，即 <math><mn>1.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math> m²。膜厚 <math><mi>d</mi><mo>≈</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math> m。面积最小、最大分别为 120 和 130 cm²，得到膜厚范围约为 1.54–1.67 nm；这里的范围只传播题设的面积误差。</p>
+<p><strong>第三步（用物质的量算分子数）</strong> 油酸质量为 <math><mn>1.78</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></math> kg，物质的量约 <math><mn>6.31</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></math> mol，因此含油酸分子约 <math><mn>3.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>16</mn></mrow></msup></math> 个。</p>
+<p><strong>收尾检验</strong> 每滴纯油体积应小于每滴溶液体积。膜面积的上端对应膜厚的下端；合并浓度和滴量测量误差会改变上述范围。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>先求单个油酸分子的平均质量 <math><mi>M</mi><mo>/</mo><msub><mi>N</mi><mi>A</mi></msub><mo>≈</mo><mn>4.68</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>25</mn></mrow></msup></math> kg，再用纯油质量相除，恢复约 <math><mn>3.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>16</mn></mrow></msup></math> 个。以 <math><mn>1.6</mn></math> nm 乘 <math><mn>125</mn></math> cm²，得到约 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></math> m³。</p></div></div>
+</section>
+<h3 id="h4-3-2-活塞和液柱先给压强-再给状态方程">3.2 活塞和液柱先给压强，再给状态方程</h3>
+<section class="blk blk-concept" id="blk-4" data-kind="concept" data-label="解题步骤：先解装置约束，再选气体定律（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：先解装置约束，再选气体定律（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「封闭气体」「载荷」「液柱高度差」「绝热 / 恒温」「活塞遇到限位」。先区分谁受力、哪个过程量保持不变。</p>
+<p><strong>固定步骤</strong>：第一步（定系统、查限位），画活塞受力或找同一液体内的同高度压强，写出绝对压强。第二步（写状态表），用有效面积乘气柱长度或读有效容积，对每个平衡状态列 <math><mi>p</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>T</mi></math>。第三步（按约束建方程），用 <math><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></math>；理想气体的 <math><mi>n</mi></math> 固定时，用 <math><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>/</mo><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub><mo>/</mo><msub><mi>T</mi><mn>2</mn></msub></math>。第四步（代回约束），核对自由活塞的行程，以及碰限位后的约束力方向。</p>
+<p><strong>分岔判据</strong>：恒温用 <math><mi>p</mi><mi>V</mi></math> 不变，等压用 <math><mi>V</mi><mo>/</mo><mi>T</mi></math> 不变，等容用 <math><mi>p</mi><mo>/</mo><mi>T</mi></math> 不变；进出气体时逐状态保留 <math><mi>n</mi></math>。竖直无摩擦活塞在限位之间静止、上面通大气且仅受载荷重力时，有 <math><mi>p</mi><mo>=</mo><msub><mi>p</mi><mi>a</mi></msub><mo>+</mo><mi>m</mi><mi>g</mi><mo>/</mo><mi>A</mi></math>。若接触限位要加支持力；加速则由牛顿第二定律确定合力。静液柱沿同一静止液体向下 <math><mi>h</mi></math>，压强增加 <math><mi>ρ</mi><mi>g</mi><mi>h</mi></math>；比较的是竖直高度。</p>
+<p><strong>收尾检验</strong>：气压须为绝对压强，温度按 K；按理想气体模型，平衡状态有 <math><mi>p</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>V</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo>&gt;</mo><mn>0</mn></math>。限位只可推开接触物，不能凭空拉住活塞。若写 <math><mi>W</mi></math>，须另交代做功过程的机械约束。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-5" data-kind="example" data-label="例 2：改载荷后活塞有没有碰到底（原创，L1）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-sub">：改载荷后活塞有没有碰到底（原创，L1）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>竖直气缸内封有一定量理想气体，气体在活塞下方。活塞无摩擦，有效面积 20 cm²，上面与压强为 100 kPa 的大气相通。活塞和原载荷总质量 4.0 kg，初始静止且与限位脱开。初态气体为 300 K、360 cm³，限位对应最小体积 280 cm³、最大体积 500 cm³，取 <math><mi>g</mi><mo>=</mo><mn>10</mn></math> m/s²。先在 300 K 缓慢增载 4.0 kg，再保持该载荷缓慢加热至 350 K。求两段末态的压强与体积。若改为在初态的基础上恒温增载 8.0 kg，判断限位作用及其支持力。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-thermal-piston-stop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 272" role="img" aria-label="两幅竖直气缸对照。左图活塞自由静止，右图活塞到达下限位，增加向上的支持力。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-piston-stop{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-piston-stop text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-piston-stop .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-piston-stop .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-piston-stop .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-piston-stop .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-piston-stop .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-piston-stop .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-piston-stop .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-piston-stop .fig-label{font-size:12px}
+#fig-thermal-piston-stop .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-piston-stop .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-piston-stop .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-piston-stop .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-piston-stop .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-piston-stop .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-piston-stop .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-piston-stop .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-piston-stop .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<text class="fig-label" x="160" y="27" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">自由静止</text>
+<rect class="film" x="115" y="118" width="90" height="101" rx="0"/>
+<path class="stroke" d="M113 50 V220 H207 V50"/>
+<rect class="mute" x="112" y="106" width="96" height="12" rx="0"/>
+<rect class="mute" x="113" y="180" width="13" height="12" rx="0"/>
+<rect class="mute" x="194" y="180" width="13" height="12" rx="0"/>
+<rect class="outline" x="148" y="84" width="24" height="22" rx="0"/>
+<line class="arrow" x1="136" y1="44" x2="136" y2="103" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="136,103 139.26,95.7 132.74,95.7" fill="#504e49"/>
+<line class="arrow" x1="184" y1="44" x2="184" y2="103" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="184,103 187.26,95.7 180.74,95.7" fill="#504e49"/>
+<text class="fig-label" x="125" y="63" text-anchor="end" fill="#3d3d3a" font-size="16">大气压力</text>
+<text class="fig-label" x="195" y="63" text-anchor="start" fill="#3d3d3a" font-size="16">重力</text>
+<line class="arrow" x1="160" y1="161" x2="160" y2="119" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="160,119 156.74,126.3 163.26,126.3" fill="#1B365D"/>
+<text class="fig-label" x="216" y="151" text-anchor="start" fill="#3d3d3a" font-size="16">气体推力</text>
+<text class="fig-label" x="160" y="249" text-anchor="middle" fill="#3d3d3a" font-size="16">用三力求气压</text>
+<text class="fig-label" x="461" y="27" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">到下限位</text>
+<rect class="film" x="416" y="180" width="90" height="39" rx="0"/>
+<path class="stroke" d="M414 50 V220 H508 V50"/>
+<rect class="mute" x="413" y="168" width="96" height="12" rx="0"/>
+<rect class="mute" x="414" y="180" width="13" height="12" rx="0"/>
+<rect class="mute" x="495" y="180" width="13" height="12" rx="0"/>
+<rect class="outline" x="449" y="146" width="24" height="22" rx="0"/>
+<line class="arrow" x1="437" y1="106" x2="437" y2="165" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="437,165 440.26,157.7 433.74,157.7" fill="#504e49"/>
+<line class="arrow" x1="485" y1="106" x2="485" y2="165" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="485,165 488.26,157.7 481.74,157.7" fill="#504e49"/>
+<text class="fig-label" x="426" y="125" text-anchor="end" fill="#3d3d3a" font-size="16">大气压力</text>
+<text class="fig-label" x="496" y="125" text-anchor="start" fill="#3d3d3a" font-size="16">重力</text>
+<line class="arrow" x1="461" y1="211" x2="461" y2="181" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="461,181 457.74,188.3 464.26,188.3" fill="#1B365D"/>
+<text class="fig-label" x="517" y="211" text-anchor="start" fill="#3d3d3a" font-size="16">气体推力</text>
+<line class="arrow" x1="422" y1="219" x2="422" y2="182" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="422,182 419.15,188.39 424.85,188.39" fill="#504e49"/>
+<text class="fig-label" x="406" y="211" text-anchor="end" fill="#3d3d3a" font-size="16">支持力</text>
+<text class="fig-label" x="461" y="249" text-anchor="middle" fill="#3d3d3a" font-size="16">增加接触支持力</text>
+</svg></div><figcaption>图 2：竖直活塞与下限位。气体作用向上，大气压力和载荷重力向下；到下限位后还应计入向上的支持力。示意位置不按长度比例绘制。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（定系统、查限位）</strong> 活塞自由静止时，气体压力平衡大气压力和重力。面积 <math><mi>A</mi><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> m²，初压 <math><mn>100</mn><mo>+</mo><mn>20</mn><mo>=</mo><mn>120</mn></math> kPa；增载 4.0 kg 时自由静止候选为 140 kPa。</p>
+<p><strong>第二步（写状态表）</strong> 初态压强为 120 kPa，体积为 360 cm³，温度为 300 K。压缩段末温 300 K，加热段末温 350 K。若两段的行程容许，两个末态气压都为 140 kPa。</p>
+<p><strong>第三步（按约束建方程）</strong> 先恒温，<math><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>120</mn><mo>×</mo><mn>360</mn><mo>/</mo><mn>140</mn><mo>=</mo><mn>2160</mn><mo>/</mo><mn>7</mn></math> cm³，约 308.6 cm³；再等压升温，<math><msub><mi>V</mi><mn>3</mn></msub><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><mo>×</mo><mn>350</mn><mo>/</mo><mn>300</mn><mo>=</mo><mn>360</mn></math> cm³。两段末态压强均为 140 kPa。</p>
+<p><strong>第四步（代回约束）</strong> 这两个体积都严格落在 <math><mn>280</mn></math> 至 <math><mn>500</mn></math> cm³ 之间。两段各自单调变化，途中也不触限。若恒温增载 8.0 kg，代自由活塞压力 160 kPa 得候选体积 270 cm³，达不到，因此在 280 cm³ 处停止。按恒温式，实际气压为 <math><mn>120</mn><mo>×</mo><mn>360</mn><mo>/</mo><mn>280</mn><mo>=</mo><mn>1080</mn><mo>/</mo><mn>7</mn></math> kPa。剩余向下的合力由下限位的向上支持力抵消，支持力大小为</p>
+<div class="math-display"><math display="block"><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><mo>(</mo><mn>160</mn><mo>−</mo><mn>1080</mn><mo>/</mo><mn>7</mn><mo>)</mo><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup><mo>×</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>=</mo><mn>80</mn><mo>/</mo><mn>7</mn><mtext>N</mtext></math></div>
+<p><strong>收尾检验</strong> 下限位处气体压强小于自由静止所需压强，支持力为正。压缩与升温分别用 300 K 和 350 K，而初末体积恰相同的跨段比较使用完整状态式。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>计算三态 <math><mi>p</mi><mi>V</mi><mo>/</mo><mi>T</mi></math> 都是 <math><mn>144</mn></math> kPa·cm³/K。增载 8.0 kg 的变式中，实际气压所给的向上推力约 308.6 N，向下合力为 320 N，差约 11.4 N，与支持力一致。</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-等温实验发现死体积">4.1 等温实验发现死体积</h3>
+<section class="blk blk-concept" id="blk-6" data-kind="concept" data-label="解题步骤：用倒数图检验等温关系（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：用倒数图检验等温关系（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「压力传感器」「读数范围」「连接管」「慢推与静置」「拟合不能过原点」。判断记录的是表压还是绝对压、刻度体积是不是完整气团体积。</p>
+<p><strong>固定步骤</strong>：第一步（保持质量和温度），闭合气路检查漏气，将气筒、接头及软管保持在共同环境温度，慢移活塞，等压力和温度稳定再记数，至少取几档并作往返测量。第二步（校正读数），相对大气的表压需加当时大气压；刻度容积 <math><msub><mi>V</mi><mi>s</mi></msub></math> 需加上气筒未计入的接头与连接管体积 <math><msub><mi>V</mi><mi>d</mi></msub></math>。第三步（选直线坐标），理想等温时 <math><mi>p</mi><mo>(</mo><msub><mi>V</mi><mi>s</mi></msub><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo><mo>=</mo><mi>C</mi></math>，可以用 <math><mn>1</mn><mo>/</mo><mo>(</mo><msub><mi>V</mi><mi>s</mi></msub><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo></math> 为横轴、绝对压强 <math><mi>p</mi></math> 为纵轴；也可用 <math><msub><mi>V</mi><mi>s</mi></msub></math> 对 <math><mn>1</mn><mo>/</mo><mi>p</mi></math> 的直线拟合截距 <math><mo>−</mo><msub><mi>V</mi><mi>d</mi></msub></math>。第四步（用其余数据验模型），用两个稳定状态求 <math><msub><mi>V</mi><mi>d</mi></msub></math> 后检查其余读数、重复性与常量 <math><mi>C</mi></math>，有噪声时用多点拟合。</p>
+<p><strong>分岔判据</strong>：表压与大气压基准要成对校核；若传感器已给绝对压强，直接用。当气路各部分温度差明显、接头体积随压力改变或漏气时，单一常量 <math><msub><mi>V</mi><mi>d</mi></msub></math> 不能解决所有偏差。两标定点的压强必须不同才能解出 <math><msub><mi>V</mi><mi>d</mi></msub></math>。</p>
+<p><strong>收尾检验</strong>：有物理意义的死体积应非负，校正后各态绝对压强为正；检查拟合残差、范围、单位和是否用未经修正的分母。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-7" data-kind="example" data-label="例 3：气体压强传感器漏计了哪段体积（原创设计数据，L2）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-sub">：气体压强传感器漏计了哪段体积（原创设计数据，L2）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>一密闭气筒用刚性细管接开放校零的表压传感器，气筒刻度之外有固定、未知的死体积。气筒、细管及传感器腔内气体都处于同一恒温环境，无漏气。大气压为 100 kPa。各档调整后待温度、压强读数稳定，记录如下。问死体积、校正后 <math><mi>p</mi></math> 对 <math><mn>1</mn><mo>/</mo><mi>V</mi></math> 图线的斜率，并用未参与计算的三点检验模型。设计一个检查漏气与温度滞后的记录步骤。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>气筒刻度 <math><msub><mi>V</mi><mi>s</mi></msub></math>（mL）</th><th>16.0</th><th>21.0</th><th>26.0</th><th>36.0</th><th>46.0</th></tr></thead><tbody><tr><td>表压（kPa）</td><td>80</td><td>44</td><td>20</td><td>−10</td><td>−28</td></tr></tbody></table></div>
+<figure class="fig"><div class="fig-body"><svg id="fig-thermal-gas-apparatus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="气筒和传感器以刚性细管相接，气筒刻度以外的部分由下方虚线括住。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-gas-apparatus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-gas-apparatus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-gas-apparatus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-gas-apparatus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-gas-apparatus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-gas-apparatus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-gas-apparatus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-gas-apparatus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-gas-apparatus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-gas-apparatus .fig-label{font-size:12px}
+#fig-thermal-gas-apparatus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-gas-apparatus .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-gas-apparatus .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-gas-apparatus .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-gas-apparatus .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-gas-apparatus .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-gas-apparatus .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-gas-apparatus .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-gas-apparatus .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<text class="fig-label" x="198" y="34" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">气筒刻度</text>
+<text class="fig-label" x="486" y="34" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">表压传感器</text>
+<rect class="outline" x="113" y="79" width="163" height="63" rx="4"/>
+<rect class="film" x="159" y="80" width="116" height="61" rx="0"/>
+<rect class="mute" x="146" y="80" width="14" height="61" rx="0"/>
+<line class="stroke" x1="74" y1="110" x2="146" y2="110"/>
+<line class="stroke" x1="74" y1="96" x2="74" y2="124"/>
+<rect class="outline" x="277" y="103" width="153" height="16" rx="0"/>
+<rect class="outline" x="430" y="65" width="106" height="94" rx="8"/>
+<circle class="outline" cx="486" cy="109" r="28"/>
+<line class="strong" x1="486" y1="109" x2="499" y2="94"/>
+<path class="dash" d="M276 170 V183 H522 V170"/>
+<text class="fig-label" x="402" y="211" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">固定气路容积也计入系统</text>
+<text class="fig-label" x="200" y="174" text-anchor="middle" fill="#3d3d3a" font-size="16">刻度容积</text>
+<line class="stroke" x1="169" y1="80" x2="169" y2="88"/>
+<line class="stroke" x1="182" y1="80" x2="182" y2="88"/>
+<line class="stroke" x1="195" y1="80" x2="195" y2="88"/>
+<line class="stroke" x1="208" y1="80" x2="208" y2="88"/>
+<line class="stroke" x1="221" y1="80" x2="221" y2="88"/>
+<line class="stroke" x1="234" y1="80" x2="234" y2="88"/>
+<line class="stroke" x1="247" y1="80" x2="247" y2="88"/>
+<line class="stroke" x1="260" y1="80" x2="260" y2="88"/>
+<line class="stroke" x1="273" y1="80" x2="273" y2="88"/>
+</svg></div><figcaption>图 3：气筒通过刚性细管接表压传感器。刻度只量筒内气体，接头、细管及传感器气腔也在密闭气路内。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（保持质量和温度）</strong> 气筒与仪表气腔合起来才是研究系统。课堂可在同一档位重复等待并回到参考体积读一次。若快速调整后压强很快偏高或偏低再逐渐恢复，提示温度滞后；若在已达到同温且体积固定后读数仍持续漂移，检查漏气和仪表漂移。</p>
+<p><strong>第二步（校正读数）</strong> 绝对压强依次为 180、144、120、90、72 kPa。每档总体积为 <math><mi>V</mi><mo>=</mo><msub><mi>V</mi><mi>s</mi></msub><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub></math>。读到负表压仍可对应正的绝对压强。</p>
+<p><strong>第三步（选直线坐标）</strong> 用第 1、3 点的 <math><mi>p</mi><mi>V</mi></math> 相等列式：<math><mn>180</mn><mo>(</mo><mn>16</mn><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo><mo>=</mo><mn>120</mn><mo>(</mo><mn>26</mn><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo></math>，解得 <math><msub><mi>V</mi><mi>d</mi></msub><mo>=</mo><mn>4.0</mn></math> mL。全部校正体积是 20、25、30、40、50 mL。<math><mi>p</mi></math> 对 <math><mn>1</mn><mo>/</mo><mi>V</mi></math> 的斜率为 <math><mn>180</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>3600</mn></math> kPa·mL，折合 3.60 J。</p>
+<p><strong>第四步（用其余数据验模型）</strong> 第 2、4、5 点分别给 <math><mn>144</mn><mo>×</mo><mn>25</mn></math>、<math><mn>90</mn><mo>×</mo><mn>40</mn></math>、<math><mn>72</mn><mo>×</mo><mn>50</mn></math>，乘积均为 3600 kPa·mL。现实测量有残差，应把同档反向返回和重复数据分别记入，不能由两点建立一条直线就判明等温规律。</p>
+<p><strong>收尾检验</strong> 死体积为正，各档实际气体体积都应较刻度大 4.0 mL。未校正时首、末点的 <math><mi>p</mi><msub><mi>V</mi><mi>s</mi></msub></math> 分别为 2880 和 3312 kPa·mL。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>交换轴画 <math><msub><mi>V</mi><mi>s</mi></msub></math> 对 <math><mn>1</mn><mo>/</mo><mi>p</mi></math>：用未参与定标的第 2、5 点可独立算得斜率 <math><mn>25</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>/</mo><mn>72</mn><mo>−</mo><mn>1</mn><mo>/</mo><mn>144</mn><mo>)</mo><mo>=</mo><mn>3600</mn></math> kPa·mL，纵截距 <math><mn>21</mn><mo>−</mo><mn>3600</mn><mo>/</mo><mn>144</mn><mo>=</mo><mo>−</mo><mn>4</mn></math> mL。一 mL 是 <math><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> m³，故 1 kPa·mL 为 <math><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> J。</p></div></div>
+</section>
+<h3 id="h7-4-2-同一对状态-两条路的功与热可以不同">4.2 同一对状态，两条路的功与热可以不同</h3>
+<section class="blk blk-concept" id="blk-8" data-kind="concept" data-label="解题步骤：用 p–V 图分清功、热和内能（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：用 p–V 图分清功、热和内能（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「同一初末状态」「分段图线」「膨胀 / 压缩」「吸热或放热」。先圈系统和路径，再读面积。</p>
+<p><strong>固定步骤</strong>：第一步（固定符号），吸热 <math><mi>Q</mi><mo>&gt;</mo><mn>0</mn></math>，气体对外做功 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></math>，满足 <math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>−</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>。若写外界对气体做功，则 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">on</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>。第二步（求状态差），固定量和组成的理想气体可由温差判断 <math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>。若定容摩尔热容 <math><msub><mi>C</mi><mi>V</mi></msub></math> 在给定温区近似常量，则 <math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>V</mi></msub><mi mathvariant="normal">Δ</mi><mi>T</mi></math>；本讲使用的单原子理想气体有 <math><msub><mi>C</mi><mi>V</mi></msub><mo>=</mo><mn>3</mn><mi>R</mi><mo>/</mo><mn>2</mn></math>。第三步（按路径取有向面积），准静态、机械平衡且只有体积功时，<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mo>∫</mo><mi>p</mi><mspace width="0.167em"/><mi mathvariant="normal">d</mi><mi>V</mi></math>，此时图中的压强为推动边界的气体压强。第四步（用第一定律补热量），每段写 <math><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>，再汇总。</p>
+<p><strong>分岔判据</strong>：等容且只有体积功时 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mn>0</mn></math>；绝热时 <math><mi>Q</mi><mo>=</mo><mn>0</mn></math>；固定量和组成的理想气体等温时 <math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn></math>。压缩沿体积减小的方向，体积功为负。机械非准静态时，不能根据两平衡端点连线估功，应使用题设实际功或另外求边界受力和位移。</p>
+<p><strong>收尾检验</strong>：同一初末状态有相同的 <math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>，不同路径分别核算 <math><mi>Q</mi></math> 和 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>。1 kPa·L = 1 J，等容竖线没有面积。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-9" data-kind="example" data-label="例 4：同一份氦气按两条路径膨胀（原创，L2）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-sub">：同一份氦气按两条路径膨胀（原创，L2）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>一定量氦气视为单原子理想气体，系统仅有体积功与热传递。气体沿图 4 所示的准静态路径从 <math><mi>A</mi><mo>(</mo><mn>2</mn><mtext>L</mtext><mo>,</mo><mn>120</mn><mtext>kPa</mtext><mo>)</mo></math> 到 <math><mi>C</mi><mo>(</mo><mn>5</mn><mtext>L</mtext><mo>,</mo><mn>80</mn><mtext>kPa</mtext><mo>)</mo></math>。路径甲为直线 AC；路径乙沿 <math><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>C</mi></math>，其中 <math><mi>B</mi><mo>(</mo><mn>5</mn><mtext>L</mtext><mo>,</mo><mn>120</mn><mtext>kPa</mtext><mo>)</mo></math>。求两路的末态内能变化、做功和热量，说明乙的哪一段放热。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-thermal-two-paths" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" role="img" aria-label="A 在二升一百二十千帕，B 在五升一百二十千帕，C 在五升八十千帕。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-two-paths{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-two-paths text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-two-paths .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-two-paths .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-two-paths .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-two-paths .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-two-paths .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-two-paths .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-two-paths .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-two-paths .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-two-paths .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-two-paths .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-two-paths .fig-label{font-size:12px}
+#fig-thermal-two-paths .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-two-paths .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-two-paths .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-two-paths .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-two-paths .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-two-paths .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-two-paths .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-two-paths .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-two-paths .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-two-paths .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<line class="stroke" x1="100" y1="237" x2="535" y2="237"/>
+<line class="stroke" x1="100" y1="237" x2="100" y2="42"/>
+<text class="fig-label" x="99" y="25" text-anchor="start" fill="#3d3d3a" font-size="16" font-weight="600">p（kPa）</text>
+<text class="fig-label" x="536" y="280" text-anchor="end" fill="#3d3d3a" font-size="16" font-weight="600">V（L）</text>
+<line class="grid" x1="245" y1="237" x2="245" y2="42"/>
+<text class="fig-label" x="245" y="257" text-anchor="middle" fill="#3d3d3a" font-size="16">2</text>
+<line class="grid" x1="462.5" y1="237" x2="462.5" y2="42"/>
+<text class="fig-label" x="462.5" y="257" text-anchor="middle" fill="#3d3d3a" font-size="16">5</text>
+<line class="grid" x1="100" y1="130.15068493150687" x2="535" y2="130.15068493150687"/>
+<text class="fig-label" x="86" y="135.15" text-anchor="end" fill="#3d3d3a" font-size="16">80</text>
+<line class="grid" x1="100" y1="76.72602739726028" x2="535" y2="76.72602739726028"/>
+<text class="fig-label" x="86" y="81.73" text-anchor="end" fill="#3d3d3a" font-size="16">120</text>
+<line class="strong" x1="245" y1="76.72602739726028" x2="462.5" y2="76.72602739726028"/>
+<line class="strong" x1="462.5" y1="76.72602739726028" x2="462.5" y2="130.15068493150687"/>
+<line class="dash" x1="245" y1="76.72602739726028" x2="462.5" y2="130.15068493150687"/>
+<line class="arrow" x1="347.23" y1="76.73" x2="377.67" y2="76.73" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="377.67,76.73 369.46,73.06 369.46,80.4" fill="#1B365D"/>
+<line class="arrow" x1="462.5" y1="101.84" x2="462.5" y2="109.32" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="462.5,109.32 466.17,101.1 458.83,101.1" fill="#1B365D"/>
+<line class="arrow" x1="347.23" y1="101.84" x2="377.67" y2="109.32" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="377.67,109.32 370.57,103.79 368.82,110.92" fill="#504e49"/>
+<circle class="point" cx="245" cy="76.72602739726028" r="4"/><text class="fig-label" x="232" y="64.73" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">A</text>
+<circle class="point" cx="462.5" cy="76.72602739726028" r="4"/><text class="fig-label" x="474.5" y="64.73" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">B</text>
+<circle class="point" cx="462.5" cy="130.15068493150687" r="4"/><text class="fig-label" x="475.5" y="148.15" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">C</text>
+</svg></div><figcaption>图 4：同初末态的两条 p–V 路径。实线为先等压后等容的 A→B→C；虚线为 A 直接到 C。横坐标是体积，纵坐标是绝对压强。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（固定符号）</strong> 系统只取封闭氦气，<math><mi>Q</mi></math> 为气体吸热，<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math> 为气体对外做功。两图线向右的部分做正功。</p>
+<p><strong>第二步（求状态差）</strong> 单原子理想气体有 <math><mi>U</mi><mo>=</mo><mn>3</mn><mi>p</mi><mi>V</mi><mo>/</mo><mn>2</mn></math>，两路的内能变化相同。</p>
+<div class="math-display"><math display="block"><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>/</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>80</mn><mo>×</mo><mn>5</mn><mo>−</mo><mn>120</mn><mo>×</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>240</mn><mspace width="0.278em"/><mtext>J</mtext></math></div>
+<p>乙的 A→B 内能增加 540 J，B→C 内能减少 300 J。</p>
+<p><strong>第三步（按路径取有向面积）</strong> 甲的线段下方是梯形。</p>
+<div class="math-display"><math display="block"><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>+</mo><mn>80</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>300</mn><mspace width="0.278em"/><mtext>J</mtext></math></div>
+<p>乙的水平段贡献 360 J，竖直段贡献 0，乙的总功为 360 J。</p>
+<p><strong>第四步（用第一定律补热量）</strong> 甲吸热 540 J。乙 A→B 吸热 900 J，B→C 放热 300 J，所以乙净吸热 600 J。整体的净吸热和只累计吸热段所得的总吸热要区分。</p>
+<p><strong>收尾检验</strong> 两路的 <math><mi>Q</mi><mo>−</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math> 同为 240 J。乙竖段体积不变，释放的热量等于内能减少的量。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>乙比甲多出的功是图中三角形 ABC 的面积，<math><mn>40</mn><mo>×</mo><mn>3</mn><mo>/</mo><mn>2</mn><mo>=</mo><mn>60</mn></math> J，恰等于两路净吸热之差。若沿直线反走，<math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>、<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>、<math><mi>Q</mi></math> 分别变成 −240 J、−300 J、−540 J。</p></div></div>
+</section>
+<h3 id="h8-4-3-没有过程曲线时-用量到的功推进状态">4.3 没有过程曲线时，用量到的功推进状态</h3>
+<section class="blk blk-concept" id="blk-10" data-kind="concept" data-label="解题步骤：从分阶段的功热读数反推状态（三步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：从分阶段的功热读数反推状态（三步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「绝热压缩」「测得对气体做功」「锁住活塞」「分别接触热源」。注意每个阶段有各自边界条件。</p>
+<p><strong>固定步骤</strong>：第一步（标状态和系统），固定气体量及组成，列出初态的已知量及哪一段关闭热通道。第二步（逐段记账），每段用 <math><mi>Q</mi></math> 与 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math> 得到 <math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>，上一阶段结束时的内能是下一阶段起点。第三步（返算末态），当微观模型给出 <math><mi>U</mi><mo>(</mo><mi>T</mi><mo>)</mo></math> 时，用它和状态方程反推温度、压力，再整体复核。</p>
+<p><strong>分岔判据</strong>：绝热只给 <math><mi>Q</mi><mo>=</mo><mn>0</mn></math>。如果加速、摩擦产生不可逆过程，实际功由过程条件或测量提供。给等体积只说明体积功为零；有搅拌、电等其他功时还须计入。</p>
+<p><strong>收尾检验</strong>：初末状态要回到热平衡。热流和功的正负逐段统一后再相加，若缺气体种类或热容量数据，应保留符号。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-11" data-kind="example" data-label="例 5：先绝热压缩，再锁住气筒（原创，L2）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-sub">：先绝热压缩，再锁住气筒（原创，L2）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>一定量氦气可视为单原子理想气体，初态 100 kPa、2.0 L，初温记作 <math><msub><mi>T</mi><mn>1</mn></msub></math>。装置仅通过活塞交换机械功。先绝热压缩，实测外界对气体净做功 90 J，最后活塞锁在 1.6 L，待气体重新达到内部平衡后记录状态 2。接着保持体积不变，经导热壁先让气体吸热 60 J，再让它放热 120 J，各阶段结束时均达到内部平衡。求状态 2 和最终状态的气压及相对初温的比值；求全过程净热量、气体对外所做的功和内能变化。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（标状态和系统）</strong> 系统取全部氦气，初态 <math><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>200</mn></math> J，对应 <math><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><mn>300</mn></math> J。初段绝热，随后关闭机械功通道，体积保持在 1.6 L。</p>
+<p><strong>第二步（逐段记账）</strong> 第一段 <math><mi>Q</mi><mo>=</mo><mn>0</mn></math> 且 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>90</mn></math> J，故 <math><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mn>390</mn></math> J。随后两段的功都为零，内能依次变为 450 J 和 330 J。</p>
+<p><strong>第三步（返算末态）</strong> 用 <math><mi>p</mi><mi>V</mi><mo>=</mo><mn>2</mn><mi>U</mi><mo>/</mo><mn>3</mn></math>，状态 2 的压强为 <math><mn>260</mn><mo>/</mo><mn>1.6</mn><mo>=</mo><mn>162.5</mn></math> kPa，最终为 <math><mn>220</mn><mo>/</mo><mn>1.6</mn><mo>=</mo><mn>137.5</mn></math> kPa。由固定量热容关系，它们的温度分别是 <math><mn>1.30</mn><msub><mi>T</mi><mn>1</mn></msub></math>、<math><mn>1.10</mn><msub><mi>T</mi><mn>1</mn></msub></math>。</p>
+<p><strong>收尾检验</strong> 全过程 <math><mi>Q</mi><mo>=</mo><mn>60</mn><mo>−</mo><mn>120</mn><mo>=</mo><mo>−</mo><mn>60</mn></math> J，<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>90</mn></math> J，<math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>30</mn></math> J；最后阶段放热但终态温度仍高于初温。外力所做的功是测量量，气体经历的瞬时路径不由端点唯一确定。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>以 <math><mi>p</mi><mi>V</mi></math> 独立取比值得 <math><mn>260</mn><mo>/</mo><mn>200</mn><mo>=</mo><mn>1.30</mn></math> 及 <math><mn>220</mn><mo>/</mo><mn>200</mn><mo>=</mo><mn>1.10</mn></math>。全程仅两项跨边界总能量：输入机械能 90 J，净放热 60 J，气体多存 30 J。</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-12" data-kind="pitfall" data-label="易错对照">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-warn"><thead><tr><th>易错点</th><th>易错做法</th><th>可执行的检查</th></tr></thead><tbody><tr><td>压强和温度</td><td>用表压、摄氏温度代状态式</td><td>找大气基准；转换到 K；算得绝对压强应为正</td></tr><tr><td>活塞约束</td><td>碰到机械限位仍用自由静止压力</td><td>检查候选体积和实际限位，从平衡式补出可行的支持力</td></tr><tr><td>做功与热</td><td>看到膨胀便判断吸热；把曲线面积当内能变化</td><td>逐段求 <math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math> 和 <math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>，再算 <math><mi>Q</mi></math></td></tr><tr><td>补测气体体积</td><td>只测筒内刻度，不检查仪表连接部分</td><td>画系统边界；检查 <math><msub><mi>V</mi><mi>s</mi></msub></math> 对 <math><mn>1</mn><mo>/</mo><mi>p</mi></math> 的截距与重复测量</td></tr></tbody></table></div></div>
+</section>
+<h2 id="h9-五-选读拓展">五、选读拓展</h2>
+<h3 id="h10-5-1-先算循环功热-再过第二定律">5.1 先算循环功热，再过第二定律</h3>
+<section class="blk blk-concept" id="blk-13" data-kind="concept" data-label="解题步骤：从闭环面积到实际热源（四步）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：从闭环面积到实际热源（四步）</span></div></header>
+<div class="blk-body"><p><strong>审题信号</strong>：「闭合循环」「净功」「热机效率」「只和两个恒温热源接触」「不可逆」。先读同一状态是否闭合，再认每一段热量方向。</p>
+<p><strong>固定步骤</strong>：第一步（列四态、认环向），按图顺序用状态方程列出温度与内能，锁定顺时针或逆时针方向。第二步（逐段算功热），每段用第一定律求 <math><mi>Q</mi></math>，把正热量计入 <math><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub></math>，把放热绝对值计入 <math><msub><mi>Q</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>。第三步（合计效率），循环恢复初态时 <math><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi mathvariant="normal">cycle</mi></mrow></msub><mo>=</mo><mn>0</mn></math>。在输出净功且 <math><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></math> 的热机中，有</p>
+<div class="math-display"><math display="block"><msub><mi>W</mi><mrow><mi mathvariant="normal">net</mi></mrow></msub><mo>=</mo><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>−</mo><msub><mi>Q</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math></div>
+<div class="math-display"><math display="block"><mi>η</mi><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">net</mi></mrow></msub></mrow><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub></mrow></mfrac></math></div>
+<p>第四步（检查热源和方向），自发的热传递从较热处到较冷处；恒温热源温度用 K。若正热量全来自 <math><msub><mi>T</mi><mi>h</mi></msub></math>，负热量全给 <math><msub><mi>T</mi><mi>c</mi></msub></math>，且气体完成循环、其余装置无净熵变，则按两热源熵变核算：</p>
+<div class="math-display"><math display="block"><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">total</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mi>h</mi></msub></mrow></mfrac><mo>≥</mo><mn>0</mn></math></div>
+<p>由此得 <math><mi>η</mi><mo>≤</mo><mn>1</mn><mo>−</mo><msub><mi>T</mi><mi>c</mi></msub><mo>/</mo><msub><mi>T</mi><mi>h</mi></msub></math>。该效率界要求正、负热量确实分别与这两个恒温热源交换；热源温度不同于循环工质温度时要分别列出。</p>
+<p><strong>分岔判据</strong>：过程图含压缩段时，净功是有向面积；净功为负时是耗功循环，不能套热机效率式。仅用第一定律可以做出能量守恒却违反第二定律的账。单一热源供热、整套装置复原且唯一效果为输出等量功，违反第二定律；需查是否还有另外的热源交换、内部状态或环境变化。</p>
+<p><strong>收尾检验</strong>：逐段内能变化相加为零，回路面积与净功一致。核对机内温度相对于外界热源的冷热、两边热源熵号与不可逆方向。</p></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-14" data-kind="example" data-label="例 6：矩形循环的效率和热源选择（原创，L3 选读）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-sub">：矩形循环的效率和热源选择（原创，L3 选读）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>一定量单原子理想气体，有 <math><mi>n</mi><mi>R</mi><mo>=</mo><mn>1.00</mn></math> J/K。在机械准静态、只有体积功的条件下，它依次沿直线段 <math><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>D</mi><mo>→</mo><mi>A</mi></math> 完成循环。四点的 <math><mo>(</mo><mi>V</mi><mo>,</mo><mi>p</mi><mo>)</mo></math> 依次为 <math><mo>(</mo><mn>1</mn><mtext>L</mtext><mo>,</mo><mn>200</mn><mtext>kPa</mtext><mo>)</mo></math>、<math><mo>(</mo><mn>1</mn><mtext>L</mtext><mo>,</mo><mn>400</mn><mtext>kPa</mtext><mo>)</mo></math>、<math><mo>(</mo><mn>2</mn><mtext>L</mtext><mo>,</mo><mn>400</mn><mtext>kPa</mtext><mo>)</mo></math>、<math><mo>(</mo><mn>2</mn><mtext>L</mtext><mo>,</mo><mn>200</mn><mtext>kPa</mtext><mo>)</mo></math>。设所需的正热量全部来自 900 K 恒温热源，放热全部进 150 K 恒温冷源；机械储能装置只接收或提供功且无净熵变，其余理想部件完成循环后复原。导热可受控且足够缓慢，使气体状态量在各瞬间近似均匀。</p>
+<ol><li>求各状态温度、四段的热量、循环净功和热机效率。</li><li>用全过程温度和两热源的熵变检查方向性。若声称同一装置能在一个循环中只从 900 K 热源吸收 200 J 并输出等量功，检验该说法。</li></ol>
+<figure class="fig"><div class="fig-body"><svg id="fig-thermal-cycle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 306" role="img" aria-label="一升至二升、二百至四百千帕的矩形路径，沿 A、B、C、D 顺时针循环。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-cycle{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-cycle text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-cycle .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-cycle .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-cycle .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-cycle .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-cycle .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-cycle .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-cycle .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-cycle .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-cycle .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-cycle .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-cycle .fig-label{font-size:12px}
+#fig-thermal-cycle .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-cycle .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-cycle .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-cycle .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-cycle .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-cycle .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-cycle .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-cycle .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-cycle .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-cycle .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<line class="stroke" x1="100" y1="253" x2="535" y2="253"/>
+<line class="stroke" x1="100" y1="253" x2="100" y2="42"/>
+<text class="fig-label" x="99" y="25" text-anchor="start" fill="#3d3d3a" font-size="16" font-weight="600">p（kPa）</text>
+<text class="fig-label" x="536" y="296" text-anchor="end" fill="#3d3d3a" font-size="16" font-weight="600">V（L）</text>
+<line class="grid" x1="264.15094339622647" y1="253" x2="264.15094339622647" y2="42"/>
+<text class="fig-label" x="264.15" y="273" text-anchor="middle" fill="#3d3d3a" font-size="16">1</text>
+<line class="grid" x1="428.3018867924529" y1="253" x2="428.3018867924529" y2="42"/>
+<text class="fig-label" x="428.3" y="273" text-anchor="middle" fill="#3d3d3a" font-size="16">2</text>
+<line class="grid" x1="100" y1="161.26086956521738" x2="535" y2="161.26086956521738"/>
+<text class="fig-label" x="86" y="166.26" text-anchor="end" fill="#3d3d3a" font-size="16">200</text>
+<line class="grid" x1="100" y1="69.52173913043478" x2="535" y2="69.52173913043478"/>
+<text class="fig-label" x="86" y="74.52" text-anchor="end" fill="#3d3d3a" font-size="16">400</text>
+<line class="strong" x1="264.15094339622647" y1="161.26086956521738" x2="264.15094339622647" y2="69.52173913043478"/>
+<line class="arrow" x1="264.15" y1="118.14" x2="264.15" y2="105.3" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="264.15,105.3 260.48,113.52 267.82,113.52" fill="#1B365D"/>
+<line class="strong" x1="264.15094339622647" y1="69.52173913043478" x2="428.3018867924529" y2="69.52173913043478"/>
+<line class="arrow" x1="341.3" y1="69.52" x2="364.28" y2="69.52" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="364.28,69.52 356.07,65.85 356.07,73.19" fill="#1B365D"/>
+<line class="strong" x1="428.3018867924529" y1="69.52173913043478" x2="428.3018867924529" y2="161.26086956521738"/>
+<line class="arrow" x1="428.3" y1="112.64" x2="428.3" y2="125.48" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="428.3,125.48 431.97,117.26 424.63,117.26" fill="#1B365D"/>
+<line class="strong" x1="428.3018867924529" y1="161.26086956521738" x2="264.15094339622647" y2="161.26086956521738"/>
+<line class="arrow" x1="351.15" y1="161.26" x2="328.17" y2="161.26" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="328.17,161.26 336.39,164.93 336.39,157.59" fill="#1B365D"/>
+<circle class="point" cx="264.15094339622647" cy="161.26086956521738" r="4"/><text class="fig-label" x="247.15" y="182.26" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">A</text>
+<circle class="point" cx="264.15094339622647" cy="69.52173913043478" r="4"/><text class="fig-label" x="248.15" y="58.52" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">B</text>
+<circle class="point" cx="428.3018867924529" cy="69.52173913043478" r="4"/><text class="fig-label" x="445.3" y="58.52" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">C</text>
+<circle class="point" cx="428.3018867924529" cy="161.26086956521738" r="4"/><text class="fig-label" x="446.3" y="182.26" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">D</text>
+</svg></div><figcaption>图 5：A→B→C→D→A 的 p–V 矩形闭合路径，箭头给出循环顺序。</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（列四态、认环向）</strong> 由 <math><mi>T</mi><mo>=</mo><mi>p</mi><mi>V</mi><mo>/</mo><mo>(</mo><mi>n</mi><mi>R</mi><mo>)</mo></math> 得 A、B、C、D 的温度为 200、400、800、400 K。沿高压边膨胀、低压边压缩，路径为顺时针。</p>
+<p><strong>第二步（逐段算功热）</strong> 由 <math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>/</mo><mn>2</mn><mo>)</mo><mi>n</mi><mi>R</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></math> 和 <math><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math> 列账。两竖边无体积功。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>过程</th><th><math><mi mathvariant="normal">Δ</mi><mi>U</mi></math>（J）</th><th><math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub></math>（J）</th><th><math><mi>Q</mi></math>（J）</th></tr></thead><tbody><tr><td>A→B</td><td>300</td><td>0</td><td>300</td></tr><tr><td>B→C</td><td>600</td><td>400</td><td>1000</td></tr><tr><td>C→D</td><td>−600</td><td>0</td><td>−600</td></tr><tr><td>D→A</td><td>−300</td><td>−200</td><td>−500</td></tr></tbody></table></div>
+<p><strong>第三步（合计效率）</strong> 输出净功 <math><mn>400</mn><mo>−</mo><mn>200</mn><mo>=</mo><mn>200</mn></math> J。<math><msub><mi>Q</mi><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>=</mo><mn>1300</mn></math> J，<math><msub><mi>Q</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mn>1100</mn></math> J，因此 <math><mi>η</mi><mo>=</mo><mn>2</mn><mo>/</mo><mn>13</mn></math>，约 15.4%。</p>
+<p><strong>第四步（检查热源和方向）</strong> 前两段气体升温且吸热，工质温度都低于 900 K。后两段降温且放热，工质温度都高于 150 K。两热源的熵变分别是 <math><mo>−</mo><mn>13</mn><mo>/</mo><mn>9</mn></math> 和 <math><mn>22</mn><mo>/</mo><mn>3</mn></math> J/K，合计 <math><mn>53</mn><mo>/</mo><mn>9</mn></math> J/K。气体熵在循环后恢复初值，故总熵增加。比较效率界，<math><mn>1</mn><mo>−</mo><mn>150</mn><mo>/</mo><mn>900</mn><mo>=</mo><mn>5</mn><mo>/</mo><mn>6</mn></math>，实际效率低于该界。有限温差传热会产生熵。</p>
+<p><strong>收尾检验</strong> 若只从 900 K 热源抽走 200 J 并循环输出等量功，系统和理想机械装置无净熵变，唯一热源的熵变为 <math><mo>−</mo><mn>200</mn><mo>/</mo><mn>900</mn></math> J/K，总熵减少。它虽满足能量账，仍违反第二定律。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>图 5 围成面积为 <math><mo>(</mo><mn>400</mn><mo>−</mo><mn>200</mn><mo>)</mo><mo>(</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>200</mn></math> J，独立核对净功。两热源能量净损失 <math><mn>1300</mn><mo>−</mo><mn>1100</mn><mo>=</mo><mn>200</mn></math> J，与机械功相等；气体温度沿每条边单调变化，端点即可给出每段的温度范围。</p></div></div>
+</section>
+<h2 id="h11-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-15" data-kind="practice" data-label="自测题（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">自测题（原创）</span></div></header>
+<div class="blk-body"><p><strong>S1</strong> 0.80 mL 体积分数 <math><mn>1</mn><mo>/</mo><mn>800</mn></math> 的溶液共滴出 40 滴，一滴纯油酸近似铺成面积 100 cm² 的单分子膜。求厚度；若把所测面积错记成两倍，估计值如何变？</p>
+<p><strong>S2</strong> 另一刚性气路做等温实验，表压基准 100 kPa。两个稳定点的筒内刻度容积 10、20 mL，表压分别为 80、20 kPa。求死体积，并预测刻度 30 mL 时的表压。</p>
+<p><strong>S3</strong> 一定量单原子理想气体准静态等压膨胀，压强为 90 kPa，体积由 2 L 增至 3 L，只有体积功。求功、内能变化、热量；沿同一路径反向时各量变为多少？</p>
+<p><strong>S4</strong> 某人提出把例 6 的功热数字倒过来，每循环消耗 200 J 功，从 150 K 冷源取热 1100 J，再向 900 K 热源放热 1300 J。检查第一、第二定律能否同时满足。</p>
+<details>
+<summary>自测答案</summary>
+<ul><li>S1：一滴溶液 0.020 mL，纯油为 <math><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></math> m³，膜厚 <math><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math> m。只把面积错记成两倍时，厚度估计减为一半。</li><li>S2：两态绝对压强为 180、120 kPa。<math><mn>180</mn><mo>(</mo><mn>10</mn><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo><mo>=</mo><mn>120</mn><mo>(</mo><mn>20</mn><mo>+</mo><msub><mi>V</mi><mi>d</mi></msub><mo>)</mo></math> 得 <math><msub><mi>V</mi><mi>d</mi></msub><mo>=</mo><mn>10</mn></math> mL；第三态的绝对压强为 90 kPa，表压为 −10 kPa。</li><li>S3：<math><msub><mi>W</mi><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>=</mo><mn>90</mn></math> J，<math><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>135</mn></math> J，<math><mi>Q</mi><mo>=</mo><mn>225</mn></math> J；反向分别为 −90 J、−135 J、−225 J。</li><li>S4：能量账 <math><mn>1100</mn><mo>+</mo><mn>200</mn><mo>=</mo><mn>1300</mn></math> J 成立。两热源的熵变分别为 <math><mn>13</mn><mo>/</mo><mn>9</mn></math> 和 <math><mo>−</mo><mn>22</mn><mo>/</mo><mn>3</mn></math> J/K，合计 <math><mo>−</mo><mn>53</mn><mo>/</mo><mn>9</mn></math> J/K。循环装置复原后总熵也减少，因此方案违反第二定律。</li></ul>
+</details></div>
+</section>
+<h2 id="h12-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>来源 ID</th><th>口径与用途</th></tr></thead><tbody><tr><td>SRC-STD-PHYS-2017</td><td>选择性必修 3 固体、液体和气体与热力学定律，油膜法和等温气体实验</td></tr><tr><td>SRC-TB-PHYS-RJ-2019-SEL3</td><td>人教版选择性必修第三册第 1–3 章章节定位，印刷页码未核验</td></tr><tr><td>SRC-CARD-PHYS-BISHUA</td><td><code>p14-molecules</code>、<code>p14-ideal-gas</code>、<code>p14-first-law</code>、<code>p14-lab-thermal</code> 的模型与实验框架</td></tr><tr><td>SRC-CARD-PHYS-COURSEWARE</td><td><code>physics-14.1</code>、<code>physics-14.2</code>、<code>physics-14.3</code>，分别核对微观、第一定律与气体状态</td></tr><tr><td>SRC-CN-TAXONOMY-2026-11-27</td><td>固定 <code>v2026.11.27</code>（<code>4ca1854</code>），节点 <code>cnp_h144</code>–<code>cnp_h162</code> 与直接先修，详见复核台账</td></tr><tr><td>SRC-PHET-GAS-PROPERTIES</td><td>可选线上观察 <a href="https://phet.colorado.edu/zh_CN/simulations/gas-properties" target="_blank" rel="noopener noreferrer">PhET 气体性质</a>，同种气体、固定粒子数，依次切换恒温或恒容控制；讲义中的读数为原创设计数据</td></tr><tr><td>SRC-OPENSTAX-CP</td><td>《College Physics 2e》第 15 章 15.1–15.4、15.6 节，热机、效率和熵的选读定位</td></tr></tbody></table></div>
+<p>例题和图形为原创。建模及量纲复核用逐状态代入、两种拟合口径和循环有向面积核对；实验方案可用于课堂演示，文中数字是为教学设计的数据。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-15-thermal-physics.md</code> · 2026-12-11</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

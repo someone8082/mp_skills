@@ -1,0 +1,54 @@
+<svg id="fig-probability-distributions" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 266" role="img" aria-label="按成功数零到三比较两套概率柱，甲为实填，乙为空心虚线。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-probability-distributions{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-probability-distributions text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-probability-distributions .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-probability-distributions .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-probability-distributions .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-probability-distributions .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-distributions .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-probability-distributions .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-probability-distributions .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-distributions .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-probability-distributions .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-distributions .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-probability-distributions .fig-label{font-size:12px}
+#fig-probability-distributions .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-probability-distributions .grid{stroke:#d8d4c4;stroke-width:1}
+#fig-probability-distributions .stroke{stroke:#504e49;stroke-width:1.5}
+#fig-probability-distributions .strong{stroke:#1B365D;stroke-width:2.4}
+#fig-probability-distributions .dashed{fill:none;stroke:#504e49;stroke-width:1.7;stroke-dasharray:5 4}
+#fig-probability-distributions .solid{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+#fig-probability-distributions .faint{fill:#e8e6dc;stroke:#d8d4c4;stroke-width:1}
+#fig-probability-distributions .box{fill:#faf9f5;stroke:#504e49;stroke-width:1.4}
+#fig-probability-distributions .open{fill:#faf9f5;stroke:#141413;stroke-width:1.4;stroke-dasharray:4 3}
+#fig-probability-distributions .point{fill:#1B365D;stroke:#faf9f5;stroke-width:1.4}
+</style>
+<text class="fig-label" x="88" y="30" text-anchor="start" fill="#3d3d3a" font-size="16" font-weight="600">概率</text>
+<line class="stroke" x1="88" y1="213" x2="553" y2="213"/>
+<text class="fig-label" x="72" y="218" text-anchor="end" fill="#3d3d3a" font-size="16">0.0</text>
+<line class="grid" x1="88" y1="161" x2="553" y2="161"/>
+<text class="fig-label" x="72" y="166" text-anchor="end" fill="#3d3d3a" font-size="16">0.2</text>
+<line class="grid" x1="88" y1="109" x2="553" y2="109"/>
+<text class="fig-label" x="72" y="114" text-anchor="end" fill="#3d3d3a" font-size="16">0.4</text>
+<line class="grid" x1="88" y1="57" x2="553" y2="57"/>
+<text class="fig-label" x="72" y="62" text-anchor="end" fill="#3d3d3a" font-size="16">0.6</text>
+<line class="stroke" x1="88" y1="213" x2="88" y2="57"/>
+<rect class="solid" x="125" y="166.57142857142856" width="24" height="46.42857142857143" rx="0"/>
+<rect class="open" x="155" y="149.5234375" width="24" height="63.4765625" rx="0"/>
+<text class="fig-label" x="152" y="236" text-anchor="middle" fill="#3d3d3a" font-size="16">0</text>
+<rect class="solid" x="233" y="73.71428571428572" width="24" height="139.28571428571428" rx="0"/>
+<rect class="open" x="263" y="98.7421875" width="24" height="114.2578125" rx="0"/>
+<text class="fig-label" x="260" y="236" text-anchor="middle" fill="#3d3d3a" font-size="16">1</text>
+<rect class="solid" x="341" y="143.35714285714286" width="24" height="69.64285714285714" rx="0"/>
+<rect class="open" x="371" y="144.4453125" width="24" height="68.5546875" rx="0"/>
+<text class="fig-label" x="368" y="236" text-anchor="middle" fill="#3d3d3a" font-size="16">2</text>
+<rect class="solid" x="449" y="208.35714285714286" width="24" height="4.642857142857142" rx="0"/>
+<rect class="open" x="479" y="199.2890625" width="24" height="13.7109375" rx="0"/>
+<text class="fig-label" x="476" y="236" text-anchor="middle" fill="#3d3d3a" font-size="16">3</text>
+<rect class="solid" x="279" y="16" width="17" height="14" rx="0"/>
+<text class="fig-label" x="304" y="29" text-anchor="start" fill="#3d3d3a" font-size="16">甲 不放回</text>
+<rect class="open" x="423" y="16" width="17" height="14" rx="0"/>
+<text class="fig-label" x="448" y="29" text-anchor="start" fill="#3d3d3a" font-size="16">乙 放回</text>
+<text class="fig-label" x="550" y="240" text-anchor="end" fill="#3d3d3a" font-size="16" font-weight="600">成功数 k</text>
+</svg>

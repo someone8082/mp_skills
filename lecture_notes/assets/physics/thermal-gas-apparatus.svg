@@ -1,0 +1,50 @@
+<svg id="fig-thermal-gas-apparatus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="气筒和传感器以刚性细管相接，气筒刻度以外的部分由下方虚线括住。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-gas-apparatus{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-gas-apparatus text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-gas-apparatus .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-gas-apparatus .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-gas-apparatus .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-gas-apparatus .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-gas-apparatus .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-gas-apparatus .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-gas-apparatus .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-gas-apparatus .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-gas-apparatus .fig-label{font-size:12px}
+#fig-thermal-gas-apparatus .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-gas-apparatus .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-gas-apparatus .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-gas-apparatus .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-gas-apparatus .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-gas-apparatus .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-gas-apparatus .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-gas-apparatus .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-gas-apparatus .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-gas-apparatus .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<text class="fig-label" x="198" y="34" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">气筒刻度</text>
+<text class="fig-label" x="486" y="34" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">表压传感器</text>
+<rect class="outline" x="113" y="79" width="163" height="63" rx="4"/>
+<rect class="film" x="159" y="80" width="116" height="61" rx="0"/>
+<rect class="mute" x="146" y="80" width="14" height="61" rx="0"/>
+<line class="stroke" x1="74" y1="110" x2="146" y2="110"/>
+<line class="stroke" x1="74" y1="96" x2="74" y2="124"/>
+<rect class="outline" x="277" y="103" width="153" height="16" rx="0"/>
+<rect class="outline" x="430" y="65" width="106" height="94" rx="8"/>
+<circle class="outline" cx="486" cy="109" r="28"/>
+<line class="strong" x1="486" y1="109" x2="499" y2="94"/>
+<path class="dash" d="M276 170 V183 H522 V170"/>
+<text class="fig-label" x="402" y="211" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">固定气路容积也计入系统</text>
+<text class="fig-label" x="200" y="174" text-anchor="middle" fill="#3d3d3a" font-size="16">刻度容积</text>
+<line class="stroke" x1="169" y1="80" x2="169" y2="88"/>
+<line class="stroke" x1="182" y1="80" x2="182" y2="88"/>
+<line class="stroke" x1="195" y1="80" x2="195" y2="88"/>
+<line class="stroke" x1="208" y1="80" x2="208" y2="88"/>
+<line class="stroke" x1="221" y1="80" x2="221" y2="88"/>
+<line class="stroke" x1="234" y1="80" x2="234" y2="88"/>
+<line class="stroke" x1="247" y1="80" x2="247" y2="88"/>
+<line class="stroke" x1="260" y1="80" x2="260" y2="88"/>
+<line class="stroke" x1="273" y1="80" x2="273" y2="88"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg id="fig-binomial-exponent-track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 158" role="img" aria-label="第二项取用次数 r 为零到六，幂指数为十二、九、六、三、零、负三、负六。r 等于四为常数项。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-binomial-exponent-track{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-binomial-exponent-track text{font-family:STSong,SimSun,Georgia,serif;font-size:21px;fill:#3d3d3a}
+#fig-binomial-exponent-track .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-binomial-exponent-track .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-binomial-exponent-track .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-binomial-exponent-track .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-binomial-exponent-track .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-binomial-exponent-track .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-binomial-exponent-track .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-binomial-exponent-track .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-binomial-exponent-track .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-binomial-exponent-track .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-binomial-exponent-track .fig-label{font-size:12px}
+#fig-binomial-exponent-track .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-binomial-exponent-track .small{font-size:18px}
+#fig-binomial-exponent-track .strong{fill:#1B365D;font-weight:700}
+#fig-binomial-exponent-track .rule{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-binomial-exponent-track .open{fill:none;stroke:#6b6a64;stroke-width:1.5}
+#fig-binomial-exponent-track .marked{fill:#EEF2F7;stroke:#1B365D;stroke-width:2}
+#fig-binomial-exponent-track .gap{fill:#faf9f5;stroke:#1B365D;stroke-width:1.6;stroke-dasharray:3 2}
+#fig-binomial-exponent-track .bar{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.2}
+#fig-binomial-exponent-track .peak{fill:#1B365D;stroke:#1B365D;stroke-width:1.2}
+</style>
+<text x="27" y="38" text-anchor="middle" class="strong">r</text>
+<text x="27" y="94" text-anchor="middle" class="strong">幂</text>
+<line x1="52" y1="54" x2="414" y2="54" class="rule"/>
+<text x="71" y="38" text-anchor="middle" class="">0</text>
+<rect x="49.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="71" y="94" text-anchor="middle" class="">12</text>
+<text x="125" y="38" text-anchor="middle" class="">1</text>
+<rect x="103.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="125" y="94" text-anchor="middle" class="">9</text>
+<text x="179" y="38" text-anchor="middle" class="">2</text>
+<rect x="157.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="179" y="94" text-anchor="middle" class="">6</text>
+<text x="233" y="38" text-anchor="middle" class="">3</text>
+<rect x="211.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="233" y="94" text-anchor="middle" class="">3</text>
+<text x="287" y="38" text-anchor="middle" class="strong">4</text>
+<rect x="265.5" y="66" width="43" height="38" rx="4" class="marked"/>
+<text x="287" y="94" text-anchor="middle" class="strong">0</text>
+<text x="341" y="38" text-anchor="middle" class="">5</text>
+<rect x="319.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="341" y="94" text-anchor="middle" class="">−3</text>
+<text x="395" y="38" text-anchor="middle" class="">6</text>
+<rect x="373.5" y="66" width="43" height="38" rx="4" class="open"/>
+<text x="395" y="94" text-anchor="middle" class="">−6</text>
+<line x1="287" y1="108" x2="287" y2="119" class="rule"/>
+<text x="287" y="146" text-anchor="middle" class="strong">常数项</text>
+</svg>

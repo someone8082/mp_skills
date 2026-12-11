@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-17 近代物理：光电效应、能级与核反应</title>
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --ground:#e9e6dc;
+  --ink:#141413; --ink-2:#3d3d3a; --ink-3:#504e49; --ink-4:#6b6a64;
+  --brand:#1B365D; --brand-tint:#EEF2F7; --tag-bg:#E4ECF5;
+  --rule:#e8e6dc; --rule-soft:#e5e3d8; --rule-strong:#d8d4c4;
+  --warn:#8b4513; --warn-bg:#f0e0d8; --warn-soft:#f7efe9; --warn-rule:#dfcabd;
+  /* STSong 是本机唯一可靠的简体宋体；Georgia 只兜它缺的数学符号 */
+  --serif:"Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--tag-bg);color:var(--ink)}
+
+/* 整体双栏书桌布局：左书签栏 + 右羊皮纸正文 */
+.shell{max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,880px);gap:32px;
+  align-items:start;justify-content:center}
+.page{width:100%;max-width:880px;margin:40px 0 72px;background:var(--parchment);
+  padding:60px 76px 72px;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 1px rgba(20,20,19,.04),0 28px 56px -36px rgba(20,20,19,.20);min-width:0}
+
+/* 左侧固定书签栏（融于桌面，不做重卡片） */
+.rail{position:sticky;top:32px;max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.rail-inner{display:flex;flex-direction:column;max-height:calc(100vh - 64px);gap:14px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.rail-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;
+  color:var(--brand);letter-spacing:.18em;font-weight:600}
+.rail-brand .bar{width:16px;height:1px;background:var(--brand);flex:none}
+.rail-close{display:none;background:none;border:1px solid var(--rule-strong);
+  color:var(--ink-3);font-family:var(--serif);font-size:.82rem;padding:2px 9px;
+  border-radius:2px;cursor:pointer}
+
+/* 跨讲义切换 */
+.rail-switch{display:flex;flex-direction:column;gap:5px}
+.rail-all{font-size:.8rem;color:var(--brand);text-decoration:none;letter-spacing:.05em}
+.rail-all:hover{text-decoration:underline}
+.rail-label{font-size:.72rem;color:var(--ink-4);letter-spacing:.14em}
+.lec-select{width:100%;font-family:var(--serif);font-size:.84rem;color:var(--ink);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 28px 6px 9px;cursor:pointer;appearance:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lec-select:focus{outline:none;border-color:var(--brand)}
+
+/* 搜索框 */
+.search-box{position:relative;display:flex;align-items:center}
+.search-input{width:100%;font-family:var(--serif);font-size:.85rem;color:var(--ink);
+  background:var(--ivory);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:6px 56px 6px 10px;line-height:1.4}
+.search-input::placeholder{color:var(--ink-4)}
+.search-input:focus{outline:none;border-color:var(--brand);background:var(--parchment)}
+.search-kbd{position:absolute;right:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--ink-4);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:0 5px;line-height:1.45;pointer-events:none;background:var(--parchment)}
+.search-clear{position:absolute;right:6px;background:none;border:0;color:var(--ink-4);
+  font-size:1rem;line-height:1;padding:2px 6px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:6px;font-size:.76rem;color:var(--ink-4)}
+.search-step{display:flex;gap:4px}
+.search-step button{background:var(--parchment);border:1px solid var(--rule-strong);
+  color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding:1px 7px;
+  border-radius:2px;cursor:pointer;line-height:1.5}
+.search-step button:hover{border-color:var(--brand);color:var(--brand)}
+.search-results{margin-top:6px;max-height:240px;overflow-y:auto;
+  border:1px solid var(--rule-strong);border-radius:2px;background:var(--parchment)}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--rule-soft);padding:7px 9px;cursor:pointer;
+  font-family:var(--serif);color:var(--ink-2)}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item.active{background:var(--ivory)}
+.search-item-head{display:flex;align-items:center;gap:6px;font-size:.76rem;margin-bottom:2px}
+.search-badge{font-size:.68rem;padding:0 5px;border-radius:2px;line-height:1.55;flex:none}
+.search-badge.kind-concept{background:var(--brand-tint);color:var(--brand)}
+.search-badge.kind-example{background:var(--ivory);color:var(--brand);border:1px solid var(--rule-strong)}
+.search-badge.kind-pitfall{background:var(--warn-soft);color:var(--warn)}
+.search-badge.kind-practice{background:var(--parchment);color:var(--ink-3);border:1px dashed var(--rule-strong)}
+.search-badge.kind-heading{background:var(--rule);color:var(--ink-3)}
+.search-item-title{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-snippet{font-size:.76rem;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-snippet mark{background:var(--tag-bg);color:var(--ink);padding:0 2px;border-radius:1px}
+.search-empty{padding:10px;font-size:.78rem;color:var(--ink-4);text-align:center}
+
+/* 快捷开关：刷题模式 + 答案折叠 */
+.rail-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-btn{font-family:var(--serif);font-size:.76rem;color:var(--ink-2);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:5px 7px;cursor:pointer;text-align:center;transition:border-color .15s,color .15s,background .15s}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--parchment)}
+
+/* 侧栏两级目录 */
+.rail-nav{flex:1 1 auto;overflow-y:auto;padding-right:4px;
+  border-top:1px solid var(--rule-strong);padding-top:10px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.rail-nav ul{margin:0;padding:0;list-style:none}
+.rail-nav li{margin:0}
+.rail-nav a{display:block;border:0;color:var(--ink-3);padding:4px 6px 4px 10px;
+  border-left:2px solid transparent;text-decoration:none;transition:color .15s,border-color .15s}
+.rail-nav a:hover{color:var(--brand)}
+.rail-nav a.lv2{font-weight:600;color:var(--ink-2);margin-top:4px;font-size:.84rem}
+.rail-nav a.lv3{padding-left:20px;font-size:.79rem;color:var(--ink-4)}
+.rail-nav a.active{color:var(--brand);border-left-color:var(--brand);background:rgba(245,244,237,.65)}
+
+.rail-foot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;border-top:1px solid var(--rule-strong);font-size:.75rem;color:var(--ink-4)}
+.rail-foot a{border:0;color:var(--ink-3)}
+.rail-foot a:hover{color:var(--brand)}
+
+/* 窄屏吸顶导航薄栏 */
+.mbar{display:none}
+.mbar-search{display:none}
+.drawer-backdrop{display:none}
+
+/* 眉标：细横线 + 字距拉开的小字，代替「系统标题栏」 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;
+  font-size:.76rem;color:var(--brand);letter-spacing:.2em;line-height:1}
+.eyebrow .bar{width:26px;height:1px;background:var(--brand);flex:none}
+
+h1{font-size:2.02rem;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  margin:0 0 30px;color:var(--ink);scroll-margin-top:24px}
+h2{font-size:1.46rem;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  margin:3.1em 0 .95em;padding-top:1.5em;border-top:1px solid var(--rule);
+  color:var(--ink);scroll-margin-top:24px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.5;margin:2.2em 0 .7em;
+  color:var(--ink);scroll-margin-top:24px}
+h4{font-size:1rem;font-weight:600;margin:1.6em 0 .6em;color:var(--ink-2)}
+p{margin:0 0 1.05em}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink-2)}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--tag-bg);
+  transition:border-color .18s ease}
+a:hover{border-bottom-color:var(--brand)}
+hr{border:0;height:1px;background:var(--rule);margin:2.8em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--ivory);
+  border:1px solid var(--rule-soft);border-radius:2px;padding:.08em .34em;color:var(--ink-2)}
+pre.code{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;overflow-x:auto;font-size:.84em;line-height:1.7;color:var(--ink-2)}
+blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.15em;border-left:2px solid var(--brand);
+  color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:1em 0;padding-left:1.5em}
+li{margin:.42em 0}
+li::marker{color:var(--brand)}
+ol li::marker{font-variant-numeric:tabular-nums}
+
+/* ---------------- 语义区分区块（Kami 书籍编辑语法） ---------------- */
+.blk{margin:1.75em 0;scroll-margin-top:28px;border-radius:2px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:.75em;line-height:1.4}
+.blk-head-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.blk-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em}
+.blk-sep{color:var(--ink-4);font-size:.8rem}
+.blk-title{font-size:.94rem;font-weight:600;color:var(--ink)}
+.blk-body > :first-child{margin-top:0}
+.blk-body > :last-child{margin-bottom:0}
+
+/* 1) 知识点 / 核心概念 / 命题：藏青上下细线书眉块 */
+.blk-concept{padding:1.05em 1.25em 1.1em;background:rgba(250,249,245,.55);
+  border-top:1.5px solid var(--brand);border-bottom:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.blk-concept .blk-kicker{color:var(--brand)}
+.blk-concept .blk-head{padding-bottom:.5em;border-bottom:1px solid var(--rule-soft)}
+
+/* 2) 题目讲解（例题）：象牙纸笺 + 藏青书脊 + 题/解/复核三段分层 */
+.blk-example{background:var(--ivory);border:1px solid var(--rule-strong);
+  border-left:3.5px solid var(--brand);padding:1.15em 1.35em 1.2em}
+.blk-example .blk-head{margin-bottom:.85em;padding-bottom:.6em;
+  border-bottom:1px solid var(--rule-soft)}
+.ex-num{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-tint);padding:2px 8px;border-radius:2px;
+  letter-spacing:.04em}
+.ex-tag{font-size:.78rem;color:var(--ink-4);letter-spacing:.03em}
+.ex-sub{font-size:.88rem;color:var(--ink-2);font-weight:600}
+.ex-toggle{font-family:var(--serif);font-size:.76rem;color:var(--brand);
+  background:var(--parchment);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:2px 9px;cursor:pointer;flex:none;line-height:1.6}
+.ex-toggle:hover{border-color:var(--brand);background:var(--brand-tint)}
+.ex-stem > :first-child{margin-top:0}
+.ex-stem > :last-child{margin-bottom:0}
+.ex-sol{margin-top:1em;padding-top:.95em;border-top:1px dashed var(--rule-strong)}
+.ex-part-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);margin-bottom:.55em;padding-bottom:1px;border-bottom:1px solid var(--brand)}
+.ex-part-body > :first-child{margin-top:0}
+.ex-part-body > :last-child{margin-bottom:0}
+.ex-check{margin-top:1em;padding:.75em 0 .1em 1em;border-left:2px solid var(--rule-strong);
+  font-size:.92em;color:var(--ink-3)}
+.ex-check-label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.08em;
+  margin-bottom:.35em}
+.ex-check strong{color:var(--ink-2)}
+/* 刷题模式 / 单题折叠 */
+.blk-example.sol-collapsed .ex-sol,
+.blk-example.sol-collapsed .ex-check{display:none}
+.page.quiz-mode .blk-example:not(.sol-open) .ex-sol,
+.page.quiz-mode .blk-example:not(.sol-open) .ex-check{display:none}
+
+/* 3) 易错点 / 警示 / 易错对照：唯一暖赭石色块，与藏青形成冷暖辨识 */
+.blk-pitfall{background:var(--warn-soft);border:1px solid var(--warn-rule);
+  border-left:3.5px solid var(--warn);padding:1.05em 1.3em 1.1em}
+.blk-pitfall .blk-kicker{color:var(--warn)}
+.blk-pitfall .blk-title{color:var(--warn)}
+.blk-pitfall .blk-head{padding-bottom:.48em;border-bottom:1px solid var(--warn-rule)}
+.blk-pitfall li::marker{color:var(--warn)}
+.blk-pitfall .table-wrap{margin:.6em 0 .2em}
+.note-pitfall{margin:1.35em 0;padding:.85em 1.15em;background:var(--warn-soft);
+  border-left:3px solid var(--warn);border-radius:2px;color:var(--ink-2);scroll-margin-top:28px}
+.note-pitfall p:last-child{margin-bottom:0}
+.note-pitfall strong:first-child{color:var(--warn)}
+
+/* 4) 诊断题 & 自测题：点线试卷卡片 */
+.blk-practice{background:transparent;border:1px dashed var(--rule-strong);
+  padding:1.1em 1.3em 1.15em}
+.blk-practice .blk-kicker{color:var(--ink-3)}
+.blk-practice .blk-head{padding-bottom:.5em;border-bottom:1px dotted var(--rule-strong)}
+.blk-practice details{margin-bottom:0}
+
+/* 编者按 / 开放追问（轻量纸面旁注） */
+.note-editorial{margin:1.4em 0;padding:.75em 1.1em;border-left:2px solid var(--rule-strong);
+  background:rgba(250,249,245,.45);color:var(--ink-3);font-size:.95em}
+.note-editorial p:last-child{margin-bottom:0}
+
+/* 搜索高亮 */
+mark.hl{background:#e7dfc2;color:var(--ink);padding:0 1px;border-radius:1px}
+mark.hl.hl-active{background:var(--brand);color:var(--parchment);padding:0 2px}
+
+/* 表：只留横线，无竖线无外框 */
+.table-wrap{width:100%;overflow-x:auto;margin:1.7em 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93em;table-layout:fixed;
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid var(--rule-soft)}
+table.tbl th{font-weight:600;color:var(--ink-2);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule-strong)}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl code{word-break:normal;overflow-wrap:anywhere;font-size:.82em}
+table.tbl strong{color:var(--ink)}
+
+/* 易错对照三列表增强：赭石 ✕ 与藏青 ✓ */
+table.tbl-pitfall{border-top:1.5px solid var(--warn);border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall td{border-bottom:1px solid var(--warn-rule)}
+table.tbl-pitfall th:first-child{color:var(--warn)}
+table.tbl-pitfall th:last-child{color:var(--brand)}
+table.tbl-pitfall tbody td:first-child::before{content:"✕ ";color:var(--warn);font-weight:700}
+table.tbl-pitfall tbody td:last-child::before{content:"✓ ";color:var(--brand);font-weight:700}
+
+/* 封面信息表：紧跟 h1 的第一张表，转成条目式规格表 */
+h1 + .table-wrap{margin:0 0 6px}
+h1 + .table-wrap table.tbl{border-top:0;border-bottom:0;font-size:.92em;table-layout:auto}
+h1 + .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 + .table-wrap table.tbl th{display:none}
+h1 + .table-wrap table.tbl td{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+h1 + .table-wrap table.tbl td:first-child{width:1%;color:var(--ink-4);
+  font-size:.86em;letter-spacing:.06em;white-space:nowrap;padding-right:28px}
+h1 + .table-wrap table.tbl td:last-child{color:var(--ink-2)}
+h1 + .table-wrap table.tbl tbody tr:last-child td{border-bottom:0}
+
+/* 图：直接落在纸面上，不加框 */
+.fig{margin:2.2em 0;padding:0}
+.fig-body{padding:0;background:transparent;border:0;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:1em;font-size:.85em;line-height:1.6;color:var(--ink-4);
+  text-align:center;letter-spacing:.03em}
+.fig figcaption::before{content:"";display:inline-block;width:14px;height:1px;
+  background:var(--brand);vertical-align:middle;margin-right:9px}
+.fig.missing .fig-body{padding:28px;text-align:center;color:var(--warn);background:var(--warn-bg)}
+
+/* 分段式 */
+.cases{display:flex;align-items:center;gap:4px;margin:1.2em 0;padding:6px 0 6px 4px;
+  font-family:var(--serif);font-size:1.12rem}
+.cases .eq-label{align-self:center;padding-right:2px;white-space:nowrap}
+.cases .brace{font-family:Georgia,"Times New Roman",serif;font-size:3.7em;line-height:1;color:var(--ink);
+  align-self:center;transform:scaleX(.68);transform-origin:center;
+  margin:0 -4px 0 2px;user-select:none}
+.case-tbl{border-collapse:collapse;align-self:center}
+.case-tbl td{padding:2px 10px;vertical-align:middle}
+.case-tbl td.cond{border-left:1px solid var(--rule-strong);padding-left:13px;margin-left:8px}
+
+/* MathML 公式：Cambria Math 提供数字字形，与宋体正文基线对齐 */
+math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.02em;line-height:1.25}
+math mi{font-style:italic}
+math mi[mathvariant="normal"]{font-style:normal}
+math mi[mathvariant="bold"]{font-style:normal;font-weight:700;text-transform:none}
+.math-display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.35em 2px;
+  margin:1.3em 0;text-align:center;-webkit-overflow-scrolling:touch}
+.math-display math{font-size:1.1em;margin:0 auto}
+.math-error{color:var(--warn);font-size:.92em;border-bottom:1px dotted var(--warn)}
+mark.hl-math,math.hl-math{background:#e7dfc2;color:var(--ink);border-radius:2px}
+mark.hl-math.hl-active,math.hl-math.hl-active{background:var(--brand);color:var(--parchment)}
+
+/* 折叠答案 */
+details{margin:1.3em 0;border:1px solid var(--rule);border-radius:2px;
+  background:var(--ivory);padding:.35em 1.15em}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.55em 0;
+  letter-spacing:.02em}
+details summary::marker{color:var(--brand)}
+details[open]{padding-bottom:.9em}
+details[open] summary{margin-bottom:.7em;border-bottom:1px solid var(--rule-soft);padding-bottom:.6em}
+
+.meta{color:var(--ink-4);font-size:.88em;margin:0 0 2em}
+/* 纸面内嵌目录：无线框，双栏 + 点线引导 */
+.toc{margin:2.2em 0 0;padding:1.2em 0 0;border-top:0}
+.toc + h2{margin-top:2.7em;padding-top:0;border-top:0}
+.toc h3{margin:0 0 1.1em;font-size:.76rem;font-weight:600;color:var(--ink-4);letter-spacing:.2em}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:0;
+  margin:0;padding:0;list-style:none;counter-reset:toc;font-size:.95em}
+.toc li{counter-increment:toc;break-inside:avoid;display:flex;gap:.7em;
+  padding:.44em 0;border-bottom:1px dotted var(--rule-strong)}
+.toc li::before{content:counter(toc,decimal-leading-zero);color:var(--brand);
+  font-size:.82em;line-height:1.95;font-variant-numeric:tabular-nums;flex:none}
+.toc a{color:var(--ink-2);border:0}
+.toc a:hover{color:var(--brand)}
+.footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--rule);
+  color:var(--ink-4);font-size:.8em;line-height:1.8}
+.footer p{margin:0 0 .6em}
+
+/* 窄桌面与平板：侧栏收起为吸顶薄栏 + 滑出抽屉 */
+@media (max-width:1159px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:40;height:46px;padding:0 14px;
+    background:rgba(245,244,237,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule-strong)}
+  .mbar-btn{font-family:var(--serif);font-size:.84rem;color:var(--brand);
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none;line-height:1.5}
+  .mbar-title{font-size:.86rem;color:var(--ink-2);font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+  .mbar-search{display:block;position:sticky;top:46px;z-index:39;padding:8px 14px;
+    background:var(--parchment);border-bottom:1px solid var(--rule-strong)}
+  .mbar-search[hidden]{display:none}
+  .drawer-backdrop{display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(20,20,19,.28)}
+  .drawer-backdrop[hidden]{display:none}
+
+  .shell{display:block;max-width:none;padding:0}
+  .page{margin:24px auto 56px}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(308px,86vw);
+    max-height:none;padding:18px 16px;background:var(--parchment);
+    border-right:1px solid var(--rule-strong);
+    transform:translateX(-104%);transition:transform .22s ease}
+  .rail.open{transform:translateX(0);box-shadow:12px 0 36px -16px rgba(20,20,19,.26)}
+  .rail-inner{max-height:100%;height:100%}
+  .rail-close{display:inline-block}
+  h1,h2,h3,.blk,.note-pitfall{scroll-margin-top:64px}
+}
+
+@media (max-width:760px){
+  body{background:var(--parchment);font-size:16px;line-height:1.78}
+  .page{margin:0;max-width:none;width:100%;padding:26px 18px 44px;
+    border:0;border-radius:0;box-shadow:none}
+  h1{font-size:1.56rem;margin-bottom:22px}
+  h2{font-size:1.24rem;margin-top:2.4em;padding-top:1.2em}
+  h3{font-size:1.12rem}
+  .toc ol{grid-template-columns:1fr}
+  .blk-concept,.blk-example,.blk-pitfall,.blk-practice{padding:.95em 1em 1em}
+  h1 + .table-wrap table.tbl td:first-child{width:6.6em;font-size:.82em}
+  table.tbl{font-size:.88em;table-layout:auto}
+  table.tbl th,table.tbl td{padding:7px 9px}
+  .cases{font-size:1rem;gap:2px;overflow-x:auto}
+  .cases .brace{font-size:3.4em}
+  .case-tbl td{padding:2px 6px}
+  .case-tbl td.cond{padding-left:9px}
+  /* 图内文字不随页面等比缩到看不清：保住约 10px 字号，改为图内横向滚动 */
+  .fig svg{min-width:540px}
+  pre.code{font-size:.8em}
+  /* 长公式窄屏不撑破页面：整块横向滚动 */
+  .math-display{margin:.9em 0}
+  .math-display math,.cases math{font-size:1em}
+}
+
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.68;letter-spacing:.1pt}
+  .mbar,.mbar-search,.drawer-backdrop,.rail,.ex-toggle{display:none !important}
+  .shell{display:block;max-width:none;padding:0}
+  .page{max-width:none;margin:0;padding:0;background:#fff;border:0;border-radius:0;box-shadow:none}
+  .page.quiz-mode .blk-example .ex-sol,
+  .page.quiz-mode .blk-example .ex-check,
+  .blk-example.sol-collapsed .ex-sol,
+  .blk-example.sol-collapsed .ex-check{display:block !important}
+  .blk-concept,.blk-example,.blk-pitfall{background:#fff}
+  .fig svg{min-width:0}
+  .ex-stem .fig:not(.fig-spatial){margin:1em 0}
+  .ex-stem .fig:not(.fig-spatial) svg{max-height:75mm}
+  .fig-body{overflow:visible}
+  .math-display{overflow:visible}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .toc{page-break-after:always}
+  h2,h3,h4,.blk-head,.ex-stem,.ex-part-label{page-break-after:avoid}
+  .ex-part-label{display:block;width:max-content}
+  .ex-part-body{break-before:avoid}
+  /* 长例题不强加整体防断：只保护题干与复核段，允许长解答自然分页（避免上页大段留白） */
+  .blk-example{page-break-inside:auto}
+  .fig,table.tbl,.cases,.math-display,details,.blk-pitfall,.ex-stem,.ex-check{page-break-inside:avoid}
+  /* 长 SOP（解题步骤）同理允许自然分页：整块 avoid 会让四五步的步骤卡整体跳页，
+     一页只放得下一条步骤卡时页数虚高。块头由上面的 page-break-after:avoid 防孤行，
+     列表项各自不断开。 */
+  .blk-concept{page-break-inside:auto}
+  .blk-concept li,.blk-concept .math-display{break-inside:avoid}
+  a{color:var(--ink);border:0}
+}
+</style>
+</head>
+<body>
+<header class="mbar" aria-label="快捷导航栏">
+  <button class="mbar-btn" id="navOpenBtn" type="button" aria-label="打开目录" aria-expanded="false">☰ 目录</button>
+  <span class="mbar-title" id="mbarTitle">P-17 近代物理</span>
+  <button class="mbar-btn" id="mbarSearchBtn" type="button" aria-label="搜索讲义">搜索</button>
+</header>
+<div class="mbar-search" id="mbarSearchBar" hidden>
+  <div class="search-box">
+    <input class="search-input" id="mobSearchInput" type="search" placeholder="搜知识点、例题、易错点…" autocomplete="off" aria-label="搜索讲义">
+    <button class="search-clear" id="mobSearchClear" type="button" aria-label="清空" hidden>×</button>
+  </div>
+  <div class="search-meta" id="mobSearchMeta" hidden>
+    <span id="mobSearchCount">0 处</span>
+    <div class="search-step">
+      <button type="button" id="mobSearchPrev" aria-label="上一处">↑</button>
+      <button type="button" id="mobSearchNext" aria-label="下一处">↓</button>
+    </div>
+  </div>
+  <div class="search-results" id="mobSearchResults" hidden></div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="讲义导航">
+    <div class="rail-inner">
+      <div class="rail-top">
+        <span class="rail-brand"><span class="bar" aria-hidden="true"></span>分层讲义</span>
+        <button class="rail-close" id="navCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="rail-switch">
+        <a class="rail-all" href="./index.html">← 全部讲义</a>
+        <label class="rail-label" for="lecSelect">切换讲义</label>
+        <select class="lec-select" id="lecSelect"><optgroup label="数学"><option value="./M-01-sets-logic.html">M-01 · M-01 集合、逻辑与量词</option><option value="./M-02-inequalities.html">M-02 · M-02 不等式工具</option><option value="./M-03-function-properties.html">M-03 · M-03 函数概念与性质</option><option value="./M-04-exp-log-power.html">M-04 · M-04 指数、对数、幂函数与比大小</option><option value="./M-05-segment-function.html">M-05 · M-05 分段函数</option><option value="./M-06-derivative-basics.html">M-06 · M-06 导数基础</option><option value="./M-07-derivative-advanced.html">M-07 · M-07 导数综合</option><option value="./M-08-trig-triangle.html">M-08 · M-08 三角函数与解三角形</option><option value="./M-09-vector-complex.html">M-09 · M-09 平面向量与复数</option><option value="./M-10-sequences.html">M-10 · M-10 数列</option><option value="./M-11-solid-geometry.html">M-11 · M-11 立体几何</option><option value="./M-12-analytic-geometry.html">M-12 · M-12 解析几何</option><option value="./M-13-counting-binomial.html">M-13 · M-13 计数原理与二项式定理</option><option value="./M-14-probability-statistics.html">M-14 · M-14 概率与统计</option></optgroup><optgroup label="物理"><option value="./P-01-kinematics-graphs.html">P-01 · P-01 运动的描述与图像</option><option value="./P-02-friction-balance.html">P-02 · P-02 摩擦方向、动态平衡与临界</option><option value="./P-03-newton-systems.html">P-03 · P-03 牛顿定律与连接体</option><option value="./P-04-friction-belt.html">P-04 · P-04 摩擦力、受力图与传送带共速</option><option value="./P-05-curve-motion.html">P-05 · P-05 曲线运动</option><option value="./P-06-gravity-orbits.html">P-06 · P-06 万有引力与航天</option><option value="./P-07-work-energy.html">P-07 · P-07 功与能</option><option value="./P-08-momentum-collisions.html">P-08 · P-08 动量</option><option value="./P-09-oscillation-waves.html">P-09 · P-09 机械振动与机械波</option><option value="./P-10-electrostatics.html">P-10 · P-10 静电场</option><option value="./P-11-dc-circuits.html">P-11 · P-11 恒定电流与电路分析</option><option value="./P-12-magnetic-fields.html">P-12 · P-12 磁场</option><option value="./P-13-electromagnetic-induction.html">P-13 · P-13 电磁感应</option><option value="./P-14-ac-transformers.html">P-14 · P-14 交变电流与变压器</option><option value="./P-15-thermal-physics.html">P-15 · P-15 热学</option><option value="./P-16-optics.html">P-16 · P-16 光学</option><option value="./P-17-modern-physics.html" selected>P-17 · P-17 近代物理</option></optgroup></select>
+      </div>
+      <div class="rail-search">
+        <div class="search-box">
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索本讲内容…" autocomplete="off" aria-label="搜索本讲内容">
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空" hidden>×</button>
+        </div>
+        <div class="search-meta" id="searchMeta" hidden>
+          <span id="searchCount">0 处</span>
+          <div class="search-step">
+            <button type="button" id="searchPrev" aria-label="上一处">↑</button>
+            <button type="button" id="searchNext" aria-label="下一处">↓</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-btn" id="quizToggleBtn" type="button" aria-pressed="false">隐藏例题解答</button>
+        <button class="tool-btn" id="ansToggleBtn" type="button" aria-pressed="false">展开全部答案</button>
+      </div>
+      <nav class="rail-nav" aria-label="章节导航">
+        <ul><li><a class="lv2" href="#h0-一-学习目标">一、学习目标</a></li><li><a class="lv2" href="#h1-二-前置补习">二、前置补习</a></li><li><a class="lv2" href="#h2-三-课内基础">三、课内基础</a></li><li><a class="lv3" href="#h3-3-1-先判阈值-再读-U-s-nu-直线与光电">3.1 先判阈值，再读 $U_s$–$\nu$ 直线与光电管 $I$–$U$ 曲线</a></li><li><a class="lv3" href="#h4-3-2-先列能级-再区分谱线集合-电离与电子碰撞">3.2 先列能级，再区分谱线集合、电离与电子碰撞激发</a></li><li><a class="lv2" href="#h5-四-高考综合">四、高考综合</a></li><li><a class="lv3" href="#h6-4-1-用核素表追踪守恒量">4.1 用核素表追踪守恒量</a></li><li><a class="lv3" href="#h7-4-2-从去背景信号恢复半衰期">4.2 从去背景信号恢复半衰期</a></li><li><a class="lv2" href="#h8-五-选读拓展">五、选读拓展</a></li><li><a class="lv3" href="#h9-5-1-用静质量亏损与比结合能双口径计核反应-Q">5.1 用静质量亏损与比结合能双口径计核反应 $Q$ 值</a></li><li><a class="lv3" href="#h10-5-2-用波长和结构尺寸比较可观测性">5.2 用波长和结构尺寸比较可观测性</a></li><li><a class="lv2" href="#h11-六-自测">六、自测</a></li><li><a class="lv2" href="#h12-七-来源与复核">七、来源与复核</a></li></ul>
+      </nav>
+      <div class="rail-foot">
+        <a href="#top">↑ 返回顶部</a>
+        <span>按 / 检索</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <a id="top"></a>
+    <p class="eyebrow"><span class="bar" aria-hidden="true"></span>分层讲义 · 物理</p>
+    <h1>P-17 近代物理：光电效应、能级与核反应</h1>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>知识点 ID</td><td>P-17</td></tr><tr><td>学科 / 模块</td><td>物理 · 选择性必修第三册</td></tr><tr><td>教材对照</td><td>人教版第四章「原子结构和波粒二象性」、第五章「原子核」，印刷页码未核验</td></tr><tr><td>先修</td><td><a href="P-16-optics.html">P-16 光学</a>的光频率与衍射，<a href="M-04-exp-log-power.html">M-04 指数与对数</a>的指数函数</td></tr><tr><td>建议课时</td><td>3 课时，光电效应与能级、核方程与半衰期、结合能与物质波各一课时</td></tr><tr><td>版本</td><td>v1.1 · 2026-12-11（增补光电管 I–U 曲线、氢原子电离与电子碰撞激发辨析、质量亏损与比结合能双口径核反应审计、图 2 跃迁箭头及本讲边界）</td></tr></tbody></table></div>
+<nav class="toc"><h3>本讲目录</h3><ol><li><a href="#h0-一-学习目标">一、学习目标</a></li><li><a href="#h1-二-前置补习">二、前置补习</a></li><li><a href="#h2-三-课内基础">三、课内基础</a></li><li><a href="#h5-四-高考综合">四、高考综合</a></li><li><a href="#h8-五-选读拓展">五、选读拓展</a></li><li><a href="#h11-六-自测">六、自测</a></li><li><a href="#h12-七-来源与复核">七、来源与复核</a></li></ol></nav>
+<h2 id="h0-一-学习目标">一、学习目标</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>层次</th><th>学完能做到</th><th>检验方式</th></tr></thead><tbody><tr><td>前置补习</td><td>在频率、能量、核素与时间之间换算</td><td>D1–D4</td></tr><tr><td>课内基础</td><td>从遏止电压图与光电管 <math><mi>I</mi></math>–<math><mi>U</mi></math> 曲线读出逸出功、频率与光强；区分能级跃迁谱线与电离／碰撞激发条件</td><td>例 1、例 2、S1、S2</td></tr><tr><td>高考综合</td><td>配平核素方程，从带背景的计数反推半衰期</td><td>例 3、例 4、S3</td></tr><tr><td>选读拓展</td><td>用质量亏损与比结合能双口径核算反应 <math><mi>Q</mi></math> 值及逆反应动量门槛，估算物质波的可辨尺度</td><td>例 5、例 6、S4</td></tr></tbody></table></div>
+<div class="note-editorial"><p><strong>本讲不做什么</strong>：不展开薛定谔方程、量子数与电子云波函数推导；不做相对论动力学定量计算（仅核查非相对论近似 <math><mi>v</mi><mo>≪</mo><mi>c</mi></math> 是否成立）；不展开粒子物理标准模型与放射性探测仪器电路细节；核反应仅讨论能量、动量与核素整数账，不涉及反应截面与宏观防护工程。</p></div>
+<h2 id="h1-二-前置补习">二、前置补习</h2>
+<section class="blk blk-concept" id="blk-0" data-kind="concept" data-label="量子化能量、原子核式结构与核素记号">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">量子化能量、原子核式结构与核素记号</span></div></header>
+<div class="blk-body"><p>黑体辐射的能量量子化假设引入能量子 <math><mi>h</mi><mi>ν</mi></math>。在真空传播的光满足 <math><mi>ν</mi><mo>=</mo><mi>c</mi><mo>/</mo><mi>λ</mi></math>，每个光子的能量为 <math><mi>h</mi><mi>ν</mi></math>。在光电效应单光子模型中，逸出功 <math><msub><mi>W</mi><mn>0</mn></msub></math> 是电子从材料表面逸出所需的最小能量，光电子的最大初动能可用反向遏止电压大小 <math><msub><mi>U</mi><mi>s</mi></msub></math> 测出，即 <math><mi>e</mi><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><msub><mi>K</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub></math>。常用换算取 <math><mn>1</mn><mspace width="0.278em"/><mtext>eV</mtext><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.278em"/><mtext>J</mtext></math>。</p>
+<p><math><mi>α</mi></math> 粒子散射实验中极少数大角度偏转支持原子的正电荷与绝大部分质量集中在极小的原子核内。核素记号中质量数 <math><mi>A</mi></math> 表示质子与中子总数，电荷数 <math><mi>Z</mi></math> 表示质子数。<math><mi>α</mi></math>、<math><mi>β</mi></math>、<math><mi>γ</mi></math> 射线在组成、电离本领与穿透能力上显著不同，本讲仅以方程和构造数据讨论守恒与统计规律。</p></div>
+</section>
+<section class="blk blk-practice" id="blk-1" data-kind="practice" data-label="前置诊断（D1–D4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">前置诊断（D1–D4）</span></div></header>
+<div class="blk-body"><ul><li><strong>D1</strong> 两束单色光的真空波长分别为 300 nm 和 600 nm，求短波光子的能量是长波光子的几倍。</li><li><strong>D2</strong> 某光电子最大初动能为 <math><mn>1.2</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，测得的遏止电压大小应是多少？</li><li><strong>D3</strong> 两个能级分别为 <math><mo>−</mo><mn>2.0</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 和 <math><mo>−</mo><mn>5.0</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。由高向低跃迁的光子能量是多少？</li><li><strong>D4</strong> 一个核素含 25 个质子、31 个中子，求 <math><mi>Z</mi></math>、<math><mi>A</mi></math>。经一次 <math><mi>α</mi></math> 衰变后分别为多少？</li></ul>
+<details>
+<summary>诊断答案与缺口提示</summary>
+<ul><li>D1：2 倍。<strong>缺口信号</strong>：把长波直接当作高频或高能量。</li><li>D2：<math><mn>1.2</mn><mspace width="0.278em"/><mtext>V</mtext></math>。单个电子的能量用 eV、电势差用 V 表示时，数值相同。<strong>缺口信号</strong>：混用 J 和 eV 时，先写电荷量与电压的乘积。</li><li>D3：<math><mn>3.0</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，由高能级减低能级。<strong>缺口信号</strong>：若得到负值，先在能级图上标出起点和终点。</li><li>D4：初态 <math><mi>Z</mi><mo>=</mo><mn>25</mn><mo>,</mo><mi>A</mi><mo>=</mo><mn>56</mn></math>。失去两个质子和两个中子后 <math><mi>Z</mi><mo>=</mo><mn>23</mn><mo>,</mo><mi>A</mi><mo>=</mo><mn>52</mn></math>。<strong>缺口信号</strong>：若两数都减 4，就分别数质子和核子。</li></ul>
+</details></div>
+</section>
+<h2 id="h2-三-课内基础">三、课内基础</h2>
+<h3 id="h3-3-1-先判阈值-再读-U-s-nu-直线与光电">3.1 先判阈值，再读 <math><msub><mi>U</mi><mi>s</mi></msub></math>–<math><mi>ν</mi></math> 直线与光电管 <math><mi>I</mi></math>–<math><mi>U</mi></math> 曲线</h3>
+<p>单光子模型且同种阴极材料时，入射频率达到截止频率 <math><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo>/</mo><mi>h</mi></math> 后满足爱因斯坦光电效应方程：</p>
+<div class="math-display"><math display="block"><msub><mi>K</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub><mo>=</mo><mi>h</mi><mi>ν</mi><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub><mo>,</mo><mspace width="2em"/><mi>e</mi><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><msub><mi>K</mi><mrow><mi mathvariant="normal">max</mi></mrow></msub></math></div>
+<p>其中 <math><msub><mi>U</mi><mi>s</mi></msub></math> 为使光电流恰好减为零的反向电压大小。低于截止频率时无单光子发射，不可将拟合直线延长至负电压区当作负动能观测。在光电管伏安特性曲线（<math><mi>I</mi></math>–<math><mi>U</mi></math> 图）中，<strong>左端横轴截距 <math><mo>−</mo><msub><mi>U</mi><mi>s</mi></msub></math> 只由入射光频率和阴极材料决定</strong>，而<strong>右端饱和光电流 <math><msub><mi>I</mi><mi>m</mi></msub></math> 在相同收集条件下由单位时间入射光子数（光强）决定</strong>。</p>
+<section class="blk blk-concept" id="blk-2" data-kind="concept" data-label="解题步骤：由遏止电压直线与 $I$–$U$ 曲线恢复参数">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：由遏止电压直线与 <math><mi>I</mi></math>–<math><mi>U</mi></math> 曲线恢复参数</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：同种阴极材料、单频光、给多组 <math><mo>(</mo><msub><mi>U</mi><mi>s</mi></msub><mo>,</mo><mi>ν</mi><mo>)</mo></math> 数据或同图多条光电管 <math><mi>I</mi></math>–<math><mi>U</mi></math> 曲线对比。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（钉住坐标与截距口径）</strong> 确认横纵轴物理量与单位：<math><msub><mi>U</mi><mi>s</mi></msub></math>–<math><mi>ν</mi></math> 图斜率为 <math><mi>h</mi><mo>/</mo><mi>e</mi></math>、横截距为 <math><msub><mi>ν</mi><mn>0</mn></msub></math>；<math><mi>I</mi></math>–<math><mi>U</mi></math> 图左横截距为 <math><mo>−</mo><msub><mi>U</mi><mi>s</mi></msub></math>、右平台高度为饱和电流 <math><msub><mi>I</mi><mi>m</mi></msub></math>。 2. <strong>第二步（先频率后光强分账）</strong> 由 <math><msub><mi>U</mi><mi>s</mi></msub></math>–<math><mi>ν</mi></math> 斜率与截距恢复 <math><mi>h</mi></math>、<math><msub><mi>ν</mi><mn>0</mn></msub></math> 和 <math><msub><mi>W</mi><mn>0</mn></msub></math>；在 <math><mi>I</mi></math>–<math><mi>U</mi></math> 图中先比左截距排频率大小，再比平台高度判同频或不同频下的光强（光子流）关系。 3. <strong>第三步（判可观测点）</strong> 先查频率是否达到 <math><msub><mi>ν</mi><mn>0</mn></msub></math>，再回答有无光电流或最大初动能。</li><li><strong>分岔判据</strong>：<math><mi>ν</mi><mo>&lt;</mo><msub><mi>ν</mi><mn>0</mn></msub></math> 时单光子模型无发射，提高光强仍无光电流。不同频率的两束光比较「光强（功率）」时须注意 <math><mi>P</mi><mo>=</mo><msub><mi>N</mi><mrow><mtext>光子</mtext></mrow></msub><mi>h</mi><mi>ν</mi></math>，高饱和电流直接对应高光子流，未必能量功率更高。</li><li><strong>收尾检验</strong>：用第三组数据回代检验直线，核对 J、eV 与 V 的换算；确认 <math><msub><mi>U</mi><mi>s</mi></msub></math> 图像只保留非负观测段。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-3" data-kind="example" data-label="例 1：三点确定阈值与光电管 $I$–$U$ 三束光对照（原创构造数据）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 1</span><span class="ex-sub">：三点确定阈值与光电管 <math><mi>I</mi></math>–<math><mi>U</mi></math> 三束光对照（原创构造数据）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>某阴极材料的模拟数据如下，<math><mi>e</mi></math> 取 <math><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.278em"/><mtext>C</mtext></math>。</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>频率（<math><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>）</th><th>6.0</th><th>8.0</th><th>10.0</th></tr></thead><tbody><tr><td>遏止电压大小（V）</td><td>0.825</td><td>1.650</td><td>2.475</td></tr></tbody></table></div>
+<p>（1）求截止频率 <math><msub><mi>ν</mi><mn>0</mn></msub></math>、逸出功 <math><msub><mi>W</mi><mn>0</mn></msub></math> 和从数据估算的 <math><mi>h</mi></math>；若改用频率 <math><mn>3.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math> 的光并成倍提高光强，模型预测什么？</p>
+<p>（2）用同一光电管分别照射三束单色光：甲束频率 <math><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>、低光强；乙束与甲同频、入射光子流加倍；丙束频率 <math><mn>10.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>、饱和电流低于甲。比较三条 <math><mi>I</mi></math>–<math><mi>U</mi></math> 曲线的左横截距与右端平台。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-modern-stopping-voltage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 266" role="img" aria-label="左面板为遏止电压随频率的直线拟合，阈频 4.0×10¹⁴ Hz；右面板为同种材料下三束光的光电管 I–U 曲线对比。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-stopping-voltage{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-stopping-voltage text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-stopping-voltage .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-stopping-voltage .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-stopping-voltage .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-stopping-voltage .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-stopping-voltage .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-stopping-voltage .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-stopping-voltage .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-stopping-voltage .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-stopping-voltage .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-stopping-voltage .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-stopping-voltage .fig-label{font-size:12px}
+#fig-modern-stopping-voltage .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-modern-stopping-voltage .curve-sub{fill:none;stroke:#1B365D;stroke-width:1.8;stroke-dasharray:6 3}
+</style>
+<text x="160" y="18" text-anchor="middle" style="font-size:13px;font-weight:700">遏止电压随频率变化（h/e 读斜率）</text>
+<line class="axis-line" x1="48" y1="226" x2="284" y2="226"/>
+<line class="axis-line" x1="48" y1="226" x2="48" y2="34"/>
+<line class="axis-line" x1="90.14" y1="223" x2="90.14" y2="229"/>
+<text class="tick-label" x="90.14" y="240" text-anchor="middle">2</text>
+<line class="axis-line" x1="132.29" y1="223" x2="132.29" y2="229"/>
+<text class="tick-label" x="132.29" y="240" text-anchor="middle">4</text>
+<line class="axis-line" x1="174.43" y1="223" x2="174.43" y2="229"/>
+<text class="tick-label" x="174.43" y="240" text-anchor="middle">6</text>
+<line class="axis-line" x1="216.57" y1="223" x2="216.57" y2="229"/>
+<text class="tick-label" x="216.57" y="240" text-anchor="middle">8</text>
+<line class="axis-line" x1="258.71" y1="223" x2="258.71" y2="229"/>
+<text class="tick-label" x="258.71" y="240" text-anchor="middle">10</text>
+<line class="axis-line" x1="45" y1="193.46" x2="51" y2="193.46"/>
+<text class="tick-label" x="41" y="196.96" text-anchor="end">0.5</text>
+<line class="axis-line" x1="45" y1="160.92" x2="51" y2="160.92"/>
+<text class="tick-label" x="41" y="164.42" text-anchor="end">1</text>
+<line class="axis-line" x1="45" y1="128.37" x2="51" y2="128.37"/>
+<text class="tick-label" x="41" y="131.87" text-anchor="end">1.5</text>
+<line class="axis-line" x1="45" y1="95.83" x2="51" y2="95.83"/>
+<text class="tick-label" x="41" y="99.33" text-anchor="end">2</text>
+<line class="axis-line" x1="45" y1="63.29" x2="51" y2="63.29"/>
+<text class="tick-label" x="41" y="66.78999999999999" text-anchor="end">2.5</text>
+<text class="tick-label" x="41" y="240" text-anchor="end">0</text>
+<text class="fig-label" x="280" y="218" text-anchor="end" fill="#504e49">ν / (10¹⁴ Hz)</text>
+<text class="fig-label" x="58" y="46" fill="#504e49">Us / V</text>
+<polyline class="curve" points="132.29,226 132.87,225.26 133.44,224.52 134.02,223.79 134.6,223.05 135.18,222.31 135.76,221.57 136.34,220.83 136.92,220.09 137.5,219.36 138.08,218.62 138.66,217.88 139.24,217.14 139.82,216.4 140.4,215.66 140.98,214.93 141.56,214.19 142.14,213.45 142.72,212.71 143.3,211.97 143.88,211.23 144.45,210.5 145.03,209.76 145.61,209.02 146.19,208.28 146.77,207.54 147.35,206.8 147.93,206.07 148.51,205.33 149.09,204.59 149.67,203.85 150.25,203.11 150.83,202.37 151.41,201.64 151.99,200.9 152.57,200.16 153.15,199.42 153.73,198.68 154.31,197.94 154.88,197.21 155.46,196.47 156.04,195.73 156.62,194.99 157.2,194.25 157.78,193.51 158.36,192.78 158.94,192.04 159.52,191.3 160.1,190.56 160.68,189.82 161.26,189.08 161.84,188.35 162.42,187.61 163,186.87 163.58,186.13 164.16,185.39 164.74,184.65 165.32,183.92 165.89,183.18 166.47,182.44 167.05,181.7 167.63,180.96 168.21,180.23 168.79,179.49 169.37,178.75 169.95,178.01 170.53,177.27 171.11,176.53 171.69,175.8 172.27,175.06 172.85,174.32 173.43,173.58 174.01,172.84 174.59,172.1 175.17,171.37 175.75,170.63 176.33,169.89 176.9,169.15 177.48,168.41 178.06,167.67 178.64,166.94 179.22,166.2 179.8,165.46 180.38,164.72 180.96,163.98 181.54,163.24 182.12,162.51 182.7,161.77 183.28,161.03 183.86,160.29 184.44,159.55 185.02,158.81 185.6,158.08 186.18,157.34 186.76,156.6 187.33,155.86 187.91,155.12 188.49,154.38 189.07,153.65 189.65,152.91 190.23,152.17 190.81,151.43 191.39,150.69 191.97,149.95 192.55,149.22 193.13,148.48 193.71,147.74 194.29,147 194.87,146.26 195.45,145.52 196.03,144.79 196.61,144.05 197.19,143.31 197.77,142.57 198.34,141.83 198.92,141.09 199.5,140.36 200.08,139.62 200.66,138.88 201.24,138.14 201.82,137.4 202.4,136.67 202.98,135.93 203.56,135.19 204.14,134.45 204.72,133.71 205.3,132.97 205.88,132.24 206.46,131.5 207.04,130.76 207.62,130.02 208.2,129.28 208.78,128.54 209.35,127.81 209.93,127.07 210.51,126.33 211.09,125.59 211.67,124.85 212.25,124.11 212.83,123.38 213.41,122.64 213.99,121.9 214.57,121.16 215.15,120.42 215.73,119.68 216.31,118.95 216.89,118.21 217.47,117.47 218.05,116.73 218.63,115.99 219.21,115.25 219.78,114.52 220.36,113.78 220.94,113.04 221.52,112.3 222.1,111.56 222.68,110.82 223.26,110.09 223.84,109.35 224.42,108.61 225,107.87 225.58,107.13 226.16,106.39 226.74,105.66 227.32,104.92 227.9,104.18 228.48,103.44 229.06,102.7 229.64,101.96 230.22,101.23 230.79,100.49 231.37,99.75 231.95,99.01 232.53,98.27 233.11,97.53 233.69,96.8 234.27,96.06 234.85,95.32 235.43,94.58 236.01,93.84 236.59,93.11 237.17,92.37 237.75,91.63 238.33,90.89 238.91,90.15 239.49,89.41 240.07,88.68 240.65,87.94 241.23,87.2 241.8,86.46 242.38,85.72 242.96,84.98 243.54,84.25 244.12,83.51 244.7,82.77 245.28,82.03 245.86,81.29 246.44,80.55 247.02,79.82 247.6,79.08 248.18,78.34 248.76,77.6 249.34,76.86 249.92,76.12 250.5,75.39 251.08,74.65 251.66,73.91 252.23,73.17 252.81,72.43 253.39,71.69 253.97,70.96 254.55,70.22 255.13,69.48 255.71,68.74 256.29,68 256.87,67.26 257.45,66.53 258.03,65.79 258.61,65.05 259.19,64.31 259.77,63.57 260.35,62.83 260.93,62.1 261.51,61.36 262.09,60.62 262.67,59.88 263.24,59.14 263.82,58.4 264.4,57.67 264.98,56.93 265.56,56.19 266.14,55.45 266.72,54.71 267.3,53.97 267.88,53.24 268.46,52.5 269.04,51.76 269.62,51.02 270.2,50.28 270.78,49.55 271.36,48.81"/>
+<circle class="dot-open" cx="132.29" cy="226" r="4"/>
+<text class="fig-label" x="126.29" y="214" text-anchor="end" fill="#3d3d3a" font-size="11.5">ν₀=4.0</text>
+<circle class="dot-closed" cx="174.43" cy="172.31" r="4"/>
+<text class="fig-label" x="167.43" y="164.31" text-anchor="end" fill="#3d3d3a" font-size="11">(6, 0.82)</text>
+<circle class="dot-closed" cx="216.57" cy="118.61" r="4"/>
+<text class="fig-label" x="209.57" y="110.61" text-anchor="end" fill="#3d3d3a" font-size="11">(8, 1.65)</text>
+<circle class="dot-closed" cx="258.71" cy="64.92" r="4"/>
+<text class="fig-label" x="251.71" y="56.92" text-anchor="end" fill="#3d3d3a" font-size="11">(10, 2.48)</text>
+<line class="aux" x1="308" y1="14" x2="308" y2="254"/>
+<g transform="translate(316,0)"><text x="152" y="18" text-anchor="middle" style="font-size:13px;font-weight:700">光电管 I–U 曲线（同材三束光）</text>
+<line class="axis" x1="30.2" y1="226.0" x2="281.8" y2="226.0"/>
+<line class="axis" x1="160.2" y1="226.0" x2="160.2" y2="42.0"/>
+<text class="axis-label" x="281.8" y="252.0" text-anchor="end">U / V</text>
+<text class="axis-label" x="152.2" y="50.0" text-anchor="end">I / μA</text>
+<line class="axis" x1="56.4" y1="223.0" x2="56.4" y2="229.0"/>
+<line class="axis" x1="91.0" y1="223.0" x2="91.0" y2="229.0"/>
+<text class="tick-label" x="56.4" y="241.0" text-anchor="middle">−2.48</text>
+<text class="tick-label" x="91.0" y="241.0" text-anchor="middle">−1.65</text>
+<text class="tick-label" x="165.2" y="241.0" text-anchor="start">0</text>
+<polyline class="curve" points="91,226 91.76,222.68 92.52,219.44 93.28,216.26 94.04,213.14 94.8,210.09 95.56,207.1 96.32,204.17 97.08,201.31 97.84,198.5 98.6,195.75 99.36,193.06 100.12,190.42 100.88,187.84 101.64,185.31 102.4,182.83 103.16,180.41 103.92,178.03 104.68,175.71 105.44,173.43 106.2,171.2 106.96,169.01 107.72,166.87 108.48,164.77 109.24,162.72 110,160.71 110.76,158.74 111.52,156.81 112.28,154.92 113.04,153.07 113.8,151.26 114.56,149.48 115.32,147.75 116.08,146.04 116.84,144.38 117.6,142.75 118.36,141.15 119.12,139.58 119.88,138.05 120.64,136.54 121.4,135.07 122.16,133.63 122.92,132.22 123.68,130.84 124.44,129.49 125.2,128.16 125.96,126.86 126.72,125.59 127.48,124.35 128.24,123.13 129,121.93 129.76,120.76 130.52,119.62 131.28,118.5 132.04,117.4 132.8,116.32 133.56,115.27 134.32,114.24 135.08,113.23 135.84,112.24 136.6,111.27 137.36,110.32 138.13,109.39 138.89,108.48 139.65,107.58 140.41,106.71 141.17,105.85 141.93,105.02 142.69,104.2 143.45,103.39 144.21,102.61 144.97,101.83 145.73,101.08 146.49,100.34 147.25,99.62 148.01,98.91 148.77,98.21 149.53,97.53 150.29,96.87 151.05,96.21 151.81,95.57 152.57,94.95 153.33,94.34 154.09,93.74 154.85,93.15 155.61,92.57 156.37,92.01 157.13,91.46 157.89,90.91 158.65,90.38 159.41,89.87 160.17,89.36 160.93,88.86 161.69,88.37 162.45,87.9 163.21,87.43 163.97,86.97 164.73,86.52 165.49,86.08 166.25,85.65 167.01,85.23 167.77,84.82 168.53,84.42 169.29,84.02 170.05,83.63 170.81,83.25 171.57,82.88 172.33,82.52 173.09,82.16 173.85,81.81 174.61,81.47 175.37,81.13 176.13,80.81 176.89,80.49 177.65,80.17 178.41,79.86 179.17,79.56 179.93,79.27 180.69,78.98 181.45,78.69 182.21,78.41 182.97,78.14 183.73,77.88 184.49,77.62 185.25,77.36 186.01,77.11 186.77,76.87 187.53,76.63 188.29,76.39 189.05,76.16 189.81,75.93 190.57,75.71 191.33,75.5 192.09,75.29 192.85,75.08 193.61,74.88 194.37,74.68 195.13,74.48 195.89,74.29 196.65,74.1 197.41,73.92 198.17,73.74 198.93,73.57 199.69,73.4 200.45,73.23 201.21,73.06 201.97,72.9 202.73,72.74 203.49,72.59 204.25,72.44 205.01,72.29 205.77,72.14 206.53,72 207.29,71.86 208.05,71.72 208.81,71.59 209.57,71.46 210.33,71.33 211.09,71.2 211.85,71.08 212.61,70.96 213.37,70.84 214.13,70.73 214.89,70.61 215.65,70.5 216.41,70.39 217.17,70.29 217.93,70.18 218.69,70.08 219.45,69.98 220.21,69.88 220.97,69.79 221.73,69.69 222.49,69.6 223.25,69.51 224.01,69.42 224.77,69.34 225.53,69.25 226.29,69.17 227.05,69.09 227.81,69.01 228.57,68.93 229.33,68.85 230.09,68.78 230.85,68.71 231.61,68.64 232.38,68.56 233.14,68.5 233.9,68.43 234.66,68.36 235.42,68.3 236.18,68.24 236.94,68.17 237.7,68.11 238.46,68.05 239.22,68 239.98,67.94 240.74,67.88 241.5,67.83 242.26,67.77 243.02,67.72 243.78,67.67 244.54,67.62 245.3,67.57 246.06,67.52 246.82,67.48 247.58,67.43 248.34,67.38 249.1,67.34 249.86,67.3 250.62,67.25 251.38,67.21 252.14,67.17 252.9,67.13 253.66,67.09 254.42,67.05 255.18,67.02 255.94,66.98 256.7,66.94 257.46,66.91 258.22,66.87 258.98,66.84 259.74,66.81 260.5,66.77 261.26,66.74 262.02,66.71 262.78,66.68 263.54,66.65 264.3,66.62 265.06,66.59 265.82,66.57 266.58,66.54 267.34,66.51 268.1,66.49 268.86,66.46 269.62,66.43 270.38,66.41 271.14,66.38 271.9,66.36 272.66,66.34 273.42,66.32"/>
+<polyline class="curve" points="91,226 91.76,224.34 92.52,222.72 93.28,221.13 94.04,219.57 94.8,218.04 95.56,216.55 96.32,215.09 97.08,213.65 97.84,212.25 98.6,210.88 99.36,209.53 100.12,208.21 100.88,206.92 101.64,205.66 102.4,204.42 103.16,203.2 103.92,202.02 104.68,200.85 105.44,199.71 106.2,198.6 106.96,197.5 107.72,196.43 108.48,195.39 109.24,194.36 110,193.35 110.76,192.37 111.52,191.41 112.28,190.46 113.04,189.54 113.8,188.63 114.56,187.74 115.32,186.87 116.08,186.02 116.84,185.19 117.6,184.37 118.36,183.57 119.12,182.79 119.88,182.02 120.64,181.27 121.4,180.54 122.16,179.82 122.92,179.11 123.68,178.42 124.44,177.74 125.2,177.08 125.96,176.43 126.72,175.8 127.48,175.17 128.24,174.56 129,173.97 129.76,173.38 130.52,172.81 131.28,172.25 132.04,171.7 132.8,171.16 133.56,170.63 134.32,170.12 135.08,169.61 135.84,169.12 136.6,168.63 137.36,168.16 138.13,167.69 138.89,167.24 139.65,166.79 140.41,166.36 141.17,165.93 141.93,165.51 142.69,165.1 143.45,164.7 144.21,164.3 144.97,163.92 145.73,163.54 146.49,163.17 147.25,162.81 148.01,162.45 148.77,162.11 149.53,161.77 150.29,161.43 151.05,161.11 151.81,160.79 152.57,160.47 153.33,160.17 154.09,159.87 154.85,159.57 155.61,159.29 156.37,159 157.13,158.73 157.89,158.46 158.65,158.19 159.41,157.93 160.17,157.68 160.93,157.43 161.69,157.19 162.45,156.95 163.21,156.71 163.97,156.49 164.73,156.26 165.49,156.04 166.25,155.83 167.01,155.62 167.77,155.41 168.53,155.21 169.29,155.01 170.05,154.82 170.81,154.63 171.57,154.44 172.33,154.26 173.09,154.08 173.85,153.91 174.61,153.73 175.37,153.57 176.13,153.4 176.89,153.24 177.65,153.09 178.41,152.93 179.17,152.78 179.93,152.63 180.69,152.49 181.45,152.35 182.21,152.21 182.97,152.07 183.73,151.94 184.49,151.81 185.25,151.68 186.01,151.56 186.77,151.43 187.53,151.31 188.29,151.2 189.05,151.08 189.81,150.97 190.57,150.86 191.33,150.75 192.09,150.64 192.85,150.54 193.61,150.44 194.37,150.34 195.13,150.24 195.89,150.15 196.65,150.05 197.41,149.96 198.17,149.87 198.93,149.78 199.69,149.7 200.45,149.61 201.21,149.53 201.97,149.45 202.73,149.37 203.49,149.29 204.25,149.22 205.01,149.14 205.77,149.07 206.53,149 207.29,148.93 208.05,148.86 208.81,148.79 209.57,148.73 210.33,148.66 211.09,148.6 211.85,148.54 212.61,148.48 213.37,148.42 214.13,148.36 214.89,148.31 215.65,148.25 216.41,148.2 217.17,148.14 217.93,148.09 218.69,148.04 219.45,147.99 220.21,147.94 220.97,147.89 221.73,147.85 222.49,147.8 223.25,147.76 224.01,147.71 224.77,147.67 225.53,147.63 226.29,147.58 227.05,147.54 227.81,147.5 228.57,147.47 229.33,147.43 230.09,147.39 230.85,147.35 231.61,147.32 232.38,147.28 233.14,147.25 233.9,147.21 234.66,147.18 235.42,147.15 236.18,147.12 236.94,147.09 237.7,147.06 238.46,147.03 239.22,147 239.98,146.97 240.74,146.94 241.5,146.91 242.26,146.89 243.02,146.86 243.78,146.84 244.54,146.81 245.3,146.79 246.06,146.76 246.82,146.74 247.58,146.71 248.34,146.69 249.1,146.67 249.86,146.65 250.62,146.63 251.38,146.61 252.14,146.59 252.9,146.57 253.66,146.55 254.42,146.53 255.18,146.51 255.94,146.49 256.7,146.47 257.46,146.45 258.22,146.44 258.98,146.42 259.74,146.4 260.5,146.39 261.26,146.37 262.02,146.36 262.78,146.34 263.54,146.33 264.3,146.31 265.06,146.3 265.82,146.28 266.58,146.27 267.34,146.26 268.1,146.24 268.86,146.23 269.62,146.22 270.38,146.2 271.14,146.19 271.9,146.18 272.66,146.17 273.42,146.16"/>
+<polyline class="curve" points="56.4,226 57.31,224.63 58.21,223.29 59.12,221.98 60.02,220.7 60.92,219.46 61.83,218.24 62.73,217.06 63.64,215.9 64.54,214.78 65.45,213.68 66.35,212.61 67.25,211.56 68.16,210.54 69.06,209.54 69.97,208.57 70.87,207.63 71.78,206.7 72.68,205.8 73.58,204.92 74.49,204.06 75.39,203.23 76.3,202.41 77.2,201.61 78.1,200.84 79.01,200.08 79.91,199.34 80.82,198.62 81.72,197.92 82.63,197.23 83.53,196.56 84.43,195.91 85.34,195.27 86.24,194.65 87.15,194.04 88.05,193.45 88.96,192.87 89.86,192.31 90.76,191.76 91.67,191.23 92.57,190.7 93.48,190.19 94.38,189.7 95.29,189.21 96.19,188.74 97.09,188.28 98,187.83 98.9,187.39 99.81,186.96 100.71,186.54 101.61,186.13 102.52,185.74 103.42,185.35 104.33,184.97 105.23,184.6 106.14,184.24 107.04,183.89 107.94,183.55 108.85,183.21 109.75,182.89 110.66,182.57 111.56,182.26 112.47,181.96 113.37,181.66 114.27,181.37 115.18,181.09 116.08,180.82 116.99,180.55 117.89,180.29 118.8,180.03 119.7,179.79 120.6,179.54 121.51,179.31 122.41,179.08 123.32,178.85 124.22,178.63 125.13,178.42 126.03,178.21 126.93,178.01 127.84,177.81 128.74,177.61 129.65,177.42 130.55,177.24 131.45,177.06 132.36,176.89 133.26,176.71 134.17,176.55 135.07,176.38 135.98,176.23 136.88,176.07 137.78,175.92 138.69,175.77 139.59,175.63 140.5,175.49 141.4,175.35 142.31,175.22 143.21,175.09 144.11,174.96 145.02,174.84 145.92,174.71 146.83,174.6 147.73,174.48 148.64,174.37 149.54,174.26 150.44,174.15 151.35,174.05 152.25,173.95 153.16,173.85 154.06,173.75 154.96,173.66 155.87,173.56 156.77,173.47 157.68,173.39 158.58,173.3 159.49,173.22 160.39,173.14 161.29,173.06 162.2,172.98 163.1,172.9 164.01,172.83 164.91,172.76 165.82,172.69 166.72,172.62 167.62,172.55 168.53,172.49 169.43,172.42 170.34,172.36 171.24,172.3 172.15,172.24 173.05,172.19 173.95,172.13 174.86,172.08 175.76,172.02 176.67,171.97 177.57,171.92 178.47,171.87 179.38,171.82 180.28,171.77 181.19,171.73 182.09,171.68 183,171.64 183.9,171.6 184.8,171.56 185.71,171.51 186.61,171.48 187.52,171.44 188.42,171.4 189.33,171.36 190.23,171.33 191.13,171.29 192.04,171.26 192.94,171.22 193.85,171.19 194.75,171.16 195.66,171.13 196.56,171.1 197.46,171.07 198.37,171.04 199.27,171.01 200.18,170.98 201.08,170.96 201.98,170.93 202.89,170.91 203.79,170.88 204.7,170.86 205.6,170.83 206.51,170.81 207.41,170.79 208.31,170.77 209.22,170.75 210.12,170.72 211.03,170.7 211.93,170.68 212.84,170.67 213.74,170.65 214.64,170.63 215.55,170.61 216.45,170.59 217.36,170.58 218.26,170.56 219.17,170.54 220.07,170.53 220.97,170.51 221.88,170.5 222.78,170.48 223.69,170.47 224.59,170.45 225.49,170.44 226.4,170.43 227.3,170.41 228.21,170.4 229.11,170.39 230.02,170.38 230.92,170.36 231.82,170.35 232.73,170.34 233.63,170.33 234.54,170.32 235.44,170.31 236.35,170.3 237.25,170.29 238.15,170.28 239.06,170.27 239.96,170.26 240.87,170.25 241.77,170.24 242.68,170.24 243.58,170.23 244.48,170.22 245.39,170.21 246.29,170.2 247.2,170.2 248.1,170.19 249.01,170.18 249.91,170.17 250.81,170.17 251.72,170.16 252.62,170.15 253.53,170.15 254.43,170.14 255.33,170.14 256.24,170.13 257.14,170.12 258.05,170.12 258.95,170.11 259.86,170.11 260.76,170.1 261.66,170.1 262.57,170.09 263.47,170.09 264.38,170.08 265.28,170.08 266.19,170.07 267.09,170.07 267.99,170.07 268.9,170.06 269.8,170.06 270.71,170.05 271.61,170.05 272.52,170.05 273.42,170.04"/>
+<circle class="dot-open" cx="91" cy="226" r="4"/>
+<circle class="dot-open" cx="56.4" cy="226" r="4"/>
+<text class="fig-label" x="225.19" y="54" text-anchor="middle" fill="#3d3d3a" font-size="11">B：同频高强</text>
+<text class="fig-label" x="225.19" y="132" text-anchor="middle" fill="#3d3d3a" font-size="11">A：ν₁ 低强</text>
+<text class="fig-label" x="225.19" y="188" text-anchor="middle" fill="#3d3d3a" font-size="11">C：ν₂ 更高频</text></g>
+</svg></div><figcaption>图 1：左面板三个遏止电压点落在同一直线，空心点标出 4.0×10¹⁴ Hz 阈值；右面板对照甲、乙、丙三束光在同阴极光电管上的 I–U 曲线</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（钉住坐标与截距口径）</strong> 横轴每增加 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>，遏止电压增加 <math><mn>0.825</mn><mspace width="0.278em"/><mtext>V</mtext></math>，三点共线。右面板横轴负半轴截距对应 <math><mo>−</mo><msub><mi>U</mi><mi>s</mi></msub></math>，正电压端水平平台为饱和电流。</p>
+<p><strong>第二步（先频率后光强分账）</strong> 直线斜率为</p>
+<div class="math-display"><math display="block"><mfrac><mrow><mi>h</mi></mrow><mrow><mi>e</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1.650</mn><mo>−</mo><mn>0.825</mn></mrow><mrow><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4.125</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mspace width="0.278em"/><mtext>V</mtext><mo>⋅</mo><mtext>s</mtext></math></div>
+<p>由此算得普朗克常量：</p>
+<div class="math-display"><math display="block"><mi>h</mi><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>×</mo><mn>4.125</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mo>=</mo><mn>6.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mspace width="0.278em"/><mtext>J</mtext><mo>⋅</mo><mtext>s</mtext></math></div>
+<p>令 <math><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn></math> 得截止频率 <math><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>，逸出功 <math><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mn>2.64</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.278em"/><mtext>J</mtext><mo>=</mo><mn>1.65</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。在 <math><mi>I</mi></math>–<math><mi>U</mi></math> 图中，甲、乙同频，左截距重合于 <math><mo>−</mo><mn>1.65</mn><mspace width="0.278em"/><mtext>V</mtext></math>，乙的光子流加倍故平台更高；丙频率更高，左截距左移至 <math><mo>−</mo><mn>2.475</mn><mspace width="0.278em"/><mtext>V</mtext></math>，但光子流较低故平台低于甲。</p>
+<p><strong>第三步（判可观测点）</strong> <math><mn>3.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext><mo>&lt;</mo><msub><mi>ν</mi><mn>0</mn></msub></math>，单个光子能量低于 <math><msub><mi>W</mi><mn>0</mn></msub></math>，单光子模型无光电子逸出，提高光强仍无光电流。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>用第三点 <math><mi>ν</mi><mo>=</mo><mn>10.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math> 回代：光子能量 <math><mn>4.125</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，减去 <math><mn>1.65</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 恰得 <math><mn>2.475</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。<math><mi>I</mi></math>–<math><mi>U</mi></math> 图中乙与甲共用左截距、丙拥有更负截距却更低平台，直观把「频率定 <math><msub><mi>U</mi><mi>s</mi></msub></math>」与「光子流定 <math><msub><mi>I</mi><mi>m</mi></msub></math>」拆开。本题数值为三位有效数字演算数据，未据此声称实测普朗克常量。</p></div></div>
+</section>
+<h3 id="h4-3-2-先列能级-再区分谱线集合-电离与电子碰撞">3.2 先列能级，再区分谱线集合、电离与电子碰撞激发</h3>
+<p>束缚态能级的零点取自由电子远离原子时的能量（<math><msub><mi>E</mi><mo>∞</mo></msub><mo>=</mo><mn>0</mn></math>）。原子向下自发跃迁释放光子，能量严格等于初末能级差 <math><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><msub><mi>E</mi><mi>m</mi></msub><mo>−</mo><msub><mi>E</mi><mi>n</mi></msub></math>。但<strong>外界把能量传给基态原子时，入射光子与入射自由电子的吸收规则截然不同</strong>：</p>
+<ul><li><strong>光子入射</strong>：束缚态之间跃迁要求光子能量<strong>严格等于</strong>某对能级差（<math><mi>h</mi><mi>ν</mi><mo>=</mo><msub><mi>E</mi><mi>m</mi></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub></math>）；若光子能量<strong>大于等于电离能</strong>（<math><mi>h</mi><mi>ν</mi><mo>≥</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>E</mi><mn>1</mn></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>），则原子电离，多余能量转化为光电子动能。</li><li><strong>自由电子（或其他实物粒子）碰撞</strong>：碰撞后入射电子可以保留剩余动能，因此只要入射电子动能<strong>大于等于</strong>某能级差（<math><msub><mi>E</mi><mi>k</mi></msub><mo>≥</mo><msub><mi>E</mi><mi>m</mi></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub></math>），即可把原子激发到对应高能级（或电离）。</li></ul>
+<section class="blk blk-concept" id="blk-4" data-kind="concept" data-label="解题步骤：辨谱线计数、电离与碰撞激发">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：辨谱线计数、电离与碰撞激发</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给出能级表、初态制备（单原子 vs 大量原子），或问某能量的光子／电子能否被吸收。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（列可达能级与能差表）</strong> 标出初态、全部更低或更高可达能级及电离界 <math><mi>E</mi><mo>=</mo><mn>0</mn></math>，算出各对正能级差并检查是否重复。 2. <strong>第二步（按对象计数谱线）</strong> 单原子一次回基态按一条下行路径计数（最多 <math><mi>n</mi><mo>−</mo><mn>1</mn></math> 个光子）；大量同态原子按全部可达向下通道去重计数（无重差时为 <math><msubsup><mi mathvariant="normal">C</mi><mi>n</mi><mn>2</mn></msubsup></math>）。 3. <strong>第三步（按入射粒子判吸收与电离）</strong> 入射光子先比电离能 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>E</mi><mrow><mtext>初</mtext></mrow></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，未电离时再做精确相等匹配；入射电子做不等式 <math><msub><mi>E</mi><mi>k</mi></msub><mo>≥</mo><mi mathvariant="normal">Δ</mi><mi>E</mi></math> 筛选，并算碰撞后电子剩余动能。</li><li><strong>分岔判据</strong>：若题设限制只能逐层跃迁，或存在不同能级对恰好有相同能差，不可直接套 <math><msubsup><mi mathvariant="normal">C</mi><mi>n</mi><mn>2</mn></msubsup></math>；处于激发态 <math><mi>n</mi></math> 的原子，其电离门槛降为 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>E</mi><mi>n</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>（如 <math><mi>n</mi><mo>=</mo><mn>2</mn></math> 只需 <math><mn>3.40</mn><mspace width="0.278em"/><mtext>eV</mtext></math>）。</li><li><strong>收尾检验</strong>：任意级联路径的光子能量之和应等于首末能差；电离后电子动能非负；碰撞激发后剩余动能非负。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-5" data-kind="example" data-label="例 2：四能级谱线计数与光子／电子激发三向对照（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 2</span><span class="ex-sub">：四能级谱线计数与光子／电子激发三向对照（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>取氢原子近似能级 <math><mo>−</mo><mn>13.60</mn></math>、<math><mo>−</mo><mn>3.40</mn></math>、<math><mo>−</mo><mn>1.51</mn></math>、<math><mo>−</mo><mn>0.85</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，依次记为 <math><mi>n</mi><mo>=</mo><mn>1</mn></math> 至 <math><mn>4</mn></math>。</p>
+<p>（1）制备大量处于 <math><mi>n</mi><mo>=</mo><mn>4</mn></math> 态的原子，按题设模型各向下通道均有机会发生。求可出现的不同谱线数与最小光子能量，并说明一颗原子一次由 <math><mi>n</mi><mo>=</mo><mn>4</mn></math> 回到基态最多发几个光子。</p>
+<p>（2）用三种粒子束分别照射处于基态（<math><mi>n</mi><mo>=</mo><mn>1</mn></math>）的氢原子：甲为 <math><mn>12.50</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子；乙为动能 <math><mn>12.50</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 的自由电子；丙为 <math><mn>14.00</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子。分别判断能否使原子发生跃迁或电离，并求对应末态能量。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-modern-energy-levels" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 316" role="img" aria-label="氢原子 n=1 至 4 四条能级与电离界 E=0，以及 6 条向下跃迁箭头和对应光子能量（eV）。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-energy-levels{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-energy-levels text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-energy-levels .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-energy-levels .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-energy-levels .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-energy-levels .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-energy-levels .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-energy-levels .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-energy-levels .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-energy-levels .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-energy-levels .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-energy-levels .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-energy-levels .fig-label{font-size:12px}
+#fig-modern-energy-levels .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-modern-energy-levels .lvl{fill:none;stroke:#3d3d3a;stroke-width:1.6}
+#fig-modern-energy-levels .halo{paint-order:stroke;stroke:#f5f4ed;stroke-width:4px;stroke-linejoin:round}
+</style>
+<text x="114" y="22" text-anchor="start" style="font-size:13px;font-weight:700">氢原子 n=1–4 能级与全部 6 条向下跃迁（纵轴非等比示意，单位 eV）</text>
+<line class="aux" x1="114" y1="46" x2="520" y2="46"/>
+<text x="104" y="50" text-anchor="end" style="font-size:12px">0（电离界）</text>
+<text x="528" y="50" text-anchor="start" style="font-size:12px;font-weight:600">n=∞</text>
+<line class="lvl" x1="114" y1="84" x2="520" y2="84"/>
+<text x="104" y="88" text-anchor="end" style="font-size:12px">−0.85 eV</text>
+<text x="528" y="88" text-anchor="start" style="font-size:12px;font-weight:600">n=4</text>
+<line class="lvl" x1="114" y1="132" x2="520" y2="132"/>
+<text x="104" y="136" text-anchor="end" style="font-size:12px">−1.51 eV</text>
+<text x="528" y="136" text-anchor="start" style="font-size:12px;font-weight:600">n=3</text>
+<line class="lvl" x1="114" y1="192" x2="520" y2="192"/>
+<text x="104" y="196" text-anchor="end" style="font-size:12px">−3.40 eV</text>
+<text x="528" y="196" text-anchor="start" style="font-size:12px;font-weight:600">n=2</text>
+<line class="lvl" x1="114" y1="274" x2="520" y2="274"/>
+<text x="104" y="278" text-anchor="end" style="font-size:12px">−13.60 eV</text>
+<text x="528" y="278" text-anchor="start" style="font-size:12px;font-weight:600">n=1</text>
+<line class="arrow" x1="164" y1="86" x2="164" y2="272" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="164,272 166.85,265.61 161.15,265.61" fill="#1B365D"/>
+<text class="halo" x="170" y="224" text-anchor="start" style="font-size:11.5px;fill:#3d3d3a">12.75</text>
+<line class="arrow" x1="228" y1="134" x2="228" y2="272" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="228,272 230.85,265.61 225.15,265.61" fill="#1B365D"/>
+<text class="halo" x="234" y="244" text-anchor="start" style="font-size:11.5px;fill:#3d3d3a">12.09</text>
+<line class="arrow" x1="292" y1="194" x2="292" y2="272" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="292,272 294.85,265.61 289.15,265.61" fill="#1B365D"/>
+<text class="halo" x="298" y="234" text-anchor="start" style="font-size:11.5px;fill:#3d3d3a">10.20</text>
+<line class="arrow" x1="368" y1="86" x2="368" y2="190" stroke="#8b4513" stroke-width="1.9"/>
+<polygon points="368,190 370.85,183.61 365.15,183.61" fill="#8b4513"/>
+<text class="halo" x="374" y="158" text-anchor="start" style="font-size:11.5px;fill:#8b4513">2.55</text>
+<line class="arrow" x1="430" y1="134" x2="430" y2="190" stroke="#8b4513" stroke-width="1.9"/>
+<polygon points="430,190 432.85,183.61 427.15,183.61" fill="#8b4513"/>
+<text class="halo" x="436" y="164" text-anchor="start" style="font-size:11.5px;fill:#8b4513">1.89</text>
+<line class="arrow" x1="490" y1="86" x2="490" y2="130" stroke="#1B365D" stroke-width="1.9"/>
+<polygon points="490,130 492.85,123.61 487.15,123.61" fill="#1B365D"/>
+<text class="halo" x="496" y="109" text-anchor="start" style="font-size:11.5px;fill:#3d3d3a">0.66</text>
+<text x="228" y="302" text-anchor="middle" style="font-size:11.5px;fill:#504e49">落回 n=1（3 条，紫外区）</text>
+<text x="399" y="302" text-anchor="middle" style="font-size:11.5px;fill:#8b4513">落回 n=2（2 条）</text>
+<text x="490" y="302" text-anchor="middle" style="font-size:11.5px;fill:#504e49">4→3（1 条）</text>
+</svg></div><figcaption>图 2：氢原子 n=1–4 能级与电离界 E=0，画出全部 6 条向下跃迁箭头并标注各条光子能量（纵轴按可读间距非等比示意）</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（列可达能级与能差表）</strong> 从 <math><mi>n</mi><mo>=</mo><mn>4</mn></math> 向下共有 6 对组合，能级差分别为：</p>
+<div class="math-display"><math display="block"><mn>4</mn><mo>→</mo><mn>3</mn><mo>:</mo><mn>0.66</mn><mo>,</mo><mspace width="1em"/><mn>3</mn><mo>→</mo><mn>2</mn><mo>:</mo><mn>1.89</mn><mo>,</mo><mspace width="1em"/><mn>4</mn><mo>→</mo><mn>2</mn><mo>:</mo><mn>2.55</mn></math></div>
+<div class="math-display"><math display="block"><mn>2</mn><mo>→</mo><mn>1</mn><mo>:</mo><mn>10.20</mn><mo>,</mo><mspace width="1em"/><mn>3</mn><mo>→</mo><mn>1</mn><mo>:</mo><mn>12.09</mn><mo>,</mo><mspace width="1em"/><mn>4</mn><mo>→</mo><mn>1</mn><mo>:</mo><mn>12.75</mn><mspace width="0.278em"/><mtext>eV</mtext></math></div>
+<p>六者互不相等，最小光子能量为 <math><mn>0.66</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。基态向上激发到 <math><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></math> 分别需要 <math><mn>10.20</mn><mo>,</mo><mn>12.09</mn><mo>,</mo><mn>12.75</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，基态电离需至少 <math><mn>13.60</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。</p>
+<p><strong>第二步（按对象计数谱线）</strong> 大量处于 <math><mi>n</mi><mo>=</mo><mn>4</mn></math> 的原子集合可发出 6 条不同谱线（图 2 中全部 6 条箭头）。一颗原子一次回基态最多沿 <math><mn>4</mn><mo>→</mo><mn>3</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>1</mn></math> 走三步，最多发出 3 个光子。</p>
+<p><strong>第三步（按入射粒子判吸收与电离）</strong></p>
+<ul><li><strong>甲（<math><mn>12.50</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子）</strong>：低于电离能 <math><mn>13.60</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，且不等于 <math><mn>10.20</mn><mo>,</mo><mn>12.09</mn><mo>,</mo><mn>12.75</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 中任一值，<strong>不能被基态氢原子吸收</strong>。</li><li><strong>乙（<math><mn>12.50</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 自由电子）</strong>：碰撞可只转移部分动能。因 <math><mn>10.20</mn><mo>&lt;</mo><mn>12.09</mn><mo>&lt;</mo><mn>12.50</mn><mo>&lt;</mo><mn>12.75</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，可将基态氢原子激发至 <math><mi>n</mi><mo>=</mo><mn>2</mn></math>（电子余动能 <math><mn>2.30</mn><mspace width="0.278em"/><mtext>eV</mtext></math>）或 <math><mi>n</mi><mo>=</mo><mn>3</mn></math>（电子余动能 <math><mn>0.41</mn><mspace width="0.278em"/><mtext>eV</mtext></math>），无法激发至 <math><mi>n</mi><mo>=</mo><mn>4</mn></math>。</li><li><strong>丙（<math><mn>14.00</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子）</strong>：能量超过电离能 <math><mn>13.60</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，<strong>可使基态原子电离</strong>，逸出电子的最大动能为 <math><mn>14.00</mn><mo>−</mo><mn>13.60</mn><mo>=</mo><mn>0.40</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。</li></ul></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>逐级级联总和 <math><mn>0.66</mn><mo>+</mo><mn>1.89</mn><mo>+</mo><mn>10.20</mn><mo>=</mo><mn>12.75</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，与 <math><mn>4</mn><mo>→</mo><mn>1</mn></math> 一致。若把甲改为 <math><mn>12.09</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子则恰好共振吸收至 <math><mi>n</mi><mo>=</mo><mn>3</mn></math>；若原子原本就处于 <math><mi>n</mi><mo>=</mo><mn>2</mn></math> 态，电离门槛降为 <math><mn>3.40</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，此时 <math><mn>12.50</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 光子反而能使其电离。</p></div></div>
+</section>
+<h2 id="h5-四-高考综合">四、高考综合</h2>
+<h3 id="h6-4-1-用核素表追踪守恒量">4.1 用核素表追踪守恒量</h3>
+<p>核反应方程两侧的总质量数和总电荷数相同。<math><mi>α</mi></math> 衰变使子核 <math><mi>A</mi></math> 减 4、<math><mi>Z</mi></math> 减 2。<math><msup><mi>β</mi><mn>−</mn></msup></math> 衰变中子核 <math><mi>A</mi></math> 不变、<math><mi>Z</mi></math> 加 1，同时发出电子和电子反中微子。<math><mi>γ</mi></math> 退激释放光子，核素 <math><mi>A</mi></math>、<math><mi>Z</mi></math> 都不变。具体核素能否发生某过程，还要由能量条件和实际跃迁通道决定。</p>
+<section class="blk blk-concept" id="blk-6" data-kind="concept" data-label="解题步骤：沿反应或衰变链核对 $A$、$Z$">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：沿反应或衰变链核对 <math><mi>A</mi></math>、<math><mi>Z</mi></math></span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给起止核素或若干步衰变，要求配平或判类型。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（列整数账）</strong> 写每一步的 <math><mi>A</mi></math>、<math><mi>Z</mi></math> 净变化，先用质量数变化锁定 <math><mi>α</mi></math> 次数。 2. <strong>第二步（代回每一步）</strong> 用电荷数变化解出 <math><msup><mi>β</mi><mn>−</mn></msup></math> 次数，核对粒子记号与中间核素。 3. <strong>第三步（区分类型与能量）</strong> 写明 <math><msup><mi>β</mi><mn>−</mn></msup></math> 与 <math><mi>γ</mi></math> 的不同角色，再查守恒和题设通道。</li><li><strong>分岔判据</strong>：只给末态 <math><mi>A</mi></math>、<math><mi>Z</mi></math> 时，<math><mi>γ</mi></math> 次数不能由两条代数式推出；衰变先后次序也需额外信息。</li><li><strong>收尾检验</strong>：分别检查总质量数、总电荷数，不把质量数整数守恒当成静质量守恒。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-7" data-kind="example" data-label="例 3：由核素编号找衰变次数（原创符号模型）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 3</span><span class="ex-sub">：由核素编号找衰变次数（原创符号模型）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>设一个题定衰变链从 <math><mo>(</mo><mi>A</mi><mo>,</mo><mi>Z</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>224</mn><mo>,</mo><mn>90</mn><mo>)</mo></math> 出发，止于 <math><mo>(</mo><mn>216</mn><mo>,</mo><mn>88</mn><mo>)</mo></math>。其中改变核素的步骤只允许 <math><mi>α</mi></math> 或 <math><msup><mi>β</mi><mn>−</mn></msup></math> 衰变。求两种步数，举出一个符号上满足整数守恒的次序，并判断能否单独确定 <math><mi>γ</mi></math> 步数。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-modern-decay-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 148" role="img" aria-label="两次 α 和两次 β⁻ 的一条符号衰变链。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-decay-chain{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-decay-chain text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-decay-chain .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-decay-chain .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-decay-chain .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-decay-chain .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-chain .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-chain .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-decay-chain .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-chain .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-chain .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-chain .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-chain .fig-label{font-size:12px}
+#fig-modern-decay-chain .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<text class="fig-label" x="48" y="32.27" text-anchor="start" fill="#3d3d3a" font-size="12">核素 (A, Z)</text>
+<text class="fig-label" x="48" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(224, 90)</text>
+<text class="fig-label" x="154.21" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(220, 88)</text>
+<text class="fig-label" x="260.42" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 86)</text>
+<text class="fig-label" x="366.63" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 87)</text>
+<text class="fig-label" x="472.84" y="81.33" text-anchor="middle" fill="#3d3d3a" font-size="12">(216, 88)</text>
+<line class="arrow" x1="76.38" y1="83.33" x2="125.83" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="125.83,83.33 117.61,79.66 117.61,87" fill="#1B365D"/>
+<text class="fig-label" x="101.11" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">α</text>
+<line class="arrow" x1="182.59" y1="83.33" x2="232.04" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="232.04,83.33 223.82,79.66 223.82,87" fill="#1B365D"/>
+<text class="fig-label" x="207.32" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">α</text>
+<line class="arrow" x1="288.8" y1="83.33" x2="338.25" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="338.25,83.33 330.03,79.66 330.03,87" fill="#1B365D"/>
+<text class="fig-label" x="313.53" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">β⁻</text>
+<line class="arrow" x1="395.01" y1="83.33" x2="444.46" y2="83.33" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="444.46,83.33 436.24,79.66 436.24,87" fill="#1B365D"/>
+<text class="fig-label" x="419.73" y="59.87" text-anchor="middle" fill="#3d3d3a" font-size="12">β⁻</text>
+</svg></div><figcaption>图 3：一种符合整数关系的顺序，先两次 α，再两次 β<sup>−</sup></figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（列整数账）</strong> <math><mi>A</mi></math> 减 8，只能由 2 次 <math><mi>α</mi></math> 衰变贡献；<math><mi>Z</mi></math> 的总变化为 <math><mo>−</mo><mn>2</mn></math>。</p>
+<p><strong>第二步（代回每一步）</strong> 2 次 <math><mi>α</mi></math> 使 <math><mi>Z</mi></math> 减 4，要达到 <math><mo>−</mo><mn>2</mn></math> 须补 2 次 <math><msup><mi>β</mi><mn>−</mn></msup></math>。一个满足整数账的符号次序为 <math><mo>(</mo><mn>224</mn><mo>,</mo><mn>90</mn><mo>)</mo></math> 到 <math><mo>(</mo><mn>220</mn><mo>,</mo><mn>88</mn><mo>)</mo></math>，再到 <math><mo>(</mo><mn>216</mn><mo>,</mo><mn>86</mn><mo>)</mo></math>，接着依次到 <math><mo>(</mo><mn>216</mn><mo>,</mo><mn>87</mn><mo>)</mo></math>、<math><mo>(</mo><mn>216</mn><mo>,</mo><mn>88</mn><mo>)</mo></math>。</p>
+<p><strong>第三步（区分类型与能量）</strong> <math><mi>γ</mi></math> 辐射不改变 <math><mi>A</mi></math>、<math><mi>Z</mi></math>，步数无法从题设确定。上述次序只验证整数守恒，实际路径可行性还需核能级、衰变能和分支比。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>产物端质量数为 <math><mn>216</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>224</mn></math>，含电子的总电荷数为 <math><mn>88</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>90</mn></math>。反中微子和光子不改变两项核素整数账。</p></div></div>
+</section>
+<h3 id="h7-4-2-从去背景信号恢复半衰期">4.2 从去背景信号恢复半衰期</h3>
+<p>题设给定固定条件、无新的母核来源时，足够多同种母核的剩余量期望满足 <math><mi>N</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mn>2</mn><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mi>T</mi></mrow></msup></math>。每个核的具体衰变时刻具有随机性，半衰期是大量核的统计规律。计数率与活度成固定比例需要探测几何、效率和读数时间窗口可比；实测总计数中的本底（背景）项须先扣除。</p>
+<section class="blk blk-concept" id="blk-8" data-kind="concept" data-label="解题步骤：用计数求半衰期和到阈值的时间">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：用计数求半衰期和到阈值的时间</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：重复读数、存在恒定背景或给剩余比例。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（识别相加量）</strong> 分开源的净信号与恒定背景 <math><mi>b</mi></math>。 2. <strong>第二步（比等时间间隔）</strong> 用等时间间隔读数的<strong>差值之比</strong>消去 <math><mi>b</mi></math>，直接求半衰期 <math><mi>T</mi></math> 再反解 <math><mi>b</mi></math>。 3. <strong>第三步（回到所问量）</strong> 判断阈值对应的是总计数率、净信号还是母核剩余数。</li><li><strong>分岔判据</strong>：有新母核生成项或探测效率漂移时不能套单指数；单次随机计数允许在期望曲线上下涨落。</li><li><strong>收尾检验</strong>：回代第三个读数验证一致性，确认阈值不等号是否允许取等。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-9" data-kind="example" data-label="例 4：带背景的三次计数（原创构造数据）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 4</span><span class="ex-sub">：带背景的三次计数（原创构造数据）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>设一个理想化探测模型的短时计数率为恒定背景与指数衰减信号之和。在第 0、6、12 小时，构造的总计数率依次为 180、100、60 次/分钟。求背景与半衰期，判断总计数率何时首次不高于 40 次/分钟。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-modern-decay-background" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 258" role="img" aria-label="计数率从 180 逐步趋近背景 20；18 小时时恰为每分钟 40 次。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-decay-background{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-decay-background text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-decay-background .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-decay-background .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-decay-background .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-decay-background .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-background .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-decay-background .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-decay-background .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-background .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-decay-background .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-background .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-decay-background .fig-label{font-size:12px}
+#fig-modern-decay-background .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="axis-line" x1="52" y1="220" x2="478" y2="220"/>
+<line class="axis-line" x1="52" y1="220" x2="52" y2="24"/>
+<line class="axis-line" x1="158.5" y1="217" x2="158.5" y2="223"/>
+<text class="tick-label" x="158.5" y="234" text-anchor="middle">6</text>
+<line class="axis-line" x1="265" y1="217" x2="265" y2="223"/>
+<text class="tick-label" x="265" y="234" text-anchor="middle">12</text>
+<line class="axis-line" x1="371.5" y1="217" x2="371.5" y2="223"/>
+<text class="tick-label" x="371.5" y="234" text-anchor="middle">18</text>
+<line class="axis-line" x1="478" y1="217" x2="478" y2="223"/>
+<text class="tick-label" x="478" y="234" text-anchor="middle">24</text>
+<line class="axis-line" x1="49" y1="182.67" x2="55" y2="182.67"/>
+<text class="tick-label" x="45" y="186.17" text-anchor="end">40</text>
+<line class="axis-line" x1="49" y1="145.33" x2="55" y2="145.33"/>
+<text class="tick-label" x="45" y="148.83" text-anchor="end">80</text>
+<line class="axis-line" x1="49" y1="108" x2="55" y2="108"/>
+<text class="tick-label" x="45" y="111.5" text-anchor="end">120</text>
+<line class="axis-line" x1="49" y1="70.67" x2="55" y2="70.67"/>
+<text class="tick-label" x="45" y="74.17" text-anchor="end">160</text>
+<line class="axis-line" x1="49" y1="33.33" x2="55" y2="33.33"/>
+<text class="tick-label" x="45" y="36.83" text-anchor="end">200</text>
+<text class="tick-label" x="45" y="234" text-anchor="end">0</text>
+<text class="fig-label" x="474" y="212" text-anchor="end" fill="#504e49">时间 / h</text>
+<text class="fig-label" x="62" y="36" fill="#504e49"></text>
+<text class="fig-label" x="60.88" y="25.87" text-anchor="start" fill="#3d3d3a" font-size="12">计数率 / (次/分钟)</text>
+<polyline class="curve" points="52,52 53.78,53.72 55.55,55.41 57.33,57.09 59.1,58.74 60.88,60.38 62.65,62 64.43,63.6 66.2,65.18 67.97,66.75 69.75,68.29 71.53,69.82 73.3,71.33 75.08,72.82 76.85,74.3 78.63,75.76 80.4,77.2 82.18,78.63 83.95,80.04 85.73,81.43 87.5,82.81 89.28,84.17 91.05,85.51 92.82,86.84 94.6,88.16 96.38,89.46 98.15,90.74 99.93,92.01 101.7,93.27 103.48,94.51 105.25,95.74 107.03,96.95 108.8,98.15 110.57,99.34 112.35,100.51 114.13,101.67 115.9,102.81 117.68,103.94 119.45,105.06 121.23,106.17 123,107.26 124.78,108.34 126.55,109.41 128.32,110.46 130.1,111.51 131.88,112.54 133.65,113.56 135.43,114.57 137.2,115.56 138.98,116.55 140.75,117.52 142.52,118.49 144.3,119.44 146.07,120.38 147.85,121.31 149.63,122.23 151.4,123.14 153.18,124.03 154.95,124.92 156.73,125.8 158.5,126.67 160.27,127.52 162.05,128.37 163.82,129.21 165.6,130.04 167.38,130.86 169.15,131.67 170.93,132.47 172.7,133.26 174.48,134.04 176.25,134.81 178.03,135.58 179.8,136.33 181.58,137.08 183.35,137.82 185.13,138.55 186.9,139.27 188.68,139.98 190.45,140.69 192.23,141.38 194,142.07 195.77,142.75 197.55,143.42 199.33,144.09 201.1,144.75 202.88,145.4 204.65,146.04 206.43,146.67 208.2,147.3 209.98,147.92 211.75,148.54 213.53,149.14 215.3,149.74 217.08,150.33 218.85,150.92 220.63,151.5 222.4,152.07 224.18,152.64 225.95,153.2 227.73,153.75 229.5,154.3 231.28,154.84 233.05,155.37 234.83,155.9 236.6,156.42 238.38,156.94 240.15,157.45 241.93,157.95 243.7,158.45 245.48,158.94 247.25,159.43 249.02,159.91 250.8,160.39 252.58,160.86 254.35,161.32 256.13,161.78 257.9,162.23 259.67,162.68 261.45,163.13 263.23,163.57 265,164 266.77,164.43 268.55,164.85 270.33,165.27 272.1,165.69 273.88,166.1 275.65,166.5 277.43,166.9 279.2,167.3 280.98,167.69 282.75,168.07 284.52,168.46 286.3,168.83 288.08,169.21 289.85,169.58 291.63,169.94 293.4,170.3 295.17,170.66 296.95,171.01 298.73,171.36 300.5,171.7 302.27,172.04 304.05,172.38 305.83,172.71 307.6,173.04 309.38,173.36 311.15,173.69 312.92,174 314.7,174.32 316.48,174.63 318.25,174.93 320.02,175.24 321.8,175.54 323.58,175.83 325.35,176.13 327.13,176.42 328.9,176.7 330.68,176.99 332.45,177.27 334.23,177.54 336,177.81 337.78,178.08 339.55,178.35 341.33,178.62 343.1,178.88 344.88,179.13 346.65,179.39 348.43,179.64 350.2,179.89 351.98,180.14 353.75,180.38 355.53,180.62 357.3,180.86 359.08,181.09 360.85,181.33 362.63,181.56 364.4,181.78 366.17,182.01 367.95,182.23 369.73,182.45 371.5,182.67 373.28,182.88 375.05,183.09 376.83,183.3 378.6,183.51 380.38,183.71 382.15,183.92 383.93,184.12 385.7,184.31 387.48,184.51 389.25,184.7 391.03,184.89 392.8,185.08 394.58,185.27 396.35,185.45 398.13,185.64 399.9,185.82 401.68,186 403.45,186.17 405.23,186.35 407,186.52 408.78,186.69 410.55,186.86 412.33,187.02 414.1,187.19 415.88,187.35 417.65,187.51 419.42,187.67 421.2,187.83 422.98,187.98 424.75,188.13 426.53,188.29 428.3,188.44 430.08,188.58 431.85,188.73 433.63,188.87 435.4,189.02 437.18,189.16 438.95,189.3 440.73,189.44 442.5,189.57 444.28,189.71 446.05,189.84 447.83,189.97 449.6,190.11 451.38,190.23 453.15,190.36 454.93,190.49 456.7,190.61 458.48,190.74 460.25,190.86 462.03,190.98 463.8,191.1 465.58,191.21 467.35,191.33 469.13,191.45 470.9,191.56 472.67,191.67 474.45,191.78 476.23,191.89 478,192"/>
+<line class="aux" x1="52" y1="201.33" x2="478" y2="201.33"/>
+<text class="fig-label" x="265" y="213.33" text-anchor="middle" fill="#3d3d3a" font-size="11.5">恒定背景 20</text>
+<circle class="dot-closed" cx="52" cy="52" r="4"/>
+<text class="fig-label" x="61" y="42" text-anchor="start" fill="#3d3d3a" font-size="11.5">(0, 180)</text>
+<circle class="dot-closed" cx="158.5" cy="126.67" r="4"/>
+<text class="fig-label" x="167.5" y="116.67" text-anchor="start" fill="#3d3d3a" font-size="11.5">(6, 100)</text>
+<circle class="dot-closed" cx="265" cy="164" r="4"/>
+<text class="fig-label" x="274" y="154" text-anchor="start" fill="#3d3d3a" font-size="11.5">(12, 60)</text>
+<circle class="dot-closed" cx="371.5" cy="182.67" r="4"/>
+<text class="fig-label" x="380.5" y="172.67" text-anchor="start" fill="#3d3d3a" font-size="11.5">(18, 40)</text>
+</svg></div><figcaption>图 4：曲线趋向 20 次/分钟的背景线，三个构造点和 18 小时阈值点已标出</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（识别相加量）</strong> 设恒定背景为 <math><mi>b</mi></math>，则净计数率 <math><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>y</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><mi>b</mi></math> 满足等时间间隔成等比，相邻总读数之差 <math><mi mathvariant="normal">Δ</mi><mi>y</mi></math> 也按同一公比减小。</p>
+<p><strong>第二步（比等时间间隔）</strong> 差值从 <math><mn>180</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>80</mn></math> 降为 <math><mn>100</mn><mo>−</mo><mn>60</mn><mo>=</mo><mn>40</mn></math>，公比为 <math><mn>1</mn><mo>/</mo><mn>2</mn></math>，因此一个间隔 <math><mn>6</mn><mspace width="0.278em"/><mtext>h</mtext></math> 恰为半衰期 <math><mi>T</mi><mo>=</mo><mn>6</mn><mspace width="0.278em"/><mtext>h</mtext></math>。由 <math><mn>100</mn><mo>−</mo><mi>b</mi><mo>=</mo><mo>(</mo><mn>180</mn><mo>−</mo><mi>b</mi><mo>)</mo><mo>/</mo><mn>2</mn></math> 解得 <math><mi>b</mi><mo>=</mo><mn>20</mn></math> 次/分钟。</p>
+<p><strong>第三步（回到所问量）</strong> 总计数率 40 对应净信号 20 次/分钟，为初始净信号 160 的 <math><mn>1</mn><mo>/</mo><mn>8</mn></math>。经过 3 个半衰期，首次在第 <math><mn>18</mn><mspace width="0.278em"/><mtext>h</mtext></math> 达到不高于 40 次/分钟。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>代回第 12 小时：净信号 <math><mn>160</mn><mo>/</mo><mn>4</mn><mo>=</mo><mn>40</mn></math>，加背景得 60 次/分钟。若不扣背景直接把 100/180 当作衰减比，第 12 小时将预测出 <math><mn>55.6</mn></math> 次/分钟，与 60 矛盾。本例使用无涨落的期望值演算，实际计数还需估计统计误差。</p></div></div>
+</section>
+<h2 id="h8-五-选读拓展">五、选读拓展</h2>
+<h3 id="h9-5-1-用静质量亏损与比结合能双口径计核反应-Q">5.1 用静质量亏损与比结合能双口径计核反应 <math><mi>Q</mi></math> 值</h3>
+<p>结合能 <math><mi>B</mi></math> 指把原子核完全拆散为自由核子所需的能量，比结合能 <math><mi>ε</mi><mo>=</mo><mi>B</mi><mo>/</mo><mi>A</mi></math> 为平均每个核子的结合能，反映核的稳定程度（中等质量核铁附近最高；轻核聚变与重核裂变往往向更高比结合能演化而释能）。核反应释能 <math><mi>Q</mi></math> 有两条完全等价的计算口径：</p>
+<div class="math-display"><math display="block"><mi>Q</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">(</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mrow><mtext>初</mtext></mrow></msub><mo>−</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mrow><mtext>末</mtext></mrow></msub><mo fence="true" stretchy="true">)</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></math></div>
+<div class="math-display"><math display="block"><mi>Q</mi><mo>=</mo><mo movablelimits="true">∑</mo><msub><mi>B</mi><mrow><mtext>末</mtext></mrow></msub><mo>−</mo><mo movablelimits="true">∑</mo><msub><mi>B</mi><mrow><mtext>初</mtext></mrow></msub><mo>=</mo><mo movablelimits="true">∑</mo><msub><mi>A</mi><mrow><mtext>末</mtext></mrow></msub><msub><mi>ε</mi><mrow><mtext>末</mtext></mrow></msub><mo>−</mo><mo movablelimits="true">∑</mo><msub><mi>A</mi><mrow><mtext>初</mtext></mrow></msub><msub><mi>ε</mi><mrow><mtext>初</mtext></mrow></msub></math></div>
+<p>使用时必须<strong>统一核质量或原子质量口径</strong>，且切记<strong>自由质子、自由中子的结合能均为 0</strong>。反应释能看的是<strong>总结合能的增量</strong>（而非单个产物的结合能绝对值）。</p>
+<section class="blk blk-concept" id="blk-10" data-kind="concept" data-label="解题步骤：双口径核查核反应 $Q$ 值与门槛">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：双口径核查核反应 <math><mi>Q</mi></math> 值与门槛</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给反应前后各核静质量、质量亏损或比结合能，问释能／吸能或逆反应门槛动能。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（界定系统与质量口径）</strong> 核对 <math><mi>A</mi></math>、<math><mi>Z</mi></math> 守恒，统一为纯核质量或中性原子质量（检查电子质量是否抵消）。 2. <strong>第二步（双口径算 <math><mi>Q</mi></math> 值）</strong> 质量亏损口径用「初减末乘 <math><msup><mi>c</mi><mn>2</mn></msup></math>」；结合能口径用「<strong>末减初</strong>」（注意符号与质量口径恰好相反！），自由核子记 <math><mi>B</mi><mo>=</mo><mn>0</mn></math>。 3. <strong>第三步（解释能量与动量约束）</strong> 正 <math><mi>Q</mi></math> 值预算给产物总动能与辐射；负 <math><mi>Q</mi></math> 值需外界供能，且在实验室系（靶核静止）受动量守恒限制，入射粒子门槛动能严格大于 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>。</li><li><strong>分岔判据</strong>：仅知 <math><mi>Q</mi><mo>&gt;</mo><mn>0</mn></math> 不能判断反应速率或能否自发观测（如聚变还需克服库仑势垒）；若只给某一个核的比结合能升高，仍需核对全系统总结合能差。</li><li><strong>收尾检验</strong>：确认质量口径「初减末」与结合能口径「末减初」同号且数值一致；核对 <math><mn>1</mn><mspace width="0.278em"/><mtext>u</mtext><mspace width="0.167em"/><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>931.5</mn><mspace width="0.278em"/><mtext>MeV</mtext></math> 换算。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-11" data-kind="example" data-label="例 5：轻核聚变的质量亏损与比结合能双口径审计（原创演算数据）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 5</span><span class="ex-sub">：轻核聚变的质量亏损与比结合能双口径审计（原创演算数据）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>考虑核反应 <math><msubsup><mrow></mrow><mn>1</mn><mn>2</mn></msubsup><mtext>H</mtext><mo>+</mo><msubsup><mrow></mrow><mn>1</mn><mn>3</mn></msubsup><mtext>H</mtext><mo>→</mo><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext><mo>+</mo><msubsup><mrow></mrow><mn>0</mn><mn>1</mn></msubsup><mtext>n</mtext></math>。取模型核静质量（纯核口径）：质子 <math><msub><mi>m</mi><mi>p</mi></msub><mo>=</mo><mn>1.00728</mn><mspace width="0.278em"/><mtext>u</mtext></math>，中子 <math><msub><mi>m</mi><mi>n</mi></msub><mo>=</mo><mn>1.00866</mn><mspace width="0.278em"/><mtext>u</mtext></math>，<math><msubsup><mrow></mrow><mn>1</mn><mn>2</mn></msubsup><mtext>H</mtext></math> 为 <math><mn>2.01355</mn><mspace width="0.278em"/><mtext>u</mtext></math>，<math><msubsup><mrow></mrow><mn>1</mn><mn>3</mn></msubsup><mtext>H</mtext></math> 为 <math><mn>3.01550</mn><mspace width="0.278em"/><mtext>u</mtext></math>，<math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext></math> 为 <math><mn>4.00151</mn><mspace width="0.278em"/><mtext>u</mtext></math>，取 <math><mn>1</mn><mspace width="0.278em"/><mtext>u</mtext><mspace width="0.167em"/><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>931.5</mn><mspace width="0.278em"/><mtext>MeV</mtext></math>。</p>
+<p>（1）分别用<strong>静质量亏损</strong>和<strong>各核结合能（及比结合能）</strong>两条路径计算反应 <math><mi>Q</mi></math> 值并互校。</p>
+<p>（2）若考虑其逆反应 <math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext><mo>+</mo><msubsup><mrow></mrow><mn>0</mn><mn>1</mn></msubsup><mtext>n</mtext><mo>→</mo><msubsup><mrow></mrow><mn>1</mn><mn>2</mn></msubsup><mtext>H</mtext><mo>+</mo><msubsup><mrow></mrow><mn>1</mn><mn>3</mn></msubsup><mtext>H</mtext></math>，判断质心系所需最小初动能，并说明当 <math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext></math> 静止、中子入射时，为何 <math><mn>17.6</mn><mspace width="0.278em"/><mtext>MeV</mtext></math> 的入射中子仍无法触发该反应。</p></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（界定系统与质量口径）</strong> 两侧质量数均为 <math><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></math>，电荷数均为 <math><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn></math>，全部数据已统一为纯核静质量。</p>
+<p><strong>第二步（双口径算 <math><mi>Q</mi></math> 值）</strong></p>
+<ul><li><strong>路径一（质量亏损：初减末）</strong>：</li></ul>
+<div class="math-display"><math display="block"><mi mathvariant="normal">Δ</mi><mi>m</mi><mo>=</mo><mo>(</mo><mn>2.01355</mn><mo>+</mo><mn>3.01550</mn><mo>)</mo><mo>−</mo><mo>(</mo><mn>4.00151</mn><mo>+</mo><mn>1.00866</mn><mo>)</mo><mo>=</mo><mn>0.01888</mn><mspace width="0.278em"/><mtext>u</mtext></math></div>
+<div class="math-display"><math display="block"><mi>Q</mi><mo>=</mo><mn>0.01888</mn><mo>×</mo><mn>931.5</mn><mo>≈</mo><mo>+</mo><mn>17.59</mn><mspace width="0.278em"/><mtext>MeV</mtext></math></div>
+<ul><li><strong>路径二（结合能：末减初）</strong>：由 <math><mi>B</mi><mo>=</mo><mo>(</mo><mi>Z</mi><msub><mi>m</mi><mi>p</mi></msub><mo>+</mo><mi>N</mi><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mrow><mtext>核</mtext></mrow></msub><mo>)</mo><msup><mi>c</mi><mn>2</mn></msup></math> 得各核结合能与比结合能：</li></ul>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>核素 / 粒子</th><th>结合能 <math><mi>B</mi></math>（MeV）</th><th>比结合能 <math><mi>ε</mi><mo>=</mo><mi>B</mi><mo>/</mo><mi>A</mi></math>（MeV）</th></tr></thead><tbody><tr><td><math><msubsup><mrow></mrow><mn>1</mn><mn>2</mn></msubsup><mtext>H</mtext></math></td><td>2.226</td><td>1.113</td></tr><tr><td><math><msubsup><mrow></mrow><mn>1</mn><mn>3</mn></msubsup><mtext>H</mtext></math></td><td>8.477</td><td>2.826</td></tr><tr><td><math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext></math></td><td>28.290</td><td>7.072</td></tr><tr><td><math><msubsup><mrow></mrow><mn>0</mn><mn>1</mn></msubsup><mtext>n</mtext></math>（自由核子）</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>因此由结合能口径得</p>
+<div class="math-display"><math display="block"><mi>Q</mi><mo>=</mo><mo>(</mo><mn>28.290</mn><mo>+</mo><mn>0</mn><mo>)</mo><mo>−</mo><mo>(</mo><mn>2.226</mn><mo>+</mo><mn>8.477</mn><mo>)</mo><mo>=</mo><mn>17.587</mn><mo>≈</mo><mo>+</mo><mn>17.59</mn><mspace width="0.278em"/><mtext>MeV</mtext></math></div>
+<p>与质量亏损口径完全一致。</p>
+<p><strong>第三步（解释能量与动量约束）</strong> 逆反应 <math><mi>Q</mi><mo>=</mo><mo>−</mo><mn>17.59</mn><mspace width="0.278em"/><mtext>MeV</mtext></math>。在质心系中初态总动量为零，产物可恰好静止，故最小可用总动能等于 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>=</mo><mn>17.59</mn><mspace width="0.278em"/><mtext>MeV</mtext></math>。但在实验室系中（<math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext></math> 静止、中子入射），系统初动量非零，反应后产物必须以共同质心速度运动而带走一部分动能；由动量守恒，中子入射门槛动能须达到</p>
+<div class="math-display"><math display="block"><msub><mi>E</mi><mrow><mtext>th</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>n</mi></msub><mo>+</mo><msub><mi>m</mi><mrow><mtext>He</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mrow><mtext>He</mtext></mrow></msub></mrow></mfrac><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow><mo>≈</mo><mfrac><mrow><mn>5.01</mn></mrow><mrow><mn>4.00</mn></mrow></mfrac><mo>×</mo><mn>17.59</mn><mo>≈</mo><mn>22.0</mn><mspace width="0.278em"/><mtext>MeV</mtext></math></div>
+<p>因此 <math><mn>17.6</mn><mspace width="0.278em"/><mtext>MeV</mtext></math> 的中子虽略大于 <math><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><mi>Q</mi><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math>，仍不足以在实验室系中引发逆反应。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>两条路径满足恒等式：</p>
+<div class="math-display"><math display="block"><mo movablelimits="true">∑</mo><msub><mi>B</mi><mrow><mtext>末</mtext></mrow></msub><mo>−</mo><mo movablelimits="true">∑</mo><msub><mi>B</mi><mrow><mtext>初</mtext></mrow></msub><mo>=</mo><mrow><mo fence="true" stretchy="true">(</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mrow><mtext>初</mtext></mrow></msub><mo>−</mo><mo movablelimits="true">∑</mo><msub><mi>m</mi><mrow><mtext>末</mtext></mrow></msub><mo fence="true" stretchy="true">)</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></math></div>
+<p>因为核反应前后质子数和中子数各自守恒，游离核子总质量正好消去。产物中 <math><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mtext>He</mtext></math> 的比结合能（<math><mn>7.07</mn><mspace width="0.278em"/><mtext>MeV</mtext></math>）显著高于反应物，使总结合能净增并释能；若把结合能误写成「初减末」，会得到错误的负号。</p></div></div>
+</section>
+<h3 id="h10-5-2-用波长和结构尺寸比较可观测性">5.2 用波长和结构尺寸比较可观测性</h3>
+<p>动量大小 <math><mi>p</mi></math> 对应德布罗意波长 <math><mi>λ</mi><mo>=</mo><mi>h</mi><mo>/</mo><mi>p</mi></math>。对非相对论粒子可写 <math><mi>p</mi><mo>=</mo><mi>m</mi><mi>v</mi></math> 或 <math><mi>p</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></math>。是否观察到衍射还取决于结构尺度、相干性和仪器分辨率。</p>
+<section class="blk blk-concept" id="blk-12" data-kind="concept" data-label="解题步骤：先求动量，再讨论衍射">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">知识点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">解题步骤：先求动量，再讨论衍射</span></div></header>
+<div class="blk-body"><ul><li><strong>审题信号</strong>：给质量、速度、加速电压或结构尺度。</li><li><strong>固定步骤</strong>： 1. <strong>第一步（算能量和动量）</strong> 写做功来源并检查非相对论近似 <math><mi>v</mi><mo>≪</mo><mi>c</mi></math>。 2. <strong>第二步（算波长）</strong> 用 <math><mi>λ</mi><mo>=</mo><mi>h</mi><mo>/</mo><mi>p</mi></math>，全部统一成米。 3. <strong>第三步（比结构尺度）</strong> 比较波长和晶面间距、缝宽或仪器分辨率，再讨论模型限制。</li><li><strong>分岔判据</strong>：高速接近光速时仍用 <math><mi>λ</mi><mo>=</mo><mi>h</mi><mo>/</mo><mi>p</mi></math>，但动量不能继续用 <math><mi>m</mi><mi>v</mi></math>。波长可比也不能保证装置有足够相干性。</li><li><strong>收尾检验</strong>：同一粒子从静止起经电势差 <math><mi>U</mi></math> 加速且处于非相对论范围时，<math><mi>U</mi></math> 加倍则波长变为原来的 <math><mn>1</mn><mo>/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math>。</li></ul></div>
+</section>
+<section class="blk blk-example has-sol" id="blk-13" data-kind="example" data-label="例 6：用两种物质的尺度估算（原创）">
+<header class="blk-head"><div class="blk-head-main"><span class="ex-num">例 6</span><span class="ex-sub">：用两种物质的尺度估算（原创）</span></div><button class="ex-toggle" type="button" aria-expanded="true">收起解答</button></header>
+<div class="ex-stem"><p>取 <math><mi>h</mi><mo>=</mo><mn>6.63</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mspace width="0.278em"/><mtext>J</mtext><mo>⋅</mo><mtext>s</mtext></math>，电子质量 <math><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mspace width="0.278em"/><mtext>kg</mtext></math>。一个电子从静止经 100 V 加速。另取质量 <math><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mspace width="0.278em"/><mtext>kg</mtext></math> 的小球，速度 <math><mn>0.080</mn><mspace width="0.278em"/><mtext>m/s</mtext></math>。求二者波长，与晶面间距 <math><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><mspace width="0.278em"/><mtext>m</mtext></math> 比较。</p>
+<figure class="fig"><div class="fig-body"><svg id="fig-modern-matter-waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 174" role="img" aria-label="按以米为单位的对数尺度标出小球、电子与晶面间距。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-modern-matter-waves{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-modern-matter-waves text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-modern-matter-waves .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-modern-matter-waves .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-modern-matter-waves .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-modern-matter-waves .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-matter-waves .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-modern-matter-waves .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-modern-matter-waves .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-matter-waves .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-modern-matter-waves .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-matter-waves .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-modern-matter-waves .fig-label{font-size:12px}
+#fig-modern-matter-waves .arrow{stroke-width:1.8;stroke-linecap:round}
+</style>
+<line class="aux" x1="48" y1="79" x2="478" y2="79"/>
+<text class="fig-label" x="48" y="31.8" text-anchor="start" fill="#3d3d3a" font-size="12">以米为单位的对数横轴</text>
+<line class="aux" x1="72.97" y1="79" x2="72.97" y2="88.83"/>
+<circle class="dot-closed" cx="72.97" cy="88.83" r="4"/>
+<text class="fig-label" x="72.97" y="118.33" text-anchor="start" fill="#3d3d3a" font-size="12">小球 1.66×10⁻²⁸ m</text>
+<line class="aux" x1="438.87" y1="79" x2="438.87" y2="88.83"/>
+<circle class="dot-closed" cx="438.87" cy="88.83" r="4"/>
+<text class="fig-label" x="438.87" y="118.33" text-anchor="end" fill="#3d3d3a" font-size="12">电子 1.23×10⁻¹⁰ m</text>
+<line class="aux" x1="443.21" y1="79" x2="443.21" y2="55.4"/>
+<circle class="dot-open" cx="443.21" cy="55.4" r="4"/>
+<text class="fig-label" x="443.21" y="31.8" text-anchor="end" fill="#3d3d3a" font-size="12">晶面间距 2.0×10⁻¹⁰ m</text>
+</svg></div><figcaption>图 5：以米为单位的对数尺度定位电子波长、晶面间距与小球波长</figcaption></figure></div>
+<div class="ex-sol"><div class="ex-part-label">解</div><div class="ex-part-body"><p><strong>第一步（算能量和动量）</strong> 电子动能为 <math><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mspace width="0.278em"/><mtext>J</mtext></math>，由 <math><mi>p</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></math> 得电子动量；小球动量为 <math><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.278em"/><mtext>kg</mtext><mo>⋅</mo><mtext>m/s</mtext></math>。</p>
+<p><strong>第二步（算波长）</strong> 电子波长约 <math><mn>1.23</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><mspace width="0.278em"/><mtext>m</mtext></math>；小球波长约 <math><mn>1.66</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>28</mn></mrow></msup><mspace width="0.278em"/><mtext>m</mtext></math>。</p>
+<p><strong>第三步（比结构尺度）</strong> 电子波长与给定晶面间距同量级，可观察电子衍射；小球波长比该间距小约 18 个数量级，常规装置难以分辨其波动效应。</p></div></div>
+<div class="ex-check"><div class="ex-check-label">复核</div><div class="ex-part-body"><p>电子末速约 <math><mn>5.9</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.278em"/><mtext>m/s</mtext></math>，约为真空光速的 2%，与非相对论近似相容。若把加速电压提高为 400 V，动量翻倍，波长减半。</p></div></div>
+</section>
+<section class="blk blk-pitfall" id="blk-14" data-kind="pitfall" data-label="易错对照">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">易错点</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">易错对照</span></div></header>
+<div class="blk-body"><div class="table-wrap"><table class="tbl tbl-warn"><thead><tr><th>易错点</th><th>易错做法</th><th>可以回代的检查</th></tr></thead><tbody><tr><td>光电效应图线</td><td>将 <math><msub><mi>U</mi><mi>s</mi></msub></math>–<math><mi>ν</mi></math> 拟合线延至负值当作观测，或认为增大光强能提高 <math><msub><mi>U</mi><mi>s</mi></msub></math></td><td>先标发射阈值 <math><msub><mi>ν</mi><mn>0</mn></msub></math>；<math><mi>I</mi></math>–<math><mi>U</mi></math> 图中频率定左截距、光子流定右平台</td></tr><tr><td>激发与吸收</td><td>把「光子共振吸收」与「电子碰撞激发」混为一谈，或漏掉 <math><mi>h</mi><mi>ν</mi><mo>≥</mo><mrow><mo form="prefix" fence="true" stretchy="true" symmetric="true">|</mo><msub><mi>E</mi><mi>n</mi></msub><mo form="postfix" fence="true" stretchy="true" symmetric="true">|</mo></mrow></math> 电离</td><td>光子先比电离能再做精确相等匹配；电子看 <math><msub><mi>E</mi><mi>k</mi></msub><mo>≥</mo><mi mathvariant="normal">Δ</mi><mi>E</mi></math></td></tr><tr><td>谱线计数</td><td>用单原子一次级联的光子数替代大量原子的全部谱线数</td><td>分开单路径（最多 <math><mi>n</mi><mo>−</mo><mn>1</mn></math>）和通道集合（去重后最多 <math><msubsup><mi mathvariant="normal">C</mi><mi>n</mi><mn>2</mn></msubsup></math>）</td></tr><tr><td>半衰期</td><td>把半衰期当作单核确定寿命，或不扣背景直接对总计数作比</td><td>用等时间间隔差值之比消背景，区分总体期望与单核随机性</td></tr><tr><td>核反应 <math><mi>Q</mi></math> 值</td><td>用质量数差代替静质量差，或将结合能公式误写成「初减末」</td><td>质量亏损是「初减末」、结合能是「末减初」，自由核子 <math><mi>B</mi><mo>=</mo><mn>0</mn></math></td></tr></tbody></table></div></div>
+</section>
+<h2 id="h11-六-自测">六、自测</h2>
+<section class="blk blk-practice" id="blk-15" data-kind="practice" data-label="自测（S1–S4）">
+<header class="blk-head"><div class="blk-head-main"><span class="blk-kicker">练习</span><span class="blk-sep" aria-hidden="true">·</span><span class="blk-title">自测（S1–S4）</span></div></header>
+<div class="blk-body"><ul><li><strong>S1</strong> 沿用例 1 的拟合线，入射光频率为 <math><mn>12.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mspace width="0.278em"/><mtext>Hz</mtext></math>，求遏止电压与最大初动能。</li><li><strong>S2</strong> 例 2 中只制备在 <math><mi>n</mi><mo>=</mo><mn>3</mn></math> 级，求可出现的不同谱线数与最大光子能量；若用 <math><mn>4.0</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 的光子照射处于 <math><mi>n</mi><mo>=</mo><mn>2</mn></math> 态的氢原子，会发生什么？</li><li><strong>S3</strong> 例 4 的读数在第 24 小时期望为多少？其中净信号是初始的几分之一？</li><li><strong>S4</strong> 例 6 的电子改为经 25 V 加速，求波长与原来的比值。</li></ul>
+<details>
+<summary>自测答案与检验</summary>
+<ul><li>S1：<math><mn>3.30</mn><mspace width="0.278em"/><mtext>V</mtext></math>、<math><mn>3.30</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，可用光子能量 <math><mn>4.95</mn><mo>−</mo><mn>1.65</mn><mo>=</mo><mn>3.30</mn><mspace width="0.278em"/><mtext>eV</mtext></math> 的能量账复核。</li><li>S2：3 条，最大光子能量 <math><mn>12.09</mn><mspace width="0.278em"/><mtext>eV</mtext></math>（对应 <math><mn>3</mn><mo>→</mo><mn>1</mn></math>）。<math><mi>n</mi><mo>=</mo><mn>2</mn></math> 态电离能为 <math><mn>3.40</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，因 <math><mn>4.0</mn><mo>&gt;</mo><mn>3.40</mn><mspace width="0.278em"/><mtext>eV</mtext></math>，原子发生电离，逸出电子最大动能为 <math><mn>0.60</mn><mspace width="0.278em"/><mtext>eV</mtext></math>。</li><li>S3：总计数率为 30 次/分钟。净信号为 10 次/分钟，恰是初态的十六分之一。</li><li>S4：新旧波长比为 2，因电子动量变为原来的一半。</li></ul>
+</details></div>
+</section>
+<h2 id="h12-七-来源与复核">七、来源与复核</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>来源 ID</th><th>定位与用途</th></tr></thead><tbody><tr><td><code>SRC-STD-PHYS-2017</code></td><td>选择性必修第三册「原子与原子核」「波粒二象性」课程范围</td></tr><tr><td><code>SRC-TB-PHYS-RJ-2019-SEL3</code></td><td>人教版选择性必修第三册第四、五章章节定位（印刷页码未核验）</td></tr><tr><td><code>SRC-CARD-PHYS-BISHUA</code></td><td><code>bishua-2027-physics-p16-photoelectric</code>、<code>p16-atom</code>、<code>p16-nuclear</code>、<code>p16-matter-wave</code></td></tr><tr><td><code>SRC-CN-TAXONOMY-2026-11-27</code></td><td>固定版本 <code>v2026.11.27</code>（<code>4ca1854</code>），节点 <code>cnp_h163</code>–<code>cnp_h177</code></td></tr></tbody></table></div>
+<p>本讲题目、数据与配图均为原创演算。逐题复算与图形验收见 <a href="../checks/physics-P-17.md">P-17 复核记录</a> 和 <a href="../checks/calc-P-17.mjs">独立复算脚本</a>，配图由 <a href="../scripts/figures-P-17.mjs">绘图脚本</a> 生成。</p>
+    <section class="footer">
+      <p>本讲为原创讲义，正文、例题、变式与配图由本项目编写与复算；参考资料仅作定位与术语核对，不复制原文与题图。来源登记见 <code>sources/registry.json</code>，复算记录见 <code>checks/</code>。</p>
+      <p>构建：<code>node lecture_notes/scripts/build.mjs</code> · 源文件：<code>manuscript/P-17-modern-physics.md</code> · 2026-12-11</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const page = document.getElementById('page');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const navOpenBtn = document.getElementById('navOpenBtn');
+  const navCloseBtn = document.getElementById('navCloseBtn');
+  const mbarTitle = document.getElementById('mbarTitle');
+  const mbarSearchBtn = document.getElementById('mbarSearchBtn');
+  const mbarSearchBar = document.getElementById('mbarSearchBar');
+  const lecSelect = document.getElementById('lecSelect');
+  const quizBtn = document.getElementById('quizToggleBtn');
+  const ansBtn = document.getElementById('ansToggleBtn');
+
+  const railInput = document.getElementById('searchInput');
+  const railClear = document.getElementById('searchClear');
+  const railKbd = document.getElementById('searchKbd');
+  const railMeta = document.getElementById('searchMeta');
+  const railCount = document.getElementById('searchCount');
+  const railPrev = document.getElementById('searchPrev');
+  const railNext = document.getElementById('searchNext');
+  const railResults = document.getElementById('searchResults');
+
+  const mobInput = document.getElementById('mobSearchInput');
+  const mobClear = document.getElementById('mobSearchClear');
+  const mobMeta = document.getElementById('mobSearchMeta');
+  const mobCount = document.getElementById('mobSearchCount');
+  const mobPrev = document.getElementById('mobSearchPrev');
+  const mobNext = document.getElementById('mobSearchNext');
+  const mobResults = document.getElementById('mobSearchResults');
+
+  const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
+  const headings = navLinks
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.el);
+
+  /* ---- 1. 跨讲义切换 ---- */
+  if (lecSelect) {
+    lecSelect.addEventListener('change', () => {
+      if (lecSelect.value) window.location.href = lecSelect.value;
+    });
+  }
+
+  /* ---- 2. 窄屏抽屉 ---- */
+  function setDrawer(open) {
+    rail.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (navOpenBtn) navOpenBtn.addEventListener('click', () => setDrawer(!rail.classList.contains('open')));
+  if (navCloseBtn) navCloseBtn.addEventListener('click', () => setDrawer(false));
+  if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth <= 1159) setDrawer(false);
+  }));
+
+  /* ---- 3. 窄屏快捷搜索栏 ---- */
+  if (mbarSearchBtn && mbarSearchBar) {
+    mbarSearchBtn.addEventListener('click', () => {
+      const opening = mbarSearchBar.hidden;
+      mbarSearchBar.hidden = !opening;
+      if (opening && mobInput) {
+        mobInput.focus();
+        mobInput.select();
+      }
+    });
+  }
+
+  /* ---- 4. 刷题模式（隐藏/显示全部例题解答）与单题开关 ---- */
+  const exampleBlocks = Array.from(page.querySelectorAll('.blk-example.has-sol'));
+
+  function syncExampleButton(ex) {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    const isQuiz = page.classList.contains('quiz-mode');
+    const hidden = isQuiz ? !ex.classList.contains('sol-open') : ex.classList.contains('sol-collapsed');
+    btn.textContent = hidden ? '查看解答' : '收起解答';
+    btn.setAttribute('aria-expanded', String(!hidden));
+  }
+
+  exampleBlocks.forEach((ex) => {
+    const btn = ex.querySelector('.ex-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (page.classList.contains('quiz-mode')) {
+        ex.classList.toggle('sol-open');
+      } else {
+        ex.classList.toggle('sol-collapsed');
+      }
+      syncExampleButton(ex);
+    });
+  });
+
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      const active = page.classList.toggle('quiz-mode');
+      quizBtn.setAttribute('aria-pressed', String(active));
+      quizBtn.textContent = active ? '显示例题解答' : '隐藏例题解答';
+      exampleBlocks.forEach((ex) => {
+        ex.classList.remove('sol-open', 'sol-collapsed');
+        syncExampleButton(ex);
+      });
+    });
+  }
+
+  /* ---- 5. 一键展开/收起全部折叠答案 ---- */
+  const detailsList = Array.from(page.querySelectorAll('details'));
+  function syncAnsButton() {
+    if (!ansBtn) return;
+    const allOpen = detailsList.length > 0 && detailsList.every((d) => d.open);
+    ansBtn.setAttribute('aria-pressed', String(allOpen));
+    ansBtn.textContent = allOpen ? '收起全部答案' : '展开全部答案';
+  }
+  if (ansBtn) {
+    ansBtn.addEventListener('click', () => {
+      const openAll = !detailsList.every((d) => d.open);
+      detailsList.forEach((d) => { d.open = openAll; });
+      syncAnsButton();
+    });
+    detailsList.forEach((d) => d.addEventListener('toggle', syncAnsButton));
+    syncAnsButton();
+  }
+
+  /* ---- 6. ScrollSpy（目录高亮 + 窄屏顶部当前节名） ---- */
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    if (!headings.length) return;
+    const offset = window.innerWidth <= 1159 ? 88 : 56;
+    let cur = headings[0];
+    for (const h of headings) {
+      if (h.el.getBoundingClientRect().top <= offset) cur = h;
+      else break;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur.a));
+    if (mbarTitle) mbarTitle.textContent = cur.a.textContent.trim();
+  }
+  window.addEventListener('scroll', () => {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  updateSpy();
+
+  /* ---- 7. 离线全文搜索（支持 1:1 符号归一化、高亮、自动展开折叠、步进跳转） ---- */
+  const KIND_LABELS = { concept: '知识点', example: '例题', pitfall: '易错', practice: '练习', heading: '章节' };
+  let marks = [];
+  let activeIdx = -1;
+
+  // 等长归一化：把全角/数学减号统一为半角，保证索引 1:1 对应原文
+  function norm(str) {
+    return str.toLowerCase().replace(/[−–—]/g, '-');
+  }
+
+  function clearMarks() {
+    for (const m of marks) {
+      // 整块高亮的 <math> 只摘类名，不能被展开成文本节点（会毁掉 MathML 渲染树）
+      if (m.classList && m.classList.contains('hl-math')) {
+        m.classList.remove('hl-math', 'hl-active');
+        continue;
+      }
+      const parent = m.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    }
+    marks = [];
+    activeIdx = -1;
+  }
+
+  function revealAncestor(el) {
+    let cur = el;
+    while (cur && cur !== page) {
+      if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+      if (cur.classList && cur.classList.contains('blk-example')) {
+        if (page.classList.contains('quiz-mode')) cur.classList.add('sol-open');
+        else cur.classList.remove('sol-collapsed');
+        syncExampleButton(cur);
+      }
+      cur = cur.parentElement;
+    }
+    syncAnsButton();
+  }
+
+  function nearestContext(node) {
+    const el = node.parentElement;
+    const blk = el.closest('.blk, .note-pitfall');
+    if (blk) {
+      const kind = blk.getAttribute('data-kind') || 'concept';
+      return { kind, title: blk.getAttribute('data-label') || KIND_LABELS[kind] };
+    }
+    let prev = el.closest('h2, h3');
+    if (!prev) {
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          prev = headings[i].el;
+          break;
+        }
+      }
+    }
+    return { kind: 'heading', title: prev ? prev.textContent.trim() : document.title };
+  }
+
+  function makeSnippet(text, start, len) {
+    const s = Math.max(0, start - 16);
+    const e = Math.min(text.length, start + len + 26);
+    const pre = (s > 0 ? '…' : '') + text.slice(s, start);
+    const hit = text.slice(start, start + len);
+    const post = text.slice(start + len, e) + (e < text.length ? '…' : '');
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
+  }
+
+  function renderResultPanels(items) {
+    const html = items.length
+      ? items.slice(0, 30).map((it) =>
+          '<button type="button" class="search-item" data-mark="' + it.markIdx + '">' +
+          '<div class="search-item-head">' +
+          '<span class="search-badge kind-' + it.kind + '">' + (KIND_LABELS[it.kind] || '正文') + '</span>' +
+          '<span class="search-item-title">' + it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+          '</div>' +
+          '<div class="search-snippet">' + it.snippet + '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="search-empty">未找到匹配内容</div>';
+
+    [railResults, mobResults].forEach((panel) => {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelectorAll('.search-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToMark(Number(btn.getAttribute('data-mark')));
+          if (window.innerWidth <= 1159) setDrawer(false);
+        });
+      });
+    });
+  }
+
+  function jumpToMark(idx) {
+    if (!marks.length) return;
+    const prev = marks[activeIdx];
+    if (prev) prev.classList.remove('hl-active');
+    activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+    const target = marks[activeIdx];
+    revealAncestor(target);
+    target.classList.add('hl-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateSearchCounters();
+  }
+
+  function updateSearchCounters() {
+    const text = marks.length ? (activeIdx + 1) + ' / ' + marks.length : '0 处';
+    if (railCount) railCount.textContent = text;
+    if (mobCount) mobCount.textContent = text;
+  }
+
+  function runSearch(rawQuery) {
+    clearMarks();
+    const q = norm(rawQuery.trim());
+
+    if (railInput && railInput.value !== rawQuery) railInput.value = rawQuery;
+    if (mobInput && mobInput.value !== rawQuery) mobInput.value = rawQuery;
+
+    const empty = !q;
+    if (railClear) railClear.hidden = empty;
+    if (railKbd) railKbd.hidden = !empty;
+    if (mobClear) mobClear.hidden = empty;
+    if (railMeta) railMeta.hidden = empty;
+    if (mobMeta) mobMeta.hidden = empty;
+    if (empty) {
+      if (railResults) railResults.hidden = true;
+      if (mobResults) mobResults.hidden = true;
+      return;
+    }
+
+    const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, script, style, button, math, .toc, .footer, .eyebrow')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const items = [];
+    for (const node of nodes) {
+      const orig = node.nodeValue;
+      const normalized = norm(orig);
+      let pos = normalized.indexOf(q);
+      if (pos === -1) continue;
+
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      const ctxInfo = nearestContext(node);
+      while (pos !== -1) {
+        if (pos > cursor) frag.appendChild(document.createTextNode(orig.slice(cursor, pos)));
+        const m = document.createElement('mark');
+        m.className = 'hl';
+        m.textContent = orig.slice(pos, pos + q.length);
+        const markIdx = marks.push(m) - 1;
+        if (items.length < 30 && (items.length === 0 || items[items.length - 1].title !== ctxInfo.title || pos === normalized.indexOf(q))) {
+          items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(orig, pos, q.length) });
+        }
+        frag.appendChild(m);
+        cursor = pos + q.length;
+        pos = normalized.indexOf(q, cursor);
+      }
+      if (cursor < orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    // 公式整块高亮：文本节点已跳过 <math> 内部，改对整个 <math> 加类（避免 <mark> 破坏 MathML）
+    for (const mel of page.querySelectorAll('math')) {
+      const nt = norm(mel.textContent);
+      const pos = nt.indexOf(q);
+      if (pos === -1) continue;
+      mel.classList.add('hl-math');
+      const markIdx = marks.push(mel) - 1;
+      if (items.length < 30) {
+        const ctxInfo = nearestContext(mel);
+        items.push({ markIdx, kind: ctxInfo.kind, title: ctxInfo.title, snippet: makeSnippet(nt, pos, q.length) });
+      }
+    }
+
+    renderResultPanels(items);
+    if (marks.length) {
+      activeIdx = 0;
+      marks[0].classList.add('hl-active');
+    }
+    updateSearchCounters();
+  }
+
+  let debounceTimer = null;
+  function onInput(val) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(val), 110);
+  }
+  if (railInput) {
+    railInput.addEventListener('input', (e) => onInput(e.target.value));
+    railInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); railInput.blur(); }
+    });
+  }
+  if (mobInput) {
+    mobInput.addEventListener('input', (e) => onInput(e.target.value));
+    mobInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && marks.length) { e.preventDefault(); jumpToMark(activeIdx + (e.shiftKey ? -1 : 1)); }
+      if (e.key === 'Escape') { runSearch(''); mbarSearchBar.hidden = true; }
+    });
+  }
+  if (railClear) railClear.addEventListener('click', () => { runSearch(''); railInput.focus(); });
+  if (mobClear) mobClear.addEventListener('click', () => { runSearch(''); mobInput.focus(); });
+  if (railPrev) railPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (railNext) railNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+  if (mobPrev) mobPrev.addEventListener('click', () => jumpToMark(activeIdx - 1));
+  if (mobNext) mobNext.addEventListener('click', () => jumpToMark(activeIdx + 1));
+
+  /* 全局快捷键：/ 或 Ctrl+K 聚焦搜索；Esc 收起 */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth <= 1159) {
+        if (mbarSearchBar) mbarSearchBar.hidden = false;
+        if (mobInput) { mobInput.focus(); mobInput.select(); }
+      } else if (railInput) {
+        railInput.focus();
+        railInput.select();
+      }
+    } else if (e.key === 'Escape' && rail.classList.contains('open')) {
+      setDrawer(false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

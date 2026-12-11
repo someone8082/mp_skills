@@ -1,0 +1,57 @@
+<svg id="fig-p16-pin-method" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 317" role="img" aria-label="四个针孔重建入射线和出射线。实际出射点 D 为 (8,20)，下界面误描后交点 D′ 为 (9.5,22)，坐标单位为毫米。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p16-pin-method{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p16-pin-method text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p16-pin-method .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p16-pin-method .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p16-pin-method .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p16-pin-method .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-pin-method .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-pin-method .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p16-pin-method .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-pin-method .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-pin-method .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-pin-method .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-pin-method .fig-label{font-size:12px}
+#fig-p16-pin-method .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p16-pin-method .glass{fill:#EEF2F7}
+#fig-p16-pin-method .interface{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p16-pin-method .fringe{fill:none;stroke:#1B365D;stroke-width:5}
+#fig-p16-pin-method .measure{fill:none;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-pin-method .point{fill:#1B365D}
+#fig-p16-pin-method .alternative{fill:none;stroke:#8b4513;stroke-width:1.6;stroke-dasharray:4 4}
+</style>
+<rect class="glass" x="26" y="123" width="518" height="75"/>
+<polyline class="interface" points="26.00,123.00 544.00,123.00"/>
+<polyline class="interface" points="26.00,198.00 544.00,198.00"/>
+<polyline class="alternative" points="26.00,205.50 544.00,205.50"/>
+<polyline class="interface" points="29.00,82.00 106.00,82.00"/>
+<text x="38" y="73" text-anchor="start" style="font-size:15px">上界面 y=0</text>
+<polyline class="interface" points="29.00,160.00 106.00,160.00"/>
+<text x="38" y="151" text-anchor="start" style="font-size:15px">正确下界面 y=20</text>
+<polyline class="alternative" points="29.00,232.00 106.00,232.00"/>
+<text x="38" y="252" text-anchor="start" style="font-size:15px">误描下界面 y=22</text>
+<line class="arrow" x1="190.75" y1="48" x2="247" y2="123" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="247,123 245.23,115.2 240.01,119.11" fill="#1B365D"/>
+<line class="arrow" x1="247" y1="123" x2="277" y2="198" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="277,198 277.32,190.01 271.26,192.43" fill="#1B365D"/>
+<line class="arrow" x1="277" y1="198" x2="333.25" y2="273" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="333.25,273 331.48,265.2 326.26,269.11" fill="#1B365D"/>
+<polyline class="alternative" points="247.00,123.00 282.63,205.50"/>
+<circle class="point" cx="190.75" cy="48" r="3.6"/>
+<text x="203.75" y="39" text-anchor="start" style="font-size:15px">P₁</text>
+<circle class="point" cx="218.875" cy="85.5" r="3.6"/>
+<text x="231.875" y="76.5" text-anchor="start" style="font-size:15px">P₂</text>
+<circle class="point" cx="305.125" cy="235.5" r="3.6"/>
+<text x="318.125" y="226.5" text-anchor="start" style="font-size:15px">P₃</text>
+<circle class="point" cx="333.25" cy="273" r="3.6"/>
+<text x="346.25" y="264" text-anchor="start" style="font-size:15px">P₄</text>
+<circle class="point" cx="247" cy="123" r="3.6"/>
+<circle class="point" cx="277" cy="198" r="3.6"/>
+<circle class="point" cx="282.625" cy="205.5" r="3.6"/>
+<text x="259" y="111" text-anchor="start" style="font-size:15px">A</text>
+<polyline class="interface" points="277.00,198.00 327.00,175.00"/>
+<text x="335" y="176" text-anchor="start" style="font-size:15px">D (8, 20)</text>
+<polyline class="alternative" points="282.63,205.50 407.00,226.00"/>
+<text x="414" y="229" text-anchor="start" style="font-size:15px">D′ (9.5, 22)</text>
+</svg>

@@ -17,8 +17,11 @@
 | 必修第二册第六章「平面向量及其应用」、第七章「复数」 | 必修·几何与代数 | M-09 | `math-02`、`math-26` 至 `math-29`、`bishua-2027-m06-s01` 至 `m06-s03`、`k24`、`k25` | [M-09 平面向量与复数](../manuscript/math/M-09-vector-complex.md) |
 | 选择性必修第二册第四章「数列」 | 选择性必修·数列 | M-10 | `math-30` 至 `math-36`、`bishua-2027-m07-s02`、`m07-t09`、`m07-t10`、`m07-t12`、`k26` 至 `k29` | [M-10 数列](../manuscript/math/M-10-sequences.md) |
 | 选择性必修第二册第五章 5.1–5.3 一元函数的导数及其应用 | 选择性必修·主题一 函数 | M-06 | `math-15` 至 `math-17`、`bishua-2027-m03-s02`、`m03-s03`、`m03-t02`、`k11`、`k12` | [M-06 导数与单调性、极值、零点](../manuscript/math/M-06-derivative-basics.md) |
+| 选择性必修第二册第五章 一元函数的导数及其应用 | 选择性必修·函数 | M-07 | `m03-s01`、`m03-s04` 至 `m03-s05`、`m03-t03` 至 `m03-t06`、`k08`、`k13`、`k15`、`k19` | [M-07 导数综合](../manuscript/math/M-07-derivative-advanced.md) |
 | 必修第二册第八章 / 选择性必修第一册第一章 | 立体几何初步 / 空间向量与立体几何 | M-11 | `math-40` 至 `math-45`、`bishua-2027-m08-s01` 至 `m08-s05`、`bishua-2027-m08-t13`、`bishua-2027-m08-t14` | [M-11 立体几何](../manuscript/math/M-11-solid-geometry.md) |
 | 选择性必修第一册第二、三章 | 平面解析几何：直线与圆、圆锥曲线 | M-12 | `math-46`、`math-48` 至 `math-53`、`bishua-2027-m10-t16`、`m10-t18`、`m10-t19`、`k43`、`k44` | [M-12 解析几何](../manuscript/math/M-12-analytic-geometry.md) |
+| 选择性必修第三册 第六章 计数原理 | 选择性必修·计数原理 | M-13 | `math-54`、`math-55`、`bishua-2027-m11-s01`、`m11-s02`、`k45`–`k51` | [M-13 计数原理与二项式定理](../manuscript/math/M-13-counting-binomial.md) |
+| 必修第二册 第九章 统计、第十章 概率；选择性必修第三册 第七章 随机变量及其分布、第八章 成对数据的统计分析 | 必修及选择性必修·概率与统计 | M-14 | `math-56`–`math-58`、`bishua-2027-m12-s01`–`m12-s06`、`m12-p04`、`m12-x01`、`k52`–`k55` | [M-14 概率与统计](../manuscript/math/M-14-probability-statistics.md) |
 
 本讲与 M-03 的边界：M-03 讲一般函数的单调性定义与证明，M-05 只处理「定义域被切成分支后」多出来的三件事——分支内求值、接缝处的取与不取、跨段比较。凡不涉及分段的单调性判断，归 M-03。
 
@@ -37,6 +40,12 @@
 | 选择性必修第一册 第二章 2.1–2.6 机械振动、第三章 3.1–3.5 机械波 | 选择性必修 1·机械振动与机械波 | P-09 | `p08-oscillation`、`p08-waves`、`p08-lab-pendulum` | [P-09 机械振动与机械波](../manuscript/physics/P-09-oscillation-waves.md) |
 | 必修第三册 第九章 9.1–9.4 静电场及其应用、第十章 10.1–10.5 静电场中的能量 | 必修 3·静电场 | P-10 | `p09-field`、`p09-potential`、`p09-capacitor`、`p09-particle`、`p09-lab-capacitor` | [P-10 静电场](../manuscript/physics/P-10-electrostatics.md) |
 | 必修第三册 第十一章 11.1–11.5 电路及其应用、第十二章 12.1–12.4 电能　能量守恒定律 | 必修 3·电路及其应用 | P-11 | `p10-dc`、`p10-network`、`p10-meters` | [P-11 恒定电流与电路分析](../manuscript/physics/P-11-dc-circuits.md) |
+| 选择性必修第二册 第一章 安培力与洛伦兹力 | 选择性必修 2·磁场 | P-12 | `bishua-2027-physics-p11-ampere`、`p11-magnetic-arc`、`p11-mixed-fields`、`physics-10.1`–`10.5` | [P-12 磁场与带电粒子](../manuscript/physics/P-12-magnetic-fields.md) |
+| 选择性必修第二册 第二章 电磁感应 | 选择性必修 2·电磁感应 | P-13 | `bishua-2027-physics-p12-induction`、`p12-applications`、`p12-loop`、`p12-rails`、`physics-11.1`–`11.4` | [P-13 电磁感应](../manuscript/physics/P-13-electromagnetic-induction.md) |
+| 选择性必修第二册 第三章 交变电流、第四章 电磁振荡与电磁波、第五章 传感器 | 选择性必修 2·电磁振荡、电磁波及电磁感应应用 | P-14 | `bishua-2027-physics-p13-ac`、`p13-transformer`、`p13-sensors`、`p13-lab-transformer`、`physics-12.1`–`12.4` | [P-14 交变电流与变压器](../manuscript/physics/P-14-ac-transformers.md) |
+| 选择性必修第三册 第一章 分子动理论、第二章 气体、固体和液体、第三章 热力学定律 | 选择性必修 3·热学 | P-15 | `bishua-2027-physics-p14-molecules`、`p14-ideal-gas`、`p14-first-law`、`p14-lab-thermal`、`physics-14.1`–`14.3` | [P-15 热学](../manuscript/physics/P-15-thermal-physics.md) |
+| 选择性必修第一册 第四章 光 | 选择性必修 1·光学 | P-16 | `bishua-2027-physics-p15-refraction`、`p15-wave-light`、`p15-lab-optics`、`physics-13.1`–`13.2` | [P-16 光学](../manuscript/physics/P-16-optics.md) |
+| 选择性必修第三册 第四章 原子结构和波粒二象性、第五章 原子核 | 选择性必修 3·近代物理 | P-17 | `bishua-2027-physics-p16-photoelectric`、`p16-atom`、`p16-nuclear`、`p16-matter-wave` | [P-17 近代物理](../manuscript/physics/P-17-modern-physics.md) |
 
 P-02 建立静摩擦的方向和上限判据。P-04 用它判断初始能否保持相对静止，以及共速后能否一直同速。两种情形都先由运动状态求所需静摩擦，再与上限比较。
 
@@ -50,6 +59,10 @@ P-02 建立静摩擦的方向和上限判据。P-04 用它判断初始能否保�
 | `SRC-OPENSTAX-HS-PHYS` | 运动学概念与图像英文对照 | Kinematics | 仅链接，不入稿 |
 | `SRC-OPENSTAX-CP` | 静摩擦与滑动摩擦的概念表述 | 5.1 Friction | 仅链接，不入稿 |
 | `SRC-TB-MATH-RJA-2019` | 章节次序与术语 | 第一章 1.1–1.5、第二章 2.1–2.3、第三章 3.1、3.2 | 页码未核验 |
-| `SRC-TB-MATH-RJA-SELECT2` | M-10 的章节次序与术语 | 第四章「数列」 | 以官方课例目录定位，印刷页码未核验 |
+| `SRC-TB-MATH-RJA-SELECT2` | M-07、M-10 的章节次序与术语 | 第四章「数列」、第五章「一元函数的导数及其应用」 | 以官方课例目录定位，印刷页码未核验 |
 | `SRC-TB-PHYS-RJ-2019` | 章节次序与术语 | 第一章、第二章、第三章 3.2/3.4/3.5、第四章 | 页码未核验 |
 | `SRC-TB-PHYS-RJ-2019-VOL3` | 静电场、直流电路、充放电与电学测量 | 第九至第十二章 | 以教材目录定位，印刷页码未核验 |
+| `SRC-TB-MATH-RJA-SELECT3` | 教材章节与术语 | 选择性必修第三册 第六章 计数原理；第七章「随机变量及其分布」、第八章「成对数据的统计分析」 | 公开目录定位，印刷页码未核验 |
+| `SRC-TB-PHYS-RJ-2019-SEL2` | 教材章节与术语 | 第一章「安培力与洛伦兹力」；第二章「电磁感应」；第三章「交变电流」、第四章「电磁振荡与电磁波」、第五章「传感器」 | 公开目录定位，印刷页码未核验 |
+| `SRC-TB-PHYS-RJ-2019-SEL3` | 教材章节与术语 | 选择性必修第三册 第一章 分子动理论、第二章 气体、固体和液体、第三章 热力学定律；第四章「原子结构和波粒二象性」、第五章「原子核」 | 公开目录定位，印刷页码未核验 |
+| `SRC-TB-PHYS-RJ-2019-SEL1` | 教材章节与术语 | 第一章 动量守恒定律、第二章 机械振动、第三章 机械波、第四章 光 | 公开目录定位，印刷页码未核验 |

@@ -1,0 +1,72 @@
+<svg id="fig-p13-switching-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 266" role="img" aria-label="导轨在纸面内，右端滑杆向右运动。磁场向里。导轨左端的开关和定值电阻串联。滑杆上端 a 电位比下端 b 高。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p13-switching-rail{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p13-switching-rail text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p13-switching-rail .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p13-switching-rail .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p13-switching-rail .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p13-switching-rail .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p13-switching-rail .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-switching-rail .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-switching-rail .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-switching-rail .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-switching-rail .fig-label{font-size:12px}
+#fig-p13-switching-rail .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p13-switching-rail .wire{fill:none;stroke:#3d3d3a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .axis{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p13-switching-rail .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2}
+#fig-p13-switching-rail .field{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-p13-switching-rail .fieldMark{fill:none;stroke:#6b6a64;stroke-width:1.35}
+#fig-p13-switching-rail .main{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .dash{fill:none;stroke:#6b6a64;stroke-width:1.6;stroke-dasharray:5 4}
+#fig-p13-switching-rail .node{fill:#3d3d3a}
+#fig-p13-switching-rail .endpoint{fill:#1B365D}
+#fig-p13-switching-rail .flow{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .force{fill:none;stroke:#8b4513;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-switching-rail .outline{fill:none;stroke:#1B365D;stroke-width:2.6}
+</style>
+<rect x="172" y="50" width="203" height="151" class="field"/>
+<line x1="197" y1="112" x2="205" y2="120" class="fieldMark"/>
+<line x1="197" y1="120" x2="205" y2="112" class="fieldMark"/>
+<line x1="197" y1="141" x2="205" y2="149" class="fieldMark"/>
+<line x1="197" y1="149" x2="205" y2="141" class="fieldMark"/>
+<line x1="197" y1="170" x2="205" y2="178" class="fieldMark"/>
+<line x1="197" y1="178" x2="205" y2="170" class="fieldMark"/>
+<line x1="239" y1="112" x2="247" y2="120" class="fieldMark"/>
+<line x1="239" y1="120" x2="247" y2="112" class="fieldMark"/>
+<line x1="239" y1="141" x2="247" y2="149" class="fieldMark"/>
+<line x1="239" y1="149" x2="247" y2="141" class="fieldMark"/>
+<line x1="239" y1="170" x2="247" y2="178" class="fieldMark"/>
+<line x1="239" y1="178" x2="247" y2="170" class="fieldMark"/>
+<line x1="281" y1="112" x2="289" y2="120" class="fieldMark"/>
+<line x1="281" y1="120" x2="289" y2="112" class="fieldMark"/>
+<line x1="281" y1="141" x2="289" y2="149" class="fieldMark"/>
+<line x1="281" y1="149" x2="289" y2="141" class="fieldMark"/>
+<line x1="281" y1="170" x2="289" y2="178" class="fieldMark"/>
+<line x1="281" y1="178" x2="289" y2="170" class="fieldMark"/>
+<line x1="323" y1="112" x2="331" y2="120" class="fieldMark"/>
+<line x1="323" y1="120" x2="331" y2="112" class="fieldMark"/>
+<line x1="323" y1="141" x2="331" y2="149" class="fieldMark"/>
+<line x1="323" y1="149" x2="331" y2="141" class="fieldMark"/>
+<line x1="323" y1="170" x2="331" y2="178" class="fieldMark"/>
+<line x1="323" y1="178" x2="331" y2="170" class="fieldMark"/>
+<path d="M94 77H354V188H94V161M94 113V127" class="wire"/>
+<rect x="84" y="127" width="20" height="34" class="part"/>
+<line x1="94" y1="77" x2="94" y2="86" class="wire"/>
+<circle cx="94" cy="86" r="3.6" class="node"/>
+<circle cx="94" cy="113" r="3.6" class="node"/>
+<line x1="94" y1="113" x2="109" y2="91" class="wire"/>
+<line x1="354" y1="77" x2="354" y2="188" class="main"/>
+<circle cx="354" cy="77" r="3.6" class="endpoint"/>
+<circle cx="354" cy="188" r="3.6" class="endpoint"/>
+<text x="368" y="74" text-anchor="start" style="font-size:20px;fill:#1B365D;font-weight:400">a（+）</text>
+<text x="368" y="200" text-anchor="start" style="font-size:20px;fill:#1B365D;font-weight:400">b（−）</text>
+<path d="M375 133L452 133M443.33974596215563 128L452 133L443.33974596215563 138" class="flow"/>
+<text x="425" y="120" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">v</text>
+<text x="269" y="33" text-anchor="middle" style="font-size:20px;fill:#1B365D;font-weight:400">B 垂直纸面向里</text>
+<text x="62" y="151" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">R</text>
+<text x="55" y="105" text-anchor="middle" style="font-size:19px;fill:#3d3d3a;font-weight:400">开关</text>
+<text x="273" y="242" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">闭合时，杆内电流由 b 到 a</text>
+</svg>

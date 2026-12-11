@@ -1,0 +1,64 @@
+<svg id="fig-thermal-piston-stop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 272" role="img" aria-label="两幅竖直气缸对照。左图活塞自由静止，右图活塞到达下限位，增加向上的支持力。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-thermal-piston-stop{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-thermal-piston-stop text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-thermal-piston-stop .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-thermal-piston-stop .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-thermal-piston-stop .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-thermal-piston-stop .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-piston-stop .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-thermal-piston-stop .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-thermal-piston-stop .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-piston-stop .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-thermal-piston-stop .fig-label{font-size:12px}
+#fig-thermal-piston-stop .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-thermal-piston-stop .dash{fill:none;stroke:#504e49;stroke-width:1.8;stroke-dasharray:7 4}
+#fig-thermal-piston-stop .stroke{fill:none;stroke:#504e49;stroke-width:1.8}
+#fig-thermal-piston-stop .grid{fill:none;stroke:#d8d4c4;stroke-width:1}
+#fig-thermal-piston-stop .strong{fill:none;stroke:#1B365D;stroke-width:2.4}
+#fig-thermal-piston-stop .outline{fill:#faf9f5;stroke:#504e49;stroke-width:1.6}
+#fig-thermal-piston-stop .layer{fill:#E4ECF5;stroke:#1B365D;stroke-width:1.6}
+#fig-thermal-piston-stop .film{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.8}
+#fig-thermal-piston-stop .mute{fill:#e8e6dc;stroke:#504e49;stroke-width:1.4}
+#fig-thermal-piston-stop .point{fill:#1B365D;stroke:#1B365D;stroke-width:1}
+</style>
+<text class="fig-label" x="160" y="27" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">自由静止</text>
+<rect class="film" x="115" y="118" width="90" height="101" rx="0"/>
+<path class="stroke" d="M113 50 V220 H207 V50"/>
+<rect class="mute" x="112" y="106" width="96" height="12" rx="0"/>
+<rect class="mute" x="113" y="180" width="13" height="12" rx="0"/>
+<rect class="mute" x="194" y="180" width="13" height="12" rx="0"/>
+<rect class="outline" x="148" y="84" width="24" height="22" rx="0"/>
+<line class="arrow" x1="136" y1="44" x2="136" y2="103" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="136,103 139.26,95.7 132.74,95.7" fill="#504e49"/>
+<line class="arrow" x1="184" y1="44" x2="184" y2="103" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="184,103 187.26,95.7 180.74,95.7" fill="#504e49"/>
+<text class="fig-label" x="125" y="63" text-anchor="end" fill="#3d3d3a" font-size="16">大气压力</text>
+<text class="fig-label" x="195" y="63" text-anchor="start" fill="#3d3d3a" font-size="16">重力</text>
+<line class="arrow" x1="160" y1="161" x2="160" y2="119" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="160,119 156.74,126.3 163.26,126.3" fill="#1B365D"/>
+<text class="fig-label" x="216" y="151" text-anchor="start" fill="#3d3d3a" font-size="16">气体推力</text>
+<text class="fig-label" x="160" y="249" text-anchor="middle" fill="#3d3d3a" font-size="16">用三力求气压</text>
+<text class="fig-label" x="461" y="27" text-anchor="middle" fill="#3d3d3a" font-size="16" font-weight="600">到下限位</text>
+<rect class="film" x="416" y="180" width="90" height="39" rx="0"/>
+<path class="stroke" d="M414 50 V220 H508 V50"/>
+<rect class="mute" x="413" y="168" width="96" height="12" rx="0"/>
+<rect class="mute" x="414" y="180" width="13" height="12" rx="0"/>
+<rect class="mute" x="495" y="180" width="13" height="12" rx="0"/>
+<rect class="outline" x="449" y="146" width="24" height="22" rx="0"/>
+<line class="arrow" x1="437" y1="106" x2="437" y2="165" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="437,165 440.26,157.7 433.74,157.7" fill="#504e49"/>
+<line class="arrow" x1="485" y1="106" x2="485" y2="165" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="485,165 488.26,157.7 481.74,157.7" fill="#504e49"/>
+<text class="fig-label" x="426" y="125" text-anchor="end" fill="#3d3d3a" font-size="16">大气压力</text>
+<text class="fig-label" x="496" y="125" text-anchor="start" fill="#3d3d3a" font-size="16">重力</text>
+<line class="arrow" x1="461" y1="211" x2="461" y2="181" stroke="#1B365D" stroke-width="1.8"/>
+<polygon points="461,181 457.74,188.3 464.26,188.3" fill="#1B365D"/>
+<text class="fig-label" x="517" y="211" text-anchor="start" fill="#3d3d3a" font-size="16">气体推力</text>
+<line class="arrow" x1="422" y1="219" x2="422" y2="182" stroke="#504e49" stroke-width="1.8"/>
+<polygon points="422,182 419.15,188.39 424.85,188.39" fill="#504e49"/>
+<text class="fig-label" x="406" y="211" text-anchor="end" fill="#3d3d3a" font-size="16">支持力</text>
+<text class="fig-label" x="461" y="249" text-anchor="middle" fill="#3d3d3a" font-size="16">增加接触支持力</text>
+</svg>

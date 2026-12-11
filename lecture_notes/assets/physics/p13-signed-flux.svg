@@ -1,0 +1,64 @@
+<svg id="fig-p13-signed-flux" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 278" role="img" aria-label="单匝磁通曲线依次在六个采样点取正一点五、正零点五、负零点五、负一点五、负一点五和负零点五毫韦伯。零点七五秒穿零。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p13-signed-flux{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p13-signed-flux text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p13-signed-flux .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p13-signed-flux .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p13-signed-flux .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p13-signed-flux .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p13-signed-flux .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-signed-flux .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p13-signed-flux .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-signed-flux .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p13-signed-flux .fig-label{font-size:12px}
+#fig-p13-signed-flux .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p13-signed-flux .wire{fill:none;stroke:#3d3d3a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .axis{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p13-signed-flux .part{fill:#f5f4ed;stroke:#3d3d3a;stroke-width:2}
+#fig-p13-signed-flux .field{fill:#EEF2F7;stroke:#1B365D;stroke-width:1.4;stroke-dasharray:5 4}
+#fig-p13-signed-flux .fieldMark{fill:none;stroke:#6b6a64;stroke-width:1.35}
+#fig-p13-signed-flux .main{fill:none;stroke:#1B365D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .dash{fill:none;stroke:#6b6a64;stroke-width:1.6;stroke-dasharray:5 4}
+#fig-p13-signed-flux .node{fill:#3d3d3a}
+#fig-p13-signed-flux .endpoint{fill:#1B365D}
+#fig-p13-signed-flux .flow{fill:none;stroke:#1B365D;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .force{fill:none;stroke:#8b4513;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#fig-p13-signed-flux .outline{fill:none;stroke:#1B365D;stroke-width:2.6}
+</style>
+<path d="M78 230L78 43M73 51.66025403784439L78 43L83 51.66025403784439" class="axis"/>
+<path d="M78 143L451 143M442.33974596215563 138L451 143L442.33974596215563 148" class="axis"/>
+<text x="19" y="31" text-anchor="start" style="font-size:20px;fill:#3d3d3a;font-weight:400">Φ / mWb</text>
+<text x="460" y="135" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">t / s</text>
+<line x1="73" y1="224" x2="83" y2="224" class="axis"/>
+<text x="64" y="230" text-anchor="end" style="font-size:20px;fill:#3d3d3a;font-weight:400">−1.5</text>
+<line x1="73" y1="170" x2="83" y2="170" class="axis"/>
+<text x="64" y="176" text-anchor="end" style="font-size:20px;fill:#3d3d3a;font-weight:400">−0.5</text>
+<line x1="73" y1="116" x2="83" y2="116" class="axis"/>
+<text x="64" y="122" text-anchor="end" style="font-size:20px;fill:#3d3d3a;font-weight:400">0.5</text>
+<line x1="73" y1="62" x2="83" y2="62" class="axis"/>
+<text x="64" y="68" text-anchor="end" style="font-size:20px;fill:#3d3d3a;font-weight:400">1.5</text>
+<line x1="78" y1="139" x2="78" y2="147" class="axis"/>
+<line x1="150" y1="139" x2="150" y2="147" class="axis"/>
+<line x1="222" y1="139" x2="222" y2="147" class="axis"/>
+<line x1="294" y1="139" x2="294" y2="147" class="axis"/>
+<line x1="366" y1="139" x2="366" y2="147" class="axis"/>
+<line x1="438" y1="139" x2="438" y2="147" class="axis"/>
+<text x="78" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">0</text>
+<text x="150" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">0.5</text>
+<text x="222" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">1</text>
+<text x="294" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">1.5</text>
+<text x="366" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">2</text>
+<text x="438" y="259" text-anchor="middle" style="font-size:20px;fill:#3d3d3a;font-weight:400">2.5</text>
+<line x1="186" y1="231" x2="186" y2="143" class="dash"/>
+<polyline class="main" points="78,62 150,116 222,170 294,224 366,224 438,170"/>
+<circle cx="78" cy="62" r="3.6" class="endpoint"/>
+<circle cx="150" cy="116" r="3.6" class="endpoint"/>
+<circle cx="222" cy="170" r="3.6" class="endpoint"/>
+<circle cx="294" cy="224" r="3.6" class="endpoint"/>
+<circle cx="366" cy="224" r="3.6" class="endpoint"/>
+<circle cx="438" cy="170" r="3.6" class="endpoint"/>
+<circle cx="186" cy="143" r="3.6" class="endpoint"/>
+<text x="201" y="125" text-anchor="start" style="font-size:19px;fill:#1B365D;font-weight:400">0.75 s 穿零</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg id="fig-p16-parallel-slab" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 282" role="img" aria-label="厚 24 毫米的平行板。出射光与入射光直线延长方向相同，最短侧移约 6.02 毫米。" preserveAspectRatio="xMidYMid meet">
+<style>
+#fig-p16-parallel-slab{font-family:"STSong","SimSun",Georgia,serif;color:#141413}
+#fig-p16-parallel-slab text{font-family:"STSong","SimSun",Georgia,serif;fill:#3d3d3a}
+#fig-p16-parallel-slab .tick-label{font-family:"JetBrains Mono",Consolas,"SF Mono","Courier New",monospace;font-size:10px;fill:#6b6a64}
+#fig-p16-parallel-slab .axis-line{stroke:#504e49;stroke-width:1.2}
+#fig-p16-parallel-slab .grid-line{stroke:#d8d4c4;stroke-width:1;stroke-dasharray:none;opacity:.55}
+#fig-p16-parallel-slab .curve{fill:none;stroke:#1B365D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-parallel-slab .curve-warn{fill:none;stroke:#8b4513;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fig-p16-parallel-slab .aux{fill:none;stroke:#6b6a64;stroke-width:1;stroke-dasharray:4 3}
+#fig-p16-parallel-slab .dot-open{fill:#f5f4ed;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-parallel-slab .dot-closed{fill:#1B365D;stroke:#1B365D;stroke-width:1.8}
+#fig-p16-parallel-slab .dot-warn-open{fill:#f5f4ed;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-parallel-slab .dot-warn-closed{fill:#8b4513;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-parallel-slab .fig-label{font-size:12px}
+#fig-p16-parallel-slab .arrow{stroke-width:1.8;stroke-linecap:round}
+#fig-p16-parallel-slab .glass{fill:#EEF2F7}
+#fig-p16-parallel-slab .interface{fill:none;stroke:#504e49;stroke-width:1.5}
+#fig-p16-parallel-slab .fringe{fill:none;stroke:#1B365D;stroke-width:5}
+#fig-p16-parallel-slab .measure{fill:none;stroke:#8b4513;stroke-width:1.8}
+#fig-p16-parallel-slab .point{fill:#1B365D}
+#fig-p16-parallel-slab .alternative{fill:none;stroke:#8b4513;stroke-width:1.6;stroke-dasharray:4 4}
+</style>
+<rect class="glass" x="26" y="82" width="518" height="120"/>
+<polyline class="interface" points="26.00,82.00 544.00,82.00"/>
+<polyline class="interface" points="26.00,202.00 544.00,202.00"/>
+<text x="30" y="40" text-anchor="start" style="font-size:15px">空气</text>
+<text x="30" y="147" text-anchor="start" style="font-size:15px">玻璃</text>
+<text x="30" y="251" text-anchor="start" style="font-size:15px">空气</text>
+<polyline class="aux" points="218.00,49.00 218.00,132.00"/>
+<polyline class="aux" points="270.37,155.00 270.37,245.00"/>
+<polyline class="aux" points="218.00,82.00 348.50,256.00"/>
+<line class="arrow" x1="173.75" y1="23" x2="218" y2="82" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="218,82 216.23,74.2 211.01,78.11" fill="#1B365D"/>
+<line class="arrow" x1="218" y1="82" x2="270.37" y2="202" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="270.37,202 270.44,194 264.46,196.61" fill="#1B365D"/>
+<line class="arrow" x1="270.37" y1="202" x2="310.87" y2="256" stroke="#1B365D" stroke-width="2.1"/>
+<polygon points="310.87,256 309.1,248.2 303.88,252.11" fill="#1B365D"/>
+<polyline class="measure" points="270.37,202.00 294.45,183.94"/>
+<polyline class="measure" points="288.85,188.14 293.05,193.74"/>
+<polyline class="measure" points="293.05,193.74 298.65,189.54"/>
+<text x="350" y="173" text-anchor="start" style="font-size:15px">垂直侧移约 6.02 mm</text>
+<polyline class="measure" points="350.00,181.00 299.00,187.94"/>
+<text x="391" y="248" text-anchor="start" style="font-size:15px">入射线延长线</text>
+<polyline class="aux" points="384.00,242.00 334.50,239.00"/>
+</svg>
